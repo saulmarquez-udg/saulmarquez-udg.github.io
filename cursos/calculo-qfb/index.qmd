@@ -45,12 +45,32 @@ El alumno empleará estas herramientas para cursar la unidad de aprendizaje post
 
 ## 📖 Bitácora de notas Web
 
-A lo largo del semestre se habilitarán lecturas complementarias con demostraciones y desarrollos matemáticos directamente en la web:
+Cada capítulo empieza con un problema real de la profesión, con gráficas que usted puede modificar. Después vienen las notas de apoyo.
 
-* 🌐 [Nota 1: Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd)
-* 🌐 Nota 2: El Criterio de la Segunda Derivada y Concavidad *(pendiente)*
-* 🌐 Nota 3: Teorema Fundamental del Cálculo e Integración por Partes *(pendiente)*
-* 🌐 [Eliminación de un fármaco (gráfica interactiva)](farmaco.qmd)
+### 1. Funciones y sus gráficas
+
+* 🔬 **Problema de inicio:** [¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd)
+* 🌐 [Transformaciones de funciones](transformaciones.qmd)
+* 🌐 [Eliminación de un fármaco](farmaco.qmd)
+
+### 2. Límites y continuidad
+
+* 🔬 **Problema de inicio:** lidocaína en infusión continua *(pendiente)*
+* 🌐 [Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd)
+
+### 3. Derivadas y sus aplicaciones
+
+* 🔬 **Problema de inicio:** la actividad de una enzima *(pendiente)*
+* 🌐 El criterio de la segunda derivada y concavidad *(pendiente)*
+
+### 4. Integrales y sus aplicaciones
+
+* 🔬 **Problema de inicio:** ¿es bioequivalente el genérico? *(pendiente)*
+* 🌐 Teorema fundamental del cálculo e integración por partes *(pendiente)*
+
+### 5. Introducción a las ecuaciones diferenciales
+
+* 🔬 **Problema de inicio:** una arritmia a las dos de la madrugada *(pendiente)*
 
 ---
 

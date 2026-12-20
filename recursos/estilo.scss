@@ -16,3 +16,9 @@ $font-size-root: 17px;
 .grafica .error { color: #a32020; margin: 0; }
 .grafica > p { margin: .75rem 0 0; color: #4b565b; font-size: .95rem; }
 @media (max-width: 600px) { main table { display: block; overflow-x: auto; } }
+.grafica .eje { font-size: .85rem; color: #4b565b; }
+.grafica .eje-x { text-align: right; }
+.grafica label.larga { grid-template-columns: 1fr; gap: 0; }
+.grafica .lectura { padding: .5rem .75rem; border-left: 3px solid #267355; background: #f1f7f4; color: #22282b; }
+.grafica .lectura.alerta { border-left-color: #b3263a; background: #fbf1f2; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }

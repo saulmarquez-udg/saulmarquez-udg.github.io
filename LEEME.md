@@ -57,6 +57,15 @@ Por el @thm-rolle, ...
 - `iguales="si"`: usa la misma escala en los dos ejes.
 - `implicita="x^2/a^2 + y^2/b^2 - 1"`: en vez de `f`, dibuja la curva donde la expresión vale 0.
 
+- `tenue`: una función de referencia, en gris.
+- `puntos="1,15.1; 2,18.2"`: mediciones aisladas.
+- `desde="0"`: la curva empieza en ese valor de x.
+- `ejes="t (h), C (mg/L)"`: nombres de los ejes.
+- `franja="10,20"`: sombrea una ventana terapéutica e informa el tiempo dentro de ella. Se completa con `unidades="h, mg/L"`, y con `hasta="24"` si el cálculo debe terminar antes del borde.
+- `etiquetas="D: Dosis"`: nombre completo de un control.
+- Un control puede llevar un cuarto número, el tamaño del paso: `T: 4, 8, 24, 1`.
+- `dosis="P, D, T"`: suma dosis repetidas. La primera es P; las siguientes, D cada T horas. `f` es la respuesta a una dosis.
+
 Escribe siempre el producto con `*`: `2*x`, no `2x`. Funciones: `sin`, `cos`, `tan`, `exp`, `ln`, `sqrt`, `abs`. Constante: `PI`.
 Como nombre de un control usa una letra distinta de `x`, `y`, `e`.
 

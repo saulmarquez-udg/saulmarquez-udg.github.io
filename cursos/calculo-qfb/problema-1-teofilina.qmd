@@ -1,0 +1,85 @@
+---
+title: "¿Cada cuánto debe tomar el paciente su medicamento?"
+subtitle: "Problema de inicio del capítulo 1: Funciones y sus gráficas"
+---
+
+Un paciente con asma grave ingresa al hospital y el médico le prescribe **teofilina**, un broncodilatador que funciona bien solo dentro de una franja estrecha de concentraciones. Por debajo de unos 10 mg/L en el plasma apenas tiene efecto; por encima de 20 mg/L aparecen náuseas, taquicardia y, en casos graves, convulsiones. Esa franja se llama **ventana terapéutica**, y mantener al paciente dentro de ella es tarea del servicio de farmacia.
+
+## De los datos a una función
+
+Tras la primera dosis oral, el laboratorio mide la concentración en la sangre a distintas horas. Son los puntos rojos de la gráfica. Dicen mucho, pero no lo suficiente: ¿en qué momento entra el paciente a la ventana? ¿Cuánto tiempo permanece en ella?
+
+Para contestar se necesita pasar de una lista de mediciones a una *regla* que asigne a cada instante una concentración, es decir, a una **función**:
+$$C(t) = 25\left(e^{-0.1t} - e^{-1.2t}\right),$$
+con $t$ en horas y $C$ en mg/L.
+
+Con ella, las preguntas se traducen al lenguaje del curso:
+
+| Pregunta clínica | Pregunta matemática |
+|:--|:--|
+| ¿Cuándo entra y sale de la ventana? | Resolver $C(t) = 10$ |
+| ¿Cuánto tiempo permanece en ella? | Resolver $10 \le C(t) \le 20$ |
+| ¿Qué pasa con otra dosis? | Estirar la gráfica verticalmente |
+
+## Explore 1. Una sola dosis
+
+El control multiplica la dosis: 1 es la dosis prescrita, 2 es el doble. La curva gris es la dosis prescrita y la franja verde es la ventana terapéutica.
+
+::: {.grafica f="25*D*(exp(-0.1*x)-exp(-1.2*x))" tenue="25*(exp(-0.1*x)-exp(-1.2*x))" controles="D: 0.5, 1, 2, 0.05" etiquetas="D: Dosis (1 = la prescrita)" x="-3,25" y="-3,40" desde="0" hasta="24" franja="10,20" unidades="h, mg/L" ejes="t (h), C (mg/L)" puntos="1,15.1; 2,18.2; 3,17.8; 4,16.6; 6,13.7; 8,11.2; 10,9.2; 12,7.5; 16,5.0; 20,3.4; 24,2.3"}
+:::
+
+1. Con la dosis prescrita, ¿a qué hora entra el paciente a la ventana y a qué hora sale?
+2. ¿Cuál es la dosis más grande que no rebasa los 20 mg/L?
+3. Al duplicar la dosis, ¿se duplica la concentración máxima? ¿Se duplica el tiempo dentro de la ventana?
+4. ¿Cambia la hora a la que ocurre el máximo? Explíquelo con lo que sabe de estiramientos verticales.
+
+::: {.callout-tip collapse="true"}
+## Respuestas
+1. Entra a la media hora y sale hacia las 9.2 h.
+2. Alrededor de 1.09 veces la dosis prescrita. Hay muy poco margen.
+3. El máximo sí se duplica, de 18.3 a 36.6 mg/L. El tiempo dentro de la ventana no: baja de 8.7 a unas 7.2 h, porque durante 8.7 h la concentración está *por encima* de ella.
+4. No: siempre es a las 2.3 h. Multiplicar por una constante estira la gráfica hacia arriba, pero no la mueve a los lados.
+:::
+
+## Explore 2. Dosis repetidas
+
+Con una dosis, el paciente sale de la ventana hacia las nueve horas. Parece natural repetir la misma dosis **cada ocho horas**. ¿Funciona?
+
+Cuando llega la segunda dosis, todavía queda fármaco de la primera, y las concentraciones se suman. Si la primera dosis es $P$, las siguientes son $D$ y el intervalo es $T$,
+$$C_{\text{total}}(t) = P\,C(t) + D\,C(t-T) + D\,C(t-2T) + \cdots$$
+donde cada término cuenta solo a partir del momento en que se toma esa dosis. Es una suma de copias de la misma función, **desplazadas** $T$ horas a la derecha y **estiradas** por el factor $D$.
+
+La gráfica empieza con la propuesta «misma dosis cada ocho horas» durante tres días.
+
+::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" dosis="P, D, T" controles="P: 0, 1, 2, 0.05; D: 0, 1, 2, 0.05; T: 4, 8, 24, 1" etiquetas="P: Primera dosis, P; D: Dosis siguientes, D; T: Intervalo en horas, T" x="-9,74" y="-3,40" franja="10,20" desde="0" hasta="72" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. ¿Qué ocurre con la propuesta inicial? ¿Después de cuál dosis empieza el problema?
+2. Deje $P = D = 1$ y cambie solo el intervalo. ¿Encuentra alguno que mantenga al paciente dentro de la ventana?
+3. Regrese a $T = 8$ y cambie las dosis. Busque un régimen que, después de entrar a la ventana, no vuelva a salir en los tres días.
+4. Pruebe $P = D = 0.5$. ¿Qué desventaja tiene para un paciente grave?
+
+::: {.callout-tip collapse="true"}
+## Respuestas
+1. El fármaco se acumula. Desde la segunda dosis la concentración rebasa 20 mg/L, y llega a unos 35 mg/L.
+2. No. Con intervalos cortos rebasa la ventana; con intervalos largos, la concentración cae por debajo de 10 mg/L entre una dosis y otra, y aun así los máximos rebasan 20 mg/L.
+3. Hay varios. Por ejemplo, $P = 1$ y $D = 0.5$ cada 8 h: la concentración queda entre 10 y 18.4 mg/L.
+4. No rebasa la ventana, pero tarda más de ocho horas en entrar a ella. Por eso conviene una primera dosis mayor, que se llama **dosis de carga**.
+:::
+
+::: {.callout-important icon=false}
+## Idea clave
+Una sola función, $C(t)$, bastó para responder todas las preguntas. Cambiar la dosis la estira, retrasar la toma la desplaza y repetirla suma las copias. Este capítulo estudia esas tres operaciones.
+:::
+
+## Para pensar
+
+- ¿Por qué $C$ es una función aunque tome el valor 10 dos veces?
+- La fórmula tiene sentido matemático para todo $t$. ¿Cuál es su dominio en este problema?
+- Si otro paciente elimina el fármaco más despacio, ¿qué número de la fórmula cambia? ¿Necesitaría dosis más o menos frecuentes?
+
+**Continúe con:** [Transformaciones de funciones](transformaciones.qmd) · [Volver al curso](index.qmd)
+
+---
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sirve para decidir tratamientos.*
