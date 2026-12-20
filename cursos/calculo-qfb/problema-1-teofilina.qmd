@@ -1,6 +1,6 @@
 ---
 title: "¿Cada cuánto debe tomar el paciente su medicamento?"
-subtitle: "Problema de inicio del capítulo 1: Funciones y sus gráficas"
+subtitle: "Problema de inicio de la unidad 1: Funciones y sus gráficas"
 ---
 
 Un paciente con asma grave ingresa al hospital y el médico le prescribe **teofilina**, un broncodilatador que funciona bien solo dentro de una franja estrecha de concentraciones. Por debajo de unos 10 mg/L en el plasma apenas tiene efecto; por encima de 20 mg/L aparecen náuseas, taquicardia y, en casos graves, convulsiones. Esa franja se llama **ventana terapéutica**, y mantener al paciente dentro de ella es tarea del servicio de farmacia.
@@ -69,7 +69,7 @@ La gráfica empieza con la propuesta «misma dosis cada ocho horas» durante tre
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Una sola función, $C(t)$, bastó para responder todas las preguntas. Cambiar la dosis la estira, retrasar la toma la desplaza y repetirla suma las copias. Este capítulo estudia esas tres operaciones.
+Una sola función, $C(t)$, bastó para responder todas las preguntas. Cambiar la dosis la estira, retrasar la toma la desplaza y repetirla suma las copias. Esta unidad estudia esas tres operaciones.
 :::
 
 ## Para pensar
@@ -78,8 +78,6 @@ Una sola función, $C(t)$, bastó para responder todas las preguntas. Cambiar la
 - La fórmula tiene sentido matemático para todo $t$. ¿Cuál es su dominio en este problema?
 - Si otro paciente elimina el fármaco más despacio, ¿qué número de la fórmula cambia? ¿Necesitaría dosis más o menos frecuentes?
 
-**Continúe con:** [Transformaciones de funciones](transformaciones.qmd) · [Volver al curso](index.qmd)
-
----
+**Continúe con:** [Transformaciones de funciones](transformaciones.qmd) o [volver al curso](index.qmd)
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sirve para decidir tratamientos.*

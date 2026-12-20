@@ -1,19 +1,37 @@
 ---
-title: "Saúl Márquez"
-subtitle: "Profesor de asignatura · Universidad de Guadalajara"
+title: "Saúl René Márquez Sosa"
+subtitle: "Profesor de asignatura, Universidad de Guadalajara"
+pagetitle: "Saúl Márquez, Universidad de Guadalajara"
 toc: false
 ---
 
-Bienvenidos. Aquí encontrarán notas, gráficas interactivas y material de mis cursos, además de información sobre mi trabajo académico.
+Este sitio reúne las lecciones, notas y gráficas interactivas de mis cursos, y la información de mi trabajo académico.
+
+::: {.grafica f="0.40+1.40*exp(-0.15*x)" secante="1, h" animar="h: 9, 0.05, 8" controles="h: 0.05, 9, 9, 0.05" etiquetas="h: Duración del intervalo, h" unidades="min" x="-1.5,14" y="-0.2,2" desde="0" ejes="t (min), Absorbancia"}
+Una recta secante se convierte en tangente cuando el intervalo se acorta. Así se mide la actividad de una enzima. [Ver la lección](cursos/calculo-qfb/leccion-derivada.qmd).
+:::
 
 ## Cursos
 
-- [Cálculo para QFB](cursos/calculo-qfb/index.qmd)
-- [Cálculo para Matemáticos](cursos/calculo-matematicos/index.qmd)
-- [Geometría Analítica para Matemáticos](cursos/geometria-analitica/index.qmd)
+[Cálculo para QFB](cursos/calculo-qfb/index.qmd)
+:   Cálculo diferencial e integral con aplicaciones en farmacia, química y biología.
+
+[Cálculo para Matemáticos](cursos/calculo-matematicos/index.qmd)
+:   Teoría del Cálculo I: límites, derivadas, integrales y series, con demostraciones.
+
+[Geometría Analítica para Matemáticos](cursos/geometria-analitica/index.qmd)
+:   Notas sobre curvas y sus ecuaciones.
+
+## Actividad reciente
+
+2 de diciembre de 2026
+:   [Formulación de dietas óptimas](investigacion.qmd). Ponencia en el SEMAS, CUCEI.
+
+8 de junio de 2026
+:   [Modelado bayesiano de medidas repetidas en diseños de experimentos con mezclas](investigacion.qmd). Coloquio Fibonacci de Matemáticas, CUCEI.
 
 ## Contacto
 
-- Correo: <saul.marquez@academicos.udg.mx>
-- ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)
-- Guadalajara, Jalisco, México
+<saul.marquez@academicos.udg.mx>\
+ORCID [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)\
+Guadalajara, Jalisco, México

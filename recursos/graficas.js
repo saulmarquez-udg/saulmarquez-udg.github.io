@@ -1,7 +1,7 @@
 /* Convierte cada bloque  ::: {.grafica ...}  en una gráfica con controles.
    No necesitas modificar este archivo. La guía de uso está en LEEME.md */
 (function () {
-  var COLORES = { f: '#1b6478', g: '#c2571a', h: '#7a3b8f' };
+  var COLORES = { f: '#123460', g: '#c7650f', h: '#4a78a8', tangente: '#267355' };
 
   function leer(div, nombre) {
     return div.getAttribute('data-' + nombre) || div.getAttribute(nombre) || '';
@@ -115,17 +115,54 @@
     });
 
     var lectura = null, actualizarLectura = function () {};
-    if (leer(div, 'tangente') === 'si' && f1) {
-      var der = function (t) { var e = 1e-5; return (f1(t + e) - f1(t - e)) / (2 * e); };
-      params.push({ nombre: 'x\u2080', min: x[0], valor: x[0] + 0.6 * (x[1] - x[0]), max: x[1], punto: true });
-      var p0 = params[params.length - 1];
-      var P = b.create('point', [function () { return p0.valor; }, function () { return f1(p0.valor); }],
-        { name: '', size: 4, color: COLORES.g, fixed: true, highlight: false });
+    var nombre = leer(div, 'nombre') || 'f';
+    var ud = unidades[0] ? ' ' + unidades[0] : '', uv = unidades[1] ? ' ' + unidades[1] : '';
+    var up = unidades[1] ? ' ' + unidades[1] + '/' + unidades[0] : unidades[0] ? ' por ' + unidades[0] : '';
+    // Derivada numérica; en el extremo izquierdo del dominio usa la derivada por la derecha.
+    var der = function (t) {
+      var e = 1e-5, izq = f1(t - e);
+      if (isNaN(izq)) return (4 * f1(t + e) - f1(t + 2 * e) - 3 * f1(t)) / (2 * e);
+      return (f1(t + e) - izq) / (2 * e);
+    };
+    var p0 = null, tang = leer(div, 'tangente');
+    if (tang && f1) {
+      if (tang === 'si') {
+        p0 = { nombre: 'x\u2080', min: x[0], valor: x[0] + 0.6 * (x[1] - x[0]), max: x[1] };
+        params.push(p0);
+      } else p0 = control(tang);
       b.create('functiongraph', [function (t) { return f1(p0.valor) + der(p0.valor) * (t - p0.valor); }],
-        { strokeColor: COLORES.g, strokeWidth: 2, dash: 2, highlight: false });
+        { strokeColor: COLORES.tangente, strokeWidth: 2, highlight: false });
+      b.create('point', [function () { return p0.valor; }, function () { return f1(p0.valor); }],
+        { name: '', size: 4, color: COLORES.tangente, fixed: true, highlight: false });
       lectura = document.createElement('p'); lectura.className = 'lectura';
       actualizarLectura = function () {
-        lectura.textContent = 'f(x\u2080) = ' + numero(f1(p0.valor)) + ',  pendiente f\u2032(x\u2080) = ' + numero(der(p0.valor));
+        var q = p0.nombre;
+        lectura.textContent = nombre + '(' + q + ') = ' + numero(f1(p0.valor)) + uv + '.  Pendiente de la tangente: ' +
+          nombre + '\u2032(' + q + ') = ' + numero(der(p0.valor)) + up + '.';
+      };
+    }
+
+    // secante="a, h": recta por (a, f(a)) y (a+h, f(a+h)), junto a la tangente en a.
+    if (leer(div, 'secante') && f1) {
+      var sp = leer(div, 'secante').split(',').map(function (s) { return s.trim(); });
+      var base = isNaN(Number(sp[0])) ? control(sp[0]) : { valor: Number(sp[0]) }, inc = control(sp[1]);
+      var A = function () { return base.valor; }, B = function () { return base.valor + inc.valor; };
+      var ms = function () { return (f1(B()) - f1(A())) / inc.valor; };
+      b.create('functiongraph', [function (t) { return f1(A()) + der(A()) * (t - A()); }],
+        { strokeColor: COLORES.tangente, strokeWidth: 2, highlight: false });
+      b.create('functiongraph', [function (t) { return f1(A()) + ms() * (t - A()); }],
+        { strokeColor: COLORES.g, strokeWidth: 2, dash: 2, highlight: false });
+      var cat = { strokeColor: '#8b9296', strokeWidth: 1, highlight: false, fixed: true };
+      b.create('segment', [[A, function () { return f1(A()); }], [B, function () { return f1(A()); }]], cat);
+      b.create('segment', [[B, function () { return f1(A()); }], [B, function () { return f1(B()); }]], cat);
+      b.create('point', [A, function () { return f1(A()); }], { name: '', size: 4, color: COLORES.tangente, fixed: true, highlight: false });
+      b.create('point', [B, function () { return f1(B()); }], { name: '', size: 4, color: COLORES.g, fixed: true, highlight: false });
+      lectura = document.createElement('p'); lectura.className = 'lectura';
+      actualizarLectura = function () {
+        var m = ms(), d = der(A()), dif = Math.abs(d) > 1e-6 ? Math.abs((m - d) / d) * 100 : null;
+        lectura.textContent = 'Promedio en [' + numero(A()) + ', ' + numero(B()) + '] (secante): ' + numero(m) + up +
+          '.  Rapidez en ' + numero(A()) + ' (tangente): ' + numero(d) + up + '.' +
+          (dif === null ? '' : '  Diferencia: ' + dif.toFixed(1) + ' %.');
       };
     }
 
@@ -159,6 +196,44 @@
       ex.className = 'eje eje-x'; ex.textContent = ej[0].trim(); tablero.after(ex);
     }
 
+    var mover = null, detener = function () {};
+    function refrescar() { actualizarLectura(); if (mover) mover(false); b.fullUpdate(); }
+
+    // moleculas="fracción que queda": partículas que se consumen al avanzar el control de la tangente.
+    if (leer(div, 'moleculas') && p0) mover = particulas();
+    function particulas() {
+      var fr = compilar(leer(div, 'moleculas'), ['x']), NS = 'http://www.w3.org/2000/svg';
+      var nom = (leer(div, 'especies') || 'reactivo, producto').split(',').map(function (s) { return s.trim(); });
+      var W = 640, H = 130, N = 100, lista = [], s = document.createElementNS(NS, 'svg');
+      s.setAttribute('viewBox', '0 0 ' + W + ' ' + H); s.setAttribute('class', 'moleculas');
+      s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Moléculas de ' + nom[0] + ' que se transforman en ' + nom[1]);
+      var semilla = 7, azar = function () { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; };
+      for (var i = 0; i < N; i++) {
+        var c = document.createElementNS(NS, 'circle'), ang = azar() * 6.283;
+        c.setAttribute('r', 5); c.setAttribute('stroke', COLORES.f); c.setAttribute('stroke-width', 1.5);
+        lista.push({ c: c, x: 10 + azar() * (W - 20), y: 10 + azar() * (H - 20), u: Math.cos(ang), v: Math.sin(ang) });
+        s.appendChild(c);
+      }
+      var ley = document.createElement('p'); ley.className = 'leyenda';
+      div.insertBefore(ley, div.firstChild); div.insertBefore(s, div.firstChild);
+      return function (pasoAnimado) {
+        var n = Math.round(N * fr.apply(null, [p0.valor].concat(valores())));
+        lista.forEach(function (q, i) {
+          if (pasoAnimado) {
+            q.x += q.u * 1.1; q.y += q.v * 1.1;
+            if (q.x < 8 || q.x > W - 8) { q.u = -q.u; q.x = Math.max(8, Math.min(W - 8, q.x)); }
+            if (q.y < 8 || q.y > H - 8) { q.v = -q.v; q.y = Math.max(8, Math.min(H - 8, q.y)); }
+          }
+          q.c.setAttribute('cx', q.x); q.c.setAttribute('cy', q.y);
+          q.c.setAttribute('fill', i < n ? COLORES.f : '#ffffff');
+        });
+        ley.innerHTML = '';
+        [['\u25CF ' + nom[0] + ': ' + n], ['\u25CB ' + nom[1] + ': ' + (N - n)]].forEach(function (z) {
+          var e = document.createElement('span'); e.textContent = z[0]; ley.appendChild(e);
+        });
+      };
+    }
+
     var caja = document.createElement('div'); caja.className = 'controles';
     params.forEach(function (p) {
       var et = document.createElement('label'), tx = document.createElement('span'), r = document.createElement('input');
@@ -166,12 +241,33 @@
       r.setAttribute('aria-label', etiquetas[p.nombre] || p.nombre);
       if (etiquetas[p.nombre]) et.className = 'larga';
       var pinta = function () { tx.textContent = (etiquetas[p.nombre] || p.nombre) + ' = ' + numero(p.valor); };
-      r.addEventListener('input', function () { p.valor = Number(r.value); pinta(); actualizarLectura(); b.fullUpdate(); });
+      p.fijar = function (v) { p.valor = v; r.value = v; pinta(); refrescar(); };
+      r.addEventListener('input', function () { detener(); p.valor = Number(r.value); pinta(); refrescar(); });
       pinta(); et.appendChild(tx); et.appendChild(r); caja.appendChild(et);
     });
     (div.querySelector('.eje-x') || tablero).after(caja);
+
+    // animar="h: 5, 0.05, 6": el control h va de 5 a 0.05 en 6 segundos.
+    if (leer(div, 'animar')) {
+      var an = leer(div, 'animar').split(':'), va = (an[1] || '').split(',').map(Number), pa = control(an[0].trim());
+      if (va.length < 2 || va.some(isNaN)) throw new Error('animar necesita  control: inicio, fin, segundos');
+      var bt = document.createElement('button'), id = null, avance = 0, antes = 0, dur = (va[2] || 6) * 1000;
+      bt.type = 'button'; bt.className = 'boton'; bt.textContent = 'Reproducir';
+      detener = function () { if (id) cancelAnimationFrame(id); id = null; avance = 0; bt.textContent = 'Reproducir'; };
+      var cuadro = function (ahora) {
+        avance = Math.min(1, avance + (ahora - antes) / dur); antes = ahora;
+        pa.fijar(va[0] + (va[1] - va[0]) * avance);
+        if (mover) mover(true);
+        if (avance < 1) id = requestAnimationFrame(cuadro); else detener();
+      };
+      bt.addEventListener('click', function () {
+        if (id) { cancelAnimationFrame(id); id = null; bt.textContent = 'Continuar'; return; }
+        bt.textContent = 'Pausar'; antes = performance.now(); id = requestAnimationFrame(cuadro);
+      });
+      caja.appendChild(bt);
+    }
     if (lectura) caja.after(lectura);
-    actualizarLectura(); b.fullUpdate();
+    refrescar();
   }
 
   document.querySelectorAll('.grafica').forEach(function (div, i) {

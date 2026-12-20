@@ -57,7 +57,7 @@ Aumente $k$: la muestra se enfría más rápido, pero la asíntota no cambia.
 
 ## Ejercicios
 
-Bosqueje a partir de una gráfica básica: 
+Bosqueje a partir de una gráfica básica:
 
 1. $y=(x+3)^2-1$
 2. $y=\sqrt{x-2}+1$

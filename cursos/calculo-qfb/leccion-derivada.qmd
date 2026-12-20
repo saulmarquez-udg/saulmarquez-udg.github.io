@@ -1,0 +1,147 @@
+---
+title: "La derivada como rapidez de cambio"
+subtitle: "Problema de inicio de la unidad 3: la actividad de una enzima"
+---
+
+Al terminar esta lección, usted podrá distinguir una rapidez promedio de una instantánea, calcular una derivada con la definición e interpretarla con sus unidades.
+
+## El problema
+
+A las siete de la mañana llega al laboratorio de análisis clínicos una muestra de suero de un paciente con sospecha de hepatitis. El médico pidió la actividad de la **alanina aminotransferasa** (ALT), una enzima que pasa a la sangre cuando las células del hígado se dañan.
+
+El analizador no mide la enzima directamente, sino su efecto. La reacción que cataliza está acoplada a otra que consume NADH, una molécula que absorbe luz a 340 nm. A medida que la reacción avanza queda menos NADH y la muestra absorbe menos luz. El aparato registra la absorbancia, que sigue el modelo
+$$A(t) = 0.40 + 1.40\,e^{-0.15t},$$
+con $t$ en minutos.
+
+La **actividad** de la enzima es la rapidez con que trabaja cuando la reacción apenas comienza y nada la limita todavía. ¿Cómo se mide la rapidez de algo que cambia en cada instante?
+
+## Explore 1. La reacción en movimiento
+
+Cada punto lleno representa NADH; al oxidarse a NAD⁺ se vacía. Reproduzca la animación y compare tres cosas que ocurren a la vez: las moléculas se transforman, la curva azul baja y la recta verde, tangente a la curva, cambia de inclinación.
+
+::: {.grafica f="0.40+1.40*exp(-0.15*x)" tangente="t" moleculas="(0.40+1.40*exp(-0.15*x))/1.80" especies="NADH, NAD⁺" animar="t: 0, 20, 12" controles="t: 0, 0, 20, 0.1" etiquetas="t: Tiempo en minutos, t" nombre="A" unidades="min" x="-2,21" y="-0.2,2" desde="0" ejes="t (min), Absorbancia"}
+:::
+
+1. ¿En qué momento la reacción es más rápida? ¿Cómo se nota en la recta tangente?
+2. ¿Por qué la pendiente siempre es negativa?
+3. Al inicio, la pendiente es $-0.21$ por minuto. ¿En qué instante la rapidez se ha reducido a la mitad?
+
+::: {.callout-tip collapse="true"}
+## Respuestas
+1. Al inicio, en $t=0$, cuando hay más sustrato. Ahí la tangente está más inclinada; después se vuelve casi horizontal.
+2. Porque el NADH se consume y la absorbancia disminuye. El signo indica la dirección del cambio; el tamaño, la rapidez.
+3. Cerca de $t = 4.6$ min, donde la pendiente vale $-0.105$ por minuto.
+:::
+
+## Del promedio al instante
+
+Con dos lecturas se calcula un cambio promedio. Si la absorbancia pasa de 1.80 a 1.17 en cuatro minutos, bajó en promedio 0.16 por minuto. Pero ese promedio mezcla el comienzo rápido con la parte lenta, y subestima la actividad.
+
+::: {#def-promedio}
+## Razón de cambio promedio
+La razón de cambio promedio de $f$ en el intervalo $[a, a+h]$ es
+$$\frac{f(a+h)-f(a)}{h}.$$
+Es la pendiente de la recta **secante** que pasa por $(a, f(a))$ y $(a+h, f(a+h))$.
+:::
+
+No se puede tomar $h=0$, porque el cociente sería $\frac00$. Lo que sí se puede es acortar el intervalo cada vez más y observar hacia qué valor se acercan los promedios. Ese valor límite es la derivada.
+
+::: {#def-derivada}
+## Derivada
+La derivada de $f$ en $a$ es
+$$f'(a) = \lim_{h\to 0}\frac{f(a+h)-f(a)}{h},$$
+si el límite existe. Es la pendiente de la recta **tangente** en $(a, f(a))$ y la razón de cambio instantánea de $f$ en $a$.
+:::
+
+Si $y=f(t)$, la derivada se escribe también $\dfrac{dy}{dt}$. Esta notación recuerda sus unidades: las de $y$ entre las de $t$.
+
+## Explore 2. De la secante a la tangente
+
+La recta naranja es la secante y la verde es la tangente. Reproduzca la animación para acortar el intervalo $h$ desde 6 minutos casi hasta cero.
+
+::: {.grafica f="0.40+1.40*exp(-0.15*x)" secante="a, h" animar="h: 6, 0.05, 8" controles="a: 0, 0, 10, 0.5; h: 0.05, 4, 6, 0.05" etiquetas="a: Instante inicial en minutos, a; h: Duración del intervalo, h" unidades="min" x="-2,17" y="-0.2,2" desde="0" ejes="t (min), Absorbancia"}
+:::
+
+1. Con $a=0$, ¿hacia qué valor se acercan los promedios cuando $h$ disminuye?
+2. ¿Qué tan corto debe ser el intervalo para que el promedio difiera de la rapidez inicial en menos de 5 %?
+3. Cambie $a$ a 10 min y use de nuevo $h=4$. ¿El error es mayor, igual o menor que en $a=0$?
+
+::: {.callout-tip collapse="true"}
+## Respuestas
+1. Se acercan a $-0.21$ por minuto, que es $A'(0)$.
+2. Alrededor de 0.7 min o menos. Por eso los analizadores leen la absorbancia cada pocos segundos y usan solo el tramo inicial, casi recto.
+3. En porcentaje es igual, cerca de 24.8 %. En una exponencial que decae, el error relativo depende de $h$, pero no del instante en que se empieza a medir.
+:::
+
+**Respuesta al médico.** La rapidez inicial es de $-0.21$ unidades de absorbancia por minuto. Con el factor de conversión del ensayo corresponde a unas 370 U/L, casi nueve veces el límite superior de referencia. El diagnóstico depende, literalmente, de una derivada.
+
+## Ejemplo: velocidad de formación de un producto
+
+En una reacción, la concentración del producto es $P(t)=t^2+3t$ mM, con $t$ en segundos. Calcule la velocidad promedio de formación en $[2,3]$ y la velocidad instantánea en $t=2$.
+
+**Velocidad promedio.** Como $P(2)=10$ y $P(3)=18$,
+$$\frac{P(3)-P(2)}{3-2} = 8\ \text{mM/s}.$$
+
+**Cociente de diferencias en $t=2$.** Se escribe el promedio en $[2, 2+h]$ y se simplifica:
+$$\frac{(2+h)^2+3(2+h)-10}{h} = \frac{h(7+h)}{h} = 7+h, \qquad h\neq 0.$$
+
+**Límite.** Solo después de cancelar $h$ se hace que tienda a cero:
+$$P'(2)=\lim_{h\to0}(7+h) = 7\ \text{mM/s}.$$
+
+La animación muestra el mismo cálculo: la pendiente de la secante es $7+h$, y baja de 8 a 7.
+
+::: {.grafica f="x^2+3*x" secante="2, h" animar="h: 1, 0.01, 5" controles="h: 0.01, 1, 1, 0.01" etiquetas="h: Duración del intervalo en segundos, h" unidades="s, mM" x="-0.4,3.6" y="-2,21" desde="0" ejes="t (s), P (mM)"}
+:::
+
+## Compruebe lo aprendido
+
+Elija una opción en cada pregunta. La explicación aparece de inmediato, y puede cambiar su respuesta.
+
+::: {.cuestionario}
+1. La absorbancia no tiene unidades y el tiempo se mide en minutos. ¿Qué unidades tiene $A'(t)$?
+
+   - [ ] Minutos [Una derivada tiene las unidades de la función entre las de la variable.]{.retro}
+   - [x] Por minuto, $\text{min}^{-1}$ [Son las unidades de $A$, que no tiene, entre las de $t$.]{.retro}
+   - [ ] No tiene unidades [La función no las tiene, pero la variable $t$ sí.]{.retro}
+   - [ ] U/L [Es la unidad de la actividad enzimática, que se obtiene después, con el factor del ensayo.]{.retro}
+
+2. ¿Qué representa el cociente $\dfrac{A(4)-A(0)}{4}$?
+
+   - [ ] La pendiente de la tangente en $t=4$ [Para una tangente se necesita el límite cuando $h$ tiende a cero.]{.retro}
+   - [ ] La rapidez instantánea en $t=0$ [Solo la aproxima; con $h=4$ el error es de casi 25 %.]{.retro}
+   - [x] La pendiente de la secante entre $t=0$ y $t=4$ [Es la razón de cambio promedio en ese intervalo.]{.retro}
+   - [ ] La absorbancia promedio [Es el promedio de la rapidez con que cambia, no de la absorbancia.]{.retro}
+
+3. La gráfica muestra la concentración de teofilina de la unidad 1. Mueva el control. ¿Cerca de qué instante la derivada es cero?
+
+   ::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" tangente="t" controles="t: 0, 8, 20, 0.1" etiquetas="t: Tiempo en horas, t" nombre="C" unidades="h, mg/L" x="-2,21" y="-2.5,25" desde="0" ejes="t (h), C (mg/L)"}
+   :::
+
+   - [ ] $t=0$ h [Ahí la concentración es cero, pero la curva sube con su mayor rapidez.]{.retro}
+   - [x] $t=2.3$ h [La tangente es horizontal: es el instante de la concentración máxima.]{.retro}
+   - [ ] $t=9.2$ h [Ahí la concentración vuelve a 10 mg/L, pero sigue disminuyendo.]{.retro}
+   - [ ] En ninguno [Antes del máximo la pendiente es positiva y después es negativa; en el máximo vale cero.]{.retro}
+
+4. Para $f(t)=t^2$, el cociente de diferencias en $t=3$ se simplifica a $6+h$. ¿Cuánto vale $f'(3)$?
+
+   - [ ] 9 [Es $f(3)$, el valor de la función, no el de su derivada.]{.retro}
+   - [x] 6 [Es el límite de $6+h$ cuando $h$ tiende a cero.]{.retro}
+   - [ ] $6+h$ [Falta tomar el límite: la derivada en un punto es un número.]{.retro}
+   - [ ] No existe, porque resulta $\frac00$ [Esa forma aparece antes de simplificar; después de cancelar $h$, el límite existe.]{.retro}
+
+5. En un cultivo, $N(t)$ es el número de células por mililitro y $t$ se mide en horas. ¿Qué significa $N'(4) = 5.5\times10^5$?
+
+   - [ ] A las 4 h hay $5.5\times10^5$ células por mililitro [Eso lo diría $N(4)$, no $N'(4)$.]{.retro}
+   - [ ] En las primeras 4 h la población aumentó en $5.5\times10^5$ células por mililitro [Ese cambio es $N(4)-N(0)$.]{.retro}
+   - [x] A las 4 h la población aumenta a razón de $5.5\times10^5$ células por mililitro cada hora [Es una rapidez instantánea, con unidades de $N$ entre unidades de $t$.]{.retro}
+   - [ ] La población se duplicará en 4 h [La derivada en un instante no da, por sí sola, el tiempo de duplicación.]{.retro}
+:::
+
+::: {.callout-important icon=false}
+## Idea clave
+La pendiente de una secante es un promedio y la de una tangente es una rapidez instantánea. La derivada es el límite que lleva de una a la otra.
+:::
+
+[Volver al curso](index.qmd)
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sustituye los procedimientos validados de un laboratorio.*

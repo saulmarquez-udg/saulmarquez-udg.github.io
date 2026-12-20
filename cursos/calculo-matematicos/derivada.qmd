@@ -8,7 +8,7 @@ Sea $f$ definida en un intervalo abierto que contiene a $x_0$. Decimos que $f$ e
 $$f'(x_0) = \lim_{h \to 0} \frac{f(x_0 + h) - f(x_0)}{h}.$$
 :::
 
-Mueve $x_0$ y observa la recta tangente a $f(x) = x^3 - ax$.
+Mueva $x_0$ y observe la recta tangente a $f(x) = x^3 - ax$.
 
 ::: {.grafica f="x^3 - a*x" controles="a: -2, 3, 5" x="-3,3" y="-6,6" tangente="si"}
 :::
@@ -18,4 +18,4 @@ Mueve $x_0$ y observa la recta tangente a $f(x) = x^3 - ax$.
 Sea $f$ definida en un intervalo abierto. Si $f$ tiene un extremo local en $x_0$ y es derivable en $x_0$, entonces $f'(x_0) = 0$.
 :::
 
-El recíproco del @thm-fermat es falso. Pon $a = 0$ y $x_0 = 0$: la pendiente se anula, pero no hay extremo.
+El recíproco del @thm-fermat es falso. Tome $a = 0$ y $x_0 = 0$: la pendiente se anula, pero no hay extremo.

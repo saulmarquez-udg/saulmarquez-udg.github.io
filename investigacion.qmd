@@ -4,7 +4,21 @@ title: "Investigación"
 
 ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)
 
+## Temas
+
+- Diseño de experimentos con mezclas y medidas repetidas, con modelos bayesianos jerárquicos
+- Análisis en retículos de Banach
+
 ## Ponencias
+
+### Formulación de dietas óptimas: un problema de diseño de mezclas y medidas repetidas
+
+SEMAS. CUCEI, Universidad de Guadalajara, 2 de diciembre de 2026. [Diapositivas (PDF)](pdf/semas-2026.pdf)
+
+::: {.callout-note collapse="true" icon=false}
+## Resumen
+¿Qué proporciones de proteína, carbohidrato y lípido hacen crecer más rápido a las larvas de *Tenebrio molitor*? La ponencia revisa un experimento publicado con 19 dietas y 76 recipientes, analizado originalmente en dos etapas, y muestra qué información se pierde con ese enfoque. Como alternativa, propone un solo modelo mixto bayesiano que combina un polinomio de Scheffé en la composición, efectos de bloque y de recipiente, y errores correlacionados en el tiempo. También muestra que un cambio de coordenadas, basado en los ejes naturales del diseño, reduce el tiempo de cómputo de 68 a 8.5 minutos por ajuste.
+:::
 
 ### Modelado bayesiano de medidas repetidas en diseños de experimentos con mezclas
 
@@ -32,4 +46,4 @@ LII Congreso Nacional de la Sociedad Matemática Mexicana. Facultad de Ciencias 
 
 ## Publicaciones
 
-*(pendiente)*
+*En preparación.*

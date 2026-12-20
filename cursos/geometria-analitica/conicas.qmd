@@ -2,7 +2,7 @@
 title: "Una familia de cónicas"
 ---
 
-Considera la ecuación
+Considere la ecuación
 $$x^2 + B\,xy + y^2 = 4.$$
 
 Su discriminante es $B^2 - 4$, así que el tipo de curva depende solo de $B$:

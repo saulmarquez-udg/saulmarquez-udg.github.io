@@ -1,81 +1,100 @@
 ---
 title: "Cálculo para QFB"
-subtitle: "Cálculo Diferencial e Integral · CUCEI, Universidad de Guadalajara"
+subtitle: "Cálculo diferencial e integral, CUCEI, Universidad de Guadalajara"
 aliases:
   - /teaching/calculo-diferencial-integral/index.html
 ---
 
-El curso de Cálculo Diferencial Integral necesita los conocimientos y habilidades asociados a la Unidad de Aprendizaje de Precálculo, ya que se espera que los alumnos inscritos tengan conocimiento de álgebra, funciones exponenciales y logarítmicas, así como funciones trigonométricas e identidades. En este curso se trabajará con las funciones fundamentales, se utilizarán técnicas de derivación e integración como herramienta en la solución e interpretación de problemas en el área de las ciencias exactas e ingenierías.
+La concentración de un fármaco en la sangre, el número de bacterias de un cultivo y el pH de una titulación tienen algo en común: cambian. Este curso estudia el cálculo diferencial e integral como la herramienta para describir, medir y predecir ese cambio en los problemas de la química, la farmacia y la biología.
 
-El alumno empleará estas herramientas para cursar la unidad de aprendizaje posterior (Fisicoquímica I para farmacéuticos) y otras particulares de la carrera.
+La **derivada** mide la rapidez con que cambia una cantidad: la velocidad de una reacción, la actividad de una enzima, el momento en que un fármaco alcanza su concentración máxima. La **integral** acumula: a partir de una rapidez recupera la cantidad total, y permite calcular la exposición de un paciente a un medicamento. El curso termina con las **ecuaciones diferenciales**, de donde provienen los modelos de eliminación, infusión y crecimiento que se usan durante todo el semestre.
 
-## 🕒 Horario y clases
+Las aplicaciones acompañan a la teoría desde el principio. Cada unidad parte de un problema de la profesión, y el curso desarrolla las ideas necesarias para resolverlo.
 
-* **Lunes:** 15:00 a 17:00 (Teoría)
-* **Miércoles:** 15:00 a 17:00 (Teoría)
-* **Viernes:** 15:00 a 16:00 (Sesión de repaso y resolución de problemas)
+## Contenido
 
----
+| Unidad | Temas principales | Semanas |
+|:-----|:---------------------|:---:|
+| 1. Funciones y sus gráficas | Dominio y rango, transformaciones, composición, funciones inversas; familias algebraicas, exponenciales, logarítmicas, trigonométricas e hiperbólicas | 1 a 3 |
+| 2. Límites y continuidad | Idea de límite, límites laterales, leyes y formas indeterminadas, asíntotas, continuidad | 3 a 5 |
+| 3. Derivadas y sus aplicaciones | Definición, reglas de derivación, regla de L'Hôpital, máximos y mínimos, concavidad y trazado de curvas | 6 a 9 |
+| 4. Integrales y sus aplicaciones | Antiderivadas, sustitución e integración por partes, teorema fundamental, área bajo la curva (AUC), integrales impropias | 10 a 14 |
+| 5. Ecuaciones diferenciales | Ecuaciones separables; eliminación e infusión de fármacos, enfriamiento, cinética química y crecimiento logístico | 15 |
 
-## 📊 Esquema de evaluación
+: Distribución aproximada del semestre. La semana 16 se dedica a proyectos y evaluación.
+
+## Al terminar el curso
+
+Usted podrá:
+
+- representar un fenómeno químico o biológico con una función e interpretar su gráfica;
+- calcular límites y derivadas, y explicar su significado con unidades;
+- localizar valores máximos y mínimos, como la concentración máxima de un fármaco;
+- calcular integrales y áreas bajo la curva, con fórmulas o a partir de datos;
+- plantear y resolver ecuaciones diferenciales sencillas a partir de lo que entra y lo que sale de un sistema.
+
+## Conocimientos previos
+
+Se espera que usted domine los temas de Precálculo: álgebra, funciones exponenciales y logarítmicas, y funciones e identidades trigonométricas. Este curso prepara para Fisicoquímica I y otras asignaturas de la carrera.
+
+## Lecciones y notas
+
+Cada unidad abre con un problema de inicio, con gráficas que usted puede modificar. Después siguen las notas de apoyo.
+
+### Unidad 1. Funciones y sus gráficas
+
+- Problema de inicio: [¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd)
+- [Transformaciones de funciones](transformaciones.qmd)
+
+### Unidad 2. Límites y continuidad
+
+- Problema de inicio: lidocaína en infusión continua *(en preparación)*
+- [Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd)
+
+### Unidad 3. Derivadas y sus aplicaciones
+
+- Lección: [La derivada como rapidez de cambio](leccion-derivada.qmd), con animaciones y cuestionario
+- El criterio de la segunda derivada y la concavidad *(en preparación)*
+
+### Unidad 4. Integrales y sus aplicaciones
+
+- Problema de inicio: ¿es bioequivalente el genérico? *(en preparación)*
+- El teorema fundamental del cálculo y la integración por partes *(en preparación)*
+
+### Unidad 5. Ecuaciones diferenciales
+
+- Problema de inicio: una arritmia a las dos de la madrugada *(en preparación)*
+- [Eliminación de un fármaco](farmaco.qmd)
+
+## Horario
+
+- Lunes, de 15:00 a 17:00: teoría
+- Miércoles, de 15:00 a 17:00: teoría
+- Viernes, de 15:00 a 16:00: repaso y resolución de problemas
+
+## Evaluación
 
 | Actividad | Descripción | Ponderación |
-| :--- | :--- | :---: |
-| **Primer examen parcial** | Temas correspondientes a las Unidades 1 y 2. | 15% |
-| **Segundo examen parcial** | Temas correspondientes a la Unidad 3. | 20% |
-| **Examen departamental** | Examen de opción múltiple al final del semestre. | 10% |
-| **Examen final** | Evaluación teórico-práctica global de todos los temas. | 35% |
-| **Tareas** | Prácticas guiadas (5%) + problemarios (15%). | 20% |
+|:-----|:----------|:---:|
+| Primer examen parcial | Unidades 1 y 2 | 15 % |
+| Segundo examen parcial | Unidad 3 | 20 % |
+| Examen departamental | Opción múltiple, al final del semestre | 10 % |
+| Examen final | Evaluación teórico-práctica de todos los temas | 35 % |
+| Tareas | Prácticas guiadas (5 %) y problemarios (15 %) | 20 % |
 
+De acuerdo con el reglamento del CUCEI, se requiere un mínimo de 80 % de asistencia para tener derecho a la evaluación ordinaria, y de 65 % para el periodo extraordinario. La calificación mínima aprobatoria es 60.
 
-> ⚠️ **Nota sobre asistencia:** De acuerdo al reglamento del CUCEI, se requiere un mínimo del 80% de asistencia para tener derecho a la evaluación ordinaria, y un 65% para el periodo extraordinario. La calificación mínima aprobatoria es 60.
+## Problemarios
 
----
+Los ejercicios se resuelven a mano, en hojas blancas, y se entregan en Classroom los sábados antes de las 12:00 del mediodía.
 
-## 📂 Material didáctico y descargables
+- Problemario 1: límites y continuidad *(en preparación)*
+- Problemario 2: aplicaciones de la derivada y optimización *(en preparación)*
+- Problemario 3: métodos de integración y ecuaciones diferenciales *(en preparación)*
 
-### 📐 Hojas de problemas (Preparación para examenes parciales)
-*Ejercicios de desarrollo manuscrito para entregar en Classroom los sábados antes de las 12:00 del mediodía en hojas blancas individuales.*
+## Bibliografía
 
-* 📥 Problemario 1: Límites y Continuidad *(pendiente)*
-* 📥 Problemario 2: Aplicaciones de la Derivada y Optimización *(pendiente)*
-* 📥 Problemario 3: Métodos de Integración y Ec. Diferenciales *(pendiente)*
-
----
-
-## 📖 Bitácora de notas Web
-
-Cada capítulo empieza con un problema real de la profesión, con gráficas que usted puede modificar. Después vienen las notas de apoyo.
-
-### 1. Funciones y sus gráficas
-
-* 🔬 **Problema de inicio:** [¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd)
-* 🌐 [Transformaciones de funciones](transformaciones.qmd)
-* 🌐 [Eliminación de un fármaco](farmaco.qmd)
-
-### 2. Límites y continuidad
-
-* 🔬 **Problema de inicio:** lidocaína en infusión continua *(pendiente)*
-* 🌐 [Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd)
-
-### 3. Derivadas y sus aplicaciones
-
-* 🔬 **Problema de inicio:** la actividad de una enzima *(pendiente)*
-* 🌐 El criterio de la segunda derivada y concavidad *(pendiente)*
-
-### 4. Integrales y sus aplicaciones
-
-* 🔬 **Problema de inicio:** ¿es bioequivalente el genérico? *(pendiente)*
-* 🌐 Teorema fundamental del cálculo e integración por partes *(pendiente)*
-
-### 5. Introducción a las ecuaciones diferenciales
-
-* 🔬 **Problema de inicio:** una arritmia a las dos de la madrugada *(pendiente)*
-
----
-
-## 📚 Referencias
-
-* Stewart, J. — *Cálculo de una variable: Trascendentes tempranas* (9.ª ed.).
-* Purcell, E. J., Varberg, D., Rigdon, S. E. — *Cálculo* (9.ª ed.).
-* Thomas, G. B., Weir, M. D., Hass, J. — *Thomas. Cálculo: Una variable* (12.ª ed.).
+- Stewart, J. *Cálculo de una variable: trascendentes tempranas*, 9.ª ed. Cengage Learning.
+- Purcell, E. J., Varberg, D. y Rigdon, S. E. *Cálculo*, 9.ª ed. Pearson.
+- Thomas, G. B., Weir, M. D. y Hass, J. *Thomas. Cálculo: una variable*, 12.ª ed. Pearson.
+- Stewart, J. y Day, T. *Biocalculus: Calculus for the Life Sciences*. Cengage Learning.

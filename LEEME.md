@@ -64,6 +64,10 @@ Por el @thm-rolle, ...
 - `franja="10,20"`: sombrea una ventana terapéutica e informa el tiempo dentro de ella. Se completa con `unidades="h, mg/L"`, y con `hasta="24"` si el cálculo debe terminar antes del borde.
 - `etiquetas="D: Dosis"`: nombre completo de un control.
 - Un control puede llevar un cuarto número, el tamaño del paso: `T: 4, 8, 24, 1`.
+- `animar="h: 6, 0.05, 8"`: agrega el botón Reproducir; el control h va de 6 a 0.05 en 8 segundos.
+- `tangente="t"`: tangente en el punto que marca el control t. Con `nombre="A"` la lectura dice A(t).
+- `secante="a, h"`: secante entre a y a+h, junto a la tangente en a. Los valores pueden ser controles o números.
+- `moleculas="exp(-0.15*x)" especies="NADH, NAD⁺"`: cien partículas que se transforman; la fórmula da la fracción que queda. Requiere `tangente="t"`.
 - `dosis="P, D, T"`: suma dosis repetidas. La primera es P; las siguientes, D cada T horas. `f` es la respuesta a una dosis.
 
 Escribe siempre el producto con `*`: `2*x`, no `2x`. Funciones: `sin`, `cos`, `tan`, `exp`, `ln`, `sqrt`, `abs`. Constante: `PI`.
@@ -71,6 +75,32 @@ Como nombre de un control usa una letra distinta de `x`, `y`, `e`.
 
 Si algo está mal escrito, la página muestra un aviso en rojo en lugar de la gráfica.
 
+## Cuestionarios
+
+La opción correcta lleva `[x]` y la explicación va en `[...]{.retro}`:
+
+```
+::: {.cuestionario}
+1. ¿Cuánto vale la derivada de $x^2$ en $x=3$?
+
+   - [ ] 9 [Es el valor de la función.]{.retro}
+   - [x] 6 [Es $2x$ en $x=3$.]{.retro}
+:::
+```
+
+Sirven como práctica: no identifican al alumno ni guardan calificaciones, y las respuestas pueden leerse en este repositorio.
+
+## Videos
+
+`{{< video https://www.youtube.com/watch?v=CLAVE >}}`
+
+## Estilo
+
+Trato de usted, sin emojis, títulos con mayúscula solo al inicio.
+
 ## Licencias
+
+Letras: Crimson Text y Source Sans 3 (licencia OFL, en `recursos/fuentes/`).
+
 
 Las gráficas usan JSXGraph (licencia MIT, incluida en `recursos/`).

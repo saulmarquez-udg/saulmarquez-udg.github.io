@@ -30,15 +30,21 @@ website:
       - text: "Enlaces"
         href: enlaces.qmd
   search: true
+  page-footer:
+    left: "Saúl René Márquez Sosa, Universidad de Guadalajara"
+    border: false
 
 lang: es
 
 format:
   html:
-    theme: [cosmo, recursos/estilo.scss]
+    theme: [default, recursos/estilo.scss]
+    css: recursos/fuentes.css
     toc: true
     include-in-header: recursos/cabecera.html
     resources:
       - recursos/jsxgraphcore.js
       - recursos/jsxgraph.css
       - recursos/graficas.js
+      - recursos/cuestionario.js
+      - recursos/fuentes/*

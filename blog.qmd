@@ -1,6 +1,6 @@
 ---
 title: "Blog"
-subtitle: "Temas extra que no vemos en clase"
+subtitle: "Temas complementarios a los cursos"
 listing:
   contents: blog
   sort: "date desc"

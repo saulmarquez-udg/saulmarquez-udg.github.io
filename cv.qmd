@@ -8,7 +8,7 @@ title: "Curriculum vitae"
 
 ## Formación
 
-*(pendiente)*
+*En preparación.*
 
 ## Docencia
 
@@ -18,4 +18,9 @@ title: "Curriculum vitae"
 
 ## Ponencias
 
-Consulta la lista en [Investigación](investigacion.qmd).
+- *Formulación de dietas óptimas: un problema de diseño de mezclas y medidas repetidas*. SEMAS, CUCEI, Universidad de Guadalajara, 2026.
+- *Modelado bayesiano de medidas repetidas en diseños de experimentos con mezclas*. Coloquio Fibonacci de Matemáticas, CUCEI, Universidad de Guadalajara, 2026.
+- *La integral de Bochner en retículos de Banach: una generalización de los teoremas de convergencia*. Seminario de Análisis, CUCEI, Universidad de Guadalajara, 2022.
+- *Convergencia en el orden en retículos de Banach*. LII Congreso Nacional de la Sociedad Matemática Mexicana, Monterrey, 2019.
+
+Los resúmenes y las diapositivas están en [Investigación](investigacion.qmd).

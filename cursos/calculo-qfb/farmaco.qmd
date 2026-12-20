@@ -17,4 +17,4 @@ Aquí $A$ representa a $C_0$.
 La vida media es el tiempo en que la concentración se reduce a la mitad:
 $$t_{1/2} = \frac{\ln 2}{k}.$$
 
-**Para explorar.** ¿La vida media cambia al mover $A$? ¿Y al mover $k$?
+**Explore.** ¿La vida media cambia al mover $A$? ¿Y al mover $k$?

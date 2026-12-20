@@ -1,12 +1,13 @@
 ---
 title: "Geometría Analítica para Matemáticos"
 subtitle: "Universidad de Guadalajara"
+toc: false
 ---
 
 ## Programa
 
-*(pendiente)*
+*En preparación.*
 
 ## Notas
 
-- [Una familia de cónicas (gráfica interactiva)](conicas.qmd)
+- [Una familia de cónicas](conicas.qmd)

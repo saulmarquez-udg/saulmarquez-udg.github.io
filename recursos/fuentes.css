@@ -1,0 +1,5 @@
+/* Crimson Text (familia de Cochineal, la letra del libro) y Source Sans 3. Licencia OFL. */
+@font-face { font-family: "Crimson Text"; src: url("fuentes/crimson-text-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Crimson Text"; src: url("fuentes/crimson-text-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Crimson Text"; src: url("fuentes/crimson-text-latin-600-normal.woff2") format("woff2"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fuentes/source-sans-3-latin-wght-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
