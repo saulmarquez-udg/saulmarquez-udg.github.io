@@ -48,7 +48,7 @@ Calcular cada derivada con la definición es laborioso. En esta entrada demostra
 ::: {#r-cor-polinomios .corollary}
 **Corolario 18.**
 
-1.  *Todo polinomio es derivable en $\mathbb{R}$, y $\left(\sum_{k=0}^na_kx^k\right)'=\sum_{k=1}^nk\,a_kx^{k-1}$.*
+1.  *Todo polinomio es derivable en $\mathbb{R}$, y $$\left(\sum_{k=0}^na_kx^k\right)'=\sum_{k=1}^nk\,a_kx^{k-1}.$$*
 
 2.  *Toda función racional es derivable en su dominio.*
 
