@@ -2,16 +2,20 @@
 title: "Curriculum vitae"
 ---
 
-[Descargar en PDF](pdf/ejemplo.pdf)
+## Puesto actual
+
+- Profesor de asignatura, Universidad de Guadalajara.
 
 ## Formación
 
-- Grado, institución, año.
+*(pendiente)*
 
-## Experiencia académica
+## Docencia
 
-- Puesto, institución, periodo.
+- [Cálculo Diferencial e Integral (QFB)](cursos/calculo-qfb/index.qmd)
+- [Teoría del Cálculo I (Matemáticas)](cursos/calculo-matematicos/index.qmd)
+- [Geometría Analítica (Matemáticas)](cursos/geometria-analitica/index.qmd)
 
-## Distinciones
+## Ponencias
 
-- Distinción, año.
+Consulta la lista en [Investigación](investigacion.qmd).

@@ -7,7 +7,8 @@ project:
     - pdf/
 
 website:
-  title: "Tu Nombre"            # <- cambia esto
+  title: "Saúl Márquez"
+  site-url: "https://saulmarquez-udg.github.io"
   navbar:
     left:
       - text: "Inicio"

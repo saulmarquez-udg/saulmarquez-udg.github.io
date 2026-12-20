@@ -1,15 +1,12 @@
 ---
 title: "Geometría Analítica para Matemáticos"
+subtitle: "Universidad de Guadalajara"
 ---
 
 ## Programa
 
-Escribe aquí los temas del curso, o enlaza el programa en PDF.
+*(pendiente)*
 
 ## Notas
 
-- [Una familia de cónicas](conicas.qmd)
-
-## Archivos PDF
-
-- [Ejemplo de archivo PDF](../../pdf/ejemplo.pdf)
+- [Una familia de cónicas (gráfica interactiva)](conicas.qmd)

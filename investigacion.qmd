@@ -2,22 +2,34 @@
 title: "Investigación"
 ---
 
-## Líneas de investigación
-
-Describe aquí tus temas en dos o tres frases.
-
-## Artículos
-
-- Autor, A. y Autor, B. *Título del artículo*. Revista, año. [Enlace](https://doi.org/)
-
-## Preprints
-
-- *Título del preprint*.
+ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)
 
 ## Ponencias
 
-- *Título*. Congreso, ciudad, año.
+### Modelado bayesiano de medidas repetidas en diseños de experimentos con mezclas
 
-## Tesis dirigidas
+Coloquio Fibonacci de Matemáticas. CUCEI, Universidad de Guadalajara, 8 de junio de 2026. [Diapositivas (PDF)](pdf/coloquio-fibonacci-2026.pdf)
 
-- Nombre, *Título de la tesis*. Licenciatura, año.
+::: {.callout-note collapse="true" icon=false}
+## Resumen
+El análisis de experimentos con mezclas en los que la respuesta se registra repetidamente a lo largo del tiempo plantea un desafío estadístico que la literatura ha abordado predominantemente mediante un enfoque en dos etapas: primero se resume la trayectoria temporal de cada unidad experimental en un parámetro estimado, y luego ese parámetro se usa como variable respuesta en un modelo de Scheffé. Este enfoque ignora la incertidumbre de la primera etapa, produce errores estándar subestimados y pierde la capacidad de detectar cómo los efectos de la mezcla evolucionan con el tiempo. Este trabajo propone un marco estadístico bayesiano jerárquico general que integra en una sola estructura de estimación la trayectoria temporal de la respuesta y las restricciones del simplex propias de los experimentos con mezclas. El marco se formula en dos niveles: en el primero, la respuesta de cada unidad experimental se modela mediante una función de trayectoria parametrizada por un vector de parámetros; en el segundo, esos parámetros se expresan como funciones de los componentes de la mezcla a través de polinomios de Scheffé, incorporando efectos aleatorios que capturan la variabilidad entre unidades. Se demuestra que esta estructura induce heterocedasticidad temporal y dependencia intraunidad como consecuencias directas del modelo, y que el enfoque bayesiano con MCMC permite propagar correctamente la incertidumbre entre niveles sin recurrir a aproximaciones asintóticas.
+:::
+
+### La integral de Bochner en retículos de Banach: una generalización de los teoremas de convergencia
+
+Seminario de Análisis del Departamento de Matemáticas. CUCEI, Universidad de Guadalajara, 4 de febrero de 2022.
+
+::: {.callout-note collapse="true" icon=false}
+## Resumen
+La integral de Bochner es una generalización de la integral de Lebesgue en el contexto de los espacios normados. A pesar de que algunas propiedades de la integral de Lebesgue siguen siendo válidas para la integral de Bochner, existen otras que ni siquiera tienen sentido. 
+
+En esta plática discutiremos qué sucede si dotamos al espacio de Banach con un orden parcial, esto nos permitirá obtener propiedades interesantes que relacionan la norma con el orden. Haremos uso de estas propiedades para plantear una generalización vectorial de los teoremas de convergencia en el espacio de funciones Bochner integrables.
+:::
+
+### Convergencia en el orden en retículos de Banach
+
+LII Congreso Nacional de la Sociedad Matemática Mexicana. Facultad de Ciencias Físico Matemáticas, Universidad Autónoma de Nuevo León, Monterrey, 25 de octubre de 2019.
+
+## Publicaciones
+
+*(pendiente)*

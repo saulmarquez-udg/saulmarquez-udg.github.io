@@ -1,6 +1,6 @@
 ---
-title: "Tu Nombre"
-subtitle: "Profesor de matemáticas · Tu universidad"
+title: "Saúl Márquez"
+subtitle: "Profesor de asignatura · Universidad de Guadalajara"
 toc: false
 ---
 
@@ -14,4 +14,6 @@ Bienvenidos. Aquí encontrarán notas, gráficas interactivas y material de mis 
 
 ## Contacto
 
-Correo: escribe aquí tu correo institucional
+- Correo: <saul.marquez@academicos.udg.mx>
+- ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)
+- Guadalajara, Jalisco, México
