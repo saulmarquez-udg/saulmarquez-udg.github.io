@@ -47,7 +47,7 @@ filters:
 format:
   html:
     theme: [default, recursos/estilo.scss]
-    css: recursos/fuentes.css
+    css: recursos/sitio-v2.css
     toc: true
     toc-title: "Contenido"
     smooth-scroll: false
