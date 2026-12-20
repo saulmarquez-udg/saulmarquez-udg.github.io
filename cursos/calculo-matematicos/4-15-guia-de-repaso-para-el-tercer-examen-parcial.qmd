@@ -1,0 +1,106 @@
+---
+title: "4.15. Guía de repaso para el tercer examen parcial"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 15
+description: "El tercer examen cubre las Semanas 12 a 14 y el área entre curvas de esta semana."
+---
+
+El tercer examen cubre las Semanas 12 a 14 y el área entre curvas de esta semana. La siguiente lista resume lo que conviene dominar; no sustituye a las notas de cada semana.
+
+## Definiciones que hay que saber enunciar con precisión {#r-definiciones-que-hay-que-saber-enunciar-con-precisión .unnumbered}
+
+- Partición, refinamiento y norma; sumas inferior, superior y de Riemann.
+
+- Integral inferior y superior; función integrable; integral definida.
+
+- Antiderivada e integral indefinida.
+
+- El logaritmo natural como integral; la exponencial como su inversa; el número $e$; $a^x$ para $x$ real.
+
+- Integral impropia convergente y divergente (en intervalos no acotados y de funciones no acotadas); valor principal de Cauchy; convergencia absoluta y condicional.
+
+- Área de la región entre dos curvas.
+
+## Resultados que hay que saber enunciar, con sus hipótesis, y demostrar {#r-resultados-que-hay-que-saber-enunciar-con-sus-hipótesis-y-demostrar .unnumbered}
+
+- El lema del refinamiento; toda suma inferior es menor o igual que toda suma superior.
+
+- La caracterización de la integrabilidad por sucesiones de particiones.
+
+- Las funciones monótonas son integrables; las continuas también (usando el Teorema de Heine).
+
+- Linealidad, aditividad y monotonía de la integral; $|f|$ es integrable si $f$ lo es.
+
+- El Primer y el Segundo Teoremas Fundamentales del Cálculo; el Teorema del valor medio para integrales.
+
+- La derivada de $\int_{u(x)}^{v(x)}f$.
+
+- Las propiedades del logaritmo a partir de su definición, y $\exp'=\exp$.
+
+- Los métodos de sustitución (directa e inversa) y de integración por partes.
+
+- Las integrales $p$ (en el infinito y en el cero); los criterios de comparación; la convergencia absoluta implica la convergencia.
+
+## Sutilezas frecuentes {#r-sutilezas-frecuentes .unnumbered}
+
+- No toda función acotada es integrable (Dirichlet); $|f|$ integrable no implica $f$ integrable; $\int_a^bf=0$ no implica $f=0$, salvo si $f$ es continua y no negativa.
+
+- El Primer Teorema Fundamental da $F'(c)=f(c)$ en los puntos de continuidad de $f$; en un salto de $f$, $F$ tiene una esquina.
+
+- La regla de Barrow requiere que el integrando sea integrable (en particular, acotado) y que la antiderivada sea continua en todo el intervalo: $\int_{-1}^1\frac{dx}{x^2}\neq-2$.
+
+- $\int\frac{dx}{x}=\ln|x|+C$ en cada intervalo que no contiene al $0$; en $\mathbb{R}\setminus\{0\}$ la constante puede ser distinta a cada lado.
+
+- En una sustitución definida hay que cambiar los límites de integración; en la sustitución trigonométrica, el intervalo de $t$ determina el signo de la raíz.
+
+- Que $f(x)\to0$ cuando $x\to\infty$ no garantiza la convergencia de $\int_a^\infty f$ ($\frac1x$); y el recíproco también falla.
+
+- $\int_{-\infty}^\infty f$ requiere que las dos mitades converjan por separado; el valor principal de Cauchy puede existir sin que la integral converja ($\int x\,dx$).
+
+- Los criterios de comparación sólo se aplican a funciones no negativas; para las demás se usa la convergencia absoluta.
+
+- El área entre curvas es $\int|f-g|$; integrar $f-g$ sin separar en los puntos de intersección puede producir cancelaciones.
+
+## Problemas de práctica {#r-problemas-de-práctica .unnumbered}
+
+1.  Para $f(x)=x^2+1$ en $[0,2]$ y la partición homogénea en $n$ partes, calcule $L(f,P_n)$ y $U(f,P_n)$ y deduzca el valor de $\int_0^2(x^2+1)\,dx$.
+
+2.  Sea $f(x)=x$ si $x\in\mathbb{Q}$ y $f(x)=0$ si $x\notin\mathbb{Q}$, en $[0,1]$. Calcule sus integrales inferior y superior.
+
+3.  Sea $f$ continua en $[0,1]$ con $\int_0^1f=0$. Demuestre que existe $c\in[0,1]$ con $f(c)=0$.
+
+4.  Calcule $$\frac{d}{dx}\int_{x^2}^{x^3}\frac{dt}{\sqrt{1+t^4}}$$ y $$\lim_{x\to0}\frac{1}{x^4}\int_0^{x^2}\operatorname{sen}t\,dt.$$
+
+5.  Sea $g(x)=\int_0^x(t^2-1)e^{-t}\,dt$. Encuentre los intervalos de monotonía y los extremos locales de $g$.
+
+6.  Demuestre, usando sólo la definición $\ln x=\int_1^x\frac{dt}{t}$, que $\ln(xy)=\ln x+\ln y$ y que $\frac{x-1}{x}\leq\ln x\leq x-1$ para $x>0$.
+
+7.  Calcule:
+
+    1.  $\displaystyle\int x^3e^{x^2}\,dx$
+
+    2.  $\displaystyle\int_0^{\pi/2}x\cos x\,dx$
+
+    3.  $\displaystyle\int\frac{dx}{x^2\sqrt{9-x^2}}$
+
+    4.  $\displaystyle\int_1^e\frac{\ln x}{x^2}\,dx$
+
+    5.  $\displaystyle\int\frac{dx}{\sqrt{x^2-4x+8}}$
+
+8.  Decida si converge y, en su caso, calcule:  (a) $\int_0^\infty\frac{dx}{(x+1)^3}$,  (b) $\int_0^1\frac{dx}{\sqrt{1-x^2}}$,  (c) $\int_0^1\frac{dx}{x^2-1}$.
+
+9.  Decida si converge:  (a) $\int_1^\infty\frac{x+1}{x^3+2}\,dx$,  (b) $\int_0^1\frac{e^x}{\sqrt x}\,dx$,  (c) $$\int_1^\infty\frac{\operatorname{sen}^2x}{\sqrt x}\,dx,$$  (d) $\int_1^\infty\frac{\cos x}{x^{3/2}}\,dx$.
+
+10. Explique por qué $\int_{-\infty}^\infty\frac{x}{1+x^2}\,dx$ diverge, aunque $\lim_{R\to\infty}\int_{-R}^R\frac{x}{1+x^2}\,dx=0$.
+
+11. Calcule el área de la región limitada por $y=x^2-2x$ y $y=4-x^2$, y el de la región limitada por $x=y^2$ y $x=2-y^2$.
+
+12. Calcule el área del círculo de radio $r$ con una sustitución trigonométrica, justificando el intervalo de la sustitución.
+
+::: {.pasos}
+[Anterior: 4.14. Área entre dos curvas](4-14-area-entre-dos-curvas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.16. Problemas integradores para el repaso final](4-16-problemas-integradores-para-el-repaso-final.qmd){.siguiente}
+:::

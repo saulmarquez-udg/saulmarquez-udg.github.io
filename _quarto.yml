@@ -8,8 +8,11 @@ project:
 
 website:
   title: "Matemático Anónimo"
+  favicon: recursos/favicon.png
   site-url: "https://saulmarquez-udg.github.io"
   navbar:
+    logo: recursos/logo-nudo.png
+    logo-alt: "Nudo de cuerda, logotipo de Matemático Anónimo"
     collapse-below: md
     left:
       - text: "Inicio"
@@ -26,12 +29,13 @@ website:
   margin-footer: |
     ### Cursos
 
-    - [Cálculo para Matemáticos](/cursos/calculo-matematicos/index.qmd)
+    - [Teoría del Cálculo I](/cursos/calculo-matematicos/index.qmd)
     - [Cálculo para QFB](/cursos/calculo-qfb/index.qmd)
-    - [Geometría Analítica](/cursos/geometria-analitica/index.qmd)
+    - [Introducción Analítica a las Geometrías I](/cursos/geometria-analitica/index.qmd)
 
     ### Para empezar
 
+    - [El axioma del supremo](/cursos/calculo-matematicos/1-5-el-axioma-del-supremo.qmd)
     - [Definición de derivada](/cursos/calculo-matematicos/3-2-definicion-de-derivada.qmd)
     - [La derivada como rapidez de cambio](/cursos/calculo-qfb/leccion-derivada.qmd)
     - [¿Cada cuánto debe tomar el paciente su medicamento?](/cursos/calculo-qfb/problema-1-teofilina.qmd)
@@ -47,7 +51,7 @@ filters:
 format:
   html:
     theme: [default, recursos/estilo.scss]
-    css: recursos/sitio-v2.css
+    css: recursos/sitio-v3.css
     toc: true
     toc-title: "Contenido"
     smooth-scroll: false
@@ -57,5 +61,6 @@ format:
       - recursos/jsxgraph.css
       - recursos/graficas.js
       - recursos/cuestionario.js
-      - recursos/franja.svg
+      - recursos/banner.jpg
+      - recursos/logo-nudo.png
       - recursos/fuentes/*

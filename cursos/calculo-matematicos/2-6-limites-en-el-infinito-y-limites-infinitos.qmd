@@ -1,0 +1,174 @@
+---
+title: "2.6. Límites en el infinito y límites infinitos"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 4
+description: "Para estudiar el comportamiento de $f(x)$ cuando $x$ crece sin límite, reemplazamos la condición \"$x$ cerca de $x_0$\" por \"$x$ suficientemente grande\", como en las sucesiones."
+---
+
+## Límites en el infinito {#r-límites-en-el-infinito}
+
+Para estudiar el comportamiento de $f(x)$ cuando $x$ crece sin límite, reemplazamos la condición "$x$ cerca de $x_0$" por "$x$ suficientemente grande", como en las sucesiones.
+
+::: {.definition}
+**Definición 28.** Sea $f:A\to\mathbb{R}$, con $A$ no acotado superiormente, y sea $L\in\mathbb{R}$. Decimos que $\displaystyle\lim_{x\to\infty}f(x)=L$ si para cada $\varepsilon>0$ existe $K\in\mathbb{R}$ tal que $$\text{si } x\in A \text{ y } x>K, \text{ entonces } |f(x)-L|<\varepsilon.$$ Si $A$ no es acotado inferiormente, $\lim_{x\to-\infty}f(x)=L$ se define igual, con la condición $x<K$.
+:::
+
+::: {.example}
+**Ejemplo 29.**
+
+1.  $\displaystyle\lim_{x\to\infty}\frac1x=0$: dado $\varepsilon>0$, sea $K=\frac1\varepsilon$; si $x>K$, entonces $0<\frac1x<\varepsilon$. Análogamente, $\lim_{x\to-\infty}\frac1x=0$.
+
+2.  $$\lim_{x\to\infty}\frac{\operatorname{sen} x}{x}=0,$$ pues para $x>0$ se tiene $$\left|\frac{\operatorname{sen} x}{x}\right|\leq\frac1x.$$
+:::
+
+Todo lo que probamos para límites en un punto tiene una versión en el infinito, con las mismas demostraciones: unicidad, álgebra de límites, conservación de desigualdades y teorema del sándwich. Por ejemplo, la caracterización por sucesiones dice ahora que $\lim_{x\to\infty}f(x)=L$ si y sólo si $f(x_n)\to L$ para toda sucesión $(x_n)$ en $A$ con $x_n\to\infty$ (véanse los ejercicios). Usaremos estas versiones libremente. En particular, por el álgebra de límites, $\lim_{x\to\pm\infty}\frac{1}{x^k}=0$ para todo $k\in\mathbb{N}$.
+
+::: {.observacion}
+**Observación 30.** Si $\lim_{x\to\infty}f(x)=L$, entonces la sucesión $a_n=f(n)$ converge a $L$. El recíproco es falso: para $f(x)=\operatorname{sen}(\pi x)$ se tiene $f(n)=0$ para todo $n$, pero $\lim_{x\to\infty}f(x)$ no existe, pues $f\left(2n+\frac12\right)=1$ para todo $n$.
+:::
+
+::: {.example}
+**Ejemplo 31.** $$\lim_{x\to\infty}\left(\sqrt{x^2+1}-x\right)=0.$$ Racionalizando, para $x>0$, $$0<\sqrt{x^2+1}-x=\frac{1}{\sqrt{x^2+1}+x}<\frac1x,$$ y el resultado se sigue del sándwich.
+:::
+
+## Límites infinitos {#r-límites-infinitos}
+
+::: {.definition}
+**Definición 32.** Sean $f:A\to\mathbb{R}$ y $x_0$ un punto de acumulación de $A$. Decimos que $\displaystyle\lim_{x\to x_0}f(x)=\infty$ si para cada $M\in\mathbb{R}$ existe $\delta>0$ tal que $$\text{si } x\in A \text{ y } 0<|x-x_0|<\delta, \text{ entonces } f(x)>M.$$ Las definiciones de $\lim_{x\to x_0}f(x)=-\infty$ (con $f(x)<M$), de los límites laterales infinitos (con $x_0<x<x_0+\delta$ o $x_0-\delta<x<x_0$) y de $\lim_{x\to\pm\infty}f(x)=\pm\infty$ (con $x>K$ o $x<K$) son análogas.
+:::
+
+::: {.observacion}
+**Observación 33.** El símbolo $\infty$ no es un número real. Decir que $\lim_{x\to x_0}f(x)=\infty$ es una manera precisa de decir que el límite *no existe* (como número real) y de describir *cómo* falla: los valores de $f$ se hacen arbitrariamente grandes. Por eso no se le pueden aplicar las reglas del álgebra de límites como si fuera un número.
+:::
+
+::: {#r-ej-infinitos .example}
+**Ejemplo 34.**
+
+1.  $\displaystyle\lim_{x\to0}\frac{1}{x^2}=\infty$. Dado $M\in\mathbb{R}$, podemos suponer $M>0$ (si $f(x)>M'$ con $M'=\max\{M,1\}$, también $f(x)>M$). Sea $\delta=\frac{1}{\sqrt M}$. Si $0<|x|<\delta$, entonces $x^2<\frac1M$ y $\frac{1}{x^2}>M$.
+
+2.  $\displaystyle\lim_{x\to0^+}\frac1x=\infty$ y $\displaystyle\lim_{x\to0^-}\frac1x=-\infty$. Así, $\frac1x$ no tiende a $\infty$ ni a $-\infty$ cuando $x\to0$.
+
+3.  Si $n\in\mathbb{N}$, $\displaystyle\lim_{x\to\infty}x^n=\infty$: dado $M$, sea $K=\max\{1,M\}$; si $x>K$, entonces $x^n\geq x>M$.
+:::
+
+::: {#r-prop-reglas-infinito .proposition}
+**Proposición 35.** *Sean $f,g:A\to\mathbb{R}$ y $x_0$ un punto de acumulación de $A$. Las afirmaciones siguientes valen también para límites laterales y para $x\to\pm\infty$.*
+
+1.  *Si $\lim_{x\to x_0}f(x)=0$ y existe $\delta_0>0$ tal que $f(x)>0$ para $x\in A$ con $0<|x-x_0|<\delta_0$, entonces $\lim_{x\to x_0}\frac{1}{f(x)}=\infty$.*
+
+2.  *Si $\lim_{x\to x_0}f(x)=\infty$, entonces $\lim_{x\to x_0}\frac{1}{f(x)}=0$.*
+
+3.  *Si $\lim_{x\to x_0}f(x)=\infty$ y $\lim_{x\to x_0}g(x)=M\in\mathbb{R}$, entonces $\lim_{x\to x_0}\big(f(x)+g(x)\big)=\infty$.*
+
+4.  *Si $\lim_{x\to x_0}f(x)=\infty$ y $\lim_{x\to x_0}g(x)=M>0$, entonces $\lim_{x\to x_0}f(x)g(x)=\infty$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Sea $M>0$ (basta considerar estos valores). Aplicando la definición de $f(x)\to0$ con $\varepsilon=\frac1M$, existe $\delta_1$ tal que $|f(x)|<\frac1M$ si $0<|x-x_0|<\delta_1$. Con $\delta=\min\{\delta_0,\delta_1\}$ se tiene $0<f(x)<\frac1M$, es decir, $\frac{1}{f(x)}>M$.
+
+\(3\) Aplicando la definición de $g(x)\to M$ con $\varepsilon=1$, existe $\delta_1$ tal que $g(x)>M-1$ si $0<|x-x_0|<\delta_1$. Dado $R\in\mathbb{R}$, existe $\delta_2$ tal que $f(x)>R-M+1$ si $0<|x-x_0|<\delta_2$. Para $0<|x-x_0|<\min\{\delta_1,\delta_2\}$, se tiene $f(x)+g(x)>R$.
+
+\(4\) Por la conservación del signo, existe $\delta_1$ tal que $g(x)>\frac M2$ si $0<|x-x_0|<\delta_1$. Dado $R>0$, existe $\delta_2$ tal que $f(x)>\frac{2R}{M}$ si $0<|x-x_0|<\delta_2$. Para $0<|x-x_0|<\min\{\delta_1,\delta_2\}$, $f(x)g(x)>\frac{2R}{M}\cdot\frac M2=R$.
+
+El inciso (2) se deja como ejercicio.
+:::
+
+::: {.example}
+**Ejemplo 36.** $$\lim_{x\to1^+}\frac{x^2+5}{x-1}=\infty$$ y $$\lim_{x\to1^-}\frac{x^2+5}{x-1}=-\infty.$$ En efecto, $x-1\to0$ con $x-1>0$ si $x>1$, así que $\frac{1}{x-1}\to\infty$ por la derecha, por el inciso (1); y como $x^2+5\to6>0$, el inciso (4) da el primer límite. Por la izquierda se argumenta igual con $x-1<0$.
+:::
+
+::: {#r-obs-indeterminadas .observacion}
+**Observación 37 (Formas indeterminadas).** Las reglas anteriores no cubren los casos en que $f\to\infty$ y $g\to-\infty$ ("$\infty-\infty$"), $f\to0$ y $g\to\infty$ ("$0\cdot\infty$"), o $f$ y $g$ tienden ambas a $0$ o ambas a $\pm\infty$ en un cociente ("$\frac00$" y "$\frac\infty\infty$"). No es una laguna de la teoría: en esos casos el límite *no está determinado* por los límites de $f$ y de $g$. Por ejemplo, cuando $x\to\infty$: $$\begin{aligned}
+        &(x+c)-x\to c, && x^2-x\to\infty,\\
+        &x-x^2\to-\infty, && (x+\operatorname{sen} x)-x \text{ no tiene límite},
+\end{aligned}$$ y en los cuatro casos ambos términos tienden a $\infty$. Por eso a estas expresiones se les llama *formas indeterminadas*: hay que transformar la función antes de calcular el límite (Sección [2.7](2-7-formas-indeterminadas-y-tecnicas-algebraicas.qmd)).
+:::
+
+::: {#r-prop-racionales-infinito .proposition}
+**Proposición 38 (Funciones racionales en el infinito).** *Sean $p(x)=a_nx^n+\dots+a_0$ y $q(x)=b_mx^m+\dots+b_0$ polinomios con $a_n\neq0$ y $b_m\neq0$. Entonces $$\lim_{x\to\infty}\frac{p(x)}{q(x)}=\begin{cases}
+            0 & \text{si } n<m,\\[2pt]
+            \dfrac{a_n}{b_m} & \text{si } n=m,\\[6pt]
+            \infty & \text{si } n>m \text{ y } \frac{a_n}{b_m}>0,\\[2pt]
+            -\infty & \text{si } n>m \text{ y } \frac{a_n}{b_m}<0.
+        \end{cases}$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Para $x\neq0$ escribimos $$\frac{p(x)}{q(x)}=x^{n-m}\cdot\frac{a_n+\frac{a_{n-1}}{x}+\dots+\frac{a_0}{x^n}}{b_m+\frac{b_{m-1}}{x}+\dots+\frac{b_0}{x^m}}.$$ La fracción de la derecha tiende a $\frac{a_n}{b_m}$ cuando $x\to\infty$, por el álgebra de límites. Si $n=m$, el factor $x^{n-m}$ es $1$; si $n<m$, tiende a $0$; y si $n>m$, tiende a $\infty$ (Ejemplo [34](#r-ej-infinitos)). El resultado se sigue del álgebra de límites y de la Proposición [35](#r-prop-reglas-infinito)(4), aplicada a $\pm\frac{p}{q}$.
+:::
+
+Cuando $x\to-\infty$ el resultado es el mismo si $n\leq m$; si $n>m$ hay que tener en cuenta el signo de $x^{n-m}$.
+
+## Asíntotas {#r-asíntotas}
+
+::: {.definition}
+**Definición 39.** Sea $f:A\to\mathbb{R}$.
+
+1.  La recta $x=x_0$ es una *asíntota vertical* de la gráfica de $f$ si alguno de los límites laterales de $f$ en $x_0$ es $\infty$ o $-\infty$.
+
+2.  La recta $y=L$ es una *asíntota horizontal* si $f(x)\to L$ cuando $x\to\infty$ o cuando $x\to-\infty$.
+
+3.  La recta $y=ax+b$, con $a\neq0$, es una *asíntota oblicua* si $\lim_{x\to\infty}\big(f(x)-(ax+b)\big)=0$ o $\lim_{x\to-\infty}\big(f(x)-(ax+b)\big)=0$.
+:::
+
+::: {#r-prop-oblicua .proposition}
+**Proposición 40.** *La recta $y=ax+b$ es asíntota de $f$ cuando $x\to\infty$ si y sólo si $$a=\lim_{x\to\infty}\frac{f(x)}{x} \qquad\text{y}\qquad b=\lim_{x\to\infty}\big(f(x)-ax\big),$$ donde ambos límites existen. Lo mismo vale cuando $x\to-\infty$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $f(x)-ax-b\to0$, entonces $b=\lim\big(f(x)-ax\big)$ y $$\frac{f(x)}{x}=a+\frac bx+\frac{f(x)-ax-b}{x}\longrightarrow a+0+0=a.$$ Recíprocamente, si $b=\lim\big(f(x)-ax\big)$, entonces $f(x)-ax-b\to0$.
+:::
+
+La proposición da un método para encontrar las asíntotas no verticales: primero se calcula $a$ y luego $b$. Si $a=0$, la asíntota es horizontal.
+
+::: {#r-ej-asintotas .example}
+**Ejemplo 41.**
+
+1.  Sea $f(x)=\dfrac{x^2+5}{x-1}$. Dividiendo, $x^2+5=(x-1)(x+1)+6$, así que $$f(x)=x+1+\frac{6}{x-1}.$$ Como $\frac{6}{x-1}\to0$ cuando $x\to\pm\infty$, la recta $y=x+1$ es asíntota oblicua en ambos sentidos. Por el ejemplo anterior, $x=1$ es asíntota vertical. No hay asíntotas horizontales (Figura [4](#r-fig-asintotas)).
+
+2.  Sea $g(x)=\sqrt{x^2+1}$. Para $x>0$, $\frac{g(x)}{x}=\sqrt{1+\frac{1}{x^2}}\to1$ y, por un ejemplo anterior, $g(x)-x\to0$; así, $y=x$ es asíntota cuando $x\to\infty$. Para $x<0$, en cambio, $x=-\sqrt{x^2}$, de modo que $\frac{g(x)}{x}=-\sqrt{1+\frac{1}{x^2}}\to-1$, y $g(x)+x=\frac{1}{\sqrt{x^2+1}-x}\to0$; así, $y=-x$ es asíntota cuando $x\to-\infty$. Las asíntotas en $\infty$ y en $-\infty$ pueden ser distintas.
+
+3.  $\dfrac{2x^2-3}{x^2-4}$ tiene asíntotas verticales $x=2$ y $x=-2$ (el numerador no se anula ahí) y la asíntota horizontal $y=2$, por la Proposición [38](#r-prop-racionales-infinito).
+:::
+
+::: {#r-fig-asintotas .figura}
+![](figuras/semana04-fig6.svg){fig-alt="Asíntotas" width="44%"} ![](figuras/semana04-fig7.svg){fig-alt="Asíntotas" width="44%"}
+
+**Figura 4.** Asíntotas. Izquierda: asíntota vertical $x=1$ y oblicua $y=x+1$. Derecha: asíntotas oblicuas distintas en $\infty$ y en $-\infty$.
+:::
+
+::: {.observacion}
+**Observación 42.** Una asíntota describe el comportamiento de la gráfica *lejos*, no cerca: la gráfica puede cortar a su asíntota, incluso una infinidad de veces. Por ejemplo, $y=0$ es asíntota horizontal de $\frac{\operatorname{sen} x}{x}$, y la gráfica la corta en todos los puntos $x=k\pi$, $k\neq0$.
+:::
+
+## Ejercicios
+
+1.  Calcule:
+    
+    1.  $$\lim_{x\to\infty}\frac{5x^3-2x}{1-4x^3}$$
+    
+    2.  $\displaystyle\lim_{x\to-\infty}\frac{x^4+1}{x^3-2}$
+    
+    3.  $$\lim_{x\to\infty}\frac{x\operatorname{sen} x}{x^2+5}$$
+    
+    4.  $$\lim_{x\to-\infty}\frac{3x^2-\operatorname{sen}5x}{x^2+2}$$
+    
+    5.  $\displaystyle\lim_{x\to2^-}\frac{x}{x^2-4}$
+
+2.  Demuestre con la definición que $\lim_{x\to\infty}(x^2-x)=\infty$ y que $\lim_{x\to0^-}\frac1x=-\infty$.
+
+3.  Demuestre el inciso (2) de la Proposición [35](#r-prop-reglas-infinito), y dé un ejemplo que muestre que en el inciso (1) la hipótesis $f(x)>0$ es necesaria.
+
+4.  Enuncie y demuestre la caracterización por sucesiones para $\lim_{x\to\infty}f(x)=L$.
+
+5.  Encuentre todas las asíntotas de:  (a) $\dfrac{x^2+2}{x+1}$,  (b) $\dfrac{1-x^2}{x^2-4}$,  (c) $\dfrac{x^2+3}{\sqrt{x^2+4}}$,  (d) $\dfrac{x^3}{x^2-1}$,  (e) $\dfrac{|x|}{x+1}$.
+
+6.  Demuestre que $$\lim_{x\to\infty}\frac{x^2(1+\operatorname{sen}^2x)}{(x+\operatorname{sen} x)^2}$$ no existe. *Sugerencia:* use $x_n=n\pi$ y $y_n=\frac\pi2+2n\pi$.
+
+::: {.pasos}
+[Anterior: 2.5. Límites trigonométricos](2-5-limites-trigonometricos.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.7. Formas indeterminadas y técnicas algebraicas](2-7-formas-indeterminadas-y-tecnicas-algebraicas.qmd){.siguiente}
+:::

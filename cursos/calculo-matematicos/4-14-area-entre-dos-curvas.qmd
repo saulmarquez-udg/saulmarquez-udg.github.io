@@ -1,0 +1,107 @@
+---
+title: "4.14. Área entre dos curvas"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 15
+description: "En la Semana 12 definimos el área de la región bajo la gráfica de una función no negativa como su integral."
+---
+
+En la Semana 12 definimos el área de la región bajo la gráfica de una función no negativa como su integral. En esta última semana de teoría extendemos esa definición a regiones limitadas por dos o más curvas, y vemos que a veces conviene describir la región "de lado", integrando respecto a $y$. Al final se incluyen una guía de repaso para el tercer examen parcial y una colección de problemas que integran las cuatro unidades del curso, para el repaso del examen final.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Semanas 12 a 14).**
+
+1.  *Si $f$ es continua en $[a,b]$ y $f\geq0$, el área de la región bajo su gráfica es $\int_a^bf$.*
+
+2.  *La integral es lineal, aditiva y monótona; si $F'=f$ en $[a,b]$, con $f$ continua, entonces $\int_a^bf=F(b)-F(a)$.*
+
+3.  *Si $h$ es continua en un intervalo y no se anula en él, entonces $h$ tiene signo constante en ese intervalo (Teorema del valor intermedio).*
+:::
+:::
+
+## Integración respecto a $x$ {#r-integración-respecto-a-x}
+
+Sean $f$ y $g$ continuas en $[a,b]$ con $g(x)\leq f(x)$ para todo $x\in[a,b]$, y sea $$R=\{(x,y): a\leq x\leq b,\ g(x)\leq y\leq f(x)\}$$ la región comprendida entre sus gráficas. Si además $g\geq0$, la región bajo la gráfica de $f$ es la unión de $R$ y de la región bajo la gráfica de $g$, que sólo comparten la gráfica de $g$; así, es natural que el área de $R$ sea $\int_a^bf-\int_a^bg=\int_a^b(f-g)$. Si $g$ toma valores negativos, trasladando ambas gráficas hacia arriba en una constante $c$ (lo cual no debería cambiar el área) se llega a la misma fórmula, pues $(f+c)-(g+c)=f-g$. Otra forma de verlo: una suma de Riemann $\sum\big(f(t_i)-g(t_i)\big)\Delta x_i$ es la suma de las áreas de rectángulos verticales de base $\Delta x_i$ y altura $f(t_i)-g(t_i)$, que aproximan a $R$.
+
+::: {.definition}
+**Definición 1.** Sean $f,g$ continuas en $[a,b]$ con $g\leq f$. El *área* de la región $R$ comprendida entre sus gráficas es $$A(R)=\int_a^b\big(f(x)-g(x)\big)\,dx.$$
+:::
+
+::: {.observacion}
+**Observación 2.** En este curso, "área" de una región significa lo que la integral asigna; no hemos definido el área de un subconjunto arbitrario del plano. **Para Análisis:** la teoría de la medida (de Jordan o de Lebesgue) asigna área a conjuntos mucho más generales, y para las regiones de este curso da los mismos valores.
+:::
+
+::: {#r-ej-parabolas .example}
+**Ejemplo 3.** Calculemos el área de la región limitada por las parábolas $y=x^2$ y $y=2x-x^2$. Las curvas se cortan cuando $x^2=2x-x^2$, es decir, $2x(x-1)=0$: en $x=0$ y $x=1$. En $[0,1]$, la diferencia $(2x-x^2)-x^2=2x(1-x)$ es no negativa, así que la curva de arriba es $y=2x-x^2$ (Figura [1](#r-fig-regiones)), y $$A=\int_0^1\big(2x-2x^2\big)\,dx=1-\frac23=\frac13.$$
+:::
+
+## Regiones con varios puntos de intersección {#r-regiones-con-varios-puntos-de-intersección}
+
+Si las gráficas se cruzan, la región entre ellas está formada por varias partes, y en cada una la curva de arriba es distinta. Como el área es positiva en cada parte, el área total es $$A=\int_a^b\big|f(x)-g(x)\big|\,dx.$$ En la práctica: (1) se encuentran los puntos de intersección, es decir, las raíces de $f-g$ en $[a,b]$; (2) en cada intervalo entre dos raíces consecutivas, $f-g$ tiene signo constante (Teorema [A](#r-teo-A)(3)), que se determina evaluando en un punto; (3) se integra $f-g$ o $g-f$, según el caso, en cada intervalo, y se suman los resultados.
+
+::: {#r-ej-cubica .example}
+**Ejemplo 4.** Las curvas $y=x^3$ y $y=x$ se cortan cuando $x^3-x=x(x-1)(x+1)=0$, es decir, en $x=-1,0,1$. En $(-1,0)$, $x^3-x>0$ (por ejemplo, en $-\frac12$ vale $\frac38$), y en $(0,1)$, $x^3-x<0$. Así, el área total encerrada es $$A=\int_{-1}^0(x^3-x)\,dx+\int_0^1(x-x^3)\,dx=\frac14+\frac14=\frac12.$$ Observe que $\int_{-1}^1(x^3-x)\,dx=0$: integrar la diferencia sin separar los intervalos produce un resultado incorrecto, porque las dos partes se cancelan.
+:::
+
+::: {#r-ej-seno-coseno .example}
+**Ejemplo 5.** Calculemos el área de la región entre $y=\operatorname{sen}x$ y $y=\cos x$ para $0\leq x\leq\pi$. Las curvas se cortan en $[0,\pi]$ sólo en $x=\frac\pi4$. En $\left[0,\frac\pi4\right]$, $\cos x\geq\operatorname{sen}x$, y en $\left[\frac\pi4,\pi\right]$, $\operatorname{sen}x\geq\cos x$ (evalúe en $0$ y en $\pi$). Así, $$\begin{aligned}
+        A&=\int_0^{\pi/4}(\cos x-\operatorname{sen}x)\,dx+\int_{\pi/4}^\pi(\operatorname{sen}x-\cos x)\,dx\\
+        &=\left(\sqrt2-1\right)+\left(1+\sqrt2\right)=2\sqrt2.
+\end{aligned}$$
+:::
+
+## Integración respecto a $y$ {#r-integración-respecto-a-y}
+
+Algunas regiones se describen mejor con rectángulos horizontales. Si $h_1$ y $h_2$ son continuas en $[c,d]$ con $h_1\leq h_2$, la región $$R=\{(x,y): c\leq y\leq d,\ h_1(y)\leq x\leq h_2(y)\}$$ está entre la curva de la izquierda, $x=h_1(y)$, y la de la derecha, $x=h_2(y)$, y su área es $$A(R)=\int_c^d\big(h_2(y)-h_1(y)\big)\,dy.$$ Esto es la definición anterior con los papeles de $x$ y $y$ intercambiados (es decir, aplicada a la reflexión de $R$ respecto a la recta $y=x$, que debería tener la misma área).
+
+::: {#r-ej-respecto-y .example}
+**Ejemplo 6.** Calculemos el área de la región limitada por la parábola $y^2=x$ y la recta $y=x-2$. Despejando $x$, las curvas son $x=y^2$ y $x=y+2$, que se cortan cuando $y^2=y+2$, es decir, en $y=-1$ y $y=2$ (los puntos $(1,-1)$ y $(4,2)$). Para $-1\leq y\leq2$, la recta está a la derecha de la parábola (Figura [1](#r-fig-regiones)). Así, $$A=\int_{-1}^2\big((y+2)-y^2\big)\,dy=\left(\frac{y^2}{2}+2y-\frac{y^3}{3}\right)\Big|_{-1}^2=\frac{10}{3}-\left(-\frac76\right)=\frac92.$$ Integrando respecto a $x$ también se obtiene $\frac92$, pero es más laborioso: para $0\leq x\leq1$ la región está entre $y=-\sqrt x$ y $y=\sqrt x$, y para $1\leq x\leq4$ entre $y=x-2$ y $y=\sqrt x$, de modo que $$A=\int_0^12\sqrt x\,dx+\int_1^4\left(\sqrt x-x+2\right)dx=\frac43+\frac{19}{6}=\frac92.$$
+:::
+
+::: {#r-fig-regiones .figura}
+![](figuras/semana15-fig1.svg){fig-alt="Las regiones de los Ejemplos 3, 4 y 6" width="31%"} ![](figuras/semana15-fig2.svg){fig-alt="Las regiones de los Ejemplos 3, 4 y 6" width="31%"} ![](figuras/semana15-fig3.svg){fig-alt="Las regiones de los Ejemplos 3, 4 y 6" width="31%"}
+
+**Figura 1.** Las regiones de los Ejemplos [3](#r-ej-parabolas), [4](#r-ej-cubica) y [6](#r-ej-respecto-y). En la tercera, los rectángulos horizontales van siempre de la parábola a la recta; los verticales cambian de forma en $x=1$.
+:::
+
+::: {.example}
+**Ejemplo 7.** La región limitada por $y=\ln x$, el eje $x$ y la recta $x=e$ tiene área $\int_1^e\ln x\,dx=(x\ln x-x)\big|_1^e=1$. Respecto a $y$, la misma región está entre $x=e^y$ (a la izquierda) y $x=e$ (a la derecha), para $0\leq y\leq1$, y su área es $\int_0^1(e-e^y)\,dy=e-(e-1)=1$. El segundo cálculo no requiere integración por partes: la integral de una función inversa se puede calcular integrando la función original.
+:::
+
+## Regiones no acotadas {#r-regiones-no-acotadas}
+
+Con las integrales impropias de la Semana 14 se puede calcular el área de algunas regiones no acotadas: si $f\geq g$ en $[a,\infty)$, el área de la región entre sus gráficas es $\int_a^\infty(f-g)$, si la integral converge, e infinita si diverge.
+
+::: {.example}
+**Ejemplo 8.**
+
+1.  La región entre $y=e^{-x}$ y $y=e^{-2x}$ para $x\geq0$ tiene área $$\int_0^\infty\left(e^{-x}-e^{-2x}\right)dx=1-\frac12=\frac12.$$
+
+2.  La región entre $y=\frac1x$ y $y=\frac{1}{x^2}$ para $x\geq1$ tiene área infinita, pues la integral $\int_1^\infty\left(\frac1x-\frac{1}{x^2}\right)dx$ diverge, pues $\int_1^b\frac{dx}{x}\to\infty$ mientras que $\int_1^b\frac{dx}{x^2}\to1$.
+:::
+
+## Ejercicios
+
+1.  Calcule el área de la región limitada por las curvas:  (a) $y=x^2$ y $y=x+2$,  (b) $y=x^2-4$ y $y=4-x^2$,  (c) $y=\sqrt x$ y $y=\frac x2$,  (d) $y=x^3-3x$ y $y=x$,  (e) $y=e^x$, $y=e^{-x}$ y $x=1$.
+
+2.  Calcule el área de la región limitada por $x=y^2-4y$ y $x=2y-y^2$, integrando respecto a $y$.
+
+3.  Calcule el área de la región limitada por $y=|x|$ y $y=2-x^2$, de dos maneras: respecto a $x$ y respecto a $y$.
+
+4.  Calcule el área total de la región entre $y=\operatorname{sen}x$ y el eje $x$ en $[0,2\pi]$, y compárela con $\int_0^{2\pi}\operatorname{sen}x\,dx$.
+
+5.  Encuentre $c>0$ tal que la recta $y=c$ divida en dos partes de igual área a la región limitada por $y=x^2$ y $y=4$.
+
+6.  Encuentre $m>0$ tal que el área de la región limitada por $y=mx$ y $y=x^2$ sea $\frac92$.
+
+7.  Calcule el área de la región no acotada entre $y=\frac{1}{1+x^2}$ y el eje $x$, y el área entre $y=xe^{-x^2}$ y el eje $x$ para $x\geq0$.
+
+8.  Demuestre que el área de la región limitada por la parábola $y=x^2$ y la recta que pasa por $(a,a^2)$ y $(b,b^2)$, con $a<b$, es $\frac{(b-a)^3}{6}$. (Arquímedes lo demostró con el método exhaustivo.)
+
+::: {.pasos}
+[Anterior: 4.13. Integrales impropias](4-13-integrales-impropias.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.15. Guía de repaso para el tercer examen parcial](4-15-guia-de-repaso-para-el-tercer-examen-parcial.qmd){.siguiente}
+:::

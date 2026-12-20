@@ -1,10 +1,10 @@
 ---
 title: "3.2. Definición de derivada"
-subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
-description: "La derivada en un punto interior y el cálculo, por definición, de las primeras derivadas."
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 1
 date: 2026-12-20
-categories: [Cálculo para Matemáticos]
+categories: [Teoría del Cálculo I]
+description: "En la entrada anterior, la pendiente de la tangente y la velocidad instantánea resultaron ser el mismo límite."
 ---
 
 En la entrada anterior, la pendiente de la tangente y la velocidad instantánea resultaron ser el mismo límite. Aquí lo definimos con precisión y lo calculamos para constantes, potencias, el recíproco y la raíz cuadrada.
@@ -18,7 +18,7 @@ Recordemos que $x_0$ es un *punto interior* de $A\subseteq\mathbb{R}$ si existe 
 Escribiendo $x=x_0+h$, la definición equivale a (Semana 3) $$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}.$$ Si $U\subseteq A$ es un conjunto abierto (es decir, todos sus puntos son interiores; por ejemplo, un intervalo abierto) y $f$ es derivable en cada punto de $U$, decimos que $f$ es derivable en $U$, y la función $f':U\to\mathbb{R}$, $x\mapsto f'(x)$, se llama *función derivada* de $f$. Otras notaciones comunes son $$f'(x)=\frac{df}{dx}(x)=\frac{dy}{dx}=Df(x).$$ La notación $\frac{dy}{dx}$, debida a Leibniz, recuerda que la derivada es un límite de cocientes $\frac{\Delta y}{\Delta x}$, pero no es un cociente.
 
 ::: {.observacion}
-*Observación 2*. Pedimos que $x_0$ sea un punto interior para que la función esté definida a ambos lados de $x_0$; ésta es la misma convención que usaremos para los extremos locales (Semana 10). Algunos textos, como el blog de Leo, sólo piden que $x_0$ esté en el dominio y sea punto de acumulación; con esa convención, en un extremo de un intervalo la derivada es lo que nosotros llamaremos una derivada lateral.
+*Observación 2*. Pedimos que $x_0$ sea un punto interior para que la función esté definida a ambos lados de $x_0$; ésta es la misma convención que usaremos para los extremos locales (Semana 10). Algunos textos sólo piden que $x_0$ esté en el dominio y sea punto de acumulación; con esa convención, en un extremo de un intervalo la derivada es lo que nosotros llamaremos una derivada lateral.
 :::
 
 ::: {#r-ej-derivadas-basicas .example}
@@ -80,7 +80,7 @@ Escribiendo $x=x_0+h$, la definición equivale a (Semana 3) $$f'(x_0)=\lim_{h\t
 La definición pide un punto interior. En los extremos de un intervalo, y en los puntos donde cambia la fórmula de una función a trozos, se necesita mirar cada lado por separado: son las derivadas laterales.
 
 ::: {.pasos}
-[Anterior: Rectas tangentes y razones de cambio](3-1-tangentes-y-razones-de-cambio.qmd){.anterior}
+[Anterior: 3.1. Rectas tangentes y razones de cambio](3-1-tangentes-y-razones-de-cambio.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: Derivadas laterales](3-3-derivadas-laterales.qmd){.siguiente}
+[Siguiente: 3.3. Derivadas laterales](3-3-derivadas-laterales.qmd){.siguiente}
 :::

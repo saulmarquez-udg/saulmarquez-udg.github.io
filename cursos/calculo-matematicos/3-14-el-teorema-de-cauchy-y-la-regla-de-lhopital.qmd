@@ -1,0 +1,106 @@
+---
+title: "3.14. El Teorema de Cauchy y la regla de L’Hôpital"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 9
+description: "Con $g(x)=x$ se recupera el Teorema de Lagrange. Observe que no basta con aplicar el Teorema de Lagrange a $f$ y a $g$ por separado: se obtendrían dos puntos $c_1$ y $c_2$, en general distintos, con…"
+---
+
+## El Teorema del valor medio de Cauchy {#r-el-teorema-del-valor-medio-de-cauchy}
+
+::: {#r-teo-cauchy .theorem}
+**Teorema 20 (Valor medio de Cauchy).** *Sean $f,g:[a,b]\to\mathbb{R}$ continuas en $[a,b]$ y derivables en $(a,b)$. Existe $c\in(a,b)$ tal que $$\big(f(b)-f(a)\big)\,g'(c)=\big(g(b)-g(a)\big)\,f'(c).$$ Si además $g'(x)\neq0$ para todo $x\in(a,b)$, entonces $g(b)\neq g(a)$ y $\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(c)}{g'(c)}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $$h(x)=\big(f(b)-f(a)\big)g(x)-\big(g(b)-g(a)\big)f(x).$$ Es continua en $[a,b]$, derivable en $(a,b)$, y un cálculo directo da $h(a)=f(b)g(a)-g(b)f(a)=h(b)$. Por el Teorema de Rolle, existe $c$ con $h'(c)=0$, que es la igualdad buscada. Si $g'\neq0$ en $(a,b)$, entonces $g(b)\neq g(a)$, pues de lo contrario el Teorema de Rolle daría un punto con $g'=0$; y se puede dividir.
+:::
+
+Con $g(x)=x$ se recupera el Teorema de Lagrange. Observe que no basta con aplicar el Teorema de Lagrange a $f$ y a $g$ por separado: se obtendrían dos puntos $c_1$ y $c_2$, en general distintos, con $$\frac{f(b)-f(a)}{g(b)-g(a)}=\frac{f'(c_1)}{g'(c_2)};$$ el teorema de Cauchy produce un mismo $c$ para ambas.
+
+## La regla de L'Hôpital {#r-la-regla-de-lhôpital}
+
+::: {#r-teo-lhopital .theorem}
+**Teorema 21 (L'Hôpital, forma $\frac00$).** *Sean $a\in\mathbb{R}$, $\delta>0$ y $f,g$ derivables en $U=(a-\delta,a)\cup(a,a+\delta)$, con $g'(x)\neq0$ para todo $x\in U$. Supongamos que $$\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0 \qquad\text{y}\qquad \lim_{x\to a}\frac{f'(x)}{g'(x)}=L,$$ donde $L$ es un número real, $\infty$ o $-\infty$. Entonces $g(x)\neq0$ para todo $x\in U$ y $\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)}=L$. Lo mismo vale para límites laterales.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Redefinimos $f(a)=g(a)=0$ (esto no altera los límites, que no dependen del valor en $a$); así, $f$ y $g$ son continuas en $(a-\delta,a+\delta)$. Sea $a<x<a+\delta$. Las funciones $f$ y $g$ son continuas en $[a,x]$ y derivables en $(a,x)$, con $g'\neq0$. Por el Teorema de Cauchy, $g(x)=g(x)-g(a)\neq0$ y existe $c_x\in(a,x)$ con $$\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(c_x)}{g'(c_x)}.$$ Supongamos que $L\in\mathbb{R}$ y sea $\varepsilon>0$. Existe $\eta\in(0,\delta)$ tal que $\left|\frac{f'(t)}{g'(t)}-L\right|<\varepsilon$ para $0<|t-a|<\eta$. Si $a<x<a+\eta$, entonces $a<c_x<a+\eta$, y así $\left|\frac{f(x)}{g(x)}-L\right|<\varepsilon$. Esto prueba que el límite por la derecha es $L$; por la izquierda se argumenta igual con el intervalo $[x,a]$. Si $L=\infty$, el mismo argumento funciona cambiando "$\left|\frac{f'(t)}{g'(t)}-L\right|<\varepsilon$" por "$\frac{f'(t)}{g'(t)}>M$".
+:::
+
+::: {#r-ej-lhopital .example}
+**Ejemplo 22.**
+
+1.  $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}$ es de la forma $\frac00$. El cociente de las derivadas es $\frac{e^x-1}{2x}$, que de nuevo es de la forma $\frac00$; el cociente de las segundas derivadas es $\frac{e^x}{2}\to\frac12$. Aplicando el teorema dos veces (de la última expresión hacia la primera, verificando las hipótesis en cada paso), $$\lim_{x\to0}\frac{e^x-1-x}{x^2}=\lim_{x\to0}\frac{e^x-1}{2x}=\lim_{x\to0}\frac{e^x}{2}=\frac12.$$ Observe que la igualdad de la izquierda sólo queda justificada cuando se sabe que el límite de la derecha existe.
+
+2.  $$\lim_{x\to0}\frac{x-\operatorname{sen}x}{x^3}=\lim_{x\to0}\frac{1-\cos x}{3x^2}=\lim_{x\to0}\frac{\operatorname{sen}x}{6x}=\frac16.$$
+
+3.  $$\lim_{x\to1}\frac{\ln x}{x-1}=\lim_{x\to1}\frac{1/x}{1}=1.$$
+:::
+
+::: {#r-obs-lhopital .observacion}
+**Observación 23.**
+
+1.  *Hay que verificar que la forma sea indeterminada.* El límite $\lim_{x\to0}\frac{x+1}{x+2}=\frac12$ se obtiene por sustitución; aplicar "L'Hôpital" daría, erróneamente, $\lim\frac11=1$.
+
+2.  *El recíproco es falso.* Puede ocurrir que $\lim\frac fg$ exista y que $\lim\frac{f'}{g'}$ no. Por ejemplo, para $f(x)=x^2\operatorname{sen}\frac1x$ y $g(x)=\operatorname{sen}x$, $$\lim_{x\to0}\frac{x^2\operatorname{sen}\frac1x}{\operatorname{sen}x}=\lim_{x\to0}\frac{x}{\operatorname{sen}x}\cdot x\operatorname{sen}\frac1x=1\cdot0=0,$$ pero $$\frac{f'(x)}{g'(x)}=\frac{2x\operatorname{sen}\frac1x-\cos\frac1x}{\cos x}$$ no tiene límite. Si el límite de $\frac{f'}{g'}$ no existe, la regla no dice nada.
+
+3.  *Circularidad.* No se debe usar la regla para calcular $\lim_{x\to0}\frac{\operatorname{sen}x}{x}$: el cociente de derivadas es $\frac{\cos x}{1}$, pero la fórmula $(\operatorname{sen}x)'=\cos x$ se demostró usando precisamente ese límite. Lo mismo ocurre con $\lim\frac{e^x-1}{x}$, que es el Teorema C de la Semana 8.
+:::
+
+## Otras variantes {#r-otras-variantes}
+
+La regla de L'Hôpital tiene varias versiones, que enunciamos sin demostración completa.
+
+::: {#r-teo-variantes .theorem}
+**Teorema 24 (Variantes de L'Hôpital).**
+
+1.  *(En el infinito) Si $f$ y $g$ son derivables en $(K,\infty)$, $g'\neq0$ ahí, $\lim_{x\to\infty}f(x)=\lim_{x\to\infty}g(x)=0$ y $\lim_{x\to\infty}\frac{f'(x)}{g'(x)}=L$, entonces $\lim_{x\to\infty}\frac{f(x)}{g(x)}=L$.*
+
+2.  *(Forma $\frac\infty\infty$) Las conclusiones del Teorema [21](#r-teo-lhopital) y del inciso (1) siguen valiendo si se sustituye la hipótesis $f,g\to0$ por $|g(x)|\to\infty$.*
+:::
+
+*Justificación parcial de (1).* Para $t>0$ pequeño sean $F(t)=f\left(\frac1t\right)$ y $G(t)=g\left(\frac1t\right)$, que tienden a $0$ cuando $t\to0^+$. Por la regla de la cadena, $$\frac{F'(t)}{G'(t)}=\frac{-t^{-2}f'(1/t)}{-t^{-2}g'(1/t)}=\frac{f'(1/t)}{g'(1/t)}\to L$$ cuando $t\to0^+$, y el Teorema [21](#r-teo-lhopital) (por la derecha) da $\frac{F(t)}{G(t)}\to L$, es decir, $\frac{f(x)}{g(x)}\to L$ cuando $x\to\infty$. **Para Análisis:** la demostración de (2) requiere un argumento más delicado con el Teorema de Cauchy, pues ya no se puede extender $f$ y $g$ por continuidad.
+
+::: {#r-ej-variantes .example}
+**Ejemplo 25.**
+
+1.  $$\lim_{x\to\infty}\frac{\ln x}{x}=\lim_{x\to\infty}\frac{1/x}{1}=0$$  y  $\displaystyle\lim_{x\to\infty}\frac{x^n}{e^x}=0$ para todo $n\in\mathbb{N}$ (aplicando la forma $\frac\infty\infty$ $n$ veces). Así, el logaritmo crece más lentamente que cualquier potencia, y la exponencial más rápidamente que cualquier polinomio.
+
+2.  *Forma $0\cdot\infty$.* $$\lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{\ln x}{1/x}=\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0.$$
+
+3.  *Formas $0^0$, $1^\infty$, $\infty^0$.* Se reducen a las anteriores escribiendo $f(x)^{g(x)}=e^{g(x)\ln f(x)}$ y usando la continuidad de la exponencial. Por ejemplo, $x^x=e^{x\ln x}\to e^0=1$ cuando $x\to0^+$. Y para $a\in\mathbb{R}$, $$\lim_{x\to\infty}x\ln\left(1+\frac ax\right)=\lim_{t\to0^+}\frac{\ln(1+at)}{t}=\lim_{t\to0^+}\frac{a}{1+at}=a,$$ así que $\left(1+\frac ax\right)^x\to e^a$. En particular, $\left(1+\frac1n\right)^n\to e$, como anunciamos en la Semana 3. (Esta deducción usa la derivada de $\ln$, que depende del Teorema C admitido en la Semana 8; quedará completamente justificada en la Semana 13.)
+
+4.  *El recíproco de la variante en el infinito también es falso.* $$\lim_{x\to\infty}\frac{x+\operatorname{sen}x}{x}=\lim_{x\to\infty}\left(1+\frac{\operatorname{sen}x}{x}\right)=1,$$ pero el cociente de las derivadas, $\frac{1+\cos x}{1}$, no tiene límite.
+:::
+
+## Ejercicios
+
+1.  Calcule, verificando las hipótesis de la regla de L'Hôpital en cada paso:
+    
+    1.  $\displaystyle\lim_{x\to0}\frac{\tan x-x}{x^3}$
+    
+    2.  $$\lim_{x\to0}\frac{e^x-e^{-x}}{\operatorname{sen}x}$$
+    
+    3.  $\displaystyle\lim_{x\to0}\frac{\arctan x-x}{x^3}$
+    
+    4.  $$\lim_{x\to\infty}\frac{(\ln x)^2}{\sqrt x}$$
+    
+    5.  $\displaystyle\lim_{x\to0^+}x^{\operatorname{sen}x}$
+    
+    6.  $$\lim_{x\to0}\left(\frac1x-\frac{1}{e^x-1}\right)$$
+    
+    7.  $\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}$
+
+2.  Explique el error: $$\lim_{x\to1}\frac{x^2+x-2}{x^2-1}=\lim_{x\to1}\frac{2x+1}{2x}=\lim_{x\to1}\frac{2}{2}=1.$$ ¿Cuál es el valor correcto?
+
+3.  Demuestre que $$\lim_{x\to\infty}\frac{x-\operatorname{sen}x}{x+\operatorname{sen}x}=1$$ y que no se puede obtener con la regla de L'Hôpital.
+
+4.  Sea $f$ dos veces derivable en un intervalo abierto que contiene a $x_0$, con $f''$ continua en $x_0$. Demuestre que $$\lim_{h\to0}\frac{f(x_0+h)-2f(x_0)+f(x_0-h)}{h^2}=f''(x_0).$$
+
+::: {.pasos}
+[Anterior: 3.13. Consecuencias del Teorema del valor medio](3-13-consecuencias-del-teorema-del-valor-medio.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.15. Extremos de funciones](3-15-extremos-de-funciones.qmd){.siguiente}
+:::

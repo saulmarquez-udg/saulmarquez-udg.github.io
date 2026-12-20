@@ -1,0 +1,48 @@
+---
+title: "3.10. Derivación implícita"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 8
+description: "Muchas curvas se describen con una ecuación en $x$ y $y$, como la circunferencia $x^2+y^2=25$, y no como la gráfica de una función."
+---
+
+Muchas curvas se describen con una ecuación en $x$ y $y$, como la circunferencia $x^2+y^2=25$, y no como la gráfica de una función. Aun así, cerca de muchos de sus puntos la curva es la gráfica de una función derivable $y=y(x)$, y podemos calcular $y'$ sin despejar: derivamos ambos lados de la ecuación respecto a $x$, usando la regla de la cadena en cada término que contenga a $y$, y despejamos $y'$.
+
+::: {.example}
+**Ejemplo 21.** En la circunferencia $x^2+y^2=25$, derivando, $2x+2y\,y'=0$, de donde $y'=-\frac xy$ para $y\neq0$. En el punto $(3,4)$ la pendiente es $-\frac34$ y la tangente es $y=4-\frac34(x-3)$. Podemos comprobarlo: cerca de $(3,4)$ la curva es la gráfica de $y=\sqrt{25-x^2}$, cuya derivada es $\frac{-x}{\sqrt{25-x^2}}=-\frac xy$. En los puntos $(\pm5,0)$ la fórmula no se aplica: ahí la tangente es vertical y, cerca de esos puntos, la curva no es la gráfica de una función de $x$.
+:::
+
+::: {.example}
+**Ejemplo 22.** El *folio de Descartes* es la curva $x^3+y^3=6xy$ (Figura [3](#r-fig-folio)). Derivando implícitamente, $$3x^2+3y^2y'=6y+6xy' \qquad\Longrightarrow\qquad y'=\frac{2y-x^2}{y^2-2x},$$ donde $y^2\neq2x$. En el punto $(3,3)$ de la curva, $y'=\frac{6-9}{9-6}=-1$, y la tangente es $y=6-x$. Despejar $y$ de la ecuación cúbica sería muy laborioso.
+:::
+
+::: {#r-fig-folio .figura}
+![](figuras/semana08-fig4.svg){fig-alt="El folio de Descartes x^3+y^3=6xy, su tangente en (3,3) y su asíntota x+y+2=0 (discontinua)." width="62%"}
+
+**Figura 3.** El folio de Descartes $x^3+y^3=6xy$, su tangente en $(3,3)$ y su asíntota $x+y+2=0$ (discontinua).
+:::
+
+::: {.observacion}
+**Observación 23.** El método presupone que, cerca del punto, la curva es la gráfica de una función derivable. Eso no siempre ocurre: en el origen, el folio se cruza consigo mismo, y la fórmula para $y'$ da $\frac00$. Peor aún, la ecuación $x^2+y^2=-1$ no tiene ninguna solución real, pero derivar "formalmente" daría $y'=-\frac xy$. Las condiciones que garantizan que una ecuación define a $y$ como función derivable de $x$ las da el *Teorema de la función implícita*, que se estudia en Cálculo de varias variables y en Análisis.
+:::
+
+::: {.example}
+**Ejemplo 24.** La derivación implícita da otra manera de recordar las derivadas de las funciones inversas, *una vez que se sabe que son derivables*. Si $y=\arctan x$, entonces $\tan y=x$; derivando, $\sec^2y\cdot y'=1$, y $$y'=\frac{1}{\sec^2y}=\frac{1}{1+\tan^2y}=\frac{1}{1+x^2}.$$
+:::
+
+## Ejercicios
+
+1.  Encuentre $y'$ por derivación implícita:  (a) $x^2-xy+y^2=3$,  (b) $\operatorname{sen}(xy)=x+y$,  (c) $e^{y}=x^2+y$,  (d) $\sqrt x+\sqrt y=1$.
+
+2.  Encuentre la recta tangente a la elipse $\frac{x^2}{4}+\frac{y^2}{9}=1$ en el punto $\left(1,\frac{3\sqrt3}{2}\right)$.
+
+3.  ¿En qué puntos del folio de Descartes la tangente es horizontal?
+
+4.  Calcule $y''$ en la circunferencia $x^2+y^2=25$ y exprésela en términos de $y$.
+
+::: {.pasos}
+[Anterior: 3.9. Derivadas de orden superior](3-9-derivadas-de-orden-superior.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.11. Extremos locales y el Teorema de Fermat](3-11-extremos-locales-y-el-teorema-de-fermat.qmd){.siguiente}
+:::

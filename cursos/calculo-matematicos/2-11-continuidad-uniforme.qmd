@@ -1,0 +1,134 @@
+---
+title: "2.11. Continuidad uniforme"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 6
+description: "En la Semana 3 probamos que $\\lim_{x\\to x_0}x^2=x_0^2$ con…"
+---
+
+## Definición {#r-definición}
+
+En la Semana 3 probamos que $\lim_{x\to x_0}x^2=x_0^2$ con $$\delta=\min\left\{1,\frac{\varepsilon}{1+2|x_0|}\right\},$$ y observamos que este $\delta$ depende de $x_0$: cuanto más lejos del origen está $x_0$, más empinada es la parábola y más pequeño hay que tomar $\delta$ (Figura [1](#r-fig-uniforme)). Esto plantea una pregunta natural: ¿hay funciones para las que un mismo $\delta$ sirva en todos los puntos?
+
+::: {#r-fig-uniforme .figura}
+![](figuras/semana06-fig1.svg){fig-alt="Continuidad de x^2 con el mismo varepsilon en dos puntos: los rectángulos tienen la misma altura 2varepsilon, pero el ancho que garantiza qu" width="62%"}
+
+**Figura 1.** Continuidad de $x^2$ con el mismo $\varepsilon$ en dos puntos: los rectángulos tienen la misma altura $2\varepsilon$, pero el ancho que garantiza que la gráfica no se salga por arriba ni por abajo es mucho menor en $x_2$ que en $x_1$.
+:::
+
+::: {#r-def-uniforme .definition}
+**Definición 9.** Sea $f:A\to\mathbb{R}$. Decimos que $f$ es *uniformemente continua* en $A$ si para cada $\varepsilon>0$ existe $\delta>0$ tal que $$\text{si } x,y\in A \text{ y } |x-y|<\delta, \text{ entonces } |f(x)-f(y)|<\varepsilon.$$
+:::
+
+::: {#r-obs-cuantificadores .observacion}
+**Observación 10.** La diferencia con la continuidad está en el orden de los cuantificadores. Que $f$ sea continua en $A$ significa $$\forall\,y\in A\ \ \forall\,\varepsilon>0\ \ \exists\,\delta>0\ \ \forall\,x\in A:\ |x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon,$$ mientras que la continuidad uniforme en $A$ significa $$\forall\,\varepsilon>0\ \ \exists\,\delta>0\ \ \forall\,y\in A\ \ \forall\,x\in A:\ |x-y|<\delta\Rightarrow|f(x)-f(y)|<\varepsilon.$$ En la continuidad, $\delta$ se elige después de $y$ y puede depender de él; en la continuidad uniforme, $\delta$ se elige antes y debe servir para todos los puntos. En particular:
+
+1.  toda función uniformemente continua en $A$ es continua en $A$;
+
+2.  la continuidad uniforme es una propiedad de la función *en un conjunto*, no en un punto: no tiene sentido decir que $f$ es "uniformemente continua en $x_0$";
+
+3.  si $f$ es uniformemente continua en $A$ y $B\subseteq A$, entonces es uniformemente continua en $B$.
+:::
+
+## Funciones de Lipschitz {#r-funciones-de-lipschitz}
+
+::: {.definition}
+**Definición 11.** Una función $f:A\to\mathbb{R}$ es *de Lipschitz* (o *lipschitziana*) si existe $K\geq0$ tal que $$|f(x)-f(y)|\leq K|x-y| \qquad\text{para todos } x,y\in A.$$
+:::
+
+La condición dice que las pendientes de las rectas secantes a la gráfica de $f$ están acotadas: $\left|\frac{f(x)-f(y)}{x-y}\right|\leq K$ para $x\neq y$.
+
+::: {#r-prop-lipschitz .proposition}
+**Proposición 12.** *Toda función de Lipschitz es uniformemente continua.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $K=0$, $f$ es constante. Si $K>0$, dado $\varepsilon>0$ sea $\delta=\frac\varepsilon K$. Si $|x-y|<\delta$, entonces $|f(x)-f(y)|\leq K|x-y|<\varepsilon$.
+:::
+
+::: {#r-ej-lipschitz .example}
+**Ejemplo 13.**
+
+1.  $f(x)=mx+b$ es de Lipschitz con $K=|m|$, y $|x|$ lo es con $K=1$, por la desigualdad $\big||x|-|y|\big|\leq|x-y|$.
+
+2.  $\operatorname{sen}$ es de Lipschitz con $K=1$. De las fórmulas de adición se obtiene $$\operatorname{sen}x-\operatorname{sen}y=2\cos\frac{x+y}{2}\operatorname{sen}\frac{x-y}{2}$$ (ejercicio), y como $|\cos t|\leq1$ y $|\operatorname{sen}t|\leq|t|$, $$|\operatorname{sen}x-\operatorname{sen}y|\leq2\left|\operatorname{sen}\frac{x-y}{2}\right|\leq|x-y|.$$
+
+3.  $x^2$ es de Lipschitz en cualquier intervalo acotado $[-R,R]$: $|x^2-y^2|=|x+y|\,|x-y|\leq2R|x-y|$.
+
+4.  $\frac1x$ es de Lipschitz en $[1,\infty)$, con $K=1$: para $x,y\geq1$, $$\left|\frac1x-\frac1y\right|=\frac{|x-y|}{xy}\leq|x-y|.$$ Más en general, lo es en $[a,\infty)$ para cualquier $a>0$, con $K=\frac{1}{a^2}$.
+
+5.  $\sqrt x$ es de Lipschitz en $[1,\infty)$, con $K=\frac12$, pues $$|\sqrt x-\sqrt y|=\frac{|x-y|}{\sqrt x+\sqrt y}\leq\frac12|x-y|$$ si $x,y\geq1$.
+
+Por la Proposición [12](#r-prop-lipschitz), todas estas funciones son uniformemente continuas en los conjuntos indicados.
+:::
+
+## Cómo probar que una función no es uniformemente continua {#r-cómo-probar-que-una-función-no-es-uniformemente-continua}
+
+Negando la Definición [9](#r-def-uniforme): $f$ *no* es uniformemente continua en $A$ si existe $\varepsilon_0>0$ tal que para todo $\delta>0$ hay puntos $x,y\in A$ con $|x-y|<\delta$ y $|f(x)-f(y)|\geq\varepsilon_0$. Tomando $\delta=\frac1n$ se obtiene el siguiente criterio.
+
+::: {#r-prop-criterio-sucesiones .proposition}
+**Proposición 14.** *Una función $f:A\to\mathbb{R}$ no es uniformemente continua en $A$ si y sólo si existen $\varepsilon_0>0$ y sucesiones $(x_n)$ y $(y_n)$ en $A$ tales que $$x_n-y_n\to0 \qquad\text{y}\qquad |f(x_n)-f(y_n)|\geq\varepsilon_0 \text{ para todo } n.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $f$ no es uniformemente continua, aplicando la negación con $\delta=\frac1n$ se obtienen $x_n,y_n$ con $|x_n-y_n|<\frac1n$ y $|f(x_n)-f(y_n)|\geq\varepsilon_0$. Recíprocamente, si existen tales sucesiones y $\delta>0$, como $x_n-y_n\to0$ hay un $n$ con $|x_n-y_n|<\delta$, mientras que $|f(x_n)-f(y_n)|\geq\varepsilon_0$; así, ningún $\delta$ funciona para $\varepsilon_0$.
+:::
+
+La idea es encontrar parejas de puntos cada vez más cercanos cuyas imágenes no se acerquen.
+
+::: {#r-ej-no-uniforme .example}
+**Ejemplo 15.**
+
+1.  $f(x)=x^2$ no es uniformemente continua en $\mathbb{R}$. Sean $x_n=n+\frac1n$ y $y_n=n$. Entonces $x_n-y_n=\frac1n\to0$, pero $$x_n^2-y_n^2=2+\frac{1}{n^2}\geq2.$$ Compare con el Ejemplo [13](#r-ej-lipschitz)(3): $x^2$ sí es uniformemente continua en cada intervalo acotado. La continuidad uniforme depende del conjunto.
+
+2.  $f(x)=\frac1x$ no es uniformemente continua en $(0,1)$. Sean $x_n=\frac1n$ y $y_n=\frac{1}{n+1}$, para $n\geq2$. Entonces $x_n-y_n=\frac{1}{n(n+1)}\to0$, pero $|f(x_n)-f(y_n)|=|n-(n+1)|=1$. En cambio, sí lo es en $[1,\infty)$ (Ejemplo [13](#r-ej-lipschitz)(4)).
+
+3.  $f(x)=\operatorname{sen}\frac1x$ no es uniformemente continua en $(0,1)$, aunque es continua y acotada en un intervalo acotado. Con $x_n=\frac{1}{\frac\pi2+2n\pi}$ y $y_n=\frac{1}{\frac{3\pi}{2}+2n\pi}$ se tiene $x_n-y_n\to0$ (ambas sucesiones tienden a $0$), pero $f(x_n)-f(y_n)=1-(-1)=2$.
+:::
+
+::: {.observacion}
+**Observación 16.** Los ejemplos muestran dos maneras en que puede fallar la continuidad uniforme: que la función se vuelva arbitrariamente empinada cuando $x\to\pm\infty$ (como $x^2$), o cerca de un punto que no está en el dominio (como $\frac1x$ y $\operatorname{sen}\frac1x$ cerca de $0$). En el segundo caso, el problema es que la función no se puede extender continuamente al extremo del intervalo. **Para Análisis:** una función continua en $(a,b)$ es uniformemente continua si y sólo si se puede extender a una función continua en $[a,b]$. Por ejemplo, $x\operatorname{sen}\frac1x$ es uniformemente continua en $(0,1]$.
+:::
+
+## El Teorema de Heine {#r-el-teorema-de-heine}
+
+En un intervalo cerrado y acotado, las dos fallas anteriores no pueden ocurrir.
+
+::: {#r-teo-heine .theorem}
+**Teorema 17 (Heine).** *Si $f:[a,b]\to\mathbb{R}$ es continua, entonces $f$ es uniformemente continua en $[a,b]$.*
+:::
+
+*Idea de la demostración.* Si $f$ no fuera uniformemente continua, por la Proposición [14](#r-prop-criterio-sucesiones) habría $\varepsilon_0>0$ y sucesiones $(x_n)$, $(y_n)$ en $[a,b]$ con $x_n-y_n\to0$ y $|f(x_n)-f(y_n)|\geq\varepsilon_0$. Si supiéramos que $x_n\to c$ para algún $c$, tendríamos también $y_n=x_n-(x_n-y_n)\to c$; como $a\leq x_n\leq b$, se tendría $c\in[a,b]$, y por la continuidad de $f$ en $c$, $f(x_n)-f(y_n)\to f(c)-f(c)=0$, lo cual contradice $|f(x_n)-f(y_n)|\geq\varepsilon_0$. El problema es que $(x_n)$ no tiene por qué converger. **Para Análisis:** el teorema de Bolzano--Weierstrass garantiza que la sucesión acotada $(x_n)$ tiene una *subsucesión* convergente, y el argumento anterior, aplicado a esa subsucesión, completa la demostración.
+
+::: {.observacion}
+**Observación 18.**
+
+1.  Las hipótesis son necesarias: el Ejemplo [15](#r-ej-no-uniforme) muestra funciones continuas que no son uniformemente continuas en $\mathbb{R}$ (no acotado) y en $(0,1)$ (no cerrado).
+
+2.  Pero no son necesarias para la conclusión. Por ejemplo, $\sqrt{x}$ es uniformemente continua en $[0,\infty)$, que no es acotado. En efecto, si $0\leq y\leq x$, entonces $\sqrt x\leq\sqrt y+\sqrt{x-y}$, pues al elevar al cuadrado esto equivale a $0\leq2\sqrt{y(x-y)}$. Así, $$|\sqrt x-\sqrt y|\leq\sqrt{|x-y|} \qquad\text{para todos } x,y\geq0,$$ y dado $\varepsilon>0$ basta tomar $\delta=\varepsilon^2$.
+
+3.  Una función uniformemente continua no tiene por qué ser de Lipschitz: $\sqrt x$ no es de Lipschitz en $[0,1]$. Si lo fuera, con $y=0$ tendríamos $\sqrt x\leq Kx$, es decir, $\frac{1}{\sqrt x}\leq K$, para todo $x\in(0,1]$, lo cual es falso para $x=\frac{1}{(K+1)^2}$. Geométricamente, la gráfica de $\sqrt x$ tiene pendientes de secantes no acotadas cerca de $0$.
+:::
+
+En resumen, para funciones definidas en un intervalo, $$\text{de Lipschitz}\ \Longrightarrow\ \text{uniformemente continua}\ \Longrightarrow\ \text{continua},$$ y ninguna de las implicaciones recíprocas es cierta en general; en un intervalo cerrado y acotado, la segunda sí se invierte (Teorema de Heine).
+
+## Ejercicios
+
+1.  Demuestre la identidad $$\operatorname{sen}x-\operatorname{sen}y=2\cos\frac{x+y}{2}\operatorname{sen}\frac{x-y}{2}.$$ *Sugerencia:* escriba $x=u+v$ y $y=u-v$. Deduzca que $\cos$ es de Lipschitz con $K=1$.
+
+2.  Demuestre que $\frac1x$ es uniformemente continua en $[a,\infty)$ para todo $a>0$, y que $\frac{1}{x^2}$ no es uniformemente continua en $(0,\infty)$.
+
+3.  Decida si cada función es uniformemente continua en el conjunto indicado:  (a) $x^3$ en $[-2,2]$,  (b) $x^3$ en $\mathbb{R}$,  (c) $\frac{1}{1+x^2}$ en $\mathbb{R}$,  (d) $\operatorname{sen}(x^2)$ en $\mathbb{R}$,  (e) $\frac{x}{x+1}$ en $[0,\infty)$,  (f) $\ln x$ en $(0,1)$.
+
+4.  Demuestre que si $f$ y $g$ son uniformemente continuas en $A$, entonces $f+g$ también lo es. Muestre con un ejemplo que $fg$ puede no serlo (*sugerencia:* $f(x)=g(x)=x$ en $\mathbb{R}$), y pruebe que sí lo es si además $f$ y $g$ son acotadas.
+
+5.  Demuestre que la composición de funciones uniformemente continuas es uniformemente continua.
+
+6.  Sea $f:(0,1)\to\mathbb{R}$ uniformemente continua. Demuestre que $f$ es acotada. *Sugerencia:* tome $\delta$ correspondiente a $\varepsilon=1$ y cubra $(0,1)$ con un número finito de intervalos de longitud $\delta$.
+
+::: {.pasos}
+[Anterior: 2.10. Monotonía, continuidad y funciones inversas](2-10-monotonia-continuidad-y-funciones-inversas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.12. Guía de repaso para el primer examen parcial](2-12-guia-de-repaso-para-el-primer-examen-parcial.qmd){.siguiente}
+:::

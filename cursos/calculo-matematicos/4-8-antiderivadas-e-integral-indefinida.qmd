@@ -1,0 +1,37 @@
+---
+title: "4.8. Antiderivadas e integral indefinida"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 13
+description: "Dos antiderivadas de $f$ en un intervalo difieren en una constante; de ahí la notación de integral indefinida y las primeras tablas de antiderivadas."
+---
+
+::: {.definition}
+**Definición 11.** Sea $I$ un intervalo. Una función $F$ es una *antiderivada* (o *primitiva*) de $f$ en $I$ si $F'(x)=f(x)$ para todo $x\in I$. La familia de todas las antiderivadas de $f$ en $I$ se llama *integral indefinida* de $f$ y se denota $$\int f(x)\,dx=F(x)+C,$$ donde $F$ es una antiderivada y $C$ representa una constante arbitraria.
+:::
+
+Por el Teorema [A](4-6-el-primer-teorema-fundamental-del-calculo.qmd#r-teo-A)(3), dos antiderivadas de $f$ en un intervalo difieren en una constante, así que la notación describe a todas ellas. Por el Teorema [8](4-7-el-segundo-teorema-fundamental-del-calculo.qmd#r-teo-tfc2), para calcular la integral definida de una función continua basta encontrar una antiderivada. Leyendo al revés la tabla de derivadas de la Semana 8:
+
+::: {.center}
+| $f(x)$ | $\int f(x)\,dx$ | $f(x)$ | $\int f(x)\,dx$ |
+|:--:|:--:|:--:|:--:|
+| $x^r$  ($r\neq-1$) | $\frac{x^{r+1}}{r+1}+C$ | $\cos x$ | $\operatorname{sen}x+C$ |
+| $\frac1x$ | $\ln|x|+C$ | $\operatorname{sen}x$ | $-\cos x+C$ |
+| $e^x$ | $e^x+C$ | $\sec^2x$ | $\tan x+C$ |
+| $a^x$  ($a>0$, $a\neq1$) | $\frac{a^x}{\ln a}+C$ | $\frac{1}{\sqrt{1-x^2}}$ | $\operatorname{arcsen}x+C$ |
+| $\sec x\tan x$ | $\sec x+C$ | $\frac{1}{1+x^2}$ | $\arctan x+C$ |
+:::
+
+::: {#r-ej-lnx .example}
+**Ejemplo 12 ($\ln|x|+C$ en un dominio que no es intervalo).** La función $\frac1x$ está definida en $\mathbb{R}\setminus\{0\}$, que no es un intervalo. En cada uno de los intervalos $(0,\infty)$ y $(-\infty,0)$, sus antiderivadas son $\ln|x|+C$. Pero en todo el dominio hay más antiderivadas: por ejemplo, $$F(x)=\begin{cases}
+            \ln x+1 & \text{si } x>0,\\
+            \ln(-x)-7 & \text{si } x<0,
+        \end{cases}$$ cumple $F'(x)=\frac1x$ para todo $x\neq0$, y no es de la forma $\ln|x|+C$. La fórmula $\int\frac{dx}{x}=\ln|x|+C$ debe entenderse en cada intervalo por separado (compare con $\arctan x+\arctan\frac1x$ en la Semana 9).
+:::
+
+::: {.pasos}
+[Anterior: 4.7. El Segundo Teorema Fundamental del Cálculo](4-7-el-segundo-teorema-fundamental-del-calculo.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.9. Derivadas de integrales con límites variables](4-9-derivadas-de-integrales-con-limites-variables.qmd){.siguiente}
+:::

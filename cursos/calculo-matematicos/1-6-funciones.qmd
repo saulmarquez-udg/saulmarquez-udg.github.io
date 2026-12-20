@@ -1,0 +1,196 @@
+---
+title: "1.6. Funciones"
+subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 2
+description: "El concepto de función es el lenguaje de todo el curso: los límites, las derivadas y las integrales son operaciones que se aplican a funciones."
+---
+
+El concepto de función es el lenguaje de todo el curso: los límites, las derivadas y las integrales son operaciones que se aplican a funciones. En esta semana precisamos qué es una función, cómo se combinan unas con otras y qué propiedades básicas pueden tener (inyectividad, paridad, monotonía, acotación). Al final repasamos las funciones elementales que usaremos a lo largo del curso: polinomios, funciones racionales, funciones definidas por casos, funciones trigonométricas, exponenciales y logarítmicas. Varias de las definiciones de esta semana descansan en las propiedades de los números reales que estudiamos en la Semana 1, en particular en el axioma del supremo.
+
+## Definición y ejemplos {#r-definición-y-ejemplos}
+
+Una *función* $f$ de un conjunto $A$ en un conjunto $B$ es una regla que asigna a cada elemento $x\in A$ un único elemento $f(x)\in B$. En tal caso escribiremos $f:A\to B$. El conjunto $A$ de todos los posibles valores de entrada se llama *dominio* de $f$, y el conjunto $B$ se llama *codominio* de $f$. El conjunto de todos los valores que toma $f(x)$ cuando $x$ recorre $A$, $$f(A) = \{\, f(x) : x\in A \,\},$$ se llama *imagen* (o *rango*) de $f$. Observe que $f(A)\subseteq B$, aunque en general $f(A)\neq B$; por ejemplo, la función $f:\mathbb{R}\to\mathbb{R}$ dada por $f(x)=x^2$ tiene codominio $\mathbb{R}$ e imagen $[0,\infty)$.
+
+El dominio y el codominio pueden ser conjuntos cualesquiera, pero en este curso serán, por lo general, subconjuntos de $\mathbb{R}$, cuyos elementos interpretamos como puntos de la recta real.
+
+::: {#r-ej-funciones .example}
+**Ejemplo 1.**
+
+1.  La *función identidad* en $\mathbb{R}$ es la función $\mathrm{id}_{\mathbb{R}}:\mathbb{R}\to\mathbb{R}$ dada por $\mathrm{id}_{\mathbb{R}}(x)=x$. En este caso, la imagen coincide con el codominio.
+
+2.  La función $f:\mathbb{R}\to\mathbb{R}$ dada por $f(x)=x^2$. Su imagen es $[0,\infty)$, pues $x^2\geq 0$ para todo $x\in\mathbb{R}$ y cada $y\geq 0$ se obtiene como $y=f(\sqrt{y})$.
+
+3.  La *función raíz cuadrada* es la función $f:[0,\infty)\to\mathbb{R}$ dada por $f(x)=\sqrt{x}$, donde $\sqrt{x}$ denota el único número $y\geq 0$ tal que $y^2=x$; su existencia es consecuencia del axioma del supremo (Semana 1). Su imagen es $[0,\infty)$.
+
+4.  La *función valor absoluto* es la función $f:\mathbb{R}\to\mathbb{R}$ dada por $$f(x) = |x| = \begin{cases}
+                    x & \text{si } x\geq 0, \\
+                    -x & \text{si } x<0.
+                \end{cases}$$ Su imagen es $[0,\infty)$. Observe además que $|x|=\max\{x,-x\}=\sqrt{x^2}$ para todo $x\in\mathbb{R}$.
+
+5.  La función $f:\mathbb{R}\setminus\{0\}\to\mathbb{R}$ dada por $f(x)=1/x$. Su dominio no es todo $\mathbb{R}$, pues la expresión $1/x$ no está definida en $x=0$, y su imagen es $\mathbb{R}\setminus\{0\}$.
+
+6.  La *función de Dirichlet* es la función $\chi_{\mathbb{Q}}:\mathbb{R}\to\mathbb{R}$ dada por $$\chi_{\mathbb{Q}}(x) = \begin{cases}
+                    1 & \text{si } x\in\mathbb{Q}, \\
+                    0 & \text{si } x\in\mathbb{R}\setminus\mathbb{Q}.
+                \end{cases}$$ Su imagen es $\{0,1\}$. Esta función, que no se define mediante una fórmula algebraica, nos servirá a lo largo del curso como fuente de contraejemplos.
+:::
+
+Dos funciones $f:A\to B$ y $g:C\to D$ son *iguales* si $A=C$, $B=D$ y $f(x)=g(x)$ para todo $x\in A$. En particular, la regla de correspondencia no basta para determinar una función: también importan el dominio y el codominio.
+
+::: {.example}
+**Ejemplo 2.** Las funciones $f(x)=\dfrac{x^2-1}{x-1}$, con dominio $\mathbb{R}\setminus\{1\}$, y $g(x)=x+1$, con dominio $\mathbb{R}$, *no* son iguales, aunque $f(x)=g(x)$ para todo $x\neq 1$: la primera no está definida en $x=1$. La simplificación $\frac{x^2-1}{x-1}=x+1$ sólo es válida cuando $x\neq 1$.
+:::
+
+Con frecuencia se describe una función dando únicamente su regla, por ejemplo "sea $f(x)=\sqrt{x-1}$". En tal caso convenimos en que el codominio es $\mathbb{R}$ y que el dominio es el *dominio natural* de la regla: el conjunto de todos los $x\in\mathbb{R}$ para los que la expresión está definida.
+
+::: {.example}
+**Ejemplo 3.** El dominio natural de $f(x)=\dfrac{\sqrt{x-1}}{x-3}$ está formado por los $x$ que cumplen $x-1\geq 0$ y $x-3\neq 0$, es decir, $[1,3)\cup(3,\infty)$.
+:::
+
+::: {.definition}
+**Definición 4.** Sean $f:A\to B$, $C\subseteq A$ y $D\subseteq B$.
+
+1.  La *imagen* de $C$ bajo $f$ es $f(C)=\{f(x): x\in C\}\subseteq B$.
+
+2.  La *imagen inversa* (o *preimagen*) de $D$ bajo $f$ es $f^{-1}(D)=\{x\in A: f(x)\in D\}\subseteq A$.
+
+3.  La *restricción* de $f$ a $C$ es la función $f|_C:C\to B$ dada por $f|_C(x)=f(x)$.
+:::
+
+::: {.example}
+**Ejemplo 5.** Sea $f:\mathbb{R}\to\mathbb{R}$, $f(x)=x^2$. Entonces $$f([-1,2])=[0,4], \qquad f^{-1}([1,4])=[-2,-1]\cup[1,2], \qquad f^{-1}\big((-\infty,0)\big)=\varnothing,$$ y $f^{-1}(\{4\})=\{-2,2\}$.
+:::
+
+::: {.observacion}
+**Observación 6.** La notación $f^{-1}(D)$ para la preimagen tiene sentido para *cualquier* función, aunque no tenga inversa. Más adelante, cuando $f$ sea biyectiva, la preimagen de $D$ coincidirá con la imagen de $D$ bajo la función inversa $f^{-1}$, de modo que no hay ambigüedad.
+:::
+
+## Operaciones entre funciones {#r-operaciones-entre-funciones}
+
+Sean $A\subseteq\mathbb{R}$, $f,g:A\to\mathbb{R}$ y $k\in\mathbb{R}$. A partir de $f$ y $g$ se definen las siguientes funciones:
+
+- $f+g:A\to\mathbb{R}$, dada por $(f+g)(x)=f(x)+g(x)$.
+
+- $f-g:A\to\mathbb{R}$, dada por $(f-g)(x)=f(x)-g(x)$.
+
+- $fg:A\to\mathbb{R}$, dada por $(fg)(x)=f(x)\,g(x)$.
+
+- $kf:A\to\mathbb{R}$, dada por $(kf)(x)=k\,f(x)$.
+
+- $\dfrac{f}{g}:D\to\mathbb{R}$, donde $D=\{x\in A : g(x)\neq 0\}$, dada por $$\left(\frac{f}{g}\right)(x)=\frac{f(x)}{g(x)}.$$
+
+Decimos que estas operaciones se definen *punto a punto*.
+
+::: {.observacion}
+**Observación 7.** Si $f:A\to\mathbb{R}$ y $g:B\to\mathbb{R}$ tienen dominios distintos, las operaciones anteriores se definen del mismo modo en $A\cap B$. Por ejemplo, si $f(x)=\sqrt{x}$ y $g(x)=x-2$, el dominio de $\frac fg$ es $\{x\geq 0: x\neq 2\}=[0,2)\cup(2,\infty)$.
+:::
+
+Sean $A,B\subseteq\mathbb{R}$, $f:A\to\mathbb{R}$ y $g:B\to\mathbb{R}$ tales que $f(A)\subseteq B$. La *composición* de $g$ con $f$ es la función $g\circ f:A\to\mathbb{R}$ dada por $$(g\circ f)(x)=g\big(f(x)\big).$$ Si $f(A)\not\subseteq B$, se define $g\circ f$ en el conjunto $\{x\in A: f(x)\in B\}$, que es el conjunto de puntos en los que la expresión $g\big(f(x)\big)$ tiene sentido.
+
+::: {.example}
+**Ejemplo 8.** Sean $f(x)=1-x^2$, con dominio $\mathbb{R}$, y $g(x)=\sqrt{x}$, con dominio $[0,\infty)$. Entonces $(g\circ f)(x)=\sqrt{1-x^2}$ está definida en $\{x: 1-x^2\geq 0\}=[-1,1]$, mientras que $(f\circ g)(x)=1-(\sqrt x)^2=1-x$ está definida en $[0,\infty)$. En particular, la composición *no* es conmutativa: en general, $g\circ f\neq f\circ g$.
+:::
+
+::: {.example}
+**Ejemplo 9.** Sea $f:A\to\mathbb{R}$.
+
+1.  El *valor absoluto* de $f$ es la función $|f|=|\cdot|\circ f:A\to\mathbb{R}$, es decir, $|f|(x)=|f(x)|$.
+
+2.  La *parte positiva* y la *parte negativa* de $f$ son las funciones $f^+,f^-:A\to\mathbb{R}$ dadas por $$f^+=\frac{1}{2}\big(|f|+f\big), \qquad f^-=\frac{1}{2}\big(|f|-f\big).$$ Equivalentemente, $f^+(x)=\max\{f(x),0\}$ y $f^-(x)=\max\{-f(x),0\}$. De la definición se sigue de inmediato que $$f=f^+-f^-, \qquad |f|=f^++f^-.$$
+:::
+
+## La gráfica de una función {#r-la-gráfica-de-una-función}
+
+Recordemos que el *plano cartesiano* es el conjunto $\mathbb{R}^2=\mathbb{R}\times\mathbb{R}$ de parejas ordenadas $(x,y)$ de números reales. Al primer elemento de la pareja se le llama *abscisa* y al segundo *ordenada*.
+
+::: {.definition}
+**Definición 10.** Sea $f:A\to\mathbb{R}$, con $A\subseteq\mathbb{R}$. La *gráfica* de $f$ es el conjunto $$\operatorname{graf}(f)=\{\,(x,f(x)) : x\in A\,\}\subseteq\mathbb{R}^2.$$
+:::
+
+Es decir, un punto $(x,y)\in\mathbb{R}^2$ pertenece a la gráfica de $f$ si y sólo si $x\in A$ y $y=f(x)$. La gráfica contiene toda la información de la función: el dominio $A$ es el conjunto de abscisas de los puntos de $\operatorname{graf}(f)$, es decir, su proyección sobre el eje $x$, y la imagen $f(A)$ es el conjunto de sus ordenadas, es decir, su proyección sobre el eje $y$.
+
+::: {.observacion}
+**Observación 11.** En un tratamiento completamente formal, una función $f:A\to B$ se *define* como un subconjunto $f\subseteq A\times B$ tal que para cada $x\in A$ existe un único $y\in B$ con $(x,y)\in f$. Con esa definición, una función y su gráfica son el mismo objeto.
+:::
+
+No todo subconjunto del plano es la gráfica de una función. La condición de que a cada $x$ le corresponda un *único* valor $f(x)$ tiene la siguiente interpretación geométrica.
+
+::: {.proposition}
+**Proposición 12 (Criterio de la recta vertical).** *Sea $G\subseteq\mathbb{R}^2$. Existen $A\subseteq\mathbb{R}$ y $f:A\to\mathbb{R}$ tales que $G=\operatorname{graf}(f)$ si y sólo si toda recta vertical $x=a$, con $a\in\mathbb{R}$, corta a $G$ en a lo más un punto.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $G=\operatorname{graf}(f)$ y los puntos $(a,y_1)$ y $(a,y_2)$ están en $G$, entonces $a\in A$ y $y_1=f(a)=y_2$, así que la recta $x=a$ corta a $G$ en a lo más un punto.
+
+Recíprocamente, supongamos que cada recta vertical corta a $G$ en a lo más un punto. Sea $$A=\{\,x\in\mathbb{R} : (x,y)\in G \text{ para algún } y\in\mathbb{R}\,\}.$$ Por hipótesis, para cada $x\in A$ existe un único $y\in\mathbb{R}$ tal que $(x,y)\in G$; definimos $f(x)$ como ese número. Así $f:A\to\mathbb{R}$ es una función y, por construcción, $\operatorname{graf}(f)=G$.
+:::
+
+::: {.example}
+**Ejemplo 13.**
+
+1.  La circunferencia $C=\{(x,y) : x^2+y^2=1\}$ no es la gráfica de una función, pues la recta $x=0$ la corta en los puntos $(0,1)$ y $(0,-1)$. En cambio, su mitad superior $\{(x,y)\in C : y\geq 0\}$ sí lo es: es la gráfica de $f:[-1,1]\to\mathbb{R}$, $f(x)=\sqrt{1-x^2}$.
+
+2.  La gráfica de $\mathrm{id}_{\mathbb{R}}$ es la recta $y=x$; la de $f(x)=x^2$ es una parábola; la de $|x|$ está formada por dos semirrectas que se unen en el origen; y la de $1/x$ es una hipérbola con dos ramas, una en el primer cuadrante y otra en el tercero (véase la Figura [1](#r-fig-graficas)).
+
+3.  La gráfica de la función de Dirichlet no se puede dibujar de manera fiel. Está contenida en las rectas $y=0$ y $y=1$, y entre dos números reales distintos cualesquiera hay tanto racionales como irracionales (Semana 1), así que cualquier "dibujo" razonable se vería como las dos rectas completas, aunque ninguna de ellas está contenida en la gráfica.
+:::
+
+::: {#r-fig-graficas .figura}
+![](figuras/semana02-fig1.svg){fig-alt="Gráficas de algunas funciones del Ejemplo 1." width="31%"} ![](figuras/semana02-fig2.svg){fig-alt="Gráficas de algunas funciones del Ejemplo 1." width="31%"} ![](figuras/semana02-fig3.svg){fig-alt="Gráficas de algunas funciones del Ejemplo 1." width="31%"}
+
+**Figura 1.** Gráficas de algunas funciones del Ejemplo [1](#r-ej-funciones).
+:::
+
+Para $C\subseteq\mathbb{R}$ y $c\in\mathbb{R}$ escribimos $-C=\{-x : x\in C\}$ y $C+c=\{x+c : x\in C\}$. Muchas operaciones con funciones corresponden a transformaciones geométricas sencillas de sus gráficas.
+
+::: {#r-prop-transformaciones .proposition}
+**Proposición 14.** *Sean $f:A\to\mathbb{R}$ y $c\in\mathbb{R}$.*
+
+1.  *La gráfica de $g:A\to\mathbb{R}$, $g(x)=f(x)+c$, se obtiene trasladando verticalmente la gráfica de $f$ en $c$ unidades: $$\operatorname{graf}(g)=\{(x,y+c) : (x,y)\in\operatorname{graf}(f)\}.$$*
+
+2.  *La gráfica de $g:A+c\to\mathbb{R}$, $g(x)=f(x-c)$, se obtiene trasladando horizontalmente la gráfica de $f$ en $c$ unidades: $$\operatorname{graf}(g)=\{(x+c,y) : (x,y)\in\operatorname{graf}(f)\}.$$*
+
+3.  *La gráfica de $-f$ es la reflexión de la gráfica de $f$ respecto al eje $x$: $$\operatorname{graf}(-f)=\{(x,-y) : (x,y)\in\operatorname{graf}(f)\}.$$*
+
+4.  *La gráfica de $g:-A\to\mathbb{R}$, $g(x)=f(-x)$, es la reflexión de la gráfica de $f$ respecto al eje $y$: $$\operatorname{graf}(g)=\{(-x,y) : (x,y)\in\operatorname{graf}(f)\}.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Probamos (4); los demás incisos son análogos y se dejan como ejercicio. Para $(u,v)\in\mathbb{R}^2$ se tiene $$\begin{aligned}
+        (u,v)\in\operatorname{graf}(g)
+        &\iff u\in -A \text{ y } v=f(-u)\\
+        &\iff -u\in A \text{ y } v=f(-u)\\
+        &\iff (-u,v)\in\operatorname{graf}(f).
+\end{aligned}$$ Escribiendo $x=-u$ y $y=v$, esto dice exactamente que $$\operatorname{graf}(g)=\{(-x,y) : (x,y)\in\operatorname{graf}(f)\}.$$
+:::
+
+::: {.example}
+**Ejemplo 15.** La gráfica de $g(x)=(x-1)^2+2$ se obtiene trasladando la parábola $y=x^2$ una unidad a la derecha y dos unidades hacia arriba (véase la Figura [2](#r-fig-traslacion)). En particular, su punto más bajo es $(1,2)$.
+:::
+
+::: {#r-fig-traslacion .figura}
+![](figuras/semana02-fig4.svg){fig-alt="La gráfica de (x-1)^2+2 es la de x^2 trasladada una unidad a la derecha y dos hacia arriba." width="62%"}
+
+**Figura 2.** La gráfica de $(x-1)^2+2$ es la de $x^2$ trasladada una unidad a la derecha y dos hacia arriba.
+:::
+
+## Ejercicios
+
+1.  Determine el dominio natural de:\
+    (a) $\sqrt{4-x^2}$,  (b) $\dfrac{1}{x^2-5x+6}$,  (c) $\sqrt{\dfrac{x+1}{x-2}}$,  (d) $\sqrt{x}+\sqrt{-x}$.
+
+2.  Sea $f(x)=x^2$. Calcule $f\big((-3,1]\big)$, $f^{-1}\big([4,9)\big)$ y $f^{-1}\big([-1,1]\big)$.
+
+3.  Sean $f:A\to B$, $C_1,C_2\subseteq A$ y $D_1,D_2\subseteq B$. Demuestre que $f^{-1}(D_1\cup D_2)=f^{-1}(D_1)\cup f^{-1}(D_2)$, $f^{-1}(D_1\cap D_2)=f^{-1}(D_1)\cap f^{-1}(D_2)$ y $f(C_1\cup C_2)=f(C_1)\cup f(C_2)$. Muestre con un ejemplo que $f(C_1\cap C_2)$ puede ser distinto de $f(C_1)\cap f(C_2)$.
+
+4.  Para $f(x)=\frac{1}{x}$ y $g(x)=x^2-1$, encuentre $f\circ g$ y $g\circ f$ con sus dominios.
+
+5.  Describa geométricamente la relación entre la gráfica de $f$ y las de $cf$ y $x\mapsto f(cx)$, con $c>0$, y demuéstrelo como en la Proposición [14](#r-prop-transformaciones).
+
+::: {.pasos}
+[Anterior: 1.5. El axioma del supremo](1-5-el-axioma-del-supremo.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.7. Funciones inyectivas, sobreyectivas y biyectivas](1-7-funciones-inyectivas-sobreyectivas-y-biyectivas.qmd){.siguiente}
+:::

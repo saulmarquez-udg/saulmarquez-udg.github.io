@@ -1,0 +1,372 @@
+---
+title: "2.1. Sucesiones"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 3
+description: "La noción de límite es la que distingue al Cálculo del álgebra: la derivada y la integral son límites."
+---
+
+La noción de límite es la que distingue al Cálculo del álgebra: la derivada y la integral son límites. En esta semana damos la primera definición rigurosa de límite, en el escenario más sencillo posible, el de las *sucesiones*, donde la variable sólo "tiende a infinito" a través de los números naturales. Ahí aparecen ya todas las ideas importantes: la definición con $\varepsilon$, la unicidad del límite, el álgebra de límites y el papel del axioma del supremo, que garantiza que las sucesiones monótonas y acotadas convergen. En la segunda parte trasladamos esas ideas al límite de una función en un punto, con la definición $\varepsilon$-$\delta$.
+
+Usaremos con frecuencia dos herramientas de la Semana 1: la *desigualdad del triángulo*, $|a+b|\leq|a|+|b|$, y la *propiedad arquimediana*: para todo $\varepsilon>0$ existe $N\in\mathbb{N}$ tal que $\frac1N<\varepsilon$. Recordemos también que $|x-a|<r$ equivale a $a-r<x<a+r$.
+
+## Sucesiones de números reales {#r-sucesiones-de-números-reales}
+
+::: {.definition}
+**Definición 1.** Una *sucesión* de números reales es una función $a:\mathbb{N}\to\mathbb{R}$. El valor $a(n)$ se denota por $a_n$ y se llama *término $n$-ésimo* de la sucesión; la sucesión completa se denota por $(a_n)_{n\in\mathbb{N}}$, o simplemente por $(a_n)$.
+:::
+
+Una sucesión puede darse mediante una fórmula para $a_n$, o *recursivamente*, indicando el primer término (o los primeros) y una regla para obtener cada término a partir de los anteriores.
+
+::: {#r-ej-sucesiones .example}
+**Ejemplo 2.**
+
+1.  $a_n=c$ para todo $n$, con $c\in\mathbb{R}$ fijo: la *sucesión constante* $c,c,c,\dots$
+
+2.  $a_n=\dfrac1n$:  $1,\frac12,\frac13,\frac14,\dots$
+
+3.  $a_n=(-1)^n$:  $-1,1,-1,1,\dots$ Observe que la sucesión toma sólo dos valores; no hay que confundir la sucesión $(a_n)$, que es una función, con su imagen $\{a_n:n\in\mathbb{N}\}=\{-1,1\}$.
+
+4.  $a_n=n^2$:  $1,4,9,16,\dots$
+
+5.  $a_n=1+\dfrac{(-1)^n}{n}$:  $0,\frac32,\frac23,\frac54,\frac45,\dots$
+
+6.  La sucesión de Fibonacci: $F_1=F_2=1$ y $F_{n+2}=F_{n+1}+F_n$ para $n\geq 1$:  $1,1,2,3,5,8,13,\dots$
+
+7.  $a_1=0$ y $a_{n+1}=\sqrt{2+a_n}$ para $n\geq 1$:  $0,\ \sqrt2,\ \sqrt{2+\sqrt2},\dots$
+:::
+
+::: {.observacion}
+**Observación 3.** A veces conviene empezar a numerar en $n=0$ o en otro entero, como en $a_n=\frac{1}{n-3}$ para $n\geq 4$. Todo lo que digamos vale igual en esos casos.
+:::
+
+Como una sucesión es una función, su gráfica es el conjunto de puntos $(n,a_n)$ del plano. Otra forma útil de visualizarla es marcar los valores $a_1,a_2,a_3,\dots$ sobre la recta real (Figura [1](#r-fig-sucesion)).
+
+Las nociones de acotación y monotonía de la Semana 2 se aplican a las sucesiones, pues son funciones con dominio $\mathbb{N}$. Así, $(a_n)$ es *acotada* si existe $M\geq 0$ tal que $|a_n|\leq M$ para todo $n$; es *creciente* si $n<m$ implica $a_n<a_m$; *no decreciente* si $n<m$ implica $a_n\leq a_m$, etcétera. Para sucesiones basta comparar términos consecutivos.
+
+::: {#r-prop-monotonia-consecutivos .proposition}
+**Proposición 4.** *Una sucesión $(a_n)$ es creciente si y sólo si $a_n<a_{n+1}$ para todo $n\in\mathbb{N}$, y es no decreciente si y sólo si $a_n\leq a_{n+1}$ para todo $n\in\mathbb{N}$. Lo análogo vale para las sucesiones decrecientes y no crecientes.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $(a_n)$ es creciente, en particular $a_n<a_{n+1}$, pues $n<n+1$. Recíprocamente, supongamos que $a_k<a_{k+1}$ para todo $k$ y fijemos $n$. Probamos por inducción sobre $m\geq n+1$ que $a_n<a_m$. Para $m=n+1$ es la hipótesis. Si $a_n<a_m$, entonces $a_n<a_m<a_{m+1}$. Los demás casos son análogos.
+:::
+
+::: {.example}
+**Ejemplo 5.**
+
+1.  $\left(\frac1n\right)$ es decreciente y acotada, pues $0<\frac1n\leq 1$.
+
+2.  $\left(n^2\right)$ es creciente y no es acotada (Semana 1: $\mathbb{N}$ no es acotado y $n^2\geq n$).
+
+3.  $\left((-1)^n\right)$ es acotada, pero no es monótona.
+
+4.  La sucesión $a_n=\dfrac{n}{n+1}$ es creciente: $$a_{n+1}-a_n=\dfrac{n+1}{n+2}-\dfrac{n}{n+1}=\dfrac{1}{(n+1)(n+2)}>0.$$ Además es acotada, pues $0<a_n<1$.
+:::
+
+::: {.observacion}
+**Observación 6.** En muchos textos, una sucesión se llama *creciente* si $a_n\leq a_{n+1}$ y *estrictamente creciente* si $a_n<a_{n+1}$. Aquí mantenemos la convención de la Semana 2: "creciente" es estricto y "no decreciente" permite igualdades.
+:::
+
+## Convergencia {#r-convergencia}
+
+Intuitivamente, la sucesión $\frac1n$ "se acerca a $0$", y $1+\frac{(-1)^n}{n}$ "se acerca a $1$", aunque oscilando. Para precisar qué significa "acercarse" hay que responder dos preguntas: ¿qué tan cerca? y ¿a partir de cuándo? La respuesta es: *tan cerca como se quiera*, *a partir de cierto término*.
+
+::: {#r-def-convergencia .definition}
+**Definición 7.** Sean $(a_n)$ una sucesión y $L\in\mathbb{R}$. Decimos que $(a_n)$ *converge* a $L$, o que $L$ es el *límite* de $(a_n)$, si para cada $\varepsilon>0$ existe $N\in\mathbb{N}$ tal que $$|a_n-L|<\varepsilon \qquad\text{para todo } n\geq N.$$ En tal caso escribimos $\displaystyle\lim_{n\to\infty}a_n=L$, o $a_n\to L$. Decimos que $(a_n)$ es *convergente* si converge a algún $L\in\mathbb{R}$, y *divergente* en caso contrario.
+:::
+
+La condición $|a_n-L|<\varepsilon$ significa que $a_n\in(L-\varepsilon,L+\varepsilon)$. Así, $a_n\to L$ si y sólo si cada intervalo abierto centrado en $L$, por pequeño que sea, contiene a *todos* los términos de la sucesión salvo, quizás, a un número finito de ellos: los términos $a_1,\dots,a_{N-1}$ (Figura [1](#r-fig-sucesion)).
+
+::: {#r-fig-sucesion .figura}
+![](figuras/semana03-fig1.svg){fig-alt="La sucesión a_n=1+frac(-1)^nn converge a 1" width="62%"}
+
+**Figura 1.** La sucesión $a_n=1+\frac{(-1)^n}{n}$ converge a $1$. Para $\varepsilon=\frac14$, todos los términos con $n\geq 5$ están en la franja $(1-\varepsilon,1+\varepsilon)$; los primeros cuatro, no necesariamente.
+:::
+
+::: {#r-obs-convergencia .observacion}
+**Observación 8.**
+
+1.  El número $N$ depende de $\varepsilon$: en general, cuanto más pequeño es $\varepsilon$, más grande hay que tomar $N$. Si un $N$ funciona para cierto $\varepsilon$, cualquier $N'\geq N$ también funciona.
+
+2.  Cambiar, agregar o quitar un número finito de términos no afecta la convergencia ni el límite: basta tomar $N$ mayor que los índices modificados.
+
+3.  Se obtienen definiciones equivalentes si se cambia "$|a_n-L|<\varepsilon$" por "$|a_n-L|\leq\varepsilon$", o "$n\geq N$" por "$n>N$", o si se pide la condición sólo para $\varepsilon$ menores que un número fijo. Por ejemplo, si la condición con $\leq$ vale para todo $\varepsilon>0$, aplicándola a $\frac\varepsilon2$ se obtiene $|a_n-L|\leq\frac\varepsilon2<\varepsilon$.
+
+4.  Directamente de la definición, $a_n\to L$ si y sólo si $a_n-L\to 0$, si y sólo si $|a_n-L|\to 0$.
+:::
+
+::: {#r-ej-convergencia .example}
+**Ejemplo 9.**
+
+1.  La sucesión constante $a_n=c$ converge a $c$: para cualquier $\varepsilon>0$, $N=1$ funciona, pues $|a_n-c|=0<\varepsilon$.
+
+2.  $\dfrac1n\to 0$. Sea $\varepsilon>0$. Por la propiedad arquimediana existe $N\in\mathbb{N}$ con $\frac1N<\varepsilon$. Si $n\geq N$, entonces $$\left|\frac1n-0\right|=\frac1n\leq\frac1N<\varepsilon.$$
+
+3.  $\dfrac{8n-5}{3n}\to\dfrac83$. Para todo $n$, $$\left|\frac{8n-5}{3n}-\frac83\right|=\left|\frac{8n-5-8n}{3n}\right|=\frac{5}{3n}.$$ Dado $\varepsilon>0$, por la propiedad arquimediana existe $N$ con $N>\frac{5}{3\varepsilon}$. Si $n\geq N$, entonces $\frac{5}{3n}\leq\frac{5}{3N}<\varepsilon$.
+
+4.  $\sqrt{n+1}-\sqrt n\to 0$. Racionalizando, $$0<\sqrt{n+1}-\sqrt n=\frac{(n+1)-n}{\sqrt{n+1}+\sqrt n}=\frac{1}{\sqrt{n+1}+\sqrt n}<\frac{1}{\sqrt n}.$$ Dado $\varepsilon>0$, sea $N\in\mathbb{N}$ con $N>\frac{1}{\varepsilon^2}$. Si $n\geq N$, entonces $\sqrt n\geq\sqrt N>\frac1\varepsilon$ (la raíz es creciente), así que $$\left|\sqrt{n+1}-\sqrt n\right|<\frac{1}{\sqrt n}<\varepsilon.$$
+:::
+
+En los ejemplos anteriores la distancia $|a_n-L|$ tenía una expresión sencilla. Cuando no es así, la estrategia es *acotarla* por algo más simple que todavía tienda a cero. Conviene separar dos etapas: el *trabajo previo*, en el que se manipula $|a_n-L|$ para descubrir qué $N$ sirve, y la *redacción* de la demostración, que empieza con "Sea $\varepsilon>0$" y verifica que el $N$ propuesto funciona.
+
+::: {#r-ej-trabajo-previo .example}
+**Ejemplo 10.** Probemos que $\dfrac{n+2}{2n-1}\to\dfrac12$.
+
+*Trabajo previo.* Calculamos $$\left|\frac{n+2}{2n-1}-\frac12\right|=\left|\frac{2n+4-2n+1}{2(2n-1)}\right|=\frac{5}{2(2n-1)}.$$ Para $n\geq 1$ se tiene $2n-1\geq n$, así que la expresión anterior es menor o igual que $\frac{5}{2n}$. Basta entonces que $\frac{5}{2n}<\varepsilon$, es decir, $n>\frac{5}{2\varepsilon}$.
+
+*Demostración.* Sea $\varepsilon>0$. Por la propiedad arquimediana existe $N\in\mathbb{N}$ con $N>\frac{5}{2\varepsilon}$. Si $n\geq N$, entonces $$\left|\frac{n+2}{2n-1}-\frac12\right|=\frac{5}{2(2n-1)}\leq\frac{5}{2n}\leq\frac{5}{2N}<\varepsilon.$$
+:::
+
+El siguiente resultado justifica que hablemos de *el* límite de una sucesión.
+
+::: {#r-teo-unicidad-sucesiones .theorem}
+**Teorema 11 (Unicidad del límite).** *Si $a_n\to L$ y $a_n\to L'$, entonces $L=L'$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $L\neq L'$ y sea $\varepsilon=\frac{|L-L'|}{2}>0$. Existen $N_1$ y $N_2$ tales que $|a_n-L|<\varepsilon$ para $n\geq N_1$ y $|a_n-L'|<\varepsilon$ para $n\geq N_2$. Para $n=\max\{N_1,N_2\}$, por la desigualdad del triángulo, $$|L-L'|\leq|L-a_n|+|a_n-L'|<2\varepsilon=|L-L'|,$$ lo cual es imposible.
+:::
+
+La idea geométrica es que dos intervalos de radio $\frac{|L-L'|}{2}$ centrados en $L$ y en $L'$ son ajenos, y los términos de la sucesión no pueden estar, a partir de cierto momento, en ambos a la vez.
+
+Para demostrar que una sucesión *no* converge a $L$ hay que negar la definición con cuidado, intercambiando los cuantificadores: $$\begin{aligned}
+    a_n\not\to L \iff{}& \text{existe } \varepsilon>0 \text{ tal que para todo } N\in\mathbb{N}\\
+    & \text{existe } n\geq N \text{ con } |a_n-L|\geq\varepsilon.
+\end{aligned}$$ Es decir, hay una franja alrededor de $L$ fuera de la cual quedan *una infinidad* de términos. Para probar que una sucesión diverge hay que mostrar esto para *todo* $L\in\mathbb{R}$.
+
+::: {#r-ej-menos-uno .example}
+**Ejemplo 12.** La sucesión $\left((-1)^n\right)$ diverge. Sea $L\in\mathbb{R}$ y tomemos $\varepsilon=1$. Para cualquier $N$, los términos $a_{2N}=1$ y $a_{2N+1}=-1$ tienen índice mayor o igual que $N$, y no pueden estar ambos a distancia menor que $1$ de $L$: si así fuera, $$2=|1-(-1)|\leq|1-L|+|L-(-1)|<1+1=2.$$ Así, para todo $N$ existe $n\geq N$ con $|a_n-L|\geq 1$, y $(a_n)$ no converge a $L$. Como $L$ es arbitrario, la sucesión diverge.
+:::
+
+::: {.definition}
+**Definición 13.** Decimos que $(a_n)$ *diverge a $\infty$*, y escribimos $a_n\to\infty$, si para cada $M\in\mathbb{R}$ existe $N\in\mathbb{N}$ tal que $a_n>M$ para todo $n\geq N$. Análogamente, $a_n\to-\infty$ si para cada $M\in\mathbb{R}$ existe $N$ tal que $a_n<M$ para todo $n\geq N$.
+:::
+
+::: {.observacion}
+**Observación 14.** Una sucesión que diverge a $\infty$ es divergente: no converge a ningún número real (esto se sigue de la Proposición [17](#r-prop-convergente-acotada)). La notación $\lim a_n=\infty$ *no* significa que la sucesión tenga límite; dice de qué manera diverge. La sucesión $(-1)^n$ diverge, pero no a $\infty$ ni a $-\infty$.
+:::
+
+::: {.example}
+**Ejemplo 15.** $\sqrt n\to\infty$: dado $M\in\mathbb{R}$, sea $N\in\mathbb{N}$ con $N>M^2$. Si $n\geq N$, entonces $\sqrt n\geq\sqrt N>\sqrt{M^2}=|M|\geq M$.
+:::
+
+## Propiedades de las sucesiones convergentes {#r-propiedades-de-las-sucesiones-convergentes}
+
+::: {#r-prop-convergente-acotada .proposition}
+**Proposición 17.** *Toda sucesión convergente es acotada.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $a_n\to L$. Aplicando la definición con $\varepsilon=1$, existe $N$ tal que $|a_n-L|<1$ para $n\geq N$; para esos $n$, por la desigualdad del triángulo, $$|a_n|\leq|a_n-L|+|L|<1+|L|.$$ Quedan los términos $a_1,\dots,a_{N-1}$, que son una cantidad finita. Sea $$M=\max\{|a_1|,\dots,|a_{N-1}|,1+|L|\}.$$ Entonces $|a_n|\leq M$ para todo $n$.
+:::
+
+::: {.observacion}
+**Observación 18.**
+
+1.  El recíproco es falso: $\left((-1)^n\right)$ es acotada y diverge (Ejemplo [12](#r-ej-menos-uno)).
+
+2.  Equivalentemente, toda sucesión no acotada diverge. Por ejemplo, $(n^2)$ y $(F_n)$ divergen.
+:::
+
+::: {#r-prop-signo .proposition}
+**Proposición 19 (Conservación del signo).** *Si $a_n\to L$ y $L>0$, existe $N$ tal que $a_n>\frac L2$ para todo $n\geq N$. Análogamente, si $L<0$, existe $N$ tal que $a_n<\frac L2$ para $n\geq N$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Con $\varepsilon=\frac L2>0$ existe $N$ tal que, para $n\geq N$, $L-\frac L2<a_n<L+\frac L2$; en particular, $a_n>\frac L2$. El otro caso se obtiene aplicando éste a $(-a_n)$.
+:::
+
+::: {#r-teo-algebra-sucesiones .theorem}
+**Teorema 20 (Álgebra de límites).** *Sean $a_n\to L$, $b_n\to M$ y $c\in\mathbb{R}$. Entonces:*
+
+1.  *$a_n+b_n\to L+M$;*
+
+2.  *$c\,a_n\to cL$;*
+
+3.  *$a_nb_n\to LM$;*
+
+4.  *si $M\neq 0$ y $b_n\neq 0$ para todo $n$, entonces $\dfrac{a_n}{b_n}\to\dfrac LM$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Sea $\varepsilon>0$. Existen $N_1$ y $N_2$ tales que $|a_n-L|<\frac\varepsilon2$ para $n\geq N_1$ y $|b_n-M|<\frac\varepsilon2$ para $n\geq N_2$. Si $n\geq N=\max\{N_1,N_2\}$, $$|(a_n+b_n)-(L+M)|\leq|a_n-L|+|b_n-M|<\frac\varepsilon2+\frac\varepsilon2=\varepsilon.$$
+
+\(2\) Es un caso particular de (3), tomando $b_n=c$.
+
+\(3\) La idea es sumar y restar un término intermedio: $$|a_nb_n-LM|=|a_nb_n-a_nM+a_nM-LM|\leq|a_n|\,|b_n-M|+|M|\,|a_n-L|.$$ Por la Proposición [17](#r-prop-convergente-acotada) existe $K>0$ tal que $|a_n|\leq K$ para todo $n$; podemos suponer además que $K\geq|M|$. Entonces $|a_nb_n-LM|\leq K\big(|b_n-M|+|a_n-L|\big)$. Sea $\varepsilon>0$. Existen $N_1,N_2$ tales que $|a_n-L|<\frac{\varepsilon}{2K}$ para $n\geq N_1$ y $|b_n-M|<\frac{\varepsilon}{2K}$ para $n\geq N_2$, de modo que para $n\geq\max\{N_1,N_2\}$ se tiene $$|a_nb_n-LM|<K\cdot\frac{\varepsilon}{K}=\varepsilon.$$
+
+\(4\) Por (3), basta probar que $\frac{1}{b_n}\to\frac1M$. Por la Proposición [19](#r-prop-signo), aplicada a $(|b_n|)$, que converge a $|M|>0$ (ejercicio de la sección anterior), existe $N_1$ tal que $|b_n|>\frac{|M|}{2}$ para $n\geq N_1$. Para esos $n$, $$\left|\frac{1}{b_n}-\frac1M\right|=\frac{|M-b_n|}{|b_n|\,|M|}<\frac{2}{|M|^2}\,|b_n-M|.$$ Dado $\varepsilon>0$, sea $N_2$ tal que $|b_n-M|<\frac{|M|^2\varepsilon}{2}$ para $n\geq N_2$. Para $n\geq\max\{N_1,N_2\}$ se obtiene $\left|\frac{1}{b_n}-\frac1M\right|<\varepsilon$.
+:::
+
+Por (1) y (2), también $a_n-b_n\to L-M$. Aplicando (3) repetidamente, $a_n^k\to L^k$ para todo $k\in\mathbb{N}$.
+
+::: {.example}
+**Ejemplo 21.**
+
+1.  Para calcular $$\lim_{n\to\infty}\frac{3n^2-n+5}{2n^2+7}$$ dividimos numerador y denominador entre la mayor potencia de $n$: $$\frac{3n^2-n+5}{2n^2+7}=\frac{3-\frac1n+5\cdot\frac{1}{n^2}}{2+7\cdot\frac{1}{n^2}}\longrightarrow\frac{3-0+0}{2+0}=\frac32,$$ donde usamos que $\frac1n\to 0$, que $\frac1{n^2}=\frac1n\cdot\frac1n\to 0$ y el Teorema [20](#r-teo-algebra-sucesiones). Observe que *no* se puede aplicar el inciso (4) directamente a $\frac{3n^2-n+5}{2n^2+7}$, pues ni el numerador ni el denominador convergen.
+
+2.  Si $a_n=n$ y $b_n=-n$, entonces $a_n+b_n=0\to 0$, aunque ninguna de las dos sucesiones converge. Si $a_n=b_n=(-1)^n$, entonces $a_nb_n=1\to 1$. El teorema da condiciones *suficientes*, no necesarias: de la convergencia de $(a_n+b_n)$ no se puede concluir nada sobre $(a_n)$ y $(b_n)$.
+:::
+
+::: {#r-prop-orden .proposition}
+**Proposición 22 (Los límites conservan las desigualdades no estrictas).** *Si $a_n\to L$, $b_n\to M$ y existe $N_0$ tal que $a_n\leq b_n$ para todo $n\geq N_0$, entonces $L\leq M$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+La sucesión $c_n=b_n-a_n$ converge a $M-L$ y cumple $c_n\geq 0$ para $n\geq N_0$. Si fuera $M-L<0$, por la Proposición [19](#r-prop-signo) tendríamos $c_n<\frac{M-L}{2}<0$ para todo $n$ suficientemente grande, lo cual es una contradicción.
+:::
+
+::: {.observacion}
+**Observación 23.** Las desigualdades estrictas *no* se conservan: $\frac1n>0$ para todo $n$, pero $\lim\frac1n=0$. De $a_n<b_n$ para todo $n$ sólo se puede concluir $\lim a_n\leq\lim b_n$.
+:::
+
+::: {#r-teo-sandwich-sucesiones .theorem}
+**Teorema 24 (Teorema del sándwich).** *Sean $(a_n)$, $(b_n)$ y $(c_n)$ sucesiones tales que $a_n\leq b_n\leq c_n$ para todo $n\geq N_0$. Si $a_n\to L$ y $c_n\to L$, entonces $b_n\to L$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $\varepsilon>0$. Existen $N_1$ y $N_2$ tales que $L-\varepsilon<a_n$ para $n\geq N_1$ y $c_n<L+\varepsilon$ para $n\geq N_2$. Si $n\geq\max\{N_0,N_1,N_2\}$, $$L-\varepsilon<a_n\leq b_n\leq c_n<L+\varepsilon,$$ es decir, $|b_n-L|<\varepsilon$.
+:::
+
+Observe que el teorema afirma que $(b_n)$ *converge*; no hay que saberlo de antemano. Esto lo distingue de la Proposición [22](#r-prop-orden).
+
+::: {#r-cor-cero-por-acotada .corollary}
+**Corolario 25.** *Si $a_n\to 0$ y $(b_n)$ es acotada, entonces $a_nb_n\to 0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $|b_n|\leq K$ para todo $n$, entonces $0\leq|a_nb_n|\leq K|a_n|$. Como $K|a_n|\to 0$ (ejercicio de la sección anterior y Teorema [20](#r-teo-algebra-sucesiones)), por el teorema del sándwich $|a_nb_n|\to 0$, y por la Observación [8](#r-obs-convergencia)(4), $a_nb_n\to 0$.
+:::
+
+::: {.example}
+**Ejemplo 26.**
+
+1.  $\dfrac{\operatorname{sen} n}{n}\to 0$ y $\dfrac{(-1)^n}{n}\to 0$, por el Corolario [25](#r-cor-cero-por-acotada), pues $|\operatorname{sen} n|\leq 1$ y $|(-1)^n|=1$. Observe que $(\operatorname{sen} n)$ no converge (lo cual no es fácil de probar), pero eso no importa.
+
+2.  Si $a_n\geq 0$ y $a_n\to L$, entonces $\sqrt{a_n}\to\sqrt L$. Por la Proposición [22](#r-prop-orden), $L\geq 0$. Si $L>0$, racionalizando, $$\left|\sqrt{a_n}-\sqrt L\right|=\frac{|a_n-L|}{\sqrt{a_n}+\sqrt L}\leq\frac{|a_n-L|}{\sqrt L},$$ y el lado derecho tiende a $0$, así que el resultado se sigue del sándwich. El caso $L=0$ se deja como ejercicio.
+:::
+
+Para las sucesiones geométricas usaremos la siguiente desigualdad.
+
+::: {#r-lema-bernoulli .lemma}
+**Lema 27 (Desigualdad de Bernoulli).** *Si $h\geq -1$, entonces $(1+h)^n\geq 1+nh$ para todo $n\in\mathbb{N}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por inducción. Para $n=1$ hay igualdad. Si $(1+h)^n\geq 1+nh$, como $1+h\geq 0$, $$(1+h)^{n+1}=(1+h)^n(1+h)\geq(1+nh)(1+h)=1+(n+1)h+nh^2\geq 1+(n+1)h.$$
+:::
+
+::: {#r-ej-geometrica .example}
+**Ejemplo 28.** Sea $c\in\mathbb{R}$.
+
+1.  Si $|c|<1$, entonces $c^n\to 0$. Si $c=0$ es claro. Si $0<|c|<1$, escribimos $\frac{1}{|c|}=1+h$ con $h>0$. Por la desigualdad de Bernoulli, $\frac{1}{|c|^n}=(1+h)^n\geq 1+nh>nh$, así que $$0<|c^n|<\frac{1}{h}\cdot\frac1n,$$ y por el sándwich, $|c^n|\to 0$, es decir, $c^n\to 0$.
+
+2.  Si $c>1$, entonces $c^n\to\infty$: con $c=1+h$, $h>0$, se tiene $c^n\geq 1+nh$, que es mayor que cualquier $M$ dado si $n$ es suficientemente grande.
+
+3.  Si $c=1$, $c^n\to 1$; si $c=-1$, $(c^n)$ diverge (Ejemplo [12](#r-ej-menos-uno)); y si $c<-1$, $(c^n)$ no es acotada, así que diverge.
+:::
+
+## Sucesiones monótonas {#r-sucesiones-monótonas}
+
+En los ejemplos anteriores siempre conocíamos de antemano el candidato a límite. El siguiente teorema garantiza la convergencia de ciertas sucesiones *sin* conocer su límite, y es una de las consecuencias más importantes del axioma del supremo.
+
+::: {#r-teo-monotona .theorem}
+**Teorema 30 (Convergencia monótona).**
+
+1.  *Si $(a_n)$ es no decreciente y acotada superiormente, entonces converge, y $\lim a_n=\sup\{a_n:n\in\mathbb{N}\}$.*
+
+2.  *Si $(a_n)$ es no creciente y acotada inferiormente, entonces converge, y $\lim a_n=\inf\{a_n:n\in\mathbb{N}\}$.*
+
+*En particular, una sucesión monótona converge si y sólo si es acotada.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) El conjunto $A=\{a_n:n\in\mathbb{N}\}$ es no vacío y acotado superiormente, así que, por el axioma del supremo, existe $\alpha=\sup A$. Sea $\varepsilon>0$. Como $\alpha-\varepsilon$ no es cota superior de $A$ (caracterización del supremo, Semana 1), existe $N$ tal que $a_N>\alpha-\varepsilon$. Si $n\geq N$, como la sucesión es no decreciente y $\alpha$ es cota superior, $$\alpha-\varepsilon<a_N\leq a_n\leq\alpha<\alpha+\varepsilon,$$ es decir, $|a_n-\alpha|<\varepsilon$. Por lo tanto, $a_n\to\alpha$.
+
+\(2\) Si $(a_n)$ es no creciente y acotada inferiormente, $(-a_n)$ es no decreciente y acotada superiormente; por (1), $-a_n\to\sup\{-a_n\}=-\inf\{a_n\}$ (Semana 1), y entonces $a_n\to\inf\{a_n\}$.
+
+Para la última afirmación: si una sucesión converge, es acotada por la Proposición [17](#r-prop-convergente-acotada); el recíproco, para sucesiones monótonas, es (1) y (2).
+:::
+
+::: {.observacion}
+**Observación 31.** El teorema es falso en $\mathbb{Q}$. La sucesión de aproximaciones decimales de $\sqrt2$, $$1,\quad 1.4,\quad 1.41,\quad 1.414,\quad 1.4142,\quad\dots$$ está formada por racionales, es no decreciente y está acotada por $2$, pero su límite, $\sqrt2$, no es racional. Así, el teorema de convergencia monótona expresa la "completitud" de $\mathbb{R}$: de hecho, se puede demostrar que es equivalente al axioma del supremo.
+:::
+
+El teorema es especialmente útil para sucesiones definidas recursivamente.
+
+::: {#r-ej-recursiva .example}
+**Ejemplo 32.** Sea $a_1=0$ y $a_{n+1}=\sqrt{2+a_n}$ (Ejemplo [2](#r-ej-sucesiones)(7)). Probaremos que $a_n\to 2$.
+
+*Acotación.* Probamos por inducción que $0\leq a_n<2$ para todo $n$. Para $n=1$ es claro. Si $0\leq a_n<2$, entonces $2\leq 2+a_n<4$, y como la raíz es creciente, $\sqrt2\leq a_{n+1}<2$.
+
+*Monotonía.* Para todo $n$, como $0\leq a_n<2$, $$a_{n+1}^2-a_n^2=2+a_n-a_n^2=(2-a_n)(1+a_n)>0,$$ así que $a_{n+1}^2>a_n^2$, y como ambos son no negativos, $a_{n+1}>a_n$. Por la Proposición [4](#r-prop-monotonia-consecutivos), $(a_n)$ es creciente.
+
+*Convergencia y cálculo del límite.* Por el Teorema [30](#r-teo-monotona), $(a_n)$ converge a algún $L$, y $0\leq L\leq 2$ por la Proposición [22](#r-prop-orden). La sucesión $(a_{n+1})$ también converge a $L$ (ejercicio de la sección de convergencia) y, por el ejemplo de la raíz cuadrada de la sección anterior, $\sqrt{2+a_n}\to\sqrt{2+L}$. Por la unicidad del límite, $L=\sqrt{2+L}$, es decir, $L^2-L-2=(L-2)(L+1)=0$. Como $L\geq 0$, concluimos que $L=2$. La Figura [2](#r-fig-telarana) muestra cómo los términos "suben por la escalera" hacia el punto de intersección de $y=\sqrt{2+x}$ con $y=x$.
+:::
+
+::: {#r-fig-telarana .figura}
+![](figuras/semana03-fig2.svg){fig-alt="Diagrama de telaraña de a_n+1=sqrt2+a_n con a_1=0: se sube verticalmente hasta la curva y se pasa horizontalmente a la recta y=x, que convie" width="62%"}
+
+**Figura 2.** Diagrama de telaraña de $a_{n+1}=\sqrt{2+a_n}$ con $a_1=0$: se sube verticalmente hasta la curva y se pasa horizontalmente a la recta $y=x$, que convierte el valor $a_{n+1}$ en la siguiente abscisa.
+:::
+
+::: {.observacion}
+**Observación 33.** El paso "tomar límite en ambos lados de la recurrencia" sólo es válido si ya se sabe que la sucesión converge. Por ejemplo, si $b_1=1$ y $b_{n+1}=2b_n$, un cálculo descuidado daría $L=2L$, es decir, "$L=0$"; pero $b_n=2^{n-1}\to\infty$. Por eso, en el Ejemplo [32](#r-ej-recursiva), primero probamos la convergencia y sólo después calculamos el límite.
+:::
+
+::: {#r-ej-euler .example}
+**Ejemplo 34.** La sucesión $e_n=\left(1+\frac1n\right)^n$ es no decreciente y acotada superiormente por $3$ (véanse los ejercicios), así que converge. Su límite es el número $e=2.71828\ldots$ que mencionamos en la Semana 2; esto lo justificaremos cuando tengamos el logaritmo natural definido como integral (Semana 13). Observe que, aunque $1+\frac1n\to 1$, no se puede concluir que $e_n\to 1^n=1$: el exponente también cambia con $n$, y el álgebra de límites sólo permite elevar a una potencia *fija*.
+:::
+
+::: {.observacion}
+**Observación 35.** **Para Análisis:** si $(a_n)$ es una sucesión y $n_1<n_2<n_3<\cdots$ son naturales, la sucesión $(a_{n_k})_{k\in\mathbb{N}}$ se llama *subsucesión* de $(a_n)$. Se demuestra que toda sucesión tiene una subsucesión monótona, y de ahí, con el Teorema [30](#r-teo-monotona), el *teorema de Bolzano--Weierstrass*: toda sucesión acotada tiene una subsucesión convergente. También se estudian las *sucesiones de Cauchy*, que permiten decidir la convergencia sin conocer el límite y sin monotonía. En este curso usaremos estas ideas sólo de manera ocasional.
+:::
+
+## Ejercicios
+
+1.  Demuestre con la definición:\
+    (a) $\dfrac{(-1)^n}{n}\to 0$,  (b) $\dfrac{3n+1}{n+2}\to 3$,  (c) $\dfrac{1}{n^2+n}\to 0$,  (d) $\dfrac{n^2}{n^2+1}\to 1$.
+
+2.  Para la sucesión $a_n=\frac{8n-5}{3n}$ y $\varepsilon=\frac{1}{100}$, encuentre el menor $N$ que cumple la definición.
+
+3.  Demuestre que $(n)$ y $\left(n^2-n\right)$ divergen a $\infty$, y que $\left(-\sqrt n\right)$ diverge a $-\infty$.
+
+4.  Demuestre que $a_n=1+\frac{(-1)^n}{n}$ converge a $1$ y que no es monótona.
+
+5.  Demuestre que si $a_n\to L$, entonces $|a_n|\to|L|$. Muestre con un ejemplo que el recíproco es falso. ¿Es cierto el recíproco si $L=0$?
+
+6.  Sea $(a_n)$ una sucesión. Defina $b_n=a_{n+1}$. Demuestre que $(a_n)$ converge a $L$ si y sólo si $(b_n)$ converge a $L$.
+
+7.  Calcule los límites, justificando cada paso con los resultados de esta sección:  (a) $\dfrac{5n^3-2n}{1-4n^3}$,  (b) $\dfrac{n+1}{n^2+3}$,  (c) $\sqrt{n^2+n}-n$,  (d) $\dfrac{2^n+3^n}{3^{n+1}}$,  (e) $\dfrac{n\cos n}{n^2+1}$.
+
+8.  Demuestre que si $(a_n)$ y $(a_n+b_n)$ convergen, entonces $(b_n)$ converge. ¿Qué pasa si sólo se sabe que $(a_n+b_n)$ converge?
+
+9.  Dé ejemplos de sucesiones divergentes $(a_n)$ y $(b_n)$ tales que $\left(\frac{a_n}{b_n}\right)$ converja, y tales que $(a_nb_n)$ diverja a $\infty$.
+
+10.  Demuestre que si $a_n\geq 0$ y $a_n\to 0$, entonces $\sqrt{a_n}\to 0$.
+
+11.  Sea $a_n\to L$ con $L>0$. Demuestre que existe $N$ tal que $a_n>0$ para $n\geq N$. ¿Es cierto si $L=0$?
+
+12.  Demuestre que si $a_n\to\infty$ y $a_n\neq 0$, entonces $\frac{1}{a_n}\to 0$. ¿Es cierto el recíproco?
+
+13.  Dé un ejemplo de una sucesión convergente que no sea monótona, y de una sucesión de números negativos que converja a $0$ y no sea creciente.
+
+14.  Sea $a_1=1$ y $a_{n+1}=\dfrac{a_n}{2}+1$. Demuestre que $(a_n)$ es creciente y acotada por $2$, y calcule su límite.
+
+15.  Sea $a_1=3$ y $a_{n+1}=\dfrac12\left(a_n+\dfrac{2}{a_n}\right)$. Demuestre que $a_n^2\geq 2$ para todo $n$ (*sugerencia:* $$a_{n+1}^2-2=\frac14\left(a_n-\frac{2}{a_n}\right)^2$$), que $(a_n)$ es no creciente, y que $a_n\to\sqrt2$. Calcule $a_2,a_3,a_4$ y compárelos con $\sqrt2$.
+
+16.  Sea $0<c<1$. Use el Teorema [30](#r-teo-monotona) para dar otra demostración de que $c^n\to 0$: pruebe que $(c^n)$ es decreciente y acotada, y use que $c^{n+1}=c\cdot c^n$ para calcular el límite.
+
+17.  (El número $e$.) Sea $e_n=\left(1+\frac1n\right)^n$.
+    
+    1.  Use la desigualdad de Bernoulli con $h=-\frac{1}{(n+1)^2}$ para probar que $\dfrac{e_{n+1}}{e_n}\geq 1$. *Sugerencia:* escriba $$\frac{e_{n+1}}{e_n}=\left(1-\frac{1}{(n+1)^2}\right)^{n+1}\frac{n+1}{n}.$$
+    
+    2.  Use el binomio de Newton y la desigualdad $\frac{1}{k!}\leq\frac{1}{2^{k-1}}$ para probar que $e_n<3$.
+
+::: {.pasos}
+[Anterior: 1.9. Funciones elementales](1-9-funciones-elementales.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.2. Límite de una función](2-2-limite-de-una-funcion.qmd){.siguiente}
+:::

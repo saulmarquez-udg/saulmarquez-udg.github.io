@@ -1,0 +1,114 @@
+---
+title: "1.4. Cotas, supremo e ínfimo"
+subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 1
+description: "Contenido: Cotas, máximo y mínimo; Supremo e ínfimo."
+---
+
+## Cotas, máximo y mínimo {#r-cotas-máximo-y-mínimo}
+
+::: {.definition}
+**Definición 22.** Sea $A\subseteq\mathbb{R}$.
+
+1.  Un número $M\in\mathbb{R}$ es una *cota superior* de $A$ si $a\leq M$ para todo $a\in A$; un número $m$ es una *cota inferior* de $A$ si $m\leq a$ para todo $a\in A$.
+
+2.  $A$ es *acotado superiormente* si tiene alguna cota superior, *acotado inferiormente* si tiene alguna cota inferior, y *acotado* si es acotado superior e inferiormente.
+
+3.  Un número $a_0$ es el *máximo* de $A$ si $a_0\in A$ y $a_0$ es cota superior de $A$; se escribe $a_0=\max A$. Análogamente se define el *mínimo*, $\min A$.
+:::
+
+::: {.observacion}
+**Observación 23.**
+
+1.  La diferencia entre una cota superior y el máximo es que el máximo debe *pertenecer* al conjunto. Si $M$ es cota superior de $A$, todo número mayor que $M$ también lo es; en cambio, el máximo, si existe, es único: si $a_0$ y $a_1$ son máximos de $A$, entonces $a_0\leq a_1$ y $a_1\leq a_0$.
+
+2.  Negando la definición, $A$ *no* es acotado superiormente si para todo $M\in\mathbb{R}$ existe $a\in A$ con $a>M$.
+:::
+
+::: {#r-prop-acotado .proposition}
+**Proposición 24.** *Un conjunto $A\subseteq\mathbb{R}$ es acotado si y sólo si existe $M\geq 0$ tal que $|a|\leq M$ para todo $a\in A$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $m\leq a\leq M_0$ para todo $a\in A$, sea $M=\max\{|m|,|M_0|\}$. Entonces $-M\leq-|m|\leq m\leq a\leq M_0\leq|M_0|\leq M$, y por el Teorema [16](1-3-valor-absoluto.qmd#r-teo-abs-desigualdad), $|a|\leq M$. Recíprocamente, si $|a|\leq M$ para todo $a\in A$, entonces $-M$ y $M$ son cotas inferior y superior de $A$.
+:::
+
+::: {#r-ej-cotas .example}
+**Ejemplo 25.**
+
+1.  El intervalo $C=(0,1]$ tiene máximo $1$, pero no tiene mínimo. En efecto, si $c_0\in C$ fuera el mínimo, como $0<\frac{c_0}{2}<c_0$, el número $\frac{c_0}{2}$ pertenecería a $C$ y sería menor que $c_0$, lo cual es imposible. Sin embargo, $C$ es acotado inferiormente: $0$ es una cota inferior, y también lo es cualquier número negativo.
+
+2.  El conjunto $A=\left\{\frac1n: n\in\mathbb{N}\right\}$ tiene máximo $1$ y no tiene mínimo: si $\frac{1}{n_0}$ fuera el mínimo, el elemento $\frac{1}{2n_0}\in A$ sería menor. Las cotas superiores de $A$ forman el intervalo $[1,\infty)$, y las cotas inferiores forman el intervalo $(-\infty,0]$. Este último hecho no es evidente: requiere saber que ningún número positivo es cota inferior de $A$, lo cual probaremos con la propiedad arquimediana.
+
+3.  El intervalo $(-\infty,1)$ es acotado superiormente, pero no tiene máximo, y no es acotado inferiormente.
+:::
+
+## Supremo e ínfimo {#r-supremo-e-ínfimo}
+
+En el Ejemplo [25](#r-ej-cotas), aunque $(0,1]$ no tiene mínimo, el número $0$ desempeña un papel especial: es la *mayor* de sus cotas inferiores. Esta idea conduce a la siguiente definición.
+
+::: {.definition}
+**Definición 26.** Sea $A\subseteq\mathbb{R}$ no vacío.
+
+1.  Un número $\alpha$ es el *supremo* de $A$ si $\alpha$ es cota superior de $A$ y $\alpha\leq M$ para toda cota superior $M$ de $A$. Es decir, el supremo es la *mínima cota superior*. Se denota $\sup A$.
+
+2.  Un número $\beta$ es el *ínfimo* de $A$ si $\beta$ es cota inferior de $A$ y $m\leq\beta$ para toda cota inferior $m$ de $A$. Es decir, el ínfimo es la *máxima cota inferior*. Se denota $\inf A$.
+:::
+
+Como en el caso del máximo, el supremo y el ínfimo, si existen, son únicos: si $\alpha_1$ y $\alpha_2$ son supremos de $A$, entonces cada uno es cota superior y es menor o igual que toda cota superior, así que $\alpha_1\leq\alpha_2$ y $\alpha_2\leq\alpha_1$. Si $A$ tiene máximo, entonces $\max A=\sup A$; pero un conjunto puede tener supremo sin tener máximo, como $(0,1)$, cuyo supremo es $1$.
+
+En la práctica, para probar que un número es el supremo de un conjunto, la siguiente caracterización es la más útil (véase la Figura [2](#r-fig-supremo)).
+
+::: {#r-prop-caracterizacion .proposition}
+**Proposición 27 (Caracterización del supremo).** *Sean $A\subseteq\mathbb{R}$ no vacío y $\alpha\in\mathbb{R}$. Entonces $\alpha=\sup A$ si y sólo si*
+
+1.  *$\alpha$ es cota superior de $A$, y*
+
+2.  *para todo $\varepsilon>0$ existe $x\in A$ tal que $\alpha-\varepsilon<x$.*
+
+*Análogamente, $\beta=\inf A$ si y sólo si $\beta$ es cota inferior de $A$ y para todo $\varepsilon>0$ existe $x\in A$ tal que $x<\beta+\varepsilon$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+($\Rightarrow$) Sea $\alpha=\sup A$ y sea $\varepsilon>0$. Como $\alpha-\varepsilon<\alpha$ y $\alpha$ es la mínima cota superior, $\alpha-\varepsilon$ no es cota superior de $A$. Por lo tanto, existe $x\in A$ con $x>\alpha-\varepsilon$.
+
+($\Leftarrow$) Supongamos (1) y (2), y sea $M$ una cota superior de $A$. Si fuera $M<\alpha$, tomando $\varepsilon=\alpha-M>0$, por (2) existiría $x\in A$ con $x>\alpha-\varepsilon=M$, lo que contradice que $M$ sea cota superior. Así, $\alpha\leq M$, y $\alpha$ es la mínima cota superior. La afirmación sobre el ínfimo es análoga.
+:::
+
+::: {#r-fig-supremo .figura}
+![](figuras/semana01-fig2.svg){fig-alt="Si alpha=sup A, ningún elemento de A está a la derecha de alpha, pero para cada varepsilon>0 hay elementos de A en (alpha-varepsilon,alpha." width="62%"}
+
+**Figura 2.** Si $\alpha=\sup A$, ningún elemento de $A$ está a la derecha de $\alpha$, pero para cada $\varepsilon>0$ hay elementos de $A$ en $(\alpha-\varepsilon,\alpha]$.
+:::
+
+::: {#r-prop-sup-comparacion .proposition}
+**Proposición 28.** *Sean $A,B\subseteq\mathbb{R}$ no vacíos.*
+
+1.  *Si $a\leq b$ para todo $a\in A$ y todo $b\in B$, y existen $\sup A$ e $\inf B$, entonces $\sup A\leq\inf B$.*
+
+2.  *Si $\varnothing\neq C\subseteq A$ y $A$ tiene supremo e ínfimo, y también los tiene $C$, entonces $\inf A\leq\inf C\leq\sup C\leq\sup A$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Cada $a\in A$ es cota inferior de $B$, así que $a\leq\inf B$. Entonces $\inf B$ es cota superior de $A$, y por lo tanto $\sup A\leq\inf B$.
+
+\(2\) Como $\sup A$ es cota superior de $A$, también lo es de $C$, así que $\sup C\leq\sup A$; análogamente, $\inf A\leq\inf C$. Finalmente, si $c\in C$, entonces $\inf C\leq c\leq\sup C$.
+:::
+
+## Ejercicios
+
+1.  Demuestre que el mínimo y el ínfimo de un conjunto, si existen, son únicos.
+
+2.  Para $D=(-\infty,1)$, demuestre que $D$ no tiene máximo, que $\sup D=1$ y que $D$ no tiene cotas inferiores.
+
+3.  Sea $A$ no vacío y acotado superiormente, y sea $-A=\{-a: a\in A\}$. Demuestre que $-A$ es acotado inferiormente y que $\inf(-A)=-\sup A$, suponiendo que $\sup A$ existe.
+
+4.  Dé un ejemplo de un conjunto acotado con supremo y sin máximo, y de uno con ínfimo igual a su mínimo.
+
+::: {.pasos}
+[Anterior: 1.3. Valor absoluto](1-3-valor-absoluto.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.5. El axioma del supremo](1-5-el-axioma-del-supremo.qmd){.siguiente}
+:::

@@ -1,0 +1,338 @@
+---
+title: "1.9. Funciones elementales"
+subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 2
+description: "En esta sección reunimos las funciones que usaremos a lo largo del curso."
+---
+
+En esta sección reunimos las funciones que usaremos a lo largo del curso. Los polinomios, las funciones racionales y las funciones definidas por casos se pueden construir con rigor a partir de lo que ya sabemos de los números reales. Las funciones trigonométricas, la exponencial y el logaritmo son distintas: su construcción rigurosa requiere herramientas que aún no tenemos (límites, integrales o series). Para ellas *admitiremos* por ahora sus propiedades básicas, que enunciamos con precisión, y a partir de ellas demostraremos las demás.
+
+## Polinomios y funciones racionales {#r-polinomios-y-funciones-racionales}
+
+::: {.definition}
+**Definición 57.** Una función $p:\mathbb{R}\to\mathbb{R}$ es un *polinomio* si existen $n\in\mathbb{N}\cup\{0\}$ y números $a_0,a_1,\dots,a_n\in\mathbb{R}$, llamados *coeficientes*, tales que $$p(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_1x+a_0 \qquad\text{para todo } x\in\mathbb{R}.$$ Si $a_n\neq 0$, decimos que $p$ tiene *grado* $n$ y que $a_n$ es su *coeficiente principal*. Un número $r$ tal que $p(r)=0$ se llama *raíz* (o *cero*) de $p$.
+:::
+
+Los polinomios de grado $0$ son las funciones constantes no nulas; al polinomio cero no se le asigna grado. Los de grado $1$, $p(x)=mx+b$ con $m\neq 0$, tienen por gráfica una recta de pendiente $m$, y los de grado $2$ se llaman *cuadráticos*. Las sumas, los productos y las composiciones de polinomios son polinomios.
+
+::: {.example}
+**Ejemplo 58.** Sea $p(x)=ax^2+bx+c$ con $a\neq 0$. Completando el cuadrado, $$p(x)=a\left(x+\frac{b}{2a}\right)^2-\frac{b^2-4ac}{4a}.$$ Por la Proposición [14](1-6-funciones.qmd#r-prop-transformaciones) y el inciso 5 del Ejercicio [16](1-6-funciones.qmd#r-ejer-funciones), la gráfica de $p$ se obtiene de la parábola $y=x^2$ mediante un escalamiento vertical (y una reflexión si $a<0$) y dos traslaciones; su *vértice* es el punto $\left(-\frac{b}{2a},-\frac{b^2-4ac}{4a}\right)$. Si $a>0$, $p$ es decreciente en $\left(-\infty,-\frac{b}{2a}\right]$, creciente en $\left[-\frac{b}{2a},\infty\right)$ y alcanza su mínimo en el vértice (compare con el ejemplo de $x^2-5x+2$ de la sección anterior).
+:::
+
+El siguiente resultado, que sólo usa álgebra, es la herramienta básica para trabajar con las raíces de un polinomio.
+
+::: {#r-prop-factor .proposition}
+**Proposición 59 (Teorema del factor).** *Sean $p$ un polinomio de grado $n\geq 1$ y $r\in\mathbb{R}$. Entonces existe un polinomio $q$ de grado $n-1$ tal que $$p(x)-p(r)=(x-r)\,q(x) \qquad\text{para todo } x\in\mathbb{R}.$$ En particular, $r$ es raíz de $p$ si y sólo si $p(x)=(x-r)\,q(x)$ para algún polinomio $q$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Para cada $k\in\mathbb{N}$ se verifica directamente, desarrollando el producto, que $$x^k-r^k=(x-r)\left(x^{k-1}+x^{k-2}r+\dots+xr^{k-2}+r^{k-1}\right).$$ Si $p(x)=\sum_{k=0}^n a_kx^k$, entonces $$p(x)-p(r)=\sum_{k=1}^n a_k\left(x^k-r^k\right)=(x-r)\,q(x),$$ donde $q$ es la suma de los polinomios $a_k\left(x^{k-1}+\dots+r^{k-1}\right)$. El único sumando que contiene la potencia $x^{n-1}$ es el correspondiente a $k=n$, así que el coeficiente de $x^{n-1}$ en $q$ es $a_n\neq 0$, y $q$ tiene grado $n-1$.
+:::
+
+::: {#r-cor-raices .corollary}
+**Corolario 60.**
+
+1.  *Un polinomio de grado $n\geq 0$ tiene a lo más $n$ raíces.*
+
+2.  *Si dos polinomios $p(x)=\sum_{k=0}^n a_kx^k$ y $q(x)=\sum_{k=0}^n b_kx^k$ coinciden en $n+1$ puntos distintos, entonces $a_k=b_k$ para todo $k$. En particular, los coeficientes de un polinomio están determinados por la función.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Por inducción sobre $n$. Un polinomio de grado $0$ es una constante no nula y no tiene raíces. Supongamos el resultado para grado $n-1$ y sea $p$ de grado $n\geq 1$. Si $p$ no tiene raíces, no hay nada que probar. Si $r$ es una raíz, por la Proposición [59](#r-prop-factor) se tiene $p(x)=(x-r)\,q(x)$ con $q$ de grado $n-1$. Si $s\neq r$ es otra raíz de $p$, entonces $0=(s-r)\,q(s)$ y, como $s-r\neq 0$, $s$ es raíz de $q$. Por hipótesis de inducción, $q$ tiene a lo más $n-1$ raíces, de modo que $p$ tiene a lo más $n$.
+
+\(2\) El polinomio $p-q=\sum_{k=0}^n(a_k-b_k)x^k$ tiene al menos $n+1$ raíces. Si algún coeficiente $a_k-b_k$ fuera distinto de cero, $p-q$ tendría un grado $m\leq n$ y, por (1), a lo más $m$ raíces, lo cual es una contradicción.
+:::
+
+::: {.definition}
+**Definición 61.** Una *función racional* es un cociente $r=\dfrac{p}{q}$ de dos polinomios, con $q$ distinto del polinomio cero. Su dominio natural es $\{x\in\mathbb{R}: q(x)\neq 0\}$, que por el Corolario [60](#r-cor-raices) es $\mathbb{R}$ menos a lo más un número finito de puntos.
+:::
+
+Ya hemos visto varios ejemplos: $\frac1x$, $\frac{1}{1+x^2}$ y $\frac{x+1}{x-2}$ (Ejemplo [28](1-7-funciones-inyectivas-sobreyectivas-y-biyectivas.qmd#r-ej-inversa-racional)). Como en el ejemplo de $\frac{x^2-1}{x-1}$, al simplificar una función racional hay que cuidar el dominio: los factores que se cancelan pueden eliminar puntos en los que la función original no estaba definida.
+
+::: {.observacion}
+**Observación 62.** Las funciones que se obtienen a partir de polinomios mediante operaciones algebraicas y extracción de raíces, como $\sqrt{1-x^2}$, $\sqrt[3]{x}$ o $\frac{\sqrt{x}}{x^2+1}$, se llaman *algebraicas*. Las funciones trigonométricas, exponenciales y logarítmicas no lo son; por eso se les llama *trascendentes*.
+:::
+
+## Funciones definidas por casos {#r-funciones-definidas-por-casos}
+
+Algunas funciones importantes no se describen con una sola fórmula, sino con reglas distintas en distintas partes del dominio. Ya conocemos dos: el valor absoluto y la función de Dirichlet.
+
+### La parte entera {#r-la-parte-entera .unnumbered}
+
+::: {#r-prop-parte-entera .proposition}
+**Proposición 63.** *Para cada $x\in\mathbb{R}$ existe un único $n\in\mathbb{Z}$ tal que $n\leq x<n+1$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+*Existencia.* Sea $K=\{k\in\mathbb{Z}: k>x\}$. Por la propiedad arquimediana existe un natural mayor que $x$, así que $K\neq\varnothing$; y si $j\in\mathbb{N}$ cumple $j>-x$, entonces $-j<x<k$ para todo $k\in K$, de modo que $K$ es acotado inferiormente. Como todo conjunto no vacío de enteros acotado inferiormente tiene un elemento mínimo, sea $m=\min K$. Entonces $m>x$, y como $m-1<m$, el entero $m-1$ no pertenece a $K$, es decir, $m-1\leq x$. Así, $n=m-1$ cumple $n\leq x<n+1$.
+
+*Unicidad.* Si $n<n'$ son enteros que cumplen ambos la condición, entonces $n'\geq n+1>x\geq n'$, lo cual es imposible.
+:::
+
+::: {.definition}
+**Definición 64.** La *parte entera* (o *función piso*) es la función $\lfloor\cdot\rfloor:\mathbb{R}\to\mathbb{R}$ que asigna a cada $x$ el único entero $\lfloor x\rfloor$ tal que $\lfloor x\rfloor\leq x<\lfloor x\rfloor+1$. Es decir, $\lfloor x\rfloor$ es el mayor entero menor o igual que $x$. La *parte fraccionaria* de $x$ es $x-\lfloor x\rfloor$.
+:::
+
+Por ejemplo, $\lfloor 2.7\rfloor=2$, $\lfloor 3\rfloor=3$ y $\lfloor -2.7\rfloor=-3$: la parte entera *no* consiste en "borrar los decimales" cuando $x<0$. La definición equivale a la doble desigualdad $$x-1<\lfloor x\rfloor\leq x \qquad\text{para todo } x\in\mathbb{R},$$ que se usa con mucha frecuencia para acotar. Además, $\lfloor x+k\rfloor=\lfloor x\rfloor+k$ para todo $k\in\mathbb{Z}$, la parte entera es no decreciente pero no es creciente (es constante en cada intervalo $[n,n+1)$), y su imagen es $\mathbb{Z}$. Análogamente se define la *función techo*, $\lceil x\rceil=-\lfloor -x\rfloor$, que es el menor entero mayor o igual que $x$.
+
+::: {.definition}
+**Definición 65.** Sea $T>0$. Una función $f:\mathbb{R}\to\mathbb{R}$ es *periódica de periodo $T$* si $f(x+T)=f(x)$ para todo $x\in\mathbb{R}$.
+:::
+
+La parte fraccionaria es periódica de periodo $1$, pues $$(x+1)-\lfloor x+1\rfloor=x+1-\lfloor x\rfloor-1=x-\lfloor x\rfloor.$$ Su imagen es $[0,1)$ (Figura [5](#r-fig-parte-entera)). Si $f$ tiene periodo $T$, también tiene periodo $2T$, $3T$, etcétera.
+
+::: {#r-fig-parte-entera .figura}
+![](figuras/semana02-fig8.svg){fig-alt="La parte entera y la parte fraccionaria" width="44%"} ![](figuras/semana02-fig9.svg){fig-alt="La parte entera y la parte fraccionaria" width="44%"}
+
+**Figura 5.** La parte entera y la parte fraccionaria. El punto relleno indica que el valor se alcanza y el punto hueco que no.
+:::
+
+### Funciones indicadoras, signo y Heaviside {#r-funciones-indicadoras-signo-y-heaviside .unnumbered}
+
+::: {.definition}
+**Definición 66.** Sea $A\subseteq\mathbb{R}$. La *función indicadora* (o *característica*) de $A$ es $\chi_A:\mathbb{R}\to\mathbb{R}$, dada por $\chi_A(x)=1$ si $x\in A$ y $\chi_A(x)=0$ si $x\notin A$.
+:::
+
+La función de Dirichlet es $\chi_{\mathbb{Q}}$. Otros dos ejemplos importantes son la *función de Heaviside* $H=\chi_{[0,\infty)}$ y la *función signo*, $$\operatorname{sgn}(x)=\begin{cases}
+        1 & \text{si } x>0,\\
+        0 & \text{si } x=0,\\
+        -1 & \text{si } x<0.
+    \end{cases}$$ Se verifica caso por caso que $|x|=x\operatorname{sgn}(x)$ y que $\operatorname{sgn}(x)=H(x)-H(-x)$ para todo $x\in\mathbb{R}$. Para conjuntos $A,B\subseteq\mathbb{R}$ se tiene además $\chi_{A\cap B}=\chi_A\chi_B$ y $\chi_{A\cup B}=\chi_A+\chi_B-\chi_A\chi_B$.
+
+::: {.observacion}
+**Observación 67.** La función de Dirichlet es periódica y cada número racional positivo es un periodo suyo: si $q\in\mathbb{Q}$, entonces $x+q\in\mathbb{Q}$ si y sólo si $x\in\mathbb{Q}$. En particular, *no* tiene un periodo mínimo. Las funciones periódicas "razonables" no se comportan así: con la noción de continuidad (Semana 5) se puede probar que toda función continua, periódica y no constante tiene un periodo mínimo. (Véanse los ejercicios para los periodos irracionales.)
+:::
+
+## Funciones trigonométricas {#r-funciones-trigonométricas}
+
+Sea $C=\{(x,y): x^2+y^2=1\}$ la circunferencia unitaria. Para $t\geq 0$, recorremos sobre $C$ un arco de longitud $t$, partiendo del punto $(1,0)$ y en sentido contrario a las manecillas del reloj; si $t<0$, recorremos un arco de longitud $|t|$ en el sentido de las manecillas. Llamamos $P(t)$ al punto al que se llega, y definimos $\cos t$ y $\operatorname{sen} t$ como sus coordenadas: $$P(t)=(\cos t,\operatorname{sen} t).$$ El número $t$ es la medida del ángulo en *radianes*; como la circunferencia unitaria tiene longitud $2\pi$, una vuelta completa corresponde a $2\pi$ radianes (Figura [6](#r-fig-circulo)).
+
+::: {#r-fig-circulo .figura}
+![](figuras/semana02-fig10.svg){fig-alt="Definición de cos t y sen t en la circunferencia unitaria: t es la longitud del arco recorrido desde (1,0)." width="62%"}
+
+**Figura 6.** Definición de $\cos t$ y $\operatorname{sen} t$ en la circunferencia unitaria: $t$ es la longitud del arco recorrido desde $(1,0)$.
+:::
+
+::: {.observacion}
+**Observación 68.** Esta descripción es la que usaremos en la intuición y en los dibujos, pero no es una definición rigurosa: se apoya en la noción de *longitud de arco*, que todavía no hemos definido (requiere la integral), y en el número $\pi$, que tampoco hemos definido. **Para Análisis:** una construcción rigurosa define $\operatorname{sen}$ y $\cos$ mediante las series de potencias $$\operatorname{sen} x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots, \qquad \cos x=1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,$$ define $\pi$ como el doble de la menor raíz positiva de $\cos$, y deduce de ahí todas sus propiedades. En este curso admitiremos las siguientes propiedades.
+:::
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-trig .teorema}
+**Teorema A (Propiedades del seno y el coseno).** *Las funciones $\operatorname{sen},\cos:\mathbb{R}\to\mathbb{R}$ satisfacen, para todos $x,y\in\mathbb{R}$:*
+
+1.  *$\operatorname{sen}^2x+\cos^2x=1$.*
+
+2.  *$\operatorname{sen} 0=0$, $\cos 0=1$, $\operatorname{sen}\frac{\pi}{2}=1$ y $\cos\frac{\pi}{2}=0$.*
+
+3.  *$\operatorname{sen}(-x)=-\operatorname{sen} x$ y $\cos(-x)=\cos x$; es decir, $\operatorname{sen}$ es impar y $\cos$ es par.*
+
+4.  **Fórmulas de adición:* $$\begin{aligned}
+                \operatorname{sen}(x+y)&=\operatorname{sen} x\cos y+\cos x\operatorname{sen} y,\\
+                \cos(x+y)&=\cos x\cos y-\operatorname{sen} x\operatorname{sen} y.
+    \end{aligned}$$*
+
+5.  *$\operatorname{sen}$ es creciente en $\left[-\frac\pi2,\frac\pi2\right]$, $\cos$ es decreciente en $[0,\pi]$, y $$\operatorname{sen}\left(\left[-\tfrac\pi2,\tfrac\pi2\right]\right)=\cos\big([0,\pi]\big)=[-1,1].$$*
+
+6.  *$|\operatorname{sen} x|\leq|x|$.*
+:::
+:::
+
+Aquí $\operatorname{sen}^2x$ denota $(\operatorname{sen} x)^2$. Todas las demás identidades trigonométricas que usaremos se deducen del Teorema [A](#r-teo-trig).
+
+::: {#r-prop-trig .proposition}
+**Proposición 69.** *Para todo $x\in\mathbb{R}$:*
+
+1.  *$|\operatorname{sen} x|\leq 1$ y $|\cos x|\leq 1$.*
+
+2.  *$\operatorname{sen}\left(x+\frac\pi2\right)=\cos x$ y $\cos\left(x+\frac\pi2\right)=-\operatorname{sen} x$.*
+
+3.  *$\operatorname{sen}(x+\pi)=-\operatorname{sen} x$ y $\cos(x+\pi)=-\cos x$. En particular, $\operatorname{sen}$ y $\cos$ son periódicas de periodo $2\pi$.*
+
+4.  *$\operatorname{sen} 2x=2\operatorname{sen} x\cos x$ y $$\cos 2x=\cos^2x-\operatorname{sen}^2x=1-2\operatorname{sen}^2x=2\cos^2x-1.$$*
+
+5.  *$\operatorname{sen} x=0$ si y sólo si $x=k\pi$ para algún $k\in\mathbb{Z}$, y $\cos x=0$ si y sólo si $x=\frac\pi2+k\pi$ para algún $k\in\mathbb{Z}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Por el Teorema [A](#r-teo-trig)(1), $\operatorname{sen}^2x=1-\cos^2x\leq 1$, y de ahí $|\operatorname{sen} x|\leq 1$; lo mismo para $\cos$.
+
+\(2\) Por las fórmulas de adición y el inciso (2) del Teorema [A](#r-teo-trig), $$\begin{aligned}
+        \operatorname{sen}\left(x+\tfrac\pi2\right)&=\operatorname{sen} x\cdot 0+\cos x\cdot 1=\cos x,\\
+        \cos\left(x+\tfrac\pi2\right)&=\cos x\cdot 0-\operatorname{sen} x\cdot 1=-\operatorname{sen} x.
+\end{aligned}$$
+
+\(3\) Aplicando (2) dos veces, $$\operatorname{sen}(x+\pi)=\cos\left(x+\frac\pi2\right)=-\operatorname{sen} x$$ y $$\cos(x+\pi)=-\operatorname{sen}\left(x+\frac\pi2\right)=-\cos x.$$ Aplicando esto dos veces, $\operatorname{sen}(x+2\pi)=\operatorname{sen} x$ y $\cos(x+2\pi)=\cos x$.
+
+\(4\) Se obtiene de las fórmulas de adición con $y=x$, y del inciso (1) del Teorema [A](#r-teo-trig).
+
+\(5\) Por (3) e inducción, $$\operatorname{sen}(x+k\pi)=(-1)^k\operatorname{sen} x$$ para todo $k\in\mathbb{Z}$. Con $x=0$ obtenemos $\operatorname{sen}(k\pi)=0$. Recíprocamente, supongamos que $\operatorname{sen} x=0$ y sea $k=\left\lfloor\frac x\pi\right\rfloor$, de modo que $x=k\pi+s$ con $s\in[0,\pi)$ (Proposición [63](#r-prop-parte-entera)). Entonces $0=\operatorname{sen} x=(-1)^k\operatorname{sen} s$, es decir, $\operatorname{sen} s=0$. Si fuera $0<s\leq\frac\pi2$, como $\operatorname{sen}$ es creciente en $\left[0,\frac\pi2\right]$ tendríamos $\operatorname{sen} s>\operatorname{sen} 0=0$. Si fuera $\frac\pi2<s<\pi$, por (2) tendríamos $\operatorname{sen} s=\cos\left(s-\frac\pi2\right)$ con $0<s-\frac\pi2<\frac\pi2$, y como $\cos$ es decreciente en $[0,\pi]$, $\cos\left(s-\frac\pi2\right)>\cos\frac\pi2=0$. En ambos casos llegamos a una contradicción, así que $s=0$ y $x=k\pi$. Finalmente, por (2), $\cos x=\operatorname{sen}\left(x+\frac\pi2\right)$, que se anula si y sólo si $x+\frac\pi2=k\pi$ para algún $k\in\mathbb{Z}$, es decir, si y sólo si $x=\frac\pi2+(k-1)\pi$.
+:::
+
+::: {.definition}
+**Definición 70.** Las funciones *tangente*, *cotangente*, *secante* y *cosecante* son $$\tan x=\frac{\operatorname{sen} x}{\cos x}, \qquad \cot x=\frac{\cos x}{\operatorname{sen} x}, \qquad \sec x=\frac{1}{\cos x}, \qquad \csc x=\frac{1}{\operatorname{sen} x},$$ con sus dominios naturales. Por la Proposición [69](#r-prop-trig)(5), el dominio de $\tan$ y de $\sec$ es $$\mathbb{R}\setminus\left\{\frac\pi2+k\pi: k\in\mathbb{Z}\right\},$$ y el de $\cot$ y $\csc$ es $\mathbb{R}\setminus\{k\pi: k\in\mathbb{Z}\}$.
+:::
+
+La tangente es impar, por ser cociente de una función impar y una par, y es periódica de periodo $\pi$: por la Proposición [69](#r-prop-trig)(3), $$\tan(x+\pi)=\frac{-\operatorname{sen} x}{-\cos x}=\tan x.$$ Dividiendo la identidad $\operatorname{sen}^2x+\cos^2x=1$ entre $\cos^2x$ se obtiene $1+\tan^2x=\sec^2x$, válida en el dominio de $\tan$.
+
+::: {#r-fig-trig .figura}
+![](figuras/semana02-fig11.svg){fig-alt="Arriba: el seno (línea continua) y el coseno (línea discontinua); la gráfica del coseno es la del seno trasladada fracpi2 unidades a la izqu" width="44%"} ![](figuras/semana02-fig12.svg){fig-alt="Arriba: el seno (línea continua) y el coseno (línea discontinua); la gráfica del coseno es la del seno trasladada fracpi2 unidades a la izqu" width="44%"}
+
+**Figura 7.** Arriba: el seno (línea continua) y el coseno (línea discontinua); la gráfica del coseno es la del seno trasladada $\frac\pi2$ unidades a la izquierda. Abajo: la tangente, con periodo $\pi$ y no definida en los múltiplos impares de $\frac\pi2$.
+:::
+
+## Funciones trigonométricas inversas {#r-funciones-trigonométricas-inversas}
+
+Las funciones trigonométricas no son inyectivas, pues son periódicas. Para invertirlas hay que restringirlas a un intervalo en el que sean estrictamente monótonas. Por el Teorema [A](#r-teo-trig)(5) y la Proposición [44](1-8-paridad-monotonia-y-acotacion.qmd#r-prop-monotona-inyectiva), las funciones $$\operatorname{sen}:\left[-\tfrac\pi2,\tfrac\pi2\right]\to[-1,1] \qquad\text{y}\qquad \cos:[0,\pi]\to[-1,1]$$ son biyectivas, la primera con inversa creciente y la segunda con inversa decreciente. Para la tangente necesitamos un argumento adicional.
+
+::: {#r-prop-tan-creciente .proposition}
+**Proposición 71.** *La tangente es creciente en $\left(-\frac\pi2,\frac\pi2\right)$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Como $\cos$ es decreciente en $[0,\pi]$ y $\cos\frac\pi2=0$, se tiene $\cos x>0$ para $x\in\left[0,\frac\pi2\right)$; y como $\operatorname{sen}$ es creciente en $\left[0,\frac\pi2\right]$ y $\operatorname{sen} 0=0$, se tiene $\operatorname{sen} x>0$ para $x\in\left(0,\frac\pi2\right]$. En el intervalo $\left(0,\frac\pi2\right)$, la función $\operatorname{sen}$ es positiva y creciente, y $\sec=\frac{1}{\cos}$ es positiva y creciente, por ser el recíproco de una función positiva y decreciente (véanse los ejercicios de monotonía). Por la proposición sobre el producto de funciones crecientes positivas, $\tan=\operatorname{sen}\cdot\sec$ es creciente en $\left(0,\frac\pi2\right)$. Como $\tan 0=0<\tan x$ para $x\in\left(0,\frac\pi2\right)$, la tangente es creciente en $\left[0,\frac\pi2\right)$. Finalmente, la tangente es impar y $0$ pertenece a su dominio, así que por el Teorema [46](1-8-paridad-monotonia-y-acotacion.qmd#r-teo-paridad-monotonia) y el ejercicio correspondiente es creciente en $\left(-\frac\pi2,\frac\pi2\right)$.
+:::
+
+Admitiremos además que $$\tan\left(\left(-\frac\pi2,\frac\pi2\right)\right)=\mathbb{R};$$ esto se demostrará en la Semana 5 con el Teorema del valor intermedio. Así, $$\tan:\left(-\frac\pi2,\frac\pi2\right)\to\mathbb{R}$$ es biyectiva y creciente.
+
+::: {.definition}
+**Definición 72.**
+
+1.  El *arcoseno* es la función $$\operatorname{arcsen}:[-1,1]\to\left[-\frac\pi2,\frac\pi2\right],$$ inversa de la restricción de $\operatorname{sen}$ a $\left[-\frac\pi2,\frac\pi2\right]$. Es decir, para $y\in[-1,1]$, $\operatorname{arcsen} y$ es el único $x\in\left[-\frac\pi2,\frac\pi2\right]$ tal que $\operatorname{sen} x=y$.
+
+2.  El *arcocoseno* es la función $\arccos:[-1,1]\to[0,\pi]$, inversa de la restricción de $\cos$ a $[0,\pi]$.
+
+3.  La *arcotangente* es la función $$\arctan:\mathbb{R}\to\left(-\frac\pi2,\frac\pi2\right),$$ inversa de la restricción de $\tan$ a $\left(-\frac\pi2,\frac\pi2\right)$.
+:::
+
+Por la Proposición [44](1-8-paridad-monotonia-y-acotacion.qmd#r-prop-monotona-inyectiva), $\operatorname{arcsen}$ y $\arctan$ son crecientes y $\arccos$ es decreciente. Sus gráficas son las reflexiones respecto a la recta $y=x$ de las gráficas de las restricciones correspondientes (Figura [8](#r-fig-trig-inversas)).
+
+::: {.observacion}
+**Observación 73.**
+
+1.  Las igualdades que caracterizan a la inversa sólo valen en los dominios correctos: $\operatorname{sen}(\operatorname{arcsen} y)=y$ para todo $y\in[-1,1]$, pero $\operatorname{arcsen}(\operatorname{sen} x)=x$ *sólo* si $x\in\left[-\frac\pi2,\frac\pi2\right]$. Por ejemplo, $$\operatorname{arcsen}(\operatorname{sen}\pi)=\operatorname{arcsen}0=0\neq\pi,$$ y $$\arccos\left(\cos\left(-\frac\pi3\right)\right)=\arccos\frac12=\frac\pi3.$$
+
+2.  La elección de los intervalos $\left[-\frac\pi2,\frac\pi2\right]$, $[0,\pi]$ y $\left(-\frac\pi2,\frac\pi2\right)$ es una convención: cualquier intervalo en el que la función sea estrictamente monótona y tome todos sus valores daría lugar a una inversa. Ésta es la convención universal y la que usan las calculadoras.
+
+3.  La notación $\operatorname{sen}^{-1}x$ para el arcoseno es común pero peligrosa, porque choca con la convención $\operatorname{sen}^2x=(\operatorname{sen} x)^2$: el número $\operatorname{sen}^{-1}x$ *no* es $\frac{1}{\operatorname{sen} x}=\csc x$. En estas notas usaremos siempre $\operatorname{arcsen}$, $\arccos$ y $\arctan$.
+:::
+
+::: {#r-ej-cos-arcsen .example}
+**Ejemplo 74.** Para todo $y\in[-1,1]$ se tiene $\cos(\operatorname{arcsen} y)=\sqrt{1-y^2}$. En efecto, sea $$x=\operatorname{arcsen} y\in\left[-\frac\pi2,\frac\pi2\right].$$ Por la prueba de la Proposición [71](#r-prop-tan-creciente) y la paridad del coseno, $\cos x\geq 0$, así que de $\cos^2x=1-\operatorname{sen}^2x=1-y^2$ se obtiene $\cos x=\sqrt{1-y^2}$. Esta identidad reaparecerá al derivar el arcoseno (Semana 8) y en la sustitución trigonométrica (Semana 14).
+:::
+
+::: {#r-fig-trig-inversas .figura}
+![](figuras/semana02-fig13.svg){fig-alt="Las funciones trigonométricas inversas" width="31%"} ![](figuras/semana02-fig14.svg){fig-alt="Las funciones trigonométricas inversas" width="31%"} ![](figuras/semana02-fig15.svg){fig-alt="Las funciones trigonométricas inversas" width="31%"}
+
+**Figura 8.** Las funciones trigonométricas inversas. La gráfica de $\arctan$ se acerca a las rectas $y=\pm\frac\pi2$ sin tocarlas.
+:::
+
+## Exponencial y logaritmo {#r-exponencial-y-logaritmo}
+
+Sea $a>0$. Para $n\in\mathbb{N}$, la potencia $a^n$ es el producto de $n$ factores iguales a $a$; además, $a^0=1$ y $a^{-n}=\frac{1}{a^n}$. Para $q\in\mathbb{N}$, $a^{1/q}=\sqrt[q]{a}$ es el único número positivo cuya $q$-ésima potencia es $a$ (Semana 1), y para un racional $r=\frac pq$, con $p\in\mathbb{Z}$ y $q\in\mathbb{N}$, se define $a^r=\left(a^{1/q}\right)^p$. Se puede comprobar que este valor no depende de la representación de $r$ como fracción, que valen las leyes $a^{r+s}=a^ra^s$ y $(a^r)^s=a^{rs}$ para $r,s\in\mathbb{Q}$, y que si $a>1$, entonces $r<s$ implica $a^r<a^s$.
+
+¿Qué significa $a^x$ si $x$ es irracional, por ejemplo $2^{\sqrt2}$? Si $a>1$, la monotonía en los racionales y el axioma del supremo sugieren la definición $$a^x=\sup\{\,a^r: r\in\mathbb{Q},\ r\leq x\,\}.$$ El conjunto es no vacío y está acotado superiormente por $a^s$, para cualquier racional $s>x$; si $x$ es racional, el supremo es un máximo y coincide con la definición anterior. Si $0<a<1$, se define $a^x=\left(\frac1a\right)^{-x}$, y $1^x=1$.
+
+::: {.observacion}
+**Observación 75.** Demostrar las leyes de los exponentes a partir de esta definición es elemental pero laborioso, así que no lo haremos. En la Semana 13 seguiremos un camino más corto: definiremos el logaritmo natural como una integral, $\ln x=\int_1^x\frac{dt}{t}$, la exponencial como su función inversa y $a^x=e^{x\ln a}$; con esas definiciones las propiedades siguientes se convierten en teoremas. **Para Análisis:** otra construcción usual es mediante la serie $e^x=\sum_{n=0}^\infty\frac{x^n}{n!}$.
+:::
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-exp .teorema}
+**Teorema B (Propiedades de la exponencial).** *Sean $a,b>0$. La función $x\mapsto a^x$, definida en $\mathbb{R}$, satisface, para todos $x,y\in\mathbb{R}$:*
+
+1.  *$a^x>0$, $a^0=1$ y $a^1=a$.*
+
+2.  *$a^{x+y}=a^xa^y$, $(a^x)^y=a^{xy}$ y $(ab)^x=a^xb^x$.*
+
+3.  *Si $a>1$, la función $x\mapsto a^x$ es creciente; si $0<a<1$, es decreciente.*
+
+4.  *Si $a\neq 1$, la imagen de $x\mapsto a^x$ es $(0,\infty)$.*
+:::
+:::
+
+De (1) y (2) se sigue que $a^x\,a^{-x}=a^0=1$, es decir, $a^{-x}=\frac{1}{a^x}$. Por (3), (4) y la Proposición [44](1-8-paridad-monotonia-y-acotacion.qmd#r-prop-monotona-inyectiva), si $a\neq 1$ la función $x\mapsto a^x$ es una biyección de $\mathbb{R}$ en $(0,\infty)$, lo que permite definir su inversa.
+
+::: {.definition}
+**Definición 76.** Sea $a>0$ con $a\neq 1$. El *logaritmo en base $a$* es la función $\log_a:(0,\infty)\to\mathbb{R}$, inversa de $x\mapsto a^x$. Es decir, para $x>0$ y $y\in\mathbb{R}$, $$\log_a x=y \iff a^y=x.$$
+:::
+
+En particular, $a^{\log_a x}=x$ para todo $x>0$ y $\log_a(a^y)=y$ para todo $y\in\mathbb{R}$. El logaritmo sólo está definido para números positivos: expresiones como $\log_a 0$ o $\log_a(-1)$ no tienen sentido.
+
+::: {#r-prop-log .proposition}
+**Proposición 77.** *Sean $a,b>0$ con $a\neq 1$ y $b\neq 1$. Para todos $x,y>0$ y $r\in\mathbb{R}$:*
+
+1.  *$\log_a 1=0$ y $\log_a a=1$.*
+
+2.  *$\log_a(xy)=\log_a x+\log_a y$.*
+
+3.  *$\log_a(x^r)=r\log_a x$.*
+
+4.  *$\log_a\left(\frac xy\right)=\log_a x-\log_a y$.*
+
+5.  *Si $a>1$, $\log_a$ es creciente; si $0<a<1$, es decreciente.*
+
+6.  **Cambio de base:* $\log_b x=\dfrac{\log_a x}{\log_a b}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(2) Sean $u=\log_a x$ y $v=\log_a y$, es decir, $a^u=x$ y $a^v=y$. Por el Teorema [B](#r-teo-exp)(2), $a^{u+v}=a^ua^v=xy$, lo que significa que $\log_a(xy)=u+v$.
+
+\(3\) Con $u=\log_a x$, se tiene $a^{ru}=(a^u)^r=x^r$, es decir, $\log_a(x^r)=ru$.
+
+\(5\) Es consecuencia del Teorema [B](#r-teo-exp)(3) y de la Proposición [44](1-8-paridad-monotonia-y-acotacion.qmd#r-prop-monotona-inyectiva).
+
+\(6\) Como $x=b^{\log_b x}$, por (3) se tiene $\log_a x=\log_b x\cdot\log_a b$. Además, $\log_a b\neq 0$, pues $b\neq 1$ y $\log_a$ es inyectiva con $\log_a 1=0$.
+
+Los incisos (1) y (4) se dejan como ejercicio.
+:::
+
+Entre todas las bases hay una privilegiada: el número $e=2.71828\ldots$, que definiremos con precisión en la Semana 13 como el único número tal que $\ln e=1$. La función $\exp(x)=e^x$ se llama *exponencial* (a secas) y su inversa, $\ln x=\log_e x$, *logaritmo natural*. La razón de esta preferencia la veremos en la Semana 8: $e$ es la única base para la cual la derivada de $a^x$ es la propia $a^x$. Por la Proposición [77](#r-prop-log), toda exponencial y todo logaritmo se expresan con $e^x$ y $\ln x$: $$a^x=e^{x\ln a}, \qquad \log_a x=\frac{\ln x}{\ln a}.$$
+
+::: {.example}
+**Ejemplo 78.**
+
+1.  Resolvamos $2^{x+1}=5\cdot 3^x$. Ambos lados son positivos y $\ln$ es inyectiva, así que la ecuación equivale a $\ln\left(2^{x+1}\right)=\ln\left(5\cdot 3^x\right)$, es decir, a $(x+1)\ln 2=\ln 5+x\ln 3$. Despejando, $$x=\frac{\ln 5-\ln 2}{\ln 2-\ln 3}=\frac{\ln\frac52}{\ln\frac23}\approx -2.26.$$
+
+2.  El dominio natural de $f(x)=\ln(x^2-1)$ es $\{x: x^2>1\}=(-\infty,-1)\cup(1,\infty)$, mientras que el de $g(x)=\ln(x-1)+\ln(x+1)$ es $(1,\infty)$. Por la Proposición [77](#r-prop-log)(2), $f(x)=g(x)$ para $x>1$, pero $f\neq g$: como en el ejemplo de $\frac{x^2-1}{x-1}$, una identidad algebraica puede ocultar un cambio de dominio.
+:::
+
+::: {.observacion}
+**Observación 79.** No hay que confundir la *función exponencial* $x\mapsto a^x$, en la que la base está fija y el exponente varía, con la *función potencia* $x\mapsto x^\alpha$, definida para $x>0$, en la que el exponente está fijo y la base varía. Por ejemplo, $2^x$ y $x^2$ son funciones muy distintas. Ambas se escriben con la exponencial natural: $x^\alpha=e^{\alpha\ln x}$.
+:::
+
+::: {#r-fig-exp-log .figura}
+![](figuras/semana02-fig16.svg){fig-alt="Izquierda: a^x es creciente si a>1 y decreciente si 0<a<1; la gráfica de left(frac12right)^x=2^-x es la reflexión de la de 2^x respecto al e" width="44%"} ![](figuras/semana02-fig17.svg){fig-alt="Izquierda: a^x es creciente si a>1 y decreciente si 0<a<1; la gráfica de left(frac12right)^x=2^-x es la reflexión de la de 2^x respecto al e" width="44%"}
+
+**Figura 9.** Izquierda: $a^x$ es creciente si $a>1$ y decreciente si $0<a<1$; la gráfica de $\left(\frac12\right)^x=2^{-x}$ es la reflexión de la de $2^x$ respecto al eje $y$. Derecha: $e^x$ y $\ln x$ son inversas una de la otra.
+:::
+
+## Ejercicios
+
+1.  Sea $p$ un polinomio tal que $p(-x)=p(x)$ para todo $x\in\mathbb{R}$. Use el Corolario [60](#r-cor-raices) para demostrar que en $p$ sólo aparecen potencias pares de $x$. Enuncie y pruebe el resultado análogo para polinomios impares.
+
+2.  Calcule $\lfloor\pi\rfloor$, $\lfloor -\pi\rfloor$, $\lceil -\pi\rceil$ y $\left\lfloor -\frac12\right\rfloor$. Demuestre que $\lfloor x+k\rfloor=\lfloor x\rfloor+k$ para $k\in\mathbb{Z}$ y que $$\lfloor x\rfloor+\lfloor y\rfloor\leq\lfloor x+y\rfloor\leq\lfloor x\rfloor+\lfloor y\rfloor+1.$$
+
+3.  Dibuje las gráficas de $\lfloor 2x\rfloor$ y de $2\lfloor x\rfloor$ en $[-2,2]$. ¿Son la misma función?
+
+4.  Demuestre que ningún número irracional es periodo de la función de Dirichlet.
+
+5.  Deduzca del Teorema [A](#r-teo-trig) y de la Proposición [69](#r-prop-trig) que $\operatorname{sen}(\pi-x)=\operatorname{sen} x$, $\cos(\pi-x)=-\cos x$ y $\operatorname{sen}^2x=\frac{1-\cos 2x}{2}$.
+
+6.  Calcule $$\operatorname{arcsen}\left(\operatorname{sen}\frac{3\pi}{4}\right),$$ $\arccos\left(\cos\frac{5\pi}{3}\right)$ y $\arctan\left(\tan\frac{4\pi}{5}\right)$.
+
+7.  Demuestre que $\operatorname{arcsen}$ y $\arctan$ son impares, que $$\tan(\operatorname{arcsen} y)=\dfrac{y}{\sqrt{1-y^2}}$$ para $|y|<1$ y que $\sec(\arctan y)=\sqrt{1+y^2}$ para todo $y\in\mathbb{R}$.
+
+8.  Demuestre los incisos (1) y (4) de la Proposición [77](#r-prop-log) y que $\log_{1/a}x=-\log_a x$.
+
+9.  Resuelva las ecuaciones $9^x-4\cdot 3^x+3=0$ y $\ln x+\ln(x-2)=\ln 3$. En la segunda, ¿qué ocurre con la solución negativa de la ecuación $x(x-2)=3$?
+
+10.  Determine el dominio natural de:  (a) $\sqrt{\ln x}$,  (b) $\operatorname{arcsen}(2x-1)$,  (c) $\ln(\operatorname{sen} x)$,  (d) $\dfrac{1}{\lfloor x\rfloor}$.
+
+::: {.pasos}
+[Anterior: 1.8. Paridad, monotonía y acotación](1-8-paridad-monotonia-y-acotacion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.1. Sucesiones](2-1-sucesiones.qmd){.siguiente}
+:::

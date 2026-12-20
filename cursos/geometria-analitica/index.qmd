@@ -1,6 +1,6 @@
 ---
-title: "Geometría Analítica para Matemáticos"
-subtitle: "Universidad de Guadalajara"
+title: "Introducción Analítica a las Geometrías I"
+subtitle: "Licenciatura en Matemáticas, CUCEI, Universidad de Guadalajara"
 toc: false
 ---
 

@@ -1,0 +1,70 @@
+---
+title: "3.2. Concavidad y el criterio de la segunda derivada"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "Cómo se curva una gráfica, qué mide la segunda derivada y por qué importan los puntos de inflexión."
+date: 2026-12-20
+categories: [Cálculo para QFB]
+---
+
+Saber dónde crece una función no basta para dibujarla: una curva puede crecer cada vez más rápido, como un cultivo en fase exponencial, o cada vez más despacio, como una infusión que se acerca a su estado estacionario. La diferencia está en la forma en que se curva la gráfica, y la mide la **segunda derivada**.
+
+::: {#def-concavidad}
+## Concavidad e inflexión
+La gráfica de $f$ es **cóncava hacia arriba** en un intervalo si queda por encima de sus tangentes, y **cóncava hacia abajo** si queda por debajo. Un **punto de inflexión** es un punto de la gráfica en que la concavidad cambia.
+:::
+
+Si $f''>0$, la pendiente $f'$ es creciente y la gráfica se curva hacia arriba; si $f''<0$, la pendiente decrece y se curva hacia abajo. En un punto de inflexión la pendiente alcanza un máximo o un mínimo local: es el instante en que la función cambia más rápido, o más despacio, que en sus alrededores.
+
+::: {#thm-concavidad}
+## Concavidad y criterio de la segunda derivada
+(i) Si $f''(x)>0$ en un intervalo, $f$ es cóncava hacia arriba en él; si $f''(x)<0$, cóncava hacia abajo.
+
+(ii) Si $f'(c)=0$ y $f''(c)<0$, $f$ tiene un máximo local en $c$; si $f'(c)=0$ y $f''(c)>0$, un mínimo local.
+:::
+
+Si $f''(c)=0$, el criterio no decide: $x^4$, $-x^4$ y $x^3$ cumplen $f'(0)=f''(0)=0$ y tienen en $0$ un mínimo, un máximo y ninguno de los dos.
+
+## Explore 1. La tangente que recorre la curva
+
+Es la concentración de teofilina de la unidad 1, $C(t)=25\left(e^{-0.1t}-e^{-1.2t}\right)$. Mueva el punto de tangencia y observe de qué lado de la curva queda la recta.
+
+::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" tangente="t" controles="t: 0, 1, 16, 0.02" etiquetas="t: Tiempo en horas, t" nombre="C" unidades="h, mg/L" x="-1,16.5" y="-3,22" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. ¿En qué instante la tangente es horizontal? ¿Qué ocurre ahí?
+2. Después del máximo, ¿en qué instante la concentración baja más rápido? ¿Cómo lo reconoce en la gráfica?
+3. ¿De qué lado de la curva queda la tangente antes y después de ese instante?
+
+::: {.desplegable titulo="Respuestas"}
+1. En $t\approx2.26$ h, donde $C'(t)=0$: es la concentración máxima, unos 18.3 mg/L.
+2. En $t\approx4.52$ h, donde la pendiente es más negativa, cerca de $-1.46$ mg/(L·h). Es el punto de inflexión.
+3. Entre el máximo y $4.52$ h la tangente queda por encima de la curva (cóncava hacia abajo); después queda por debajo (cóncava hacia arriba).
+:::
+
+## Explore 2. El signo de la segunda derivada
+
+Esta es la gráfica de $C''(t)=25\left(0.01e^{-0.1t}-1.44e^{-1.2t}\right)$.
+
+::: {.grafica f="25*(0.01*exp(-0.1*x)-1.44*exp(-1.2*x))" x="-1,16.5" y="-6,1.5" desde="0" ejes="t (h), C″(t)"}
+:::
+
+1. ¿Dónde cambia de signo $C''$? Compare con la respuesta 2 del explore anterior.
+2. ¿Qué signo tiene $C''(2.26)$? Use el criterio de la segunda derivada para clasificar el punto crítico.
+
+::: {.desplegable titulo="Respuestas"}
+1. En $t=\frac{\ln 144}{1.1}\approx4.52$ h: es el punto de inflexión.
+2. Negativo, así que $t\approx2.26$ h es un máximo local.
+:::
+
+::: {.callout-important icon=false}
+## Idea clave
+La primera derivada dice si una cantidad sube o baja; la segunda dice si lo hace cada vez más rápido o más despacio. Un punto de inflexión marca el instante de cambio más rápido.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 3.1. La derivada como rapidez de cambio](leccion-derivada.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.1. ¿Es bioequivalente el genérico?](problema-4-bioequivalencia.qmd){.siguiente}
+:::

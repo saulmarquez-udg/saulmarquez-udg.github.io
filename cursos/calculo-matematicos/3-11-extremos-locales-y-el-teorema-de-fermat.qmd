@@ -1,0 +1,68 @@
+---
+title: "3.11. Extremos locales y el Teorema de Fermat"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 9
+description: "Hasta ahora hemos usado la derivada para obtener información local: la pendiente de la tangente en un punto."
+---
+
+Hasta ahora hemos usado la derivada para obtener información *local*: la pendiente de la tangente en un punto. Los teoremas de esta semana permiten pasar de información sobre $f'$ a información *global* sobre $f$: si la derivada es positiva en un intervalo, la función es creciente en todo el intervalo; si la derivada es cero, la función es constante. La herramienta clave es el Teorema del valor medio, que a su vez descansa en el Teorema de los valores extremos de la Semana 5 y, por lo tanto, en el axioma del supremo. Al final demostramos la regla de L'Hôpital, que resuelve muchas de las formas indeterminadas de la Semana 4.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Semanas 5, 7 y 8).**
+
+1.  *(Valores extremos) Si $f:[a,b]\to\mathbb{R}$ es continua, alcanza su máximo y su mínimo en $[a,b]$.*
+
+2.  *Si $f$ es derivable en $x_0$, entonces es continua en $x_0$; y $f$ es derivable en un punto interior $x_0$ si y sólo si $f'_-(x_0)$ y $f'_+(x_0)$ existen y son iguales.*
+
+3.  *Si $\lim_{x\to x_0}h(x)=L$ y $h(x)\geq0$ (o $h(x)\leq0$) para $x$ cerca de $x_0$, $x\neq x_0$, entonces $L\geq0$ (o $L\leq0$).*
+
+4.  *Las reglas de derivación y las derivadas de las funciones elementales; en particular, $(e^x)'=e^x$ y $(\ln x)'=\frac1x$.*
+:::
+:::
+
+::: {#r-def-extremos .definition}
+**Definición 1.** Sean $f:A\to\mathbb{R}$ y $x_0\in A$.
+
+1.  $f$ tiene un *máximo global* (o *absoluto*) en $x_0$ si $f(x)\leq f(x_0)$ para todo $x\in A$; y un *mínimo global* si $f(x)\geq f(x_0)$ para todo $x\in A$.
+
+2.  $f$ tiene un *máximo local* (o *relativo*) en $x_0$ si existe $\delta>0$ tal que $(x_0-\delta,x_0+\delta)\subseteq A$ y $f(x)\leq f(x_0)$ para todo $x\in(x_0-\delta,x_0+\delta)$; y un *mínimo local* si, con lo mismo, $f(x)\geq f(x_0)$.
+
+Un *extremo* es un máximo o un mínimo.
+:::
+
+::: {.observacion}
+**Observación 2.** En la definición de extremo local exigimos que $x_0$ sea un *punto interior* del dominio, igual que en la definición de derivada. Con esta convención, un extremo de un intervalo $[a,b]$ nunca es un extremo local, aunque puede ser un extremo global. Otros textos sólo piden que $f(x)\leq f(x_0)$ para $x\in A\cap(x_0-\delta,x_0+\delta)$; con esa convención, los extremos del intervalo sí pueden ser extremos locales, y el Teorema de Fermat requiere la hipótesis adicional de que $x_0$ sea interior. Retomaremos esta discusión en la Semana 10.
+:::
+
+::: {#r-teo-fermat .theorem}
+**Teorema 3 (Fermat).** *Si $f$ tiene un extremo local en $x_0$ y $f$ es derivable en $x_0$, entonces $f'(x_0)=0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $f$ tiene un máximo local en $x_0$, y sea $\delta$ como en la definición. Si $x_0<x<x_0+\delta$, entonces $f(x)-f(x_0)\leq0$ y $x-x_0>0$, así que $\frac{f(x)-f(x_0)}{x-x_0}\leq0$; por el Teorema [A](#r-teo-A)(3), $f'_+(x_0)\leq0$. Si $x_0-\delta<x<x_0$, el cociente es $\geq0$, y $f'_-(x_0)\geq0$. Como $f$ es derivable en $x_0$, $f'(x_0)=f'_+(x_0)=f'_-(x_0)$, y entonces $0\leq f'(x_0)\leq0$. El caso del mínimo se obtiene aplicando éste a $-f$.
+:::
+
+::: {#r-fig-fermat .figura}
+![](figuras/semana09-fig1.svg){fig-alt="La función x^3-3x en a,b=-2,2.2: tiene un máximo local en -1 y un mínimo local en 1, con tangentes horizontales" width="62%"}
+
+**Figura 1.** La función $x^3-3x$ en $[a,b]=[-2,2.2]$: tiene un máximo local en $-1$ y un mínimo local en $1$, con tangentes horizontales. El máximo global se alcanza en el extremo $b$, donde la derivada no es cero; el mínimo global se alcanza a la vez en $a$ y en $1$.
+:::
+
+::: {#r-obs-fermat .observacion}
+**Observación 4.**
+
+1.  El recíproco es falso: $f(x)=x^3$ cumple $f'(0)=0$ y no tiene un extremo local en $0$, pues es creciente.
+
+2.  La derivabilidad es necesaria: $|x|$ tiene un mínimo en $0$, pero no es derivable ahí. Así, los extremos locales de una función pueden estar en puntos donde $f'=0$ o en puntos donde $f'$ no existe; éstos serán los *puntos críticos* de la Semana 10.
+
+3.  Que el punto sea interior es necesario: $f(x)=x$ en $[0,1]$ tiene su máximo global en $1$, donde $f'_-(1)=1\neq0$.
+:::
+
+::: {.pasos}
+[Anterior: 3.10. Derivación implícita](3-10-derivacion-implicita.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.12. Los teoremas de Rolle y del valor medio](3-12-los-teoremas-de-rolle-y-del-valor-medio.qmd){.siguiente}
+:::

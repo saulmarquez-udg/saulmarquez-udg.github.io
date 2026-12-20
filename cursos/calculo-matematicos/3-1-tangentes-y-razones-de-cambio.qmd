@@ -1,12 +1,12 @@
 ---
 title: "3.1. Rectas tangentes y razones de cambio"
-subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
-description: "Dos problemas, uno geométrico y otro físico, que conducen al mismo límite."
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 0
 date: 2026-12-20
-categories: [Cálculo para Matemáticos]
+categories: [Teoría del Cálculo I]
 aliases:
   - derivada.html
+description: "Con esta entrada comienza el cálculo diferencial. La derivada nace de dos problemas aparentemente distintos: el geométrico de trazar la recta tangente a una curva y el físico de definir la velocidad instantánea de un móvil."
 ---
 
 Con esta entrada comienza el cálculo diferencial. La derivada nace de dos problemas aparentemente distintos: el geométrico de trazar la recta tangente a una curva y el físico de definir la velocidad instantánea de un móvil. Veremos que ambos conducen al mismo límite.
@@ -39,6 +39,7 @@ Si $s(t)$ es la posición, en el instante $t$, de un objeto que se mueve sobre u
 En la siguiente entrada ese límite recibe un nombre, la derivada, y lo calculamos para las funciones más sencillas directamente con la definición.
 
 ::: {.pasos}
+[Anterior: 2.12. Guía de repaso para el primer examen parcial](2-12-guia-de-repaso-para-el-primer-examen-parcial.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: Definición de derivada](3-2-definicion-de-derivada.qmd){.siguiente}
+[Siguiente: 3.2. Definición de derivada](3-2-definicion-de-derivada.qmd){.siguiente}
 :::

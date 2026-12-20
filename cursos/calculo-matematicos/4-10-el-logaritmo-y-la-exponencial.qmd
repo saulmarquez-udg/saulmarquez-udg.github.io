@@ -1,0 +1,82 @@
+---
+title: "4.10. El logaritmo y la exponencial"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 13
+description: "En la Semana 2 definimos $a^x$ para $x$ racional, sugerimos una definición para $x$ irracional mediante supremos, y admitimos las propiedades de la exponencial y el logaritmo."
+---
+
+En la Semana 2 definimos $a^x$ para $x$ racional, sugerimos una definición para $x$ irracional mediante supremos, y *admitimos* las propiedades de la exponencial y el logaritmo. En la Semana 8 admitimos además que $\lim_{h\to0}\frac{e^h-1}{h}=1$. Ahora podemos dar definiciones precisas y demostrarlo todo. La idea es definir primero el logaritmo, como una integral, y después la exponencial, como su inversa.
+
+## El logaritmo natural {#r-el-logaritmo-natural}
+
+::: {.definition}
+**Definición 16.** Para $x>0$, el *logaritmo natural* de $x$ es $$\ln x=\int_1^x\frac{dt}{t}.$$
+:::
+
+Para $x>1$, $\ln x$ es el área bajo la hipérbola $y=\frac1t$ entre $1$ y $x$; para $0<x<1$, es el negativo del área entre $x$ y $1$. La integral existe porque $\frac1t$ es continua en el intervalo de extremos $1$ y $x$.
+
+::: {#r-teo-ln .theorem}
+**Teorema 17 (Propiedades del logaritmo).**
+
+1.  *$\ln1=0$; $\ln$ es derivable en $(0,\infty)$ con $(\ln x)'=\frac1x$; es creciente y estrictamente cóncava.*
+
+2.  *$\ln(xy)=\ln x+\ln y$ para todos $x,y>0$.*
+
+3.  *$\ln\frac1x=-\ln x$,  $\ln\frac xy=\ln x-\ln y$,  y  $\ln(x^r)=r\ln x$ para todo $r\in\mathbb{Q}$ y $x>0$.*
+
+4.  *$\displaystyle\lim_{x\to\infty}\ln x=\infty$ y $\displaystyle\lim_{x\to0^+}\ln x=-\infty$. La imagen de $\ln$ es $\mathbb{R}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) $\ln1=\int_1^1=0$, y por el Primer Teorema Fundamental, $(\ln x)'=\frac1x>0$, así que $\ln$ es creciente; como $(\ln x)''=-\frac{1}{x^2}<0$, es estrictamente cóncava.
+
+\(2\) Fijemos $y>0$ y sea $h(x)=\ln(xy)-\ln x$ en $(0,\infty)$. Por la regla de la cadena, $h'(x)=\frac{y}{xy}-\frac1x=0$, así que $h$ es constante en el intervalo $(0,\infty)$: $h(x)=h(1)=\ln y$.
+
+\(3\) Por (2), $$0=\ln1=\ln\left(x\cdot\frac1x\right)=\ln x+\ln\frac1x,$$ y $\ln\frac xy=\ln x+\ln\frac1y=\ln x-\ln y$. Por (2) e inducción, $\ln(x^n)=n\ln x$ para $n\in\mathbb{N}$, y con lo anterior, para $n\in\mathbb{Z}$. Si $r=\frac pq$, entonces $$q\ln\left(x^{p/q}\right)=\ln\left(\left(x^{p/q}\right)^q\right)=\ln(x^p)=p\ln x.$$
+
+\(4\) Como $\ln$ es creciente, $\ln2>\ln1=0$. Por (3), $\ln(2^n)=n\ln2\to\infty$; como $\ln$ es creciente, para $x>2^n$ se tiene $\ln x>n\ln2$, lo que prueba que $\ln x\to\infty$ cuando $x\to\infty$. Como $\ln x=-\ln\frac1x$ y $\frac1x\to\infty$ cuando $x\to0^+$, se tiene $\ln x\to-\infty$. Finalmente, $\ln$ es continua en el intervalo $(0,\infty)$, así que su imagen es un intervalo (Teorema del valor intermedio) que no está acotado ni superior ni inferiormente: es $\mathbb{R}$.
+:::
+
+## La exponencial y el número $e$ {#r-la-exponencial-y-el-número-e}
+
+Por el Teorema [17](#r-teo-ln), $\ln:(0,\infty)\to\mathbb{R}$ es continua, creciente y biyectiva.
+
+::: {.definition}
+**Definición 18.** La *función exponencial* $\exp:\mathbb{R}\to(0,\infty)$ es la inversa de $\ln$. El *número $e$* es $e=\exp(1)$, es decir, el único número tal que $\ln e=1$.
+:::
+
+::: {.example}
+**Ejemplo 19.** $2<e<3$. Como $\ln$ es creciente, basta probar que $\ln2<1<\ln3$. Por un lado, $\frac1t\leq1$ en $[1,2]$, con desigualdad estricta para $t>1$, así que $\ln2=\int_1^2\frac{dt}{t}<1$ (por la Proposición de integral cero de la Semana 12, aplicada a $1-\frac1t$). Por otro, la suma inferior de $\frac1t$ en $[1,3]$ con la partición homogénea en $8$ partes es $$\frac14\left(\frac{1}{1.25}+\frac{1}{1.5}+\frac{1}{1.75}+\frac12+\frac{1}{2.25}+\frac{1}{2.5}+\frac{1}{2.75}+\frac13\right)\approx1.0199>1,$$ así que $\ln3>1$. Con particiones más finas se obtienen aproximaciones tan buenas como se quiera: $e=2.71828\ldots$
+:::
+
+::: {#r-teo-exp .theorem}
+**Teorema 20 (Propiedades de la exponencial).**
+
+1.  *$\exp$ es derivable en $\mathbb{R}$ y $\exp'=\exp$; en particular, $\displaystyle\lim_{h\to0}\frac{\exp(h)-1}{h}=1$.*
+
+2.  *$\exp(x+y)=\exp(x)\exp(y)$ para todos $x,y\in\mathbb{R}$, y $\exp(0)=1$.*
+
+3.  *$\exp(r)=e^r$ para todo $r\in\mathbb{Q}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Por el Teorema de la derivada de la inversa (Semana 8), como $\ln'(y)=\frac1y\neq0$, $\exp$ es derivable y $\exp'(x)=\frac{1}{\ln'(\exp x)}=\exp x$. El límite es la derivada de $\exp$ en $0$, que vale $\exp(0)=1$.
+
+\(2\) Sean $u=\exp x$ y $v=\exp y$. Por el Teorema [17](#r-teo-ln)(2), $\ln(uv)=\ln u+\ln v=x+y$, es decir, $\exp(x+y)=uv$. Y $\exp(0)=1$ porque $\ln1=0$.
+
+\(3\) Por el Teorema [17](#r-teo-ln)(3), $\ln(e^r)=r\ln e=r$, es decir, $\exp(r)=e^r$.
+:::
+
+El inciso (3) dice que $\exp$ coincide con las potencias de $e$ en los racionales. Por eso, y como $\exp$ es continua, es natural *definir* $e^x=\exp(x)$ para todo $x\in\mathbb{R}$; más en general, para $a>0$ se define $$a^x=e^{x\ln a}, \qquad x\in\mathbb{R},$$ que coincide con la definición de la Semana 2 para $x$ racional, por el mismo argumento. Con estas definiciones, todas las propiedades que admitimos en la Semana 2 (las leyes de los exponentes, la monotonía y la imagen de $a^x$, las propiedades de $\log_a$) se deducen de los Teoremas [17](#r-teo-ln) y [20](#r-teo-exp) (véanse los ejercicios), y el límite admitido en la Semana 8 es el inciso (1) del Teorema [20](#r-teo-exp). Con ello quedan justificadas también las derivadas de la Semana 8 y el límite $\left(1+\frac1n\right)^n\to e$ de la Semana 9.
+
+::: {.observacion}
+**Observación 21.** El orden lógico es importante: la definición de $\ln$ como integral no usa la exponencial, y todas las propiedades de $\exp$ se deducen de las de $\ln$. Si se hubiera definido $\ln$ como la inversa de $e^x$ sin haber definido antes $e^x$ con precisión, el razonamiento sería circular. **Para Análisis:** otra construcción usual empieza por la serie $\exp(x)=\sum_{n=0}^\infty\frac{x^n}{n!}$.
+:::
+
+::: {.pasos}
+[Anterior: 4.9. Derivadas de integrales con límites variables](4-9-derivadas-de-integrales-con-limites-variables.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.11. Métodos de integración](4-11-metodos-de-integracion.qmd){.siguiente}
+:::

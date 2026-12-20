@@ -1,0 +1,62 @@
+---
+title: "4.1. El problema del área"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 12
+description: "Con esta semana comienza la tercera parte del curso: el Cálculo integral."
+---
+
+Con esta semana comienza la tercera parte del curso: el Cálculo integral. Así como la derivada responde al problema de la tangente, la integral responde al problema del área: ¿qué significa, y cómo se calcula, el área de una región limitada por curvas? La respuesta, que se remonta a Arquímedes, es aproximar la región por rectángulos, por dentro y por fuera, y pasar al límite. En esta semana precisamos esta idea siguiendo el enfoque de Darboux, que se apoya directamente en el axioma del supremo. En la Semana 13, los Teoremas Fundamentales del Cálculo mostrarán la sorprendente relación entre la integral y la derivada.
+
+Usaremos también las fórmulas, que se demuestran por inducción (Semana 1), $$\sum_{k=1}^nk=\frac{n(n+1)}{2}, \qquad \sum_{k=1}^nk^2=\frac{n(n+1)(2n+1)}{6}.$$
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Supremo e ínfimo, Semanas 1 y 2).** *Sean $A,B\subseteq\mathbb{R}$ no vacíos.*
+
+1.  *Si $a\leq b$ para todos $a\in A$ y $b\in B$, entonces $A$ es acotado superiormente, $B$ es acotado inferiormente y $\sup A\leq\inf B$.*
+
+2.  *Si $A\subseteq B$ y $B$ es acotado, entonces $\inf B\leq\inf A\leq\sup A\leq\sup B$.*
+
+3.  *Si $\alpha=\sup A$, existe una sucesión $(a_n)$ en $A$ con $a_n\to\alpha$; análogamente para el ínfimo.*
+
+4.  *Si $f,g$ son acotadas en un conjunto $S$, entonces $\inf_Sf+\inf_Sg\leq\inf_S(f+g)$ y $\sup_S(f+g)\leq\sup_Sf+\sup_Sg$.*
+:::
+::: {#r-teo-B .teorema}
+**Teorema B (Semanas 5 y 6).** *Si $f:[a,b]\to\mathbb{R}$ es continua, entonces alcanza su máximo y su mínimo en cada subintervalo cerrado de $[a,b]$, y es uniformemente continua en $[a,b]$ (Teorema de Heine).*
+:::
+:::
+
+Sabemos calcular el área de un rectángulo (base por altura) y, a partir de ella, la de triángulos y polígonos. Pero, ¿cuál es el área de la región bajo la parábola $y=x^2$ entre $x=0$ y $x=1$? Ni siquiera es claro qué *significa* esa área.
+
+### El método exhaustivo {#r-el-método-exhaustivo .unnumbered}
+
+Arquímedes (siglo III a. C.) resolvió problemas como éste aproximando la región por figuras cuya área sí se conoce. Dividamos $[0,1]$ en $n$ subintervalos de longitud $\frac1n$. Sobre cada subintervalo $\left[\frac{i-1}{n},\frac in\right]$ construimos dos rectángulos: uno de altura $\left(\frac{i-1}{n}\right)^2$, que queda por debajo de la gráfica, y otro de altura $\left(\frac in\right)^2$, que la cubre (Figura [1](#r-fig-exhaustivo)). Si el área $A$ de la región tiene sentido, debe cumplir $$s_n=\sum_{i=1}^n\left(\frac{i-1}{n}\right)^2\frac1n\ \leq\ A\ \leq\ \sum_{i=1}^n\left(\frac in\right)^2\frac1n=S_n.$$ Con la fórmula para la suma de cuadrados, $$\begin{aligned}
+    S_n&=\frac{1}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}=\frac{(n+1)(2n+1)}{6n^2},\\
+    s_n&=\frac{1}{n^3}\cdot\frac{(n-1)n(2n-1)}{6}=\frac{(n-1)(2n-1)}{6n^2}.
+\end{aligned}$$ Ambas sucesiones tienden a $\frac13$, y $S_n-s_n=\frac1n\to0$. El único número que puede ser el área es $\frac13$.
+
+::: {#r-fig-exhaustivo .figura}
+![](figuras/semana12-fig1.svg){fig-alt="Aproximaciones por defecto y por exceso del área bajo y=x^2 en 0,1, con n=5: s_5=0.24 y S_5=0.44." width="44%"} ![](figuras/semana12-fig2.svg){fig-alt="Aproximaciones por defecto y por exceso del área bajo y=x^2 en 0,1, con n=5: s_5=0.24 y S_5=0.44." width="44%"}
+
+**Figura 1.** Aproximaciones por defecto y por exceso del área bajo $y=x^2$ en $[0,1]$, con $n=5$: $s_5=0.24$ y $S_5=0.44$.
+:::
+
+### La paradoja de la escalera {#r-la-paradoja-de-la-escalera .unnumbered}
+
+Hay que tener cuidado con las aproximaciones. Consideremos la diagonal del cuadrado unitario, de longitud $\sqrt2$, y aproximémosla por una "escalera" de $n$ escalones horizontales y verticales de tamaño $\frac1n$ (Figura [2](#r-fig-escalera)). Cuando $n\to\infty$, la escalera se acerca a la diagonal tanto como se quiera; sin embargo, su longitud es siempre $n\cdot\frac1n+n\cdot\frac1n=2$. Si dijéramos que "en el límite" la escalera es la diagonal, concluiríamos que $\sqrt2=2$.
+
+La moraleja es que no basta con que una figura "se parezca" a otra para que sus medidas se parezcan. Por eso, para definir el área exigiremos aproximaciones por dentro *y* por fuera, y pediremos que ambas se acerquen a un mismo número. (Observe que el área bajo la escalera sí tiende a $\frac12$, el área del triángulo: el área se comporta mejor que la longitud, y la teoría que sigue explica por qué.)
+
+::: {#r-fig-escalera .figura}
+![](figuras/semana12-fig3.svg){fig-alt="La paradoja de la escalera, con n=8: la escalera tiene longitud 2 para todo n, aunque se acerca a la diagonal, de longitud sqrt2." width="62%"}
+
+**Figura 2.** La paradoja de la escalera, con $n=8$: la escalera tiene longitud $2$ para todo $n$, aunque se acerca a la diagonal, de longitud $\sqrt2$.
+:::
+
+::: {.pasos}
+[Anterior: 3.19. Guía de repaso para el segundo examen parcial](3-19-guia-de-repaso-para-el-segundo-examen-parcial.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.2. Sumas superiores e inferiores](4-2-sumas-superiores-e-inferiores.qmd){.siguiente}
+:::

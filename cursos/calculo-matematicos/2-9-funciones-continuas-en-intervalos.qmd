@@ -1,0 +1,210 @@
+---
+title: "2.9. Funciones continuas en intervalos"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 5
+description: "Contenido: El Teorema de Bolzano; Aplicaciones; El Teorema de los valores extremos."
+---
+
+## El Teorema de Bolzano {#r-el-teorema-de-bolzano}
+
+::: {#r-teo-bolzano .theorem}
+**Teorema 20 (Bolzano).** *Sea $f:[a,b]\to\mathbb{R}$ continua, con $f(a)<0<f(b)$. Entonces existe $c\in(a,b)$ tal que $f(c)=0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $S=\{x\in[a,b]: f(x)<0\}$. El conjunto $S$ es no vacío, pues $a\in S$, y está acotado superiormente por $b$. Por el axioma del supremo existe $c=\sup S$, y $a\leq c\leq b$. Probaremos que $f(c)=0$ descartando las otras dos posibilidades.
+
+*Supongamos que $f(c)<0$.* Entonces $c\neq b$, pues $f(b)>0$; así, $c<b$. Por la conservación del signo, existe $\delta>0$ tal que $f(x)<0$ para todo $x\in[a,b]$ con $|x-c|<\delta$. El punto $x_1=\min\left\{c+\frac\delta2,b\right\}$ cumple $c<x_1\leq b$ y $|x_1-c|<\delta$, de modo que $f(x_1)<0$ y $x_1\in S$. Esto contradice que $c$ sea cota superior de $S$.
+
+*Supongamos que $f(c)>0$.* Entonces $c\neq a$, pues $f(a)<0$; así, $c>a$. Por la conservación del signo, existe $\delta>0$, que podemos tomar con $\delta\leq c-a$, tal que $f(x)>0$ para todo $x\in(c-\delta,c]$. Entonces ningún punto de $(c-\delta,c]$ está en $S$; y como $c$ es cota superior de $S$, tampoco hay puntos de $S$ mayores que $c$. Por lo tanto, $c-\delta$ es una cota superior de $S$ menor que $c$, lo que contradice que $c$ sea la mínima cota superior.
+
+Por la tricotomía, $f(c)=0$. Finalmente, $c\neq a$ y $c\neq b$, pues $f(a)\neq0\neq f(b)$.
+:::
+
+::: {#r-fig-bolzano .figura}
+![](figuras/semana05-fig4.svg){fig-alt="Demostración del Teorema de Bolzano" width="62%"}
+
+**Figura 2.** Demostración del Teorema de Bolzano. En gris, el conjunto $S$ de puntos donde $f<0$; su supremo $c$ es una raíz de $f$ (en este caso, la mayor de las tres).
+:::
+
+::: {.observacion}
+**Observación 21.**
+
+1.  Las dos hipótesis son necesarias. La función de Heaviside en $[-1,1]$, menos $\frac12$, cambia de signo y no se anula: no es continua en $0$. Y la continuidad en $[a,b]$ completo es necesaria: $f(x)=x$ en $[-1,1]$ salvo $f(0)=1$ no se anula.
+
+2.  El teorema es falso si se trabaja sólo con números racionales: la función $f(x)=x^2-2$, definida en $\mathbb{Q}\cap[0,2]$, es continua, $f(0)<0<f(2)$, y no se anula en ningún racional. El axioma del supremo es indispensable, y por eso la demostración lo usa.
+
+3.  El teorema afirma la *existencia* de una raíz, pero no dice cuántas hay ni cómo encontrarlas. La demostración produce la mayor de las raíces, pero no da un procedimiento para calcularla.
+:::
+
+::: {#r-teo-tvi .theorem}
+**Teorema 22 (Teorema del valor intermedio).** *Sean $I$ un intervalo, $f:I\to\mathbb{R}$ continua y $a<b$ puntos de $I$. Si $y$ es un número entre $f(a)$ y $f(b)$, existe $c\in[a,b]$ tal que $f(c)=y$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $y=f(a)$ o $y=f(b)$, basta tomar $c=a$ o $c=b$. Si $f(a)<y<f(b)$, la función $g(x)=f(x)-y$ es continua en $[a,b]$ y $g(a)<0<g(b)$; por el Teorema [20](#r-teo-bolzano), existe $c\in(a,b)$ con $g(c)=0$, es decir, $f(c)=y$. Si $f(a)>y>f(b)$, se aplica el mismo argumento a $-g$.
+:::
+
+Recordemos que un conjunto $J\subseteq\mathbb{R}$ es un intervalo si y sólo si, para cualesquiera $u<w$ en $J$, todo $v$ con $u<v<w$ está en $J$ (esta caracterización se sigue del axioma del supremo; véanse los ejercicios). Con ella, el Teorema del valor intermedio dice exactamente lo siguiente.
+
+::: {#r-cor-imagen-intervalo .corollary}
+**Corolario 23.** *Si $I$ es un intervalo y $f:I\to\mathbb{R}$ es continua, entonces $f(I)$ es un intervalo.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sean $u<w$ en $f(I)$, digamos $u=f(a)$ y $w=f(b)$, y sea $u<v<w$. Por el Teorema [22](#r-teo-tvi), aplicado en el intervalo de extremos $a$ y $b$, existe $c$ con $f(c)=v$; así, $v\in f(I)$.
+:::
+
+::: {.observacion}
+**Observación 24.** El recíproco es falso: una función puede cumplir la propiedad del valor intermedio sin ser continua. Por ejemplo, $f(x)=\operatorname{sen}\frac1x$ para $x\neq0$, con $f(0)=0$, toma todos los valores entre $-1$ y $1$ en cualquier intervalo alrededor de $0$, y es discontinua en $0$. (En la Semana 9 veremos que las derivadas tienen la propiedad del valor intermedio aunque no sean continuas.)
+:::
+
+## Aplicaciones {#r-aplicaciones}
+
+::: {#r-cor-raices .corollary}
+**Corolario 25 (Raíces $n$-ésimas).** *Sean $a>0$ y $n\in\mathbb{N}$. Existe un único $x>0$ tal que $x^n=a$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $f(x)=x^n-a$, continua en $[0,1+a]$. Se tiene $f(0)=-a<0$ y, por la desigualdad de Bernoulli (Semana 3), $(1+a)^n\geq1+na\geq1+a>a$, es decir, $f(1+a)>0$. Por el Teorema de Bolzano existe $x\in(0,1+a)$ con $x^n=a$. La unicidad se sigue de que $x\mapsto x^n$ es creciente en $[0,\infty)$.
+:::
+
+Así queda demostrado el hecho que anunciamos en la Semana 1 y que habíamos usado desde entonces: la existencia de $\sqrt[n]{a}$. Compare esta demostración con la de la existencia de $\sqrt2$ de la Semana 1: allí el axioma del supremo se usaba directamente; aquí está "escondido" dentro del Teorema de Bolzano.
+
+::: {#r-cor-grado-impar .corollary}
+**Corolario 26.** *Todo polinomio de grado impar tiene al menos una raíz real.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $p(x)=a_nx^n+\dots+a_0$ con $n$ impar; dividiendo entre $a_n$ podemos suponer $a_n=1$. Como $n$ es impar, $\lim_{x\to\infty}p(x)=\infty$ y $\lim_{x\to-\infty}p(x)=-\infty$ (Semana 4: $$p(x)=x^n\left(1+\frac{a_{n-1}}{x}+\dots+\frac{a_0}{x^n}\right)$$). Por lo tanto, existen $a<b$ con $p(a)<0<p(b)$, y por el Teorema de Bolzano $p$ se anula en $(a,b)$.
+:::
+
+Para polinomios de grado par la conclusión es falsa: $x^2+1$ no tiene raíces reales.
+
+::: {#r-cor-punto-fijo .corollary}
+**Corolario 27 (Punto fijo).** *Si $f:[a,b]\to[a,b]$ es continua, existe $c\in[a,b]$ tal que $f(c)=c$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $g(x)=f(x)-x$, continua en $[a,b]$. Como $f(a)\geq a$ y $f(b)\leq b$, se tiene $g(a)\geq0\geq g(b)$. Por el Teorema del valor intermedio con $y=0$, existe $c$ con $g(c)=0$.
+:::
+
+Geométricamente: la gráfica de una función continua de $[a,b]$ en $[a,b]$, que va del lado izquierdo al lado derecho del cuadrado $[a,b]\times[a,b]$, tiene que cruzar la diagonal $y=x$.
+
+::: {#r-ej-aplicaciones .example}
+**Ejemplo 28.**
+
+1.  La ecuación $\cos x=x$ tiene una solución en $[0,1]$: como $\cos$ es decreciente en $[0,\pi]$, se tiene $\cos([0,1])=[\cos1,1]\subseteq[0,1]$, y basta aplicar el Corolario [27](#r-cor-punto-fijo).
+
+2.  El polinomio $p(x)=x^5-3x+1$ tiene al menos tres raíces reales: $p(-2)=-25<0$, $p(0)=1>0$, $p(1)=-1<0$ y $p(2)=27>0$, así que, por el Teorema de Bolzano, $p$ se anula en cada uno de los intervalos $(-2,0)$, $(0,1)$ y $(1,2)$.
+
+3.  La tangente es una biyección de $\left(-\frac\pi2,\frac\pi2\right)$ en $\mathbb{R}$, como anunciamos en la Semana 2. Sabemos que es creciente; falta ver que toma todo valor $y\in\mathbb{R}$. Por la Semana 4, $\lim_{x\to\frac\pi2^-}\tan x=\infty$ (pues $\operatorname{sen} x\to1$ y $\cos x\to0$ con $\cos x>0$) y, por ser impar, $\lim_{x\to-\frac\pi2^+}\tan x=-\infty$. Así existen $a<b$ en $\left(-\frac\pi2,\frac\pi2\right)$ con $\tan a<y<\tan b$, y el Teorema del valor intermedio da un $c$ con $\tan c=y$. Del mismo modo, como $\operatorname{sen}$ es continua, $\operatorname{sen}\left(-\frac\pi2\right)=-1$ y $\operatorname{sen}\frac\pi2=1$, el seno toma todos los valores de $[-1,1]$ en $\left[-\frac\pi2,\frac\pi2\right]$, propiedad que en la Semana 2 habíamos admitido.
+:::
+
+### El método de bisección {#r-el-método-de-bisección .unnumbered}
+
+La demostración del Teorema de Bolzano no es constructiva, pero la idea de "acorralar" una raíz da un método numérico sencillo. Si $f$ es continua en $[a,b]$ y $f(a)$, $f(b)$ tienen signos opuestos, se evalúa $f$ en el punto medio $m=\frac{a+b}{2}$: si $f(m)=0$, terminamos; si no, $f$ cambia de signo en $[a,m]$ o en $[m,b]$, y repetimos el proceso en esa mitad. Después de $n$ pasos, la raíz está en un intervalo de longitud $\frac{b-a}{2^n}$.
+
+::: {.example}
+**Ejemplo 29.** El polinomio $p(x)=x^3+x-1$ cumple $p(0)=-1<0<1=p(1)$. Aplicando bisección:
+
+::: center
+| paso |    intervalo     | punto medio $m$ |  $p(m)$   |  nuevo intervalo   |
+|:----:|:----------------:|:---------------:|:---------:|:------------------:|
+|  1   |     $[0,1]$      |      $0.5$      | $-0.375$  |     $[0.5,1]$      |
+|  2   |    $[0.5,1]$     |     $0.75$      | $0.1719$  |    $[0.5,0.75]$    |
+|  3   |   $[0.5,0.75]$   |     $0.625$     | $-0.1309$ |   $[0.625,0.75]$   |
+|  4   |  $[0.625,0.75]$  |    $0.6875$     | $0.0125$  |  $[0.625,0.6875]$  |
+|  5   | $[0.625,0.6875]$ |    $0.65625$    | $-0.0611$ | $[0.65625,0.6875]$ |
+:::
+
+Así, $p$ tiene una raíz en $[0.65625,\,0.6875]$, un intervalo de longitud $\frac{1}{32}$. (Como $p$ es creciente, es su única raíz; su valor es $0.6823\ldots$)
+:::
+
+::: {.observacion}
+**Observación 30.** Los extremos izquierdos $a_n$ de los intervalos de la bisección forman una sucesión no decreciente y acotada, y los derechos $b_n$ una no creciente y acotada, con $b_n-a_n=\frac{b-a}{2^n}\to0$. Por el Teorema de convergencia monótona (Semana 3) ambas convergen a un mismo $c$, y por la continuidad, $f(c)=\lim f(a_n)\leq0$ y $f(c)=\lim f(b_n)\geq0$, es decir, $f(c)=0$. Ésta es otra demostración del Teorema de Bolzano.
+:::
+
+## El Teorema de los valores extremos {#r-el-teorema-de-los-valores-extremos}
+
+En la Semana 2 vimos funciones acotadas que no alcanzan su supremo, como $h(x)=x$ en $[0,1)$ con $h(1)=0$. Para funciones continuas en un intervalo cerrado y acotado esto no puede ocurrir.
+
+::: {#r-lema-acotada .lemma}
+**Lema 32.** *Si $f:[a,b]\to\mathbb{R}$ es continua, entonces $f$ es acotada.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Primero una observación local: si $f$ es continua en $x_0$, aplicando la definición con $\varepsilon=1$ se obtiene $\delta>0$ tal que $|f(x)|<|f(x_0)|+1$ para $x\in[a,b]$ con $|x-x_0|<\delta$; es decir, $f$ es acotada cerca de $x_0$.
+
+Sea $S=\{t\in[a,b]: f \text{ es acotada en } [a,t]\}$. Se tiene $a\in S$, y $S$ está acotado por $b$; sea $\alpha=\sup S\in[a,b]$. Por la observación local en $\alpha$, existe $\delta>0$ tal que $f$ es acotada en $[a,b]\cap(\alpha-\delta,\alpha+\delta)$. Por la caracterización del supremo, existe $t\in S$ con $\alpha-\delta<t\leq\alpha$. Sea $t'=\min\left\{\alpha+\frac\delta2,b\right\}$. Entonces $f$ es acotada en $[a,t]$, porque $t\in S$, y en $[t,t']\subseteq(\alpha-\delta,\alpha+\delta)$; por lo tanto, es acotada en $[a,t']$, es decir, $t'\in S$. Si fuera $\alpha<b$, tendríamos $t'>\alpha$ y $t'\in S$, lo cual es imposible. Así, $\alpha=b$, y entonces $t'=b\in S$: $f$ es acotada en $[a,b]$.
+:::
+
+::: {#r-teo-tve .theorem}
+**Teorema 33 (Teorema de los valores extremos).** *Si $f:[a,b]\to\mathbb{R}$ es continua, existen $x_m,x_M\in[a,b]$ tales que $$f(x_m)\leq f(x)\leq f(x_M) \qquad\text{para todo } x\in[a,b].$$ Es decir, $f$ alcanza su mínimo y su máximo en $[a,b]$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Lema [32](#r-lema-acotada), el conjunto $f([a,b])$ es no vacío y acotado; sea $M=\sup_{x\in[a,b]}f(x)$. Supongamos que $f(x)<M$ para todo $x\in[a,b]$. Entonces la función $$g(x)=\frac{1}{M-f(x)}$$ es continua y positiva en $[a,b]$, por el Teorema [8](2-8-continuidad.qmd#r-teo-algebra). Por el Lema [32](#r-lema-acotada), existe $K>0$ tal que $g(x)\leq K$ para todo $x$, es decir, $M-f(x)\geq\frac1K$, o bien $f(x)\leq M-\frac1K$. Así, $M-\frac1K$ es una cota superior de $f([a,b])$ menor que $M$, lo cual contradice la definición de supremo. Por lo tanto, existe $x_M$ con $f(x_M)=M$. Aplicando lo anterior a $-f$, se obtiene $x_m$.
+:::
+
+::: {.observacion}
+**Observación 34.** Las hipótesis del teorema son necesarias:
+
+1.  *El intervalo debe ser cerrado.* La función $x$ en $(0,1)$ es continua y acotada, pero no alcanza su máximo ni su mínimo; y $\frac1x$ en $(0,1]$ es continua y no es acotada.
+
+2.  *El intervalo debe ser acotado.* La función $x$ en $[0,\infty)$ es continua y no es acotada; y $\frac{1}{1+x^2}$ en $[0,\infty)$ es acotada, pero no alcanza su ínfimo $0$ (Semana 2).
+
+3.  *La función debe ser continua en todo el intervalo.* La función $h(x)=x$ en $[0,1)$, con $h(1)=0$, no alcanza su supremo $1$; y $f(x)=\frac1x$ en $[-1,1]\setminus\{0\}$, con $f(0)=0$, no es acotada.
+
+Por otro lado, las hipótesis son suficientes, no necesarias: $\operatorname{sen}$ alcanza su máximo y su mínimo en $\mathbb{R}$, que no es cerrado y acotado.
+:::
+
+::: {#r-cor-imagen-cerrado .corollary}
+**Corolario 35.** *Si $f:[a,b]\to\mathbb{R}$ es continua, entonces $f([a,b])=[m,M]$, donde $m$ y $M$ son el mínimo y el máximo de $f$ en $[a,b]$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Teorema [33](#r-teo-tve), $m,M\in f([a,b])\subseteq[m,M]$, y por el Corolario [23](#r-cor-imagen-intervalo), $f([a,b])$ es un intervalo; así, contiene a $[m,M]$.
+:::
+
+::: {.example}
+**Ejemplo 36.** La función $f(x)=\dfrac{x}{1+x^2}$ es continua en $[0,2]$, así que alcanza un máximo en ese intervalo. El teorema no dice dónde; en este caso podemos encontrarlo a mano: para todo $x$, $$\frac12-\frac{x}{1+x^2}=\frac{(x-1)^2}{2(1+x^2)}\geq0,$$ con igualdad sólo en $x=1$. Así, el máximo es $f(1)=\frac12$. En general, encontrar los extremos requiere la derivada (Semanas 9 y 10), pero el Teorema de los valores extremos es el que garantiza que lo que buscamos existe.
+:::
+
+::: {.observacion}
+**Observación 37.** **Para Análisis:** la propiedad de $[a,b]$ que se usa en el Teorema de los valores extremos es la *compacidad*. Una demostración alternativa usa el teorema de Bolzano--Weierstrass: si $f$ no fuera acotada, habría $x_n\in[a,b]$ con $|f(x_n)|>n$; una subsucesión de $(x_n)$ converge a algún $c\in[a,b]$, y la continuidad en $c$ da una contradicción. El teorema vale para funciones continuas en cualquier conjunto cerrado y acotado.
+:::
+
+## Ejercicios
+
+1.  Demuestre que la ecuación tiene al menos una solución en el intervalo indicado:  (a) $x^3-4x+1=0$ en $[0,1]$,  (b) $x=\cos^2x$ en $\left[0,\frac\pi2\right]$,  (c) $x^2+2x-7=50$ en $[0,10]$,  (d) $\operatorname{sen}x=x-1$ en $\mathbb{R}$.
+
+2.  Use bisección para aproximar $\sqrt2$ como raíz de $x^2-2$ en $[1,2]$, con un error menor que $\frac{1}{16}$.
+
+3.  Sea $f:[0,1]\to\mathbb{R}$ continua con $f(0)=f(1)$. Demuestre que existe $c\in\left[0,\frac12\right]$ con $f(c)=f\left(c+\frac12\right)$. *Sugerencia:* considere $g(x)=f(x)-f\left(x+\frac12\right)$ en $\left[0,\frac12\right]$.
+
+4.  Sean $f,g:[a,b]\to\mathbb{R}$ continuas con $f(a)<g(a)$ y $f(b)>g(b)$. Demuestre que existe $c\in(a,b)$ con $f(c)=g(c)$.
+
+5.  Sea $f:\mathbb{R}\to\mathbb{R}$ continua tal que $f(x)\neq0$ para todo $x$. Demuestre que $f(x)>0$ para todo $x$, o bien $f(x)<0$ para todo $x$.
+
+6.  Sea $f:[0,1]\to\mathbb{R}$ continua que sólo toma valores racionales. Demuestre que $f$ es constante.
+
+7.  Demuestre que $J\subseteq\mathbb{R}$ es un intervalo si y sólo si para cualesquiera $u<w$ en $J$ y $u<v<w$, se tiene $v\in J$. *Sugerencia:* para la implicación no trivial, considere $\inf J$ y $\sup J$ (si existen).
+
+8.  Para cada función, decida si se cumplen las hipótesis del Teorema de los valores extremos y si alcanza su máximo y su mínimo:  (a) $x^2$ en $[-1,2)$,  (b) $\lfloor x\rfloor$ en $[0,2]$,  (c) $\frac{1}{x}$ en $[1,\infty)$,  (d) $x\operatorname{sen}\frac1x$ en $(0,1]$.
+
+9.  Dé un ejemplo de una función definida en $[0,1]$ que no sea acotada, y uno de una función acotada en $[0,1]$ que no alcance ni su máximo ni su mínimo.
+
+10.  Sea $f:\mathbb{R}\to\mathbb{R}$ continua tal que $\lim_{x\to\infty}f(x)=\lim_{x\to-\infty}f(x)=0$. Demuestre que $f$ es acotada, y que alcanza su máximo o su mínimo.
+
+11.  Sea $f:[a,b]\to\mathbb{R}$ continua con $f(x)>0$ para todo $x$. Demuestre que existe $c>0$ tal que $f(x)\geq c$ para todo $x\in[a,b]$. ¿Es cierto si el intervalo es $(a,b)$?
+
+12.  Sea $p$ un polinomio de grado par con coeficiente principal positivo. Demuestre que $p$ alcanza su mínimo en $\mathbb{R}$.
+
+::: {.pasos}
+[Anterior: 2.8. Continuidad](2-8-continuidad.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.10. Monotonía, continuidad y funciones inversas](2-10-monotonia-continuidad-y-funciones-inversas.qmd){.siguiente}
+:::

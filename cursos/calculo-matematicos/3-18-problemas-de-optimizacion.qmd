@@ -1,0 +1,144 @@
+---
+title: "3.18. Problemas de optimización"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 11
+description: "Un problema de optimización pide encontrar el valor más grande o más pequeño que puede tomar una cantidad sujeta a ciertas condiciones: el rectángulo de mayor área con un perímetro dado, la lata de menor superficie con un volumen dado,…"
+---
+
+Un *problema de optimización* pide encontrar el valor más grande o más pequeño que puede tomar una cantidad sujeta a ciertas condiciones: el rectángulo de mayor área con un perímetro dado, la lata de menor superficie con un volumen dado, la trayectoria más rápida entre dos puntos. Con las herramientas de la Semana 10 estos problemas se reducen a encontrar el extremo *global* de una función de una variable en un dominio adecuado. La dificultad suele estar menos en el cálculo que en el planteamiento y, sobre todo, en la justificación de que el punto encontrado es realmente la solución. Al final se incluye una guía de repaso para el segundo examen parcial.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Semana 10).** *Sea $I$ un intervalo y $f:I\to\mathbb{R}$ continua.*
+
+1.  *(Intervalo cerrado) Si $I=[a,b]$, los extremos globales de $f$ se alcanzan en puntos críticos de $(a,b)$ o en $a$ o $b$.*
+
+2.  *(Un único punto crítico) Si $f$ es derivable en el interior de $I$ salvo quizás en $x_0$, $f'\neq0$ fuera de $x_0$, y $f$ tiene un mínimo (máximo) local en $x_0$, entonces es un mínimo (máximo) global en $I$.*
+
+3.  *(Convexidad) Si $f$ es derivable y convexa (cóncava) en el intervalo abierto $I$ y $f'(x_0)=0$, entonces $f$ tiene un mínimo (máximo) global en $x_0$. En particular, esto ocurre si $f''\geq0$ ($f''\leq0$) en $I$.*
+:::
+:::
+
+## Estrategia {#r-estrategia}
+
+1.  *Entender el problema.* ¿Qué cantidad hay que maximizar o minimizar? ¿Qué datos son fijos y qué puede variar? Un dibujo casi siempre ayuda.
+
+2.  *Introducir variables* para las cantidades que varían y escribir la *función objetivo*, la cantidad que se quiere optimizar, en términos de ellas.
+
+3.  *Usar las restricciones* del problema para expresar la función objetivo en términos de una sola variable.
+
+4.  *Determinar el dominio* de esa función: los valores de la variable que tienen sentido en el problema. Este paso es esencial, pues de él depende cuál de los criterios del Teorema [A](#r-teo-A) se puede usar.
+
+5.  *Encontrar los puntos críticos* en el interior del dominio.
+
+6.  *Justificar que el candidato es un extremo global*, usando alguno de los incisos del Teorema [A](#r-teo-A). El criterio de la segunda derivada, por sí solo, sólo garantiza un extremo *local*.
+
+7.  *Responder la pregunta*, que puede referirse al valor de la variable, al valor óptimo de la función, o a otra cantidad.
+
+## Problemas en intervalos cerrados {#r-problemas-en-intervalos-cerrados}
+
+::: {#r-ej-rectangulo .example}
+**Ejemplo 1.** *De todos los rectángulos con perímetro $P$, ¿cuál tiene mayor área?*
+
+Si los lados miden $x$ y $y$, queremos maximizar $A=xy$ con la restricción $2x+2y=P$. Despejando, $y=\frac P2-x$, y $$A(x)=x\left(\frac P2-x\right).$$ Los lados deben ser no negativos, así que $0\leq x\leq\frac P2$. Admitimos los "rectángulos degenerados" $x=0$ y $x=\frac P2$, de área $0$, para tener un intervalo cerrado. Como $A'(x)=\frac P2-2x$, el único punto crítico es $x=\frac P4$, y $$A(0)=0, \qquad A\left(\tfrac P4\right)=\tfrac{P^2}{16}, \qquad A\left(\tfrac P2\right)=0.$$ Por el método del intervalo cerrado, el área máxima es $\frac{P^2}{16}$, y se alcanza cuando $x=y=\frac P4$: el rectángulo óptimo es un cuadrado.
+:::
+
+::: {#r-ej-caja .example}
+**Ejemplo 2.** *De una lámina cuadrada de $12$ cm de lado se recortan cuadrados iguales en las esquinas y se doblan los lados para formar una caja sin tapa. ¿Qué tamaño deben tener los cuadrados recortados para que el volumen sea máximo?*
+
+Si el lado de los cuadrados recortados es $x$, la caja tiene base cuadrada de lado $12-2x$ y altura $x$, así que $$V(x)=x(12-2x)^2, \qquad 0\leq x\leq6.$$ Derivando, $V'(x)=(12-2x)^2-4x(12-2x)=(12-2x)(12-6x)$, que se anula en $x=6$ (un extremo del dominio) y en $x=2$. Como $V(0)=V(6)=0$ y $V(2)=128$, el volumen máximo es $128$ cm$^3$, y se obtiene recortando cuadrados de $2$ cm de lado.
+:::
+
+::: {#r-ej-semicirculo .example}
+**Ejemplo 3.** *Encontrar el rectángulo de mayor área inscrito en un semicírculo de radio $R$, con uno de sus lados sobre el diámetro.*
+
+Colocamos el semicírculo como $\{(x,y): x^2+y^2\leq R^2,\ y\geq0\}$. Por simetría, el rectángulo tiene vértices $(\pm x,0)$ y $\left(\pm x,\sqrt{R^2-x^2}\right)$ con $0\leq x\leq R$ (Figura [1](#r-fig-semicirculo)), y su área es $$A(x)=2x\sqrt{R^2-x^2}.$$ Para $0<x<R$, $$A'(x)=2\sqrt{R^2-x^2}-\frac{2x^2}{\sqrt{R^2-x^2}}=\frac{2(R^2-2x^2)}{\sqrt{R^2-x^2}},$$ que se anula sólo en $x=\frac{R}{\sqrt2}$. Como $A(0)=A(R)=0$ y $$A\left(\frac{R}{\sqrt2}\right)=2\cdot\frac{R}{\sqrt2}\cdot\frac{R}{\sqrt2}=R^2,$$ el área máxima es $R^2$: el rectángulo óptimo tiene base $\sqrt2R$ y altura $\frac{R}{\sqrt2}$, es decir, es el doble de ancho que de alto.
+:::
+
+::: {#r-fig-semicirculo .figura}
+![](figuras/semana11-fig1.svg){fig-alt="Rectángulo inscrito en un semicírculo de radio R." width="62%"}
+
+**Figura 1.** Rectángulo inscrito en un semicírculo de radio $R$.
+:::
+
+## Cuando la respuesta está en un extremo del dominio {#r-cuando-la-respuesta-está-en-un-extremo-del-dominio}
+
+El siguiente ejemplo muestra por qué el método del intervalo cerrado exige evaluar también en los extremos: el punto crítico puede ser la respuesta a la pregunta *opuesta*.
+
+::: {#r-ej-alambre .example}
+**Ejemplo 4.** *Un alambre de longitud $L$ se corta en dos pedazos. Con uno se forma un cuadrado y con el otro una circunferencia. ¿Cómo debe cortarse para que la suma de las áreas sea máxima? ¿Y mínima?*
+
+Sea $x$ la longitud del pedazo con el que se forma el cuadrado, de modo que $0\leq x\leq L$ (los casos $x=0$ y $x=L$ corresponden a no cortar el alambre). El cuadrado tiene lado $\frac x4$, y la circunferencia tiene perímetro $L-x$ y radio $\frac{L-x}{2\pi}$. El área total es $$A(x)=\frac{x^2}{16}+\pi\left(\frac{L-x}{2\pi}\right)^2=\frac{x^2}{16}+\frac{(L-x)^2}{4\pi}.$$ Derivando, $A'(x)=\frac x8-\frac{L-x}{2\pi}$, que se anula cuando $$x\left(\frac18+\frac{1}{2\pi}\right)=\frac{L}{2\pi},$$ es decir, en $$x_0=\frac{4L}{\pi+4}\approx0.56\,L.$$ Como $A''(x)=\frac18+\frac{1}{2\pi}>0$, $A$ es convexa y $x_0$ es el mínimo global. Para el máximo, por el método del intervalo cerrado basta comparar los extremos: $A(0)=\frac{L^2}{4\pi}$ y $A(L)=\frac{L^2}{16}$. Como $4\pi<16$, el máximo es $\frac{L^2}{4\pi}$, en $x=0$: *el área máxima se obtiene sin cortar el alambre, formando sólo la circunferencia*. Quien buscara el máximo sólo entre los puntos críticos habría encontrado precisamente el mínimo.
+:::
+
+## Problemas en intervalos que no son cerrados {#r-problemas-en-intervalos-que-no-son-cerrados}
+
+Cuando el dominio natural del problema no es un intervalo cerrado y acotado, el método del intervalo cerrado no se aplica, y hay que usar la monotonía o la convexidad.
+
+::: {#r-ej-lata .example}
+**Ejemplo 5.** *Una lata cilíndrica debe tener un volumen $V_0$. ¿Qué dimensiones minimizan la cantidad de material (el área total de su superficie)?*
+
+Si el radio es $r$ y la altura es $h$, el área es $S=2\pi r^2+2\pi rh$ (dos tapas y la pared lateral), y la restricción es $\pi r^2h=V_0$. Despejando $h=\frac{V_0}{\pi r^2}$, $$S(r)=2\pi r^2+\frac{2V_0}{r}, \qquad r>0.$$ El dominio es $(0,\infty)$: no es cerrado ni acotado, y de hecho $S(r)\to\infty$ cuando $r\to0^+$ y cuando $r\to\infty$, así que no hay máximo. Derivando, $S'(r)=4\pi r-\frac{2V_0}{r^2}$, que se anula sólo en $r_0=\sqrt[3]{\frac{V_0}{2\pi}}$. Como $S''(r)=4\pi+\frac{4V_0}{r^3}>0$ en $(0,\infty)$, $S$ es convexa, y por el Teorema [A](#r-teo-A)(3), $r_0$ es el mínimo global. (También se puede usar el inciso (2): $S'<0$ en $(0,r_0)$ y $S'>0$ en $(r_0,\infty)$.) La altura correspondiente es $$h_0=\frac{V_0}{\pi r_0^2}=\frac{2\pi r_0^3}{\pi r_0^2}=2r_0.$$ La lata óptima tiene altura igual a su diámetro. (Las latas reales no suelen tener esta forma: el costo de fabricación depende de otros factores, como el desperdicio al cortar las tapas.)
+:::
+
+::: {#r-ej-distancia .example}
+**Ejemplo 6.** *Encontrar el punto de la parábola $y=x^2$ más cercano al punto $(3,0)$.*
+
+La distancia de $(x,x^2)$ a $(3,0)$ es $\sqrt{(x-3)^2+x^4}$. Como la raíz cuadrada es creciente, minimizar la distancia equivale a minimizar su cuadrado, $$D(x)=(x-3)^2+x^4, \qquad x\in\mathbb{R}.$$ Derivando, $D'(x)=2(x-3)+4x^3=2(2x^3+x-3)=2(x-1)(2x^2+2x+3)$. El factor cuadrático no tiene raíces reales (su discriminante es $4-24<0$), así que el único punto crítico es $x=1$. Como $D''(x)=2+12x^2>0$, $D$ es convexa en $\mathbb{R}$ y $x=1$ es el mínimo global. El punto más cercano es $(1,1)$, a distancia $\sqrt{4+1}=\sqrt5$.
+:::
+
+::: {#r-ej-snell .example}
+**Ejemplo 7 (El problema del salvavidas y la ley de Snell).** *Un salvavidas está en el punto $A$ de la playa, a distancia $a$ de la orilla, y debe llegar al punto $B$ en el agua, a distancia $b$ de la orilla; la distancia horizontal entre $A$ y $B$ es $d$. Corre a velocidad $v_1$ en la arena y nada a velocidad $v_2$ en el agua. ¿En qué punto debe entrar al agua para llegar lo antes posible?*
+
+Sea $x\in[0,d]$ la distancia horizontal recorrida en la arena (Figura [2](#r-fig-snell)). El tiempo total es $$T(x)=\frac{\sqrt{a^2+x^2}}{v_1}+\frac{\sqrt{b^2+(d-x)^2}}{v_2}.$$ Su derivada es $$T'(x)=\frac{x}{v_1\sqrt{a^2+x^2}}-\frac{d-x}{v_2\sqrt{b^2+(d-x)^2}}=\frac{\operatorname{sen}\theta_1}{v_1}-\frac{\operatorname{sen}\theta_2}{v_2},$$ donde $\theta_1$ y $\theta_2$ son los ángulos que forman las dos partes de la trayectoria con la perpendicular a la orilla. Como $T'(0)=-\frac{d}{v_2\sqrt{b^2+d^2}}<0$ y $T'(d)=\frac{d}{v_1\sqrt{a^2+d^2}}>0$, por el Teorema de Bolzano (o de Darboux) hay un punto $x_0\in(0,d)$ con $T'(x_0)=0$. Además, $T$ es estrictamente convexa: cada sumando lo es, pues $$\left(\sqrt{c^2+u^2}\right)''=\frac{c^2}{(c^2+u^2)^{3/2}}>0.$$ Así, $x_0$ es el único punto crítico y es el mínimo global, caracterizado por $$\frac{\operatorname{sen}\theta_1}{v_1}=\frac{\operatorname{sen}\theta_2}{v_2}.$$ Ésta es la *ley de Snell* de la refracción de la luz: según el *principio de Fermat*, la luz sigue la trayectoria de tiempo mínimo, y al pasar de un medio a otro se desvía exactamente según esta ley. Observe que el problema se resolvió sin calcular $x_0$ explícitamente, lo cual requeriría resolver una ecuación de cuarto grado.
+:::
+
+::: {#r-fig-snell .figura}
+![](figuras/semana11-fig2.svg){fig-alt="El problema del salvavidas: la trayectoria de tiempo mínimo cumple fracsentheta_1v_1=fracsentheta_2v_2." width="62%"}
+
+**Figura 2.** El problema del salvavidas: la trayectoria de tiempo mínimo cumple $$\frac{\operatorname{sen}\theta_1}{v_1}=\frac{\operatorname{sen}\theta_2}{v_2}.$$
+:::
+
+::: {.observacion}
+**Observación 8.** Algunos errores frecuentes en los problemas de optimización:
+
+1.  Olvidar el dominio, o tomarlo mal (por ejemplo, permitir longitudes negativas).
+
+2.  Concluir que un punto es un máximo global porque $f''<0$ ahí; eso sólo da un máximo local. Hace falta alguno de los argumentos del Teorema [A](#r-teo-A).
+
+3.  Olvidar evaluar los extremos del intervalo, como en el Ejemplo [4](#r-ej-alambre).
+
+4.  Responder con el valor de la variable cuando se preguntaba por el valor óptimo, o al revés.
+
+5.  Optimizar una función equivalente (como el cuadrado de una distancia) sin justificar que tiene los mismos puntos de extremo: esto es válido porque $t\mapsto t^2$ es creciente en $[0,\infty)$.
+:::
+
+## Ejercicios
+
+1.  Encuentre dos números positivos cuya suma sea $20$ y cuyo producto sea máximo. ¿Y si se pide que la suma de sus cuadrados sea mínima?
+
+2.  Un granjero tiene $1200$ m de cerca para cercar un terreno rectangular junto a un río recto; no necesita cercar el lado del río. ¿Qué dimensiones maximizan el área?
+
+3.  Encuentre las dimensiones del rectángulo de mayor área que puede inscribirse bajo la parábola $y=12-x^2$, con su base sobre el eje $x$.
+
+4.  Encuentre el punto de la curva $y=\sqrt x$ más cercano al punto $(4,0)$.
+
+5.  Se quiere construir una caja de base cuadrada, sin tapa, con un volumen de $32\,000$ cm$^3$. Encuentre las dimensiones que minimizan el material.
+
+6.  Una ventana tiene forma de rectángulo coronado por un semicírculo. Si el perímetro total es $P$, ¿qué dimensiones dejan pasar la mayor cantidad de luz?
+
+7.  Encuentre el cono circular recto de mayor volumen que puede inscribirse en una esfera de radio $R$.
+
+8.  Un hombre está en un bote a $3$ km de la costa, frente a un punto $A$, y quiere llegar a un punto $B$ de la costa a $8$ km de $A$. Rema a $4$ km/h y camina a $5$ km/h. ¿Dónde debe desembarcar para llegar lo antes posible? ¿Y si camina a $3$ km/h?
+
+9.  Dos postes de alturas $6$ m y $15$ m están a $25$ m de distancia. Se quiere tender un cable desde la punta de uno a un punto del suelo entre ellos y de ahí a la punta del otro. ¿Dónde debe estar ese punto para que el cable sea lo más corto posible? (*Sugerencia:* la respuesta tiene una interpretación con ángulos, como en el Ejemplo [7](#r-ej-snell).)
+
+10.  Sean $a_1,\dots,a_n$ números reales. Encuentre el valor de $x$ que minimiza $\sum_{i=1}^n(x-a_i)^2$. ¿Qué pasa si se minimiza $\sum_{i=1}^n|x-a_i|$?
+
+::: {.pasos}
+[Anterior: 3.17. Trazado de gráficas](3-17-trazado-de-graficas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.19. Guía de repaso para el segundo examen parcial](3-19-guia-de-repaso-para-el-segundo-examen-parcial.qmd){.siguiente}
+:::

@@ -5,12 +5,15 @@ toc: false
 listing:
   id: recientes
   contents:
-    - "cursos/calculo-matematicos/3-*.qmd"
-    - "cursos/calculo-qfb/leccion-derivada.qmd"
-    - "cursos/calculo-qfb/problema-1-teofilina.qmd"
-    - "cursos/calculo-qfb/transformaciones.qmd"
-    - "blog/*.qmd"
-  sort: ["orden", "date desc"]
+    - "cursos/calculo-matematicos/4-14-*.qmd"
+    - "cursos/calculo-matematicos/4-6-*.qmd"
+    - "cursos/calculo-matematicos/3-16-*.qmd"
+    - "cursos/calculo-matematicos/2-9-*.qmd"
+    - "cursos/calculo-matematicos/1-5-*.qmd"
+    - "cursos/calculo-qfb/problema-5-arritmia.qmd"
+    - "cursos/calculo-qfb/problema-4-bioequivalencia.qmd"
+    - "cursos/calculo-qfb/problema-2-lidocaina.qmd"
+  sort: false
   type: default
   fields: [title, description, categories]
   max-items: 8
@@ -20,9 +23,9 @@ listing:
   filter-ui: false
 ---
 
-Este sitio reúne notas de mis cursos de matemáticas: teoría, ejemplos, demostraciones y ejercicios, con gráficas que usted puede modificar. Puede recorrer el material por curso en [Docencia](docencia.qmd) o leer las entradas más recientes.
+Este sitio reúne notas de mis cursos de matemáticas: teoría, ejemplos, demostraciones y ejercicios, con gráficas que usted puede modificar. Puede recorrer el material por curso en [Docencia](docencia.qmd) o empezar por alguna de estas entradas.
 
-## Entradas recientes
+## Entradas destacadas
 
 ::: {#recientes}
 :::

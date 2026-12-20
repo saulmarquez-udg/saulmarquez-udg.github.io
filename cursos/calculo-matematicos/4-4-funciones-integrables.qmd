@@ -1,0 +1,56 @@
+---
+title: "4.4. Funciones integrables"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 12
+description: "Calcular integrales con la definición es laborioso, incluso para $x^2$."
+---
+
+Calcular integrales con la definición es laborioso, incluso para $x^2$. En la Semana 13 veremos un método mucho más eficaz. Pero antes conviene saber qué funciones son integrables.
+
+::: {#r-teo-monotonas .theorem}
+**Teorema 11.** *Toda función monótona $f:[a,b]\to\mathbb{R}$ es integrable.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $f$ es no decreciente (si es no creciente, se argumenta igual o se considera $-f$). Entonces $f(a)\leq f(x)\leq f(b)$, así que $f$ es acotada. Sea $P_n$ la partición homogénea, con $\Delta=\frac{b-a}{n}$. Como $f$ es no decreciente, en cada subintervalo $m_i=f(x_{i-1})$ y $M_i=f(x_i)$, y $$U(f,P_n)-L(f,P_n)=\sum_{i=1}^n\big(f(x_i)-f(x_{i-1})\big)\Delta=\big(f(b)-f(a)\big)\frac{b-a}{n}\longrightarrow0,$$ pues la suma es telescópica. Por la Proposición [9](4-3-la-integral.qmd#r-prop-sucesiones), $f$ es integrable.
+:::
+
+Observe que una función monótona puede tener una infinidad de discontinuidades (de salto) y, aun así, es integrable. Por ejemplo, la parte entera es integrable en cualquier intervalo.
+
+::: {#r-teo-continuas .theorem}
+**Teorema 12.** *Toda función continua $f:[a,b]\to\mathbb{R}$ es integrable.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Teorema de los valores extremos, $f$ es acotada. Por el Teorema de Heine, es uniformemente continua: para cada $n\in\mathbb{N}$ existe $\delta_n>0$ tal que $|f(x)-f(y)|<\frac1n$ si $x,y\in[a,b]$ y $|x-y|<\delta_n$. Sea $P_n$ cualquier partición con $\|P_n\|<\delta_n$. En cada subintervalo, $f$ alcanza su máximo $M_i$ y su mínimo $m_i$ en puntos $s_i,t_i$ que distan menos que $\delta_n$, así que $M_i-m_i=f(s_i)-f(t_i)<\frac1n$. Por lo tanto, $$U(f,P_n)-L(f,P_n)=\sum_{i=1}^n(M_i-m_i)\Delta x_i<\frac1n\sum_{i=1}^n\Delta x_i=\frac{b-a}{n}\longrightarrow0,$$ y $f$ es integrable por la Proposición [9](4-3-la-integral.qmd#r-prop-sucesiones).
+:::
+
+La demostración depende del Teorema de Heine, cuya prueba completa dejamos para Análisis (Semana 6). Ésta es la razón por la que estudiamos la continuidad uniforme.
+
+::: {.observacion}
+**Observación 13.**
+
+1.  Se puede probar que una función acotada con un número finito de discontinuidades es integrable (véanse los ejercicios). Por ejemplo, $\operatorname{sen}\frac1x$, definida como $0$ en $x=0$, es integrable en $[-1,1]$.
+
+2.  **Para Análisis:** el *criterio de Lebesgue* caracteriza las funciones integrables: una función acotada en $[a,b]$ es integrable si y sólo si su conjunto de discontinuidades "tiene medida cero". Por ejemplo, la función de Thomae (Semana 5), que es discontinua exactamente en los racionales, es integrable, con integral $0$; y la de Dirichlet, discontinua en todo punto, no lo es.
+:::
+
+## Ejercicios
+
+1.  Calcule con la definición (usando particiones homogéneas):  (a) $\int_0^2(3x+1)\,dx$,  (b) $\int_1^3x^2\,dx$,  (c) $\int_0^bx^3\,dx$, usando que $\sum_{k=1}^nk^3=\left(\frac{n(n+1)}{2}\right)^2$.
+
+2.  Sea $f(x)=1$ si $x\in\mathbb{Q}$ y $f(x)=x$ si $x\notin\mathbb{Q}$, en $[0,1]$. Calcule las integrales inferior y superior de $f$. ¿Es integrable?
+
+3.  Demuestre que $\lfloor x\rfloor$ es integrable en $[0,3]$ y calcule su integral.
+
+4.  Sea $f:[a,b]\to\mathbb{R}$ acotada y continua salvo en un punto $c$. Demuestre que $f$ es integrable. *Sugerencia:* si $|f|\leq K$, construya particiones que incluyan un subintervalo pequeño alrededor de $c$, y use que $f$ es integrable fuera de él.
+
+5.  Calcule $\lim_{n\to\infty}\sum_{i=1}^n\frac{i^2}{n^3}$ y $$\lim_{n\to\infty}\sum_{i=1}^n\frac{1}{n}\left(1+\frac in\right)$$ interpretándolos como sumas de Riemann.
+
+::: {.pasos}
+[Anterior: 4.3. La integral](4-3-la-integral.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.5. Propiedades de la integral](4-5-propiedades-de-la-integral.qmd){.siguiente}
+:::

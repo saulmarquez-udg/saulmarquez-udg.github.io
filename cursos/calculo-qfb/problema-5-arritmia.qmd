@@ -1,0 +1,61 @@
+---
+title: "5.1. Una arritmia a las dos de la madrugada"
+subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
+description: "Lo que entra menos lo que sale: una ecuación diferencial para la lidocaína y la dosis de carga."
+date: 2026-12-20
+categories: [Cálculo para QFB]
+---
+
+A las dos de la madrugada ingresa a la unidad coronaria un paciente con una arritmia ventricular. El cardiólogo indica lidocaína en infusión continua a 2 mg/min, es decir, 120 mg/h, y pide que la concentración plasmática llegue cuanto antes a la franja terapéutica, entre 1.5 y 5 mg/L. La farmacéutica de guardia tiene que responder tres preguntas: ¿a qué concentración llegará el paciente?, ¿cuánto tardará en llegar? y ¿conviene administrar antes un bolo?
+
+Nadie le dará una fórmula para la concentración. Lo que se sabe es otra cosa: la bomba introduce 120 mg de fármaco cada hora, y el hígado elimina en cada instante una fracción fija de lo que hay en el organismo, alrededor del 40 % por hora. Se conoce, entonces, la **rapidez de cambio** de la cantidad $A$ de lidocaína:
+$$\frac{dA}{dt}=\underbrace{120}_{\text{entra}}-\underbrace{0.4\,A}_{\text{sale}}.$$
+
+Una igualdad que relaciona una función desconocida con su derivada es una **ecuación diferencial**. La cantidad deja de cambiar cuando lo que entra iguala a lo que sale: $0.4A=120$, o $A=300$ mg. Con un volumen de distribución de 90 L, eso corresponde a 3.33 mg/L, en el centro de la franja terapéutica.
+
+## Explore 1. Las soluciones siguen al campo de pendientes
+
+Con $C=\frac{A}{90}$, la ecuación es $\frac{dC}{dt}=\frac{120}{90}-0.4\,C$. Cada segmento gris indica la pendiente que debe tener una solución que pase por ese punto. La curva marrón es la solución que empieza en la concentración $C_0$.
+
+::: {.grafica f="10/3+(C0-10/3)*exp(-0.4*x)" campo="4/3-0.4*y" controles="C0: 0, 0, 6, 0.05" etiquetas="C0: Concentración inicial en mg/L, C₀" x="-0.5,12" y="-0.4,6.5" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Mueva $C_0$. ¿Hacia qué valor se acercan todas las soluciones?
+2. ¿Para qué valor de $C_0$ la solución es una recta horizontal? ¿Qué indica el campo ahí?
+3. Si el paciente empieza con una concentración mayor que 3.33 mg/L, ¿qué ocurre?
+
+::: {.desplegable titulo="Respuestas"}
+1. A $\frac{10}{3}\approx3.33$ mg/L, el equilibrio.
+2. Para $C_0=3.33$ mg/L. Ahí las pendientes son cero: lo que entra iguala a lo que sale.
+3. La concentración baja hacia el equilibrio: la eliminación supera a la infusión.
+:::
+
+## Explore 2. ¿Conviene un bolo?
+
+Sin bolo, la solución es $C(t)=3.33\left(1-e^{-0.4t}\right)$ y tarda casi seis horas en llegar al 90 % de su valor final. Una dosis rápida inicial, el **bolo de carga**, cambia la concentración de partida. Pruebe distintos bolos y velocidades de infusión.
+
+::: {.grafica f="(R/0.4)/90+(B/90-(R/0.4)/90)*exp(-0.4*x)" controles="B: 0, 0, 450, 10; R: 60, 120, 200, 5" etiquetas="B: Bolo inicial en mg, B; R: Infusión en mg/h, R" x="-0.6,12.5" y="-0.4,7" desde="0" franja="1.5,5" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. Sin bolo y con 120 mg/h, ¿cuándo entra el paciente a la franja?
+2. ¿Qué bolo hace que la concentración sea constante desde el primer minuto?
+3. Con un bolo de 450 mg, ¿se rebasa el límite tóxico?
+
+::: {.desplegable titulo="Respuestas"}
+1. Hacia las 1.5 h. El 90 % del estado estacionario se alcanza a las $\frac{\ln10}{0.4}\approx5.8$ h.
+2. Un bolo de 300 mg: lleva la cantidad de inmediato al equilibrio, $\frac{120}{0.4}=300$ mg. En la práctica clínica se reparte en varios bolos pequeños.
+3. No: empieza en 5 mg/L, justo en el límite, y desciende hacia 3.33 mg/L. Con un bolo mayor sí lo rebasaría al inicio.
+:::
+
+::: {.callout-important icon=false}
+## Idea clave
+Muchos modelos del curso se deducen de un principio muy simple: la rapidez de cambio de una cantidad es lo que entra menos lo que sale. Su equilibrio se encuentra sin resolver la ecuación.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sirve para decidir tratamientos.*
+
+::: {.pasos}
+[Anterior: 4.2. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 5.2. Eliminación de un fármaco](farmaco.qmd){.siguiente}
+:::

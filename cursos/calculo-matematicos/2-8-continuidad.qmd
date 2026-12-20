@@ -1,0 +1,229 @@
+---
+title: "2.8. Continuidad"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 5
+description: "Intuitivamente, una función es continua si su gráfica \"no tiene saltos\": pequeños cambios en $x$ producen pequeños cambios en $f(x)$."
+---
+
+Intuitivamente, una función es continua si su gráfica "no tiene saltos": pequeños cambios en $x$ producen pequeños cambios en $f(x)$. En esta semana precisamos esta idea con el lenguaje de límites de las Semanas 3 y 4 y estudiamos las dos propiedades globales más importantes de las funciones continuas en intervalos: el *Teorema del valor intermedio*, que formaliza la idea de que la gráfica "se puede trazar sin levantar el lápiz", y el *Teorema de los valores extremos*, que garantiza la existencia de máximos y mínimos. Ambos dependen de manera esencial del axioma del supremo y son falsos en $\mathbb{Q}$.
+
+Recordamos los resultados que usaremos con más frecuencia.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Límites, Semana 4).** *Sean $f,g:A\to\mathbb{R}$ y $x_0$ un punto de acumulación de $A$.*
+
+1.  *(Caracterización por sucesiones) $\lim_{x\to x_0}f(x)=L$ si y sólo si $f(x_n)\to L$ para toda sucesión $(x_n)$ en $A\setminus\{x_0\}$ con $x_n\to x_0$.*
+
+2.  *(Álgebra de límites) Si $f(x)\to L$ y $g(x)\to M$, entonces $f(x)+g(x)\to L+M$, $f(x)g(x)\to LM$, y si $M\neq0$, $\frac{f(x)}{g(x)}\to\frac LM$.*
+
+3.  *$$\lim_{x\to x_0}\operatorname{sen} x=\operatorname{sen} x_0$$ y $\lim_{x\to x_0}\cos x=\cos x_0$ para todo $x_0\in\mathbb{R}$.*
+:::
+::: {#r-teo-B .teorema}
+**Teorema B (Caracterización del supremo, Semana 1).** *Sea $S\subseteq\mathbb{R}$ no vacío y acotado superiormente. Entonces $\alpha=\sup S$ existe, y es el único número tal que: (i) $x\leq\alpha$ para todo $x\in S$, y (ii) para cada $\varepsilon>0$ existe $x\in S$ con $x>\alpha-\varepsilon$.*
+:::
+:::
+
+## Continuidad en un punto {#r-continuidad-en-un-punto}
+
+::: {#r-def-continuidad .definition}
+**Definición 1.** Sean $f:A\to\mathbb{R}$ y $x_0\in A$. Decimos que $f$ es *continua en $x_0$* si para cada $\varepsilon>0$ existe $\delta>0$ tal que $$\text{si } x\in A \text{ y } |x-x_0|<\delta, \text{ entonces } |f(x)-f(x_0)|<\varepsilon.$$ Si $B\subseteq A$, decimos que $f$ es *continua en $B$* si es continua en cada punto de $B$, y que $f$ es *continua* si es continua en todo su dominio. Si $f$ no es continua en $x_0\in A$, decimos que es *discontinua* en $x_0$.
+:::
+
+Compare con la definición de límite (Semana 3): ahora $x_0$ debe pertenecer al dominio, el papel de $L$ lo juega $f(x_0)$, y no se excluye $x=x_0$ (lo cual no cambia nada, pues $|f(x_0)-f(x_0)|=0<\varepsilon$). La continuidad es una propiedad que se tiene *en puntos del dominio*: no tiene sentido preguntar si $f$ es continua en un punto donde no está definida.
+
+Recordemos que un punto $x_0\in A$ que no es punto de acumulación de $A$ se llama *punto aislado* de $A$: existe $\delta>0$ tal que el único punto de $A$ en $(x_0-\delta,x_0+\delta)$ es $x_0$.
+
+::: {#r-prop-continuidad-limite .proposition}
+**Proposición 2.** *Sean $f:A\to\mathbb{R}$ y $x_0\in A$.*
+
+1.  *Si $x_0$ es punto de acumulación de $A$, entonces $f$ es continua en $x_0$ si y sólo si $\displaystyle\lim_{x\to x_0}f(x)=f(x_0)$.*
+
+2.  *Si $x_0$ es un punto aislado de $A$, entonces $f$ es continua en $x_0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Si $f$ es continua en $x_0$, el $\delta$ de la Definición [1](#r-def-continuidad) sirve, en particular, para los $x$ con $0<|x-x_0|<\delta$, lo que prueba que $\lim_{x\to x_0}f(x)=f(x_0)$. Recíprocamente, si el límite es $f(x_0)$, el $\delta$ de la definición de límite sirve para los $x\neq x_0$, y para $x=x_0$ la desigualdad $|f(x)-f(x_0)|<\varepsilon$ es trivial.
+
+\(2\) Sea $\delta>0$ tal que $A\cap(x_0-\delta,x_0+\delta)=\{x_0\}$. Para cualquier $\varepsilon>0$, este $\delta$ funciona: el único $x\in A$ con $|x-x_0|<\delta$ es $x_0$.
+:::
+
+Así, en un punto de acumulación del dominio, que es el caso que nos interesará casi siempre, la continuidad de $f$ en $x_0$ significa tres cosas: $f(x_0)$ está definido, $\lim_{x\to x_0}f(x)$ existe, y ambos coinciden. En particular, si $x_0$ es un extremo de un intervalo $[a,b]$ contenido en el dominio, como el límite sólo involucra puntos del dominio, la continuidad en $a$ significa $\lim_{x\to a^+}f(x)=f(a)$.
+
+::: {.observacion}
+**Observación 3.** El inciso (2) puede parecer extraño, pero es coherente con la idea de continuidad: cerca de un punto aislado no hay otros valores de $f$ con los que comparar. Por ejemplo, toda sucesión $a:\mathbb{N}\to\mathbb{R}$ es una función continua, pues todos los puntos de $\mathbb{N}$ son aislados.
+:::
+
+::: {#r-teo-sucesiones .theorem}
+**Teorema 4 (Caracterización por sucesiones).** *Sean $f:A\to\mathbb{R}$ y $x_0\in A$. Entonces $f$ es continua en $x_0$ si y sólo si para toda sucesión $(x_n)$ en $A$ tal que $x_n\to x_0$, se tiene $f(x_n)\to f(x_0)$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+($\Rightarrow$) Sea $(x_n)$ en $A$ con $x_n\to x_0$, y sea $\varepsilon>0$. Sea $\delta$ como en la Definición [1](#r-def-continuidad). Existe $N$ tal que $|x_n-x_0|<\delta$ para $n\geq N$, y entonces $|f(x_n)-f(x_0)|<\varepsilon$ para $n\geq N$.
+
+($\Leftarrow$) Si $f$ no es continua en $x_0$, existe $\varepsilon_0>0$ tal que para cada $n\in\mathbb{N}$ hay un $x_n\in A$ con $|x_n-x_0|<\frac1n$ y $|f(x_n)-f(x_0)|\geq\varepsilon_0$. Entonces $x_n\to x_0$, pero $f(x_n)\not\to f(x_0)$.
+:::
+
+Observe que, a diferencia de la caracterización del límite (Semana 4), aquí se permite que la sucesión tome el valor $x_0$. La forma práctica del teorema es: *si $f$ es continua en $x_0$ y $x_n\to x_0$, entonces $f(x_n)\to f(x_0)$*; es decir, una función continua "conmuta con el límite": $$\lim_{n\to\infty}f(x_n)=f\left(\lim_{n\to\infty}x_n\right).$$
+
+::: {#r-ej-continuas .example}
+**Ejemplo 5.**
+
+1.  Las funciones constantes y la identidad son continuas en $\mathbb{R}$ (Semana 3). Por el Corolario de límites de polinomios de la Semana 4, todo polinomio es continuo en $\mathbb{R}$, y toda función racional es continua en su dominio.
+
+2.  La función $f(x)=\frac1x$ es continua (en su dominio $\mathbb{R}\setminus\{0\}$). Es frecuente oír que "$\frac1x$ es discontinua en $0$", pero eso no es correcto con nuestra definición: $0$ no está en el dominio y la pregunta no tiene sentido. Lo que sí es cierto es que no se puede extender a una función continua en $\mathbb{R}$ (véase la Sección [1.3](#r-sec-discontinuidades)).
+
+3.  $\operatorname{sen}$ y $\cos$ son continuas en $\mathbb{R}$, por el Teorema [A](#r-teo-A)(3).
+
+4.  La raíz cuadrada es continua en $[0,\infty)$. Si $x_0>0$, para $x\geq0$ se tiene $$|\sqrt x-\sqrt{x_0}|=\frac{|x-x_0|}{\sqrt x+\sqrt{x_0}}\leq\frac{|x-x_0|}{\sqrt{x_0}},$$ y basta tomar $\delta=\sqrt{x_0}\,\varepsilon$. En $x_0=0$, si $0\leq x<\varepsilon^2$, entonces $\sqrt x<\varepsilon$, así que $\delta=\varepsilon^2$ funciona.
+
+5.  El valor absoluto es continuo en $\mathbb{R}$: por la desigualdad del triángulo, $\big||x|-|x_0|\big|\leq|x-x_0|$, así que $\delta=\varepsilon$ funciona.
+
+6.  La parte entera es continua en $\mathbb{R}\setminus\mathbb{Z}$ y discontinua en cada entero $n$, pues $$\lim_{x\to n^-}\lfloor x\rfloor=n-1\neq n=\lfloor n\rfloor$$ (Semana 4).
+:::
+
+::: {#r-ej-dirichlet .example}
+**Ejemplo 6.**
+
+1.  La función de Dirichlet $\chi_{\mathbb{Q}}$ es discontinua en todo punto, pues no tiene límite en ningún punto (Semana 4).
+
+2.  La función $f(x)=x\,\chi_{\mathbb{Q}}(x)$ es continua en $0$ y discontinua en todos los demás puntos. En $0$: $|f(x)-f(0)|=|f(x)|\leq|x|$, así que $\delta=\varepsilon$ funciona. Si $x_0\neq0$, por la densidad existen sucesiones $(q_n)$ de racionales y $(r_n)$ de irracionales que convergen a $x_0$; entonces $f(q_n)=q_n\to x_0$ y $f(r_n)=0\to0$, y como $x_0\neq0$, al menos una de las dos sucesiones $f(q_n)$, $f(r_n)$ no converge a $f(x_0)$. Por el Teorema [4](#r-teo-sucesiones), $f$ no es continua en $x_0$.
+
+Este ejemplo muestra que una función puede ser continua en un solo punto, lo cual contradice la idea ingenua de "trazar la gráfica sin levantar el lápiz": esa idea describe a las funciones continuas en un intervalo, no la continuidad en un punto.
+:::
+
+::: {#r-prop-signo .proposition}
+**Proposición 7 (Conservación del signo).** *Si $f:A\to\mathbb{R}$ es continua en $x_0$ y $f(x_0)>0$, existe $\delta>0$ tal que $f(x)>\frac{f(x_0)}{2}>0$ para todo $x\in A$ con $|x-x_0|<\delta$. Análogamente si $f(x_0)<0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Aplique la definición de continuidad con $\varepsilon=\frac{f(x_0)}{2}$: si $|x-x_0|<\delta$, entonces $f(x)>f(x_0)-\frac{f(x_0)}{2}=\frac{f(x_0)}{2}$. Para $f(x_0)<0$, aplique lo anterior a $-f$.
+:::
+
+## Álgebra de funciones continuas y composición {#r-álgebra-de-funciones-continuas-y-composición}
+
+::: {#r-teo-algebra .theorem}
+**Teorema 8.** *Sean $f,g:A\to\mathbb{R}$ continuas en $x_0\in A$ y $c\in\mathbb{R}$. Entonces $f+g$, $cf$ y $fg$ son continuas en $x_0$, y si $g(x_0)\neq0$, también $\frac fg$ es continua en $x_0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $(x_n)$ es una sucesión en el dominio correspondiente con $x_n\to x_0$, entonces $f(x_n)\to f(x_0)$ y $g(x_n)\to g(x_0)$ por el Teorema [4](#r-teo-sucesiones), y el álgebra de límites de sucesiones da $f(x_n)+g(x_n)\to f(x_0)+g(x_0)$, etcétera. Para el cociente, el dominio es $\{x\in A:g(x)\neq0\}$, que contiene a $x_0$, y se usa que $g(x_n)\neq0$. En todos los casos se concluye con el Teorema [4](#r-teo-sucesiones).
+:::
+
+::: {#r-teo-composicion .theorem}
+**Teorema 9 (Composición).** *Sean $g:A\to\mathbb{R}$ y $f:B\to\mathbb{R}$ con $g(A)\subseteq B$. Si $g$ es continua en $x_0$ y $f$ es continua en $g(x_0)$, entonces $f\circ g$ es continua en $x_0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $\varepsilon>0$. Como $f$ es continua en $y_0=g(x_0)$, existe $\eta>0$ tal que $|f(y)-f(y_0)|<\varepsilon$ para todo $y\in B$ con $|y-y_0|<\eta$. Como $g$ es continua en $x_0$, aplicando la definición con $\eta$ en lugar de $\varepsilon$, existe $\delta>0$ tal que $|g(x)-g(x_0)|<\eta$ para $x\in A$ con $|x-x_0|<\delta$. Entonces, para esos $x$, el punto $y=g(x)\in B$ cumple $|y-y_0|<\eta$, y así $|f(g(x))-f(g(x_0))|<\varepsilon$.
+:::
+
+::: {.example}
+**Ejemplo 10.** Combinando los Teoremas [8](#r-teo-algebra) y [9](#r-teo-composicion) con el Ejemplo [5](#r-ej-continuas), son continuas en sus dominios funciones como $$\operatorname{sen}(x^2+x-10), \qquad \sqrt{1-x^2}, \qquad \frac{|x|+\cos x}{x^2-4}, \qquad \tan x, \qquad \sqrt{\frac{x+1}{x-2}}.$$ Si $f$ es continua, también lo son $|f|$, $f^+=\max\{f,0\}=\frac{|f|+f}{2}$ y $f^-$.
+:::
+
+Para la exponencial, el logaritmo y las funciones trigonométricas inversas usaremos el siguiente resultado, que se demuestra en la Semana 6: *si $f$ es estrictamente monótona en un intervalo $I$ y $f(I)$ es un intervalo, entonces $f$ es continua en $I$; y la inversa de una función continua y estrictamente monótona en un intervalo es continua.* De él se sigue que $a^x$, $\log_a x$, $\operatorname{arcsen}$, $\arccos$ y $\arctan$ son continuas en sus dominios; mientras tanto, usaremos este hecho libremente.
+
+La composición también permite mejorar el cambio de variable de la Semana 4: si $f$ es continua, la hipótesis de que $g(x)\neq y_0$ cerca de $x_0$ ya no es necesaria.
+
+::: {#r-prop-limite-composicion .proposition}
+**Proposición 11.** *Sean $g:A\to\mathbb{R}$, $x_0$ un punto de acumulación de $A$ y $\lim_{x\to x_0}g(x)=y_0$. Si $f:B\to\mathbb{R}$ es continua en $y_0\in B$ y $g(A)\subseteq B$, entonces $$\lim_{x\to x_0}f\big(g(x)\big)=f(y_0)=f\left(\lim_{x\to x_0}g(x)\right).$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $(x_n)$ en $A\setminus\{x_0\}$ con $x_n\to x_0$. Entonces $g(x_n)\to y_0$ y, como $f$ es continua en $y_0$, $f(g(x_n))\to f(y_0)$ por el Teorema [4](#r-teo-sucesiones) (aquí no importa que $g(x_n)$ tome el valor $y_0$). Por la caracterización del límite, se obtiene el resultado.
+:::
+
+::: {.example}
+**Ejemplo 12.** $$\lim_{x\to0}\sqrt{\frac{\operatorname{sen} x}{x}+3}=\sqrt{1+3}=2,$$ por la Proposición [11](#r-prop-limite-composicion) con $f(y)=\sqrt{y+3}$, que es continua en $1$.
+:::
+
+## Tipos de discontinuidad y extensión continua {#r-sec-discontinuidades}
+
+::: {.definition}
+**Definición 14.** Sean $f:A\to\mathbb{R}$ y $x_0\in A$ un punto de acumulación de $A$ en el que $f$ es discontinua. Decimos que la discontinuidad en $x_0$ es
+
+1.  *evitable* (o *removible*) si $\lim_{x\to x_0}f(x)$ existe (pero es distinto de $f(x_0)$);
+
+2.  *de salto* si los dos límites laterales existen y son distintos;
+
+3.  *esencial* en cualquier otro caso, es decir, si alguno de los límites laterales no existe (como número real).
+:::
+
+::: {#r-ej-tipos .example}
+**Ejemplo 15.**
+
+1.  Sea $f(x)=\frac{x^2-1}{x-1}$ si $x\neq1$ y $f(1)=0$. Como $\lim_{x\to1}f(x)=2\neq0$, la discontinuidad en $1$ es evitable: redefiniendo $f(1)=2$ se obtiene una función continua.
+
+2.  La parte entera tiene discontinuidades de salto en cada entero; la función signo, en $0$.
+
+3.  Si $f(x)=\frac{1}{x^2}$ para $x\neq0$ y $f(0)=0$, la discontinuidad en $0$ es esencial: los límites laterales son infinitos. Si $f(x)=\operatorname{sen}\frac1x$ para $x\neq0$ y $f(0)=0$, la discontinuidad en $0$ también es esencial, aunque $f$ es acotada. La función de Dirichlet tiene discontinuidades esenciales en todo punto.
+
+Véase la Figura [1](#r-fig-discontinuidades).
+:::
+
+::: {#r-fig-discontinuidades .figura}
+![](figuras/semana05-fig1.svg){fig-alt="Los tres tipos de discontinuidad" width="31%"} ![](figuras/semana05-fig2.svg){fig-alt="Los tres tipos de discontinuidad" width="31%"} ![](figuras/semana05-fig3.svg){fig-alt="Los tres tipos de discontinuidad" width="31%"}
+
+**Figura 1.** Los tres tipos de discontinuidad. En el primero existe el límite, pero no coincide con el valor de la función; en el segundo, los límites laterales existen y son distintos; en el tercero, alguno de los límites laterales no existe.
+:::
+
+::: {.observacion}
+**Observación 16.** La terminología varía de un texto a otro: algunos llaman *de primera especie* a las discontinuidades evitables y de salto (en las que ambos límites laterales existen) y *de segunda especie* a las demás. También es común llamar "discontinuidad evitable" a un punto $x_0$ *fuera* del dominio en el que el límite existe, como $x_0=0$ para $\frac{\operatorname{sen} x}{x}$. Con nuestra definición, una función sólo puede ser discontinua en puntos de su dominio; para la otra situación usamos la noción siguiente.
+:::
+
+::: {.definition}
+**Definición 17.** Sean $f:A\to\mathbb{R}$ y $x_0\notin A$ un punto de acumulación de $A$. Si $\lim_{x\to x_0}f(x)=L$ existe, la función $F:A\cup\{x_0\}\to\mathbb{R}$ dada por $$F(x)=\begin{cases}
+            f(x) & \text{si } x\in A,\\
+            L & \text{si } x=x_0,
+        \end{cases}$$ es continua en $x_0$, y se llama la *extensión continua* de $f$ a $x_0$.
+:::
+
+Que $F$ sea continua en $x_0$ es inmediato de la Proposición [2](#r-prop-continuidad-limite), pues $$\lim_{x\to x_0}F(x)=\lim_{x\to x_0}f(x)=L=F(x_0).$$ Si el límite no existe, no hay ninguna manera de definir $f$ en $x_0$ para obtener una función continua ahí.
+
+::: {.example}
+**Ejemplo 18.**
+
+1.  La función $\frac{\operatorname{sen} x}{x}$ se extiende continuamente a $\mathbb{R}$ definiéndola como $1$ en $x=0$, por el límite fundamental de la Semana 4. De igual forma, $x\operatorname{sen}\frac1x$ se extiende continuamente con el valor $0$ en $x=0$, y $\frac{x^2-1}{x-1}$ con el valor $2$ en $x=1$ (la extensión es $x+1$).
+
+2.  $\frac1x$ y $\operatorname{sen}\frac1x$ no admiten extensión continua a $0$.
+
+3.  Determinemos $a$ y $b$ para que la función $$f(x)=\begin{cases}
+                    x^2+a & \text{si } x<1,\\
+                    b & \text{si } x=1,\\
+                    3x-1 & \text{si } x>1,
+                \end{cases}$$ sea continua en $\mathbb{R}$. En cada punto $x\neq1$, $f$ coincide con un polinomio en un intervalo abierto alrededor del punto, así que es continua ahí. En $1$, se necesita $\lim_{x\to1^-}f(x)=1+a$, $\lim_{x\to1^+}f(x)=2$ y $f(1)=b$ iguales; es decir, $a=1$ y $b=2$.
+:::
+
+## Ejercicios
+
+1.  Demuestre con la definición $\varepsilon$-$\delta$ que $f(x)=x^2$ es continua en todo $x_0\in\mathbb{R}$ y que $g(x)=\frac1x$ es continua en todo $x_0\neq0$.
+
+2.  Demuestre que si $f$ es continua en $x_0$, entonces $|f|$ es continua en $x_0$. ¿Es cierto el recíproco?
+
+3.  Dé ejemplos de funciones $f$ y $g$, ambas discontinuas en $x_0$, tales que $f+g$ sea continua en $x_0$; y otras tales que $fg$ sea continua en $x_0$.
+
+4.  Determine en qué puntos es continua:  (a) $\lfloor x\rfloor+\lfloor-x\rfloor$,  (b) $x\lfloor x\rfloor$,  (c) $x^2\chi_{\mathbb{Q}}(x)$,  (d) $(x-1)(x-2)\chi_{\mathbb{Q}}(x)$.
+
+5.  Sea $f:\mathbb{R}\to\mathbb{R}$ tal que $f(x+y)=f(x)+f(y)$ para todos $x,y$. Demuestre que si $f$ es continua en $0$, entonces es continua en todo $\mathbb{R}$.
+
+6.  Sean $f,g:\mathbb{R}\to\mathbb{R}$ continuas tales que $f(q)=g(q)$ para todo $q\in\mathbb{Q}$. Demuestre que $f=g$.
+
+7.  (Función de Thomae.) Sea $T:\mathbb{R}\to\mathbb{R}$ dada por $T(x)=\frac1q$ si $x=\frac pq$ con $p\in\mathbb{Z}$, $q\in\mathbb{N}$ y $\frac pq$ en su mínima expresión, y $T(x)=0$ si $x$ es irracional. Demuestre que $T$ es discontinua en cada racional. (Se puede probar que es continua en cada irracional: en cualquier intervalo acotado hay sólo un número finito de racionales con denominador $q\leq N$.)
+
+8.  Clasifique las discontinuidades de:\
+    (a) $\operatorname{sgn}(x)$,  (b) $x\operatorname{sgn}(x)$,  (c) $\lfloor x\rfloor+\lfloor-x\rfloor$,  (d) $f(x)=\frac{x^2-4}{x-2}$ si $x\neq2$ y $f(2)=1$,  (e) $f(x)=\frac{1}{x}$ si $x\neq0$ y $f(0)=0$.
+
+9.  Decida si cada función admite extensión continua al punto indicado y, en su caso, encuéntrela:  (a) $\frac{1-\cos x}{x^2}$ en $0$,  (b) $\frac{\sqrt{x}-2}{x-4}$ en $4$,  (c) $\frac{|x|}{x}$ en $0$,  (d) $x^2\operatorname{sen}\frac{1}{x}$ en $0$.
+
+10.  Encuentre $a$ y $b$ tales que $f$ sea continua en $\mathbb{R}$, donde $f(x)=\frac{\operatorname{sen}ax}{x}$ si $x<0$, $f(x)=b$ si $x=0$ y $f(x)=x^2+3$ si $x>0$.
+
+11.  Demuestre que una función monótona en un intervalo abierto sólo puede tener discontinuidades de salto. *Sugerencia:* si $f$ es no decreciente, pruebe que $\lim_{x\to x_0^-}f(x)=\sup\{f(x):x<x_0\}$.
+
+::: {.pasos}
+[Anterior: 2.7. Formas indeterminadas y técnicas algebraicas](2-7-formas-indeterminadas-y-tecnicas-algebraicas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.9. Funciones continuas en intervalos](2-9-funciones-continuas-en-intervalos.qmd){.siguiente}
+:::

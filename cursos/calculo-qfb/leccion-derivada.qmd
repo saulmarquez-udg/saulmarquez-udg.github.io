@@ -148,7 +148,7 @@ La pendiente de una secante es un promedio y la de una tangente es una rapidez i
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sustituye los procedimientos validados de un laboratorio.*
 
 ::: {.pasos}
-[Anterior: Interpretación geométrica del límite](nota-1-limites.qmd){.anterior}
+[Anterior: 2.2. Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: Eliminación de un fármaco](farmaco.qmd){.siguiente}
+[Siguiente: 3.2. Concavidad y el criterio de la segunda derivada](nota-concavidad.qmd){.siguiente}
 :::

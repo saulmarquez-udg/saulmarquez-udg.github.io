@@ -1,0 +1,106 @@
+---
+title: "3.19. Guía de repaso para el segundo examen parcial"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 11
+description: "El segundo examen cubre las Semanas 6 a 10 y los problemas de optimización de esta semana."
+---
+
+El segundo examen cubre las Semanas 6 a 10 y los problemas de optimización de esta semana. La siguiente lista resume lo que conviene dominar; no sustituye a las notas de cada semana.
+
+## Definiciones que hay que saber enunciar con precisión {#r-definiciones-que-hay-que-saber-enunciar-con-precisión .unnumbered}
+
+- Continuidad uniforme; función de Lipschitz.
+
+- Derivada en un punto interior; derivadas laterales; recta tangente; función derivable en un intervalo abierto y en un intervalo cerrado.
+
+- Derivadas de orden superior; funciones de clase $C^n$.
+
+- Extremos globales y locales (en puntos interiores); punto crítico y punto estacionario.
+
+- Función convexa y cóncava; punto de inflexión.
+
+## Resultados que hay que saber enunciar, con sus hipótesis, y demostrar {#r-resultados-que-hay-que-saber-enunciar-con-sus-hipótesis-y-demostrar .unnumbered}
+
+- La inversa de una función continua y estrictamente monótona en un intervalo es continua (usando que una función monótona cuya imagen es un intervalo es continua).
+
+- Toda función de Lipschitz es uniformemente continua; $x^2$ no es uniformemente continua en $\mathbb{R}$; $\frac1x$ no lo es en $(0,1)$.
+
+- Derivable implica continua; el Teorema de Carathéodory.
+
+- Las reglas del producto y del cociente; la regla de la cadena (con Carathéodory); la derivada de la función inversa.
+
+- La derivada de una función par es impar.
+
+- Los teoremas de Fermat, Rolle, del valor medio de Lagrange y de Cauchy.
+
+- El teorema de monotonía; derivada cero en un intervalo implica función constante.
+
+- La regla de L'Hôpital para la forma $\frac00$ en un punto.
+
+- El método del intervalo cerrado y los criterios de la primera y la segunda derivada.
+
+- Si $f'$ es no decreciente en un intervalo abierto, $f$ es convexa.
+
+## Sutilezas frecuentes {#r-sutilezas-frecuentes .unnumbered}
+
+- El Teorema de Heine sólo se aplica en intervalos cerrados y acotados, pero la continuidad uniforme puede darse fuera de ellos ($\sqrt x$ en $[0,\infty)$). Lipschitz $\Rightarrow$ uniformemente continua $\Rightarrow$ continua, y ninguna implicación se invierte en general.
+
+- Continua no implica derivable: $|x|$, $\sqrt[3]{x}$ y $x\operatorname{sen}\frac1x$ en $0$. Una función puede ser derivable en un solo punto ($x^2\chi_{\mathbb{Q}}(x)$).
+
+- Las derivadas laterales de una función a trozos se calculan con la definición, usando el valor de la función en el punto; derivar cada fórmula sólo es válido si la función es continua en el punto y existe el límite de la derivada.
+
+- Una función puede ser derivable con derivada discontinua ($x^2\operatorname{sen}\frac1x$); pero una derivada nunca tiene discontinuidades de salto (Darboux).
+
+- Si $f'(x_0)=0$, la inversa de $f$ no es derivable en $f(x_0)$ ($x^3$ y $\sqrt[3]{x}$ en $0$).
+
+- Los teoremas de monotonía requieren que el dominio sea un intervalo: $\frac1x$ y $\arctan x+\arctan\frac1x$.
+
+- $f'(x_0)=0$ no implica extremo ($x^3$); $f''(x_0)=0$ no implica inflexión ($x^4$); puede haber extremos e inflexiones donde $f'$ o $f''$ no existen ($x^{2/3}$, $\sqrt[3]{x}$), y cambios de concavidad sin inflexión ($\frac{x^2}{x-1}$).
+
+- La regla de L'Hôpital sólo se aplica a formas indeterminadas, y su recíproco es falso ($\frac{x+\operatorname{sen}x}{x}$ cuando $x\to\infty$). No se debe usar para $\frac{\operatorname{sen}x}{x}$ ni para $\frac{e^x-1}{x}$ (es circular).
+
+- En optimización, el criterio de la segunda derivada sólo da extremos locales; hay que justificar que el extremo es global y no olvidar los extremos del intervalo.
+
+## Problemas de práctica {#r-problemas-de-práctica .unnumbered}
+
+1.  Demuestre que $\frac1x$ es uniformemente continua en $[1,\infty)$ y que $\frac{1}{x^2}$ no es uniformemente continua en $(0,1)$.
+
+2.  Calcule con la definición la derivada de $f(x)=\dfrac{1}{\sqrt{x+1}}$ en $x_0=3$.
+
+3.  Encuentre $a$ y $b$ tales que $f(x)=ax^2+b$ si $x\leq2$ y $f(x)=\frac1x$ si $x>2$ sea derivable en $2$.
+
+4.  Derive, indicando dónde existe la derivada:  (a) $\arctan\sqrt{x^2-1}$,  (b) $x^{\ln x}$,  (c) $\ln|\sec x+\tan x|$,  (d) $\operatorname{arcsen}\left(e^{-x}\right)$.
+
+5.  Sea $f(x)=x^3+2x+e^x$. Demuestre que $f$ tiene una inversa derivable $g$ en $\mathbb{R}$ y calcule $g'(1)$.
+
+6.  Encuentre la recta tangente a la curva $x^2+xy+y^2=7$ en el punto $(1,2)$.
+
+7.  Demuestre que la ecuación $x^7+3x-1=0$ tiene exactamente una solución real.
+
+8.  Demuestre que $|\cos a-\cos b|\leq|a-b|$ para todos $a,b$, y que $\ln(1+x)\geq x-\frac{x^2}{2}$ para $x\geq0$.
+
+9.  Calcule:
+
+    1.  $\displaystyle\lim_{x\to0}\frac{e^{2x}-1-2x}{x^2}$
+
+    2.  $$\lim_{x\to\infty}\left(1+\frac2x\right)^{3x}$$
+
+    3.  $$\lim_{x\to0^+}\left(\frac1x-\frac{1}{\operatorname{sen}x}\right)$$
+
+10. Sea $f(x)=x^2\operatorname{sen}\frac1x$ para $x\neq0$ y $f(0)=0$. Demuestre que $f$ es derivable en $\mathbb{R}$ y que $f'$ no es continua en $0$.
+
+11. Haga el análisis completo y trace la gráfica de $f(x)=\dfrac{x^2-2x+4}{x-2}$.
+
+12. Encuentre el máximo y el mínimo globales de $f(x)=x^{2/3}(x-5)$ en $[-1,8]$.
+
+13. Se quiere construir un tanque cilíndrico sin tapa con volumen $V_0$. Encuentre las dimensiones que minimizan el material y justifique que el mínimo es global.
+
+14. Sea $f$ dos veces derivable en $(a,b)$ con $f''>0$, y sea $c\in(a,b)$ con $f'(c)=0$. Demuestre que $f$ tiene un mínimo global en $c$.
+
+::: {.pasos}
+[Anterior: 3.18. Problemas de optimización](3-18-problemas-de-optimizacion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.1. El problema del área](4-1-el-problema-del-area.qmd){.siguiente}
+:::

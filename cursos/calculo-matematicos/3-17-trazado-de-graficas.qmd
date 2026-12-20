@@ -1,0 +1,84 @@
+---
+title: "3.17. Trazado de gráficas"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 10
+description: "Para trazar la gráfica de una función $f$ conviene reunir la siguiente información…"
+---
+
+Para trazar la gráfica de una función $f$ conviene reunir la siguiente información:
+
+1.  *Dominio*, y puntos donde $f$ no es continua.
+
+2.  *Simetrías*: si $f$ es par, impar o periódica, basta estudiarla en una parte del dominio.
+
+3.  *Intersecciones* con los ejes, cuando se puedan calcular.
+
+4.  *Asíntotas* verticales, horizontales y oblicuas (Semana 4), y comportamiento en los extremos del dominio.
+
+5.  *Primera derivada*: puntos críticos, intervalos de monotonía, extremos locales.
+
+6.  *Segunda derivada*: intervalos de convexidad y concavidad, puntos de inflexión.
+
+Con esta información se arma una tabla de signos y se dibuja la gráfica, marcando los puntos importantes y las asíntotas.
+
+::: {#r-ej-grafica1 .example}
+**Ejemplo 25.** Sea $f(x)=\dfrac{x^2}{x-1}$.
+
+- *Dominio*: $\mathbb{R}\setminus\{1\}$. No hay simetrías. La gráfica corta los ejes sólo en el origen.
+
+- *Asíntotas*: dividiendo, $f(x)=x+1+\frac{1}{x-1}$. Así, $x=1$ es asíntota vertical, con $f(x)\to\infty$ si $x\to1^+$ y $f(x)\to-\infty$ si $x\to1^-$; y $y=x+1$ es asíntota oblicua en $\pm\infty$.
+
+- *Primera derivada*: $f'(x)=1-\frac{1}{(x-1)^2}=\frac{x(x-2)}{(x-1)^2}$. Los puntos críticos son $0$ y $2$. El signo de $f'$ es el de $x(x-2)$: positivo en $(-\infty,0)$ y en $(2,\infty)$, negativo en $(0,1)$ y en $(1,2)$. Así, $f$ es creciente en $(-\infty,0]$ y en $[2,\infty)$, decreciente en $[0,1)$ y en $(1,2]$, con un máximo local en $(0,0)$ y un mínimo local en $(2,4)$. Observe que el valor máximo local, $0$, es *menor* que el valor mínimo local, $4$: los extremos locales no tienen por qué ser globales (de hecho, $f$ no tiene extremos globales).
+
+- *Segunda derivada*: $f''(x)=\frac{2}{(x-1)^3}$, negativa en $(-\infty,1)$ y positiva en $(1,\infty)$. Así, $f$ es cóncava en $(-\infty,1)$ y convexa en $(1,\infty)$, sin puntos de inflexión, pues $1$ no está en el dominio.
+
+La gráfica está en la Figura [3](#r-fig-graficas).
+:::
+
+::: {#r-ej-grafica2 .example}
+**Ejemplo 26.** Sea $f(x)=xe^{-x}$.
+
+- *Dominio*: $\mathbb{R}$; $f$ es continua. Corta los ejes sólo en el origen; $f(x)<0$ si $x<0$ y $f(x)>0$ si $x>0$.
+
+- *Asíntotas*: por L'Hôpital, $$\lim_{x\to\infty}\frac{x}{e^x}=\lim_{x\to\infty}\frac{1}{e^x}=0,$$ así que $y=0$ es asíntota horizontal en $\infty$. Cuando $x\to-\infty$, $x\to-\infty$ y $e^{-x}\to\infty$, así que $f(x)\to-\infty$, y $\frac{f(x)}{x}=e^{-x}\to\infty$: no hay asíntota en $-\infty$.
+
+- *Primera derivada*: $f'(x)=(1-x)e^{-x}$; $f$ es creciente en $(-\infty,1]$ y decreciente en $[1,\infty)$, con un máximo en $\left(1,\frac1e\right)$, que es global por la Proposición [10](3-15-extremos-de-funciones.qmd#r-prop-unico).
+
+- *Segunda derivada*: $f''(x)=(x-2)e^{-x}$; $f$ es cóncava en $(-\infty,2]$ y convexa en $[2,\infty)$, con un punto de inflexión en $\left(2,\frac{2}{e^2}\right)$.
+:::
+
+::: {#r-fig-graficas .figura}
+![](figuras/semana10-fig4.svg){fig-alt="Izquierda: fracx^2x-1, con asíntotas x=1 y y=x+1, máximo local en (0,0) y mínimo local en (2,4)" width="44%"} ![](figuras/semana10-fig5.svg){fig-alt="Izquierda: fracx^2x-1, con asíntotas x=1 y y=x+1, máximo local en (0,0) y mínimo local en (2,4)" width="44%"}
+
+**Figura 3.** Izquierda: $\frac{x^2}{x-1}$, con asíntotas $x=1$ y $y=x+1$, máximo local en $(0,0)$ y mínimo local en $(2,4)$. Derecha: $xe^{-x}$, con máximo global en $\left(1,\frac1e\right)$ e inflexión en $\left(2,\frac{2}{e^2}\right)$.
+:::
+
+## Ejercicios
+
+1.  $x^3-3x^2-9x+5$
+
+2.  $\dfrac{x}{x^2+1}$
+
+3.  $\dfrac{x^2-4}{x^2-1}$
+
+4.  $e^{-x^2}$
+
+5.  $x^2\ln x$
+
+6.  $x-2\operatorname{sen}x$ en $[0,2\pi]$
+
+7.  $\dfrac{x^3}{x^2-4}$
+
+8.  $x^{2/3}(x-5)$
+
+9.  $\sqrt{x^2+1}-x$
+
+10.  $\arctan x-\dfrac{x}{2}$
+
+::: {.pasos}
+[Anterior: 3.16. Convexidad](3-16-convexidad.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.18. Problemas de optimización](3-18-problemas-de-optimizacion.qmd){.siguiente}
+:::

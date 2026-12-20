@@ -1,6 +1,6 @@
 ---
-title: "Cálculo para Matemáticos"
-subtitle: "Teoría del Cálculo I, CUCEI, Universidad de Guadalajara"
+title: "Teoría del Cálculo I"
+subtitle: "Licenciatura en Matemáticas, CUCEI, Universidad de Guadalajara"
 aliases:
   - /teaching/teoria-del-calculo-i/index.html
 ---
@@ -13,32 +13,34 @@ No es un curso de Análisis. Algunos resultados se enuncian sin demostración co
 
 ## Notas del curso
 
-Las entradas con enlace ya están disponibles. Las demás se publicarán a lo largo del semestre. Las demostraciones y las soluciones de los ejercicios se abren con un clic, para que usted las intente primero.
+Cada entrada corresponde a un tema. Las demostraciones se abren con un clic, para que usted las intente primero. Al final de cada entrada hay ejercicios.
 
 ### Unidad 1. Números reales y funciones
 
-- 1.1. Los números reales: axiomas de campo y de orden
-- 1.2. Valor absoluto, intervalos y desigualdades
-- 1.3. Supremo e ínfimo. El axioma del supremo
-- 1.4. Propiedad arquimediana y densidad de los racionales
-- 1.5. Funciones, composición y transformaciones de gráficas
-- 1.6. Funciones inyectivas, suprayectivas e inversas
-- 1.7. Paridad, monotonía y acotación
-- 1.8. Catálogo de funciones elementales
+- [1.1. Los axiomas de campo](1-1-los-axiomas-de-campo.qmd)
+- [1.2. Los axiomas de orden](1-2-los-axiomas-de-orden.qmd)
+- [1.3. Valor absoluto](1-3-valor-absoluto.qmd)
+- [1.4. Cotas, supremo e ínfimo](1-4-cotas-supremo-e-infimo.qmd)
+- [1.5. El axioma del supremo](1-5-el-axioma-del-supremo.qmd)
+- [1.6. Funciones](1-6-funciones.qmd)
+- [1.7. Funciones inyectivas, sobreyectivas y biyectivas](1-7-funciones-inyectivas-sobreyectivas-y-biyectivas.qmd)
+- [1.8. Paridad, monotonía y acotación](1-8-paridad-monotonia-y-acotacion.qmd)
+- [1.9. Funciones elementales](1-9-funciones-elementales.qmd)
 
 ### Unidad 2. Límites y continuidad
 
-- 2.1. Sucesiones convergentes
-- 2.2. Definición de límite de una función
-- 2.3. Límites laterales y caracterización por sucesiones
-- 2.4. Álgebra de límites y teorema del sándwich
-- 2.5. Límites trigonométricos
-- 2.6. Límites en el infinito, límites infinitos y asíntotas
-- 2.7. Formas indeterminadas
-- 2.8. Continuidad y tipos de discontinuidad
-- 2.9. Valor intermedio y valores extremos
-- 2.10. Monotonía, continuidad y función inversa
-- 2.11. Continuidad uniforme
+- [2.1. Sucesiones](2-1-sucesiones.qmd)
+- [2.2. Límite de una función](2-2-limite-de-una-funcion.qmd)
+- [2.3. Límites laterales y caracterización por sucesiones](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd)
+- [2.4. Álgebra de límites y teorema del sándwich](2-4-algebra-de-limites-y-teorema-del-sandwich.qmd)
+- [2.5. Límites trigonométricos](2-5-limites-trigonometricos.qmd)
+- [2.6. Límites en el infinito y límites infinitos](2-6-limites-en-el-infinito-y-limites-infinitos.qmd)
+- [2.7. Formas indeterminadas y técnicas algebraicas](2-7-formas-indeterminadas-y-tecnicas-algebraicas.qmd)
+- [2.8. Continuidad](2-8-continuidad.qmd)
+- [2.9. Funciones continuas en intervalos](2-9-funciones-continuas-en-intervalos.qmd)
+- [2.10. Monotonía, continuidad y funciones inversas](2-10-monotonia-continuidad-y-funciones-inversas.qmd)
+- [2.11. Continuidad uniforme](2-11-continuidad-uniforme.qmd)
+- [2.12. Guía de repaso para el primer examen parcial](2-12-guia-de-repaso-para-el-primer-examen-parcial.qmd)
 
 ### Unidad 3. La derivada y sus aplicaciones
 
@@ -48,33 +50,61 @@ Las entradas con enlace ya están disponibles. Las demás se publicarán a lo la
 - [3.4. Derivabilidad y continuidad](3-4-derivabilidad-y-continuidad.qmd)
 - [3.5. El teorema de Carathéodory](3-5-teorema-de-caratheodory.qmd)
 - [3.6. Reglas de derivación](3-6-reglas-de-derivacion.qmd)
-- 3.7. La regla de la cadena y la derivada de la función inversa
-- 3.8. Derivadas de las funciones elementales
-- 3.9. Derivadas de orden superior y derivación implícita
-- 3.10. Los teoremas de Fermat, de Rolle y del valor medio
-- 3.11. Consecuencias del teorema del valor medio
-- 3.12. El teorema de Cauchy y la regla de L'Hôpital
-- 3.13. Extremos de funciones
-- 3.14. Convexidad y trazado de gráficas
-- 3.15. Problemas de optimización
+- [3.7. La regla de la cadena](3-7-la-regla-de-la-cadena.qmd)
+- [3.8. Derivadas de las funciones elementales](3-8-derivadas-de-las-funciones-elementales.qmd)
+- [3.9. Derivadas de orden superior](3-9-derivadas-de-orden-superior.qmd)
+- [3.10. Derivación implícita](3-10-derivacion-implicita.qmd)
+- [3.11. Extremos locales y el Teorema de Fermat](3-11-extremos-locales-y-el-teorema-de-fermat.qmd)
+- [3.12. Los teoremas de Rolle y del valor medio](3-12-los-teoremas-de-rolle-y-del-valor-medio.qmd)
+- [3.13. Consecuencias del Teorema del valor medio](3-13-consecuencias-del-teorema-del-valor-medio.qmd)
+- [3.14. El Teorema de Cauchy y la regla de L’Hôpital](3-14-el-teorema-de-cauchy-y-la-regla-de-lhopital.qmd)
+- [3.15. Extremos de funciones](3-15-extremos-de-funciones.qmd)
+- [3.16. Convexidad](3-16-convexidad.qmd)
+- [3.17. Trazado de gráficas](3-17-trazado-de-graficas.qmd)
+- [3.18. Problemas de optimización](3-18-problemas-de-optimizacion.qmd)
+- [3.19. Guía de repaso para el segundo examen parcial](3-19-guia-de-repaso-para-el-segundo-examen-parcial.qmd)
 
 ### Unidad 4. La integral
 
-- 4.1. El problema del área y las sumas de Riemann
-- 4.2. La integral de Riemann y sus propiedades
-- 4.3. El primer teorema fundamental del cálculo
-- 4.4. El segundo teorema fundamental y las antiderivadas
-- 4.5. El logaritmo y la exponencial
-- 4.6. Sustitución e integración por partes
-- 4.7. Sustitución trigonométrica
-- 4.8. Integrales impropias
-- 4.9. Área entre curvas
+- [4.1. El problema del área](4-1-el-problema-del-area.qmd)
+- [4.2. Sumas superiores e inferiores](4-2-sumas-superiores-e-inferiores.qmd)
+- [4.3. La integral](4-3-la-integral.qmd)
+- [4.4. Funciones integrables](4-4-funciones-integrables.qmd)
+- [4.5. Propiedades de la integral](4-5-propiedades-de-la-integral.qmd)
+- [4.6. El Primer Teorema Fundamental del Cálculo](4-6-el-primer-teorema-fundamental-del-calculo.qmd)
+- [4.7. El Segundo Teorema Fundamental del Cálculo](4-7-el-segundo-teorema-fundamental-del-calculo.qmd)
+- [4.8. Antiderivadas e integral indefinida](4-8-antiderivadas-e-integral-indefinida.qmd)
+- [4.9. Derivadas de integrales con límites variables](4-9-derivadas-de-integrales-con-limites-variables.qmd)
+- [4.10. El logaritmo y la exponencial](4-10-el-logaritmo-y-la-exponencial.qmd)
+- [4.11. Métodos de integración](4-11-metodos-de-integracion.qmd)
+- [4.12. Sustitución trigonométrica](4-12-sustitucion-trigonometrica.qmd)
+- [4.13. Integrales impropias](4-13-integrales-impropias.qmd)
+- [4.14. Área entre dos curvas](4-14-area-entre-dos-curvas.qmd)
+- [4.15. Guía de repaso para el tercer examen parcial](4-15-guia-de-repaso-para-el-tercer-examen-parcial.qmd)
+- [4.16. Problemas integradores para el repaso final](4-16-problemas-integradores-para-el-repaso-final.qmd)
 
 ## Notas en PDF
 
-Las notas originales, semana por semana, para leer o imprimir.
+Las notas semanales completas, para leer o imprimir.
 
-- [Semana 7. La derivada](../../pdf/teoria-calculo-semana-07.pdf)
+- [Semana 1. Los números reales](../../pdf/teoria-calculo-i-semana-01.pdf)
+- [Semana 2. Funciones](../../pdf/teoria-calculo-i-semana-02.pdf)
+- [Semana 3. Sucesiones y límite de una función](../../pdf/teoria-calculo-i-semana-03.pdf)
+- [Semana 4. Propiedades y cálculo de límites](../../pdf/teoria-calculo-i-semana-04.pdf)
+- [Semana 5. Continuidad](../../pdf/teoria-calculo-i-semana-05.pdf)
+- [Semana 6. Continuidad de la inversa y continuidad uniforme](../../pdf/teoria-calculo-i-semana-06.pdf)
+- [Semana 7. La derivada](../../pdf/teoria-calculo-i-semana-07.pdf)
+- [Semana 8. Regla de la cadena y funciones elementales](../../pdf/teoria-calculo-i-semana-08.pdf)
+- [Semana 9. Teoremas del valor medio](../../pdf/teoria-calculo-i-semana-09.pdf)
+- [Semana 10. Extremos, convexidad y trazado de gráficas](../../pdf/teoria-calculo-i-semana-10.pdf)
+- [Semana 11. Optimización](../../pdf/teoria-calculo-i-semana-11.pdf)
+- [Semana 12. La integral de Riemann](../../pdf/teoria-calculo-i-semana-12.pdf)
+- [Semana 13. Teoremas fundamentales del cálculo](../../pdf/teoria-calculo-i-semana-13.pdf)
+- [Semana 14. Sustitución trigonométrica e integrales impropias](../../pdf/teoria-calculo-i-semana-14.pdf)
+- [Semana 15. Área entre curvas](../../pdf/teoria-calculo-i-semana-15.pdf)
+
+- [Repaso general del curso](../../pdf/teoria-calculo-i-repaso.pdf)
+- [Compendio de ejemplos, contraejemplos y observaciones](../../pdf/teoria-calculo-i-compendio.pdf)
 
 ## Organización
 
@@ -97,4 +127,4 @@ En el taller se resuelven problemas guiados, en el estilo de los exámenes, y lo
 
 ## Créditos
 
-Notas de Saúl René Márquez Sosa. La distribución de los temas sigue en parte el temario de [El blog de Leo](https://blog.nekomath.com/cdi1), de Leonardo Martínez Sandoval y colaboradores.
+Notas de Saúl René Márquez Sosa, CUCEI, Universidad de Guadalajara.

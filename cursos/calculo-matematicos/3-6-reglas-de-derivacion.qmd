@@ -1,10 +1,10 @@
 ---
 title: "3.6. Reglas de derivación"
-subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
-description: "Derivadas de sumas, productos, recíprocos y cocientes, con sus demostraciones."
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 5
 date: 2026-12-20
-categories: [Cálculo para Matemáticos]
+categories: [Teoría del Cálculo I]
+description: "Calcular cada derivada con la definición es laborioso. En esta entrada demostramos las reglas que permiten derivar cualquier polinomio y cualquier función racional."
 ---
 
 Calcular cada derivada con la definición es laborioso. En esta entrada demostramos las reglas que permiten derivar cualquier polinomio y cualquier función racional.
@@ -48,7 +48,7 @@ Calcular cada derivada con la definición es laborioso. En esta entrada demostra
 ::: {#r-cor-polinomios .corollary}
 **Corolario 18.**
 
-1.  *Todo polinomio es derivable en $\mathbb{R}$, y $$\left(\sum_{k=0}^na_kx^k\right)'=\sum_{k=1}^nk\,a_kx^{k-1}.$$*
+1.  *Todo polinomio es derivable en $\mathbb{R}$, y $\left(\sum_{k=0}^na_kx^k\right)'=\sum_{k=1}^nk\,a_kx^{k-1}$.*
 
 2.  *Toda función racional es derivable en su dominio.*
 
@@ -135,6 +135,7 @@ Calcular cada derivada con la definición es laborioso. En esta entrada demostra
 Falta la composición de funciones. El último ejercicio muestra que su derivada no se obtiene de la manera más ingenua; la regla de la cadena es el tema de la Semana 8.
 
 ::: {.pasos}
-[Anterior: El teorema de Carathéodory](3-5-teorema-de-caratheodory.qmd){.anterior}
+[Anterior: 3.5. El teorema de Carathéodory](3-5-teorema-de-caratheodory.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
+[Siguiente: 3.7. La regla de la cadena](3-7-la-regla-de-la-cadena.qmd){.siguiente}
 :::

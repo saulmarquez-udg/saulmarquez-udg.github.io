@@ -1,10 +1,10 @@
 ---
 title: "3.4. Derivabilidad y continuidad"
-subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
-description: "Toda función derivable es continua, y cuatro formas en que falla el recíproco."
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 3
 date: 2026-12-20
-categories: [Cálculo para Matemáticos]
+categories: [Teoría del Cálculo I]
+description: "¿Qué relación hay entre ser continua y ser derivable en un punto? Una implicación siempre vale; la otra falla, y conviene conocer de cuántas maneras."
 ---
 
 ¿Qué relación hay entre ser continua y ser derivable en un punto? Una implicación siempre vale; la otra falla, y conviene conocer de cuántas maneras.
@@ -94,7 +94,7 @@ En $x_0\neq0$: por la densidad de $\mathbb{Q}$ y de $\mathbb{R}\setminus\mathbb{
 Para demostrar las reglas de derivación, y sobre todo la regla de la cadena, resulta muy útil una descripción de la derivada que no usa cocientes: el teorema de Carathéodory.
 
 ::: {.pasos}
-[Anterior: Derivadas laterales](3-3-derivadas-laterales.qmd){.anterior}
+[Anterior: 3.3. Derivadas laterales](3-3-derivadas-laterales.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: El teorema de Carathéodory](3-5-teorema-de-caratheodory.qmd){.siguiente}
+[Siguiente: 3.5. El teorema de Carathéodory](3-5-teorema-de-caratheodory.qmd){.siguiente}
 :::

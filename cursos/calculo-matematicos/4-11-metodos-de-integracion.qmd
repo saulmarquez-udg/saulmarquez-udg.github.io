@@ -1,0 +1,94 @@
+---
+title: "4.11. Métodos de integración"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 13
+description: "En la práctica se usa la notación de Leibniz: se escribe $u=g(x)$, $du=g'(x)\\,dx$, y se sustituye."
+---
+
+## El método de sustitución {#r-el-método-de-sustitución}
+
+::: {#r-teo-sustitucion .theorem}
+**Teorema 22 (Cambio de variable).** *Sean $g$ de clase $C^1$ en $[a,b]$ y $f$ continua en un intervalo que contiene a $g([a,b])$. Entonces $$\int_a^bf\big(g(x)\big)\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.$$ En términos de integrales indefinidas: si $F$ es una antiderivada de $f$, entonces $\int f(g(x))\,g'(x)\,dx=F(g(x))+C$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Primer Teorema Fundamental, $f$ tiene una antiderivada $F$. Por la regla de la cadena, $(F\circ g)'=f(g)\,g'$, que es continua. Por el Segundo Teorema Fundamental, aplicado a ambos lados, $$\int_a^bf(g(x))\,g'(x)\,dx=F(g(b))-F(g(a))=\int_{g(a)}^{g(b)}f(u)\,du.$$
+:::
+
+En la práctica se usa la notación de Leibniz: se escribe $u=g(x)$, $du=g'(x)\,dx$, y se sustituye. En una integral definida hay que cambiar también los límites de integración (o regresar a la variable $x$ antes de evaluar).
+
+::: {#r-ej-sustitucion .example}
+**Ejemplo 23.**
+
+1.  Para calcular $\int2x\cos(x^2)\,dx$, con $u=x^2$ y $du=2x\,dx$, se obtiene $$\int\cos u\,du=\operatorname{sen}u+C=\operatorname{sen}(x^2)+C.$$
+
+2.  Para $$\int\tan x\,dx=\int\frac{\operatorname{sen}x}{\cos x}\,dx,$$ con $u=\cos x$ y $du=-\operatorname{sen}x\,dx$, se obtiene $-\int\frac{du}{u}=-\ln|u|+C=-\ln|\cos x|+C$, en cada intervalo donde $\cos x\neq0$.
+
+3.  $\int_0^2xe^{-x^2}\,dx$: con $u=-x^2$, $du=-2x\,dx$, y los límites $u(0)=0$, $u(2)=-4$, $$\int_0^2xe^{-x^2}\,dx=-\frac12\int_0^{-4}e^u\,du=\frac12\int_{-4}^0e^u\,du=\frac12\left(1-e^{-4}\right).$$
+
+4.  $\int\frac{dx}{x\ln x}$, para $x>1$: con $u=\ln x$, $du=\frac{dx}{x}$, se obtiene $\int\frac{du}{u}=\ln(\ln x)+C$.
+
+5.  $\int_0^1x\sqrt{1-x^2}\,dx$: con $u=1-x^2$, $du=-2x\,dx$, se obtiene $$\frac12\int_0^1\sqrt u\,du=\frac12\cdot\frac23u^{3/2}\Big|_0^1=\frac13.$$
+:::
+
+## Integración por partes {#r-integración-por-partes}
+
+::: {#r-teo-partes .theorem}
+**Teorema 24 (Integración por partes).** *Si $f$ y $g$ son de clase $C^1$ en $[a,b]$, entonces $$\int_a^bf(x)\,g'(x)\,dx=f(x)g(x)\Big|_a^b-\int_a^bf'(x)\,g(x)\,dx.$$ En términos de integrales indefinidas, $\int f\,g'=fg-\int f'g$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por la regla del producto, $(fg)'=f'g+fg'$, que es continua. Por el Segundo Teorema Fundamental, $\int_a^b(f'g+fg')=fg\big|_a^b$, y la linealidad da el resultado.
+:::
+
+Con la notación $u=f(x)$, $dv=g'(x)\,dx$, la fórmula se escribe $\int u\,dv=uv-\int v\,du$. La idea es elegir $u$ de modo que $du$ sea más sencilla que $u$, y $dv$ de modo que se pueda integrar.
+
+::: {#r-ej-partes .example}
+**Ejemplo 25.**
+
+1.  $\int xe^x\,dx$: con $u=x$, $dv=e^x\,dx$, se tiene $du=dx$, $v=e^x$, y $\int xe^x\,dx=xe^x-\int e^x\,dx=(x-1)e^x+C$.
+
+2.  $\int\ln x\,dx$: con $u=\ln x$, $dv=dx$, se tiene $du=\frac{dx}{x}$, $v=x$, y $\int\ln x\,dx=x\ln x-\int1\,dx=x\ln x-x+C$.
+
+3.  $$\int\arctan x\,dx=x\arctan x-\int\frac{x}{1+x^2}\,dx=x\arctan x-\frac12\ln(1+x^2)+C,$$ donde la última integral se calculó con la sustitución $u=1+x^2$.
+
+4.  $\int x^2\operatorname{sen}x\,dx$: integrando por partes dos veces, $$\begin{aligned}
+                \int x^2\operatorname{sen}x\,dx&=-x^2\cos x+\int2x\cos x\,dx\\
+                &=-x^2\cos x+2x\operatorname{sen}x+2\cos x+C.
+    \end{aligned}$$
+
+5.  *Un caso cíclico.* Sea $I=\int e^x\operatorname{sen}x\,dx$. Integrando por partes dos veces, con $u$ la función trigonométrica, $$I=e^x\operatorname{sen}x-\int e^x\cos x\,dx=e^x\operatorname{sen}x-e^x\cos x-I.$$ Despejando, $I=\frac12e^x(\operatorname{sen}x-\cos x)+C$.
+:::
+
+## Ejercicios
+
+1.  Calcule usando el Segundo Teorema Fundamental:  (a) $\int_1^4\left(\sqrt x-\frac{1}{x^2}\right)dx$,  (b) $\int_0^{\pi/4}\sec^2x\,dx$,  (c) $\int_{-1}^2|x|\,dx$,  (d) $\int_0^{1/2}\frac{dx}{\sqrt{1-x^2}}$,  (e) $\int_1^e\frac{dx}{x}$.
+
+2.  Encuentre el área de la región limitada por:  (a) $y=x^2$ y $y=2x$,  (b) $y=\operatorname{sen}x$ y $y=\cos x$ entre $0$ y $\frac\pi4$,  (c) $y=x^3-x$ y el eje $x$.
+
+3.  Calcule:  (a) $$\frac{d}{dx}\int_1^{\sqrt x}\frac{\operatorname{sen}t}{t}\,dt,$$  (b) $$\frac{d}{dx}\int_{\cos x}^{\operatorname{sen}x}\frac{dt}{1+t^2},$$  (c) $\lim_{x\to0}\frac{1}{x}\int_0^x\cos(t^2)\,dt$,  (d) $$\lim_{x\to\infty}\frac{1}{x^2}\int_0^x\sqrt{1+t^2}\,dt.$$
+
+4.  Sea $g(x)=\int_0^xf$, donde $f$ es la función cuya gráfica es la poligonal que une los puntos $(0,0)$, $(1,2)$, $(3,-2)$ y $(4,0)$. Encuentre los intervalos de monotonía, los extremos y los puntos de inflexión de $g$, y calcule $g(1)$, $g(2)$, $g(3)$ y $g(4)$.
+
+5.  Encuentre una función continua $f$ y una constante $a$ tales que $\int_a^xf(t)\,dt=x^2-1$ para todo $x$.
+
+6.  Use el Teorema del valor medio para integrales para probar que $$\frac{1}{\sqrt2}\leq\int_0^1\frac{dx}{\sqrt{1+x^2}}\leq1,$$ y calcule el valor promedio de $\operatorname{sen}$ en $[0,\pi]$.
+
+7.  Demuestre a partir de los Teoremas [17](4-10-el-logaritmo-y-la-exponencial.qmd#r-teo-ln) y [20](4-10-el-logaritmo-y-la-exponencial.qmd#r-teo-exp) que, para $a>0$:  (a) $a^{x+y}=a^xa^y$ y $(a^x)^y=a^{xy}$;  (b) $a^x$ es creciente si $a>1$ y decreciente si $0<a<1$;  (c) si $a\neq1$, la imagen de $a^x$ es $(0,\infty)$.
+
+8.  Demuestre que $\ln x\leq x-1$ para $x>0$ usando la definición de $\ln$ como integral, y que $\lim_{x\to0}\frac{\ln(1+x)}{x}=1$.
+
+9.  Calcule por sustitución:\
+    (a) $\int\frac{x}{x^2+4}\,dx$,  (b) $\int\operatorname{sen}^3x\cos x\,dx$,  (c) $$\int_0^{\pi/2}\frac{\cos x}{1+\operatorname{sen}^2x}\,dx,$$  (d) $\int\frac{e^{\sqrt x}}{\sqrt x}\,dx$,  (e) $\int_1^2\frac{(\ln x)^2}{x}\,dx$.
+
+10.  Calcule por partes:  (a) $\int x\cos3x\,dx$,  (b) $\int x^2e^{-x}\,dx$,  (c) $\int_1^ex^2\ln x\,dx$,  (d) $\int\operatorname{arcsen}x\,dx$,  (e) $\int e^{2x}\cos x\,dx$.
+
+11.  Sea $I_n=\int_0^{\pi/2}\operatorname{sen}^nx\,dx$. Demuestre que $I_n=\frac{n-1}{n}I_{n-2}$ para $n\geq2$, y calcule $I_2$, $I_3$ e $I_4$.
+
+::: {.pasos}
+[Anterior: 4.10. El logaritmo y la exponencial](4-10-el-logaritmo-y-la-exponencial.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.12. Sustitución trigonométrica](4-12-sustitucion-trigonometrica.qmd){.siguiente}
+:::

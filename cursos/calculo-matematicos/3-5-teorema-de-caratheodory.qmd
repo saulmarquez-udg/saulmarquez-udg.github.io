@@ -1,10 +1,10 @@
 ---
 title: "3.5. El teorema de Carathéodory"
-subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
-description: "Una caracterización de la derivada sin cocientes, y la recta tangente como mejor aproximación."
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 4
 date: 2026-12-20
-categories: [Cálculo para Matemáticos]
+categories: [Teoría del Cálculo I]
+description: "La derivada se puede caracterizar sin cocientes, lo que resulta muy útil en las demostraciones; en particular, la usaremos en la Semana 8 para probar la regla de la cadena."
 ---
 
 La derivada se puede caracterizar sin cocientes, lo que resulta muy útil en las demostraciones; en particular, la usaremos en la Semana 8 para probar la regla de la cadena.
@@ -49,7 +49,7 @@ La función $\varphi$ es simplemente la pendiente de la secante por $(x_0,f(x_0)
 Con estas herramientas ya podemos demostrar las reglas que permiten derivar sumas, productos y cocientes sin volver a la definición cada vez.
 
 ::: {.pasos}
-[Anterior: Derivabilidad y continuidad](3-4-derivabilidad-y-continuidad.qmd){.anterior}
+[Anterior: 3.4. Derivabilidad y continuidad](3-4-derivabilidad-y-continuidad.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: Reglas de derivación](3-6-reglas-de-derivacion.qmd){.siguiente}
+[Siguiente: 3.6. Reglas de derivación](3-6-reglas-de-derivacion.qmd){.siguiente}
 :::

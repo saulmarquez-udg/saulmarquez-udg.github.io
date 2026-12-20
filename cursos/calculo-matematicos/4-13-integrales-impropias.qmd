@@ -1,0 +1,193 @@
+---
+title: "4.13. Integrales impropias"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 14
+description: "La integral de Riemann está definida para funciones acotadas en intervalos cerrados y acotados."
+---
+
+La integral de Riemann está definida para funciones *acotadas* en intervalos *cerrados y acotados*. Pero muchas situaciones naturales requieren integrar en intervalos no acotados, como $[1,\infty)$, o funciones no acotadas, como $\frac{1}{\sqrt x}$ en $(0,1]$. En ambos casos la idea es integrar en un intervalo donde la integral de Riemann existe y pasar al límite.
+
+## Integrales en intervalos no acotados {#r-integrales-en-intervalos-no-acotados}
+
+::: {.definition}
+**Definición 8.** Sea $f:[a,\infty)\to\mathbb{R}$ integrable en $[a,b]$ para todo $b>a$. Si existe el límite (finito) $$\int_a^\infty f=\lim_{b\to\infty}\int_a^bf,$$ decimos que la integral impropia $\int_a^\infty f$ *converge*, y que su valor es ese límite. En caso contrario, decimos que *diverge*. La integral $\int_{-\infty}^bf$ se define de manera análoga, con $\lim_{a\to-\infty}\int_a^bf$.
+:::
+
+::: {#r-ej-p-infinito .example}
+**Ejemplo 9 ($\frac{1}{x^2}$ frente a $\frac1x$).**
+
+1.  La integral converge: $$\int_1^\infty\frac{dx}{x^2}=\lim_{b\to\infty}\left(-\frac1x\right)\Big|_1^b=\lim_{b\to\infty}\left(1-\frac1b\right)=1.$$
+
+2.  $$\int_1^\infty\frac{dx}{x}=\lim_{b\to\infty}\ln b=\infty.$$ La integral diverge.
+
+Las dos funciones tienden a $0$ cuando $x\to\infty$, y sus gráficas se parecen mucho (Figura [2](#r-fig-p)); sin embargo, la región bajo $\frac{1}{x^2}$ en $[1,\infty)$ tiene área finita, y la región bajo $\frac1x$ no. La diferencia está en la *rapidez* con la que tienden a $0$. En particular, que $f(x)\to0$ cuando $x\to\infty$ *no* garantiza la convergencia de $\int_a^\infty f$.
+:::
+
+::: {#r-fig-p .figura}
+![](figuras/semana14-fig4.svg){fig-alt="La región bajo frac1x^2 en 1,infty) (oscura) tiene área 1; la región bajo frac1x (que incluye a la anterior) tiene área infinita." width="62%"}
+
+**Figura 2.** La región bajo $\frac{1}{x^2}$ en $[1,\infty)$ (oscura) tiene área $1$; la región bajo $\frac1x$ (que incluye a la anterior) tiene área infinita.
+:::
+
+::: {#r-prop-p-infinito .proposition}
+**Proposición 10 (Integrales $p$ en el infinito).** *La integral $\displaystyle\int_1^\infty\frac{dx}{x^p}$ converge si $p>1$, con valor $\frac{1}{p-1}$, y diverge si $p\leq1$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $p=1$, es el Ejemplo [9](#r-ej-p-infinito). Si $p\neq1$, $$\int_1^b\frac{dx}{x^p}=\frac{x^{1-p}}{1-p}\Big|_1^b=\frac{b^{1-p}-1}{1-p}.$$ Si $p>1$, $b^{1-p}=\frac{1}{b^{p-1}}\to0$ y el límite es $\frac{1}{p-1}$. Si $p<1$, $b^{1-p}\to\infty$ y la integral diverge.
+:::
+
+::: {.example}
+**Ejemplo 11.**
+
+1.  $$\int_0^\infty e^{-x}\,dx=\lim_{b\to\infty}\left(1-e^{-b}\right)=1.$$
+
+2.  $\displaystyle\int_0^\infty\operatorname{sen}x\,dx$ diverge, pues $\int_0^b\operatorname{sen}x\,dx=1-\cos b$ no tiene límite cuando $b\to\infty$. Una integral impropia puede divergir sin tender a $\infty$.
+
+3.  $$\int_0^\infty\frac{dx}{1+x^2}=\lim_{b\to\infty}\arctan b=\frac\pi2.$$
+:::
+
+Para integrar en toda la recta se separa el intervalo en dos.
+
+::: {.definition}
+**Definición 12.** Sea $f:\mathbb{R}\to\mathbb{R}$ integrable en cada intervalo cerrado y acotado. Decimos que $\int_{-\infty}^\infty f$ converge si existe $c\in\mathbb{R}$ tal que $\int_{-\infty}^cf$ y $\int_c^\infty f$ convergen *ambas*, y en tal caso $$\int_{-\infty}^\infty f=\int_{-\infty}^cf+\int_c^\infty f.$$ Por la aditividad, ni la convergencia ni el valor dependen de $c$ (ejercicio).
+:::
+
+::: {#r-ej-cauchy .example}
+**Ejemplo 13 (El valor principal de Cauchy).** $\int_{-\infty}^\infty x\,dx$ diverge, pues $$\int_0^\infty x\,dx=\lim_{b\to\infty}\frac{b^2}{2}=\infty.$$ Sin embargo, como $x$ es impar, $$\lim_{R\to\infty}\int_{-R}^Rx\,dx=\lim_{R\to\infty}0=0.$$ Este límite simétrico se llama *valor principal de Cauchy* de la integral, y no coincide con la integral impropia. La definición exige que los dos extremos tiendan a $\pm\infty$ de manera independiente; de lo contrario el resultado dependería de cómo se toma el límite: por ejemplo, $$\lim_{R\to\infty}\int_{-R}^{2R}x\,dx=\lim_{R\to\infty}\frac{3R^2}{2}=\infty.$$ En cambio, si $\int_{-\infty}^\infty f$ converge, su valor sí coincide con el valor principal.
+:::
+
+## Integrales de funciones no acotadas {#r-integrales-de-funciones-no-acotadas}
+
+::: {.definition}
+**Definición 14.** Sea $f:(a,b]\to\mathbb{R}$ integrable en $[c,b]$ para todo $c\in(a,b)$. Si existe el límite (finito) $$\int_a^bf=\lim_{c\to a^+}\int_c^bf,$$ decimos que la integral impropia converge; en caso contrario, que diverge. Análogamente, si $f$ está definida en $[a,b)$, $\int_a^bf=\lim_{c\to b^-}\int_a^cf$. Si $f$ no es acotada cerca de un punto interior $d\in(a,b)$, se define $\int_a^bf=\int_a^df+\int_d^bf$, cuando ambas convergen.
+:::
+
+::: {.observacion}
+**Observación 15.** Si $f$ es integrable (en el sentido de Riemann) en $[a,b]$, entonces $\lim_{c\to a^+}\int_c^bf=\int_a^bf$, pues $F(c)=\int_c^bf$ es continua (Semana 13). Así, la nueva definición es compatible con la anterior, y sólo es nueva cuando $f$ no es acotada.
+:::
+
+::: {#r-prop-p-cero .proposition}
+**Proposición 16 (Integrales $p$ en el cero).** *La integral $\displaystyle\int_0^1\frac{dx}{x^p}$, con $p>0$, converge si $p<1$, con valor $\frac{1}{1-p}$, y diverge si $p\geq1$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $p=1$, $\int_c^1\frac{dx}{x}=-\ln c\to\infty$ cuando $c\to0^+$. Si $p\neq1$, $\int_c^1\frac{dx}{x^p}=\frac{1-c^{1-p}}{1-p}$, y $c^{1-p}\to0$ si $p<1$, mientras que $c^{1-p}\to\infty$ si $p>1$.
+:::
+
+Observe que la situación es la opuesta a la de la Proposición [10](#r-prop-p-infinito): en el infinito, $\frac{1}{x^p}$ debe decaer rápido ($p>1$); en el cero, debe crecer lento ($p<1$). En particular, $\int_0^\infty\frac{dx}{x^p}$ diverge para todo $p$.
+
+::: {.example}
+**Ejemplo 17.**
+
+1.  $\displaystyle\int_0^1\frac{dx}{\sqrt x}=2$: la región bajo $\frac{1}{\sqrt x}$ en $(0,1]$ no es acotada, y tiene área finita.
+
+2.  *De vuelta a la Semana 13.* $$\int_{-1}^1\frac{dx}{x^2}=\int_{-1}^0\frac{dx}{x^2}+\int_0^1\frac{dx}{x^2},$$ y la segunda integral diverge por la Proposición [16](#r-prop-p-cero). Así, la integral diverge; el "resultado" $-2$ que se obtiene aplicando la regla de Barrow sin cuidado no tiene ningún sentido.
+
+3.  Como $c\ln c\to0$ cuando $c\to0^+$ (Semana 9), $$\int_0^1\ln x\,dx=\lim_{c\to0^+}\left(x\ln x-x\right)\Big|_c^1=\lim_{c\to0^+}\left(-1-c\ln c+c\right)=-1.$$
+:::
+
+## Criterios de comparación {#r-criterios-de-comparación}
+
+Muchas veces no se puede calcular una antiderivada, pero sí decidir si la integral converge. Para funciones no negativas, la herramienta básica es el análogo del teorema de convergencia monótona de la Semana 3.
+
+::: {#r-lema-monotona .lemma}
+**Lema 18.** *Sea $F:[a,\infty)\to\mathbb{R}$ no decreciente. Si $F$ es acotada superiormente, $\lim_{x\to\infty}F(x)=\sup_{x\geq a}F(x)$; si no lo es, $\lim_{x\to\infty}F(x)=\infty$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $F$ es acotada y sea $\alpha=\sup F$. Dado $\varepsilon>0$, existe $K\geq a$ con $F(K)>\alpha-\varepsilon$, y para $x>K$, $\alpha-\varepsilon<F(K)\leq F(x)\leq\alpha$. Si no es acotada, dado $M$ existe $K$ con $F(K)>M$, y para $x>K$, $F(x)\geq F(K)>M$.
+:::
+
+Si $f\geq0$, la función $F(b)=\int_a^bf$ es no decreciente; por el lema, $\int_a^\infty f$ converge si y sólo si $F$ es acotada, y si diverge, es a $\infty$.
+
+::: {#r-teo-comparacion .theorem}
+**Teorema 19 (Comparación directa).** *Sean $f,g$ integrables en $[a,b]$ para todo $b>a$, con $0\leq f(x)\leq g(x)$ para todo $x\geq a$.*
+
+1.  *Si $\int_a^\infty g$ converge, entonces $\int_a^\infty f$ converge, y $\int_a^\infty f\leq\int_a^\infty g$.*
+
+2.  *Si $\int_a^\infty f$ diverge, entonces $\int_a^\infty g$ diverge.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Para todo $b>a$, $\int_a^bf\leq\int_a^bg\leq\int_a^\infty g$, pues $g\geq0$. Así, $b\mapsto\int_a^bf$ es no decreciente y acotada, y converge por el Lema [18](#r-lema-monotona). (2) es la contrapositiva de (1).
+:::
+
+::: {#r-teo-limite .theorem}
+**Teorema 20 (Comparación en el límite).** *Sean $f,g$ positivas e integrables en $[a,b]$ para todo $b>a$, y supongamos que $$\lim_{x\to\infty}\frac{f(x)}{g(x)}=L, \qquad\text{con } 0<L<\infty.$$ Entonces $\int_a^\infty f$ y $\int_a^\infty g$ convergen ambas o divergen ambas.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Existe $K\geq a$ tal que $\frac L2<\frac{f(x)}{g(x)}<2L$ para $x\geq K$, es decir, $\frac L2g(x)<f(x)<2Lg(x)$. Por la comparación directa en $[K,\infty)$, $\int_K^\infty f$ converge si y sólo si $\int_K^\infty g$ converge; y como $\int_a^Kf$ e $\int_a^Kg$ son integrales de Riemann (finitas), lo mismo vale en $[a,\infty)$.
+:::
+
+::: {.observacion}
+**Observación 21.** Si $L=0$, la conclusión es sólo que la convergencia de $\int g$ implica la de $\int f$; si $L=\infty$, que la divergencia de $\int g$ implica la de $\int f$. Los dos criterios valen también, con las modificaciones obvias, para integrales de funciones no acotadas: por ejemplo, para $\int_0^1$, comparando cuando $x\to0^+$. Las funciones de comparación más usadas son las de las Proposiciones [10](#r-prop-p-infinito) y [16](#r-prop-p-cero).
+:::
+
+::: {#r-ej-comparacion .example}
+**Ejemplo 22.**
+
+1.  $\displaystyle\int_1^\infty\frac{dx}{x^2+x+1}$ converge, pues $0<\frac{1}{x^2+x+1}\leq\frac{1}{x^2}$.
+
+2.  $$\int_1^\infty\frac{2+\operatorname{sen}x}{x}\,dx$$ diverge, pues $\frac{2+\operatorname{sen}x}{x}\geq\frac1x$.
+
+3.  $$\int_2^\infty\frac{x\,dx}{\sqrt{x^5-1}}$$ converge, por comparación en el límite con $\frac{1}{x^{3/2}}$: $$\frac{x/\sqrt{x^5-1}}{x^{-3/2}}=\frac{x^{5/2}}{\sqrt{x^5-1}}=\frac{1}{\sqrt{1-x^{-5}}}\to1.$$
+
+4.  $$\int_0^1\frac{\operatorname{sen}x}{x^{3/2}}\,dx$$ converge, por comparación en el límite con $\frac{1}{x^{1/2}}$ cuando $x\to0^+$: el cociente es $\frac{\operatorname{sen}x}{x}\to1$.
+
+5.  *La integral de Gauss.* $\displaystyle\int_0^\infty e^{-x^2}\,dx$ converge. No podemos calcular una antiderivada de $e^{-x^2}$ (Semana 13), pero en $[0,1]$ la integral es de Riemann, y para $x\geq1$ se tiene $x^2\geq x$, así que $0<e^{-x^2}\leq e^{-x}$, cuya integral en $[1,\infty)$ converge. Por la comparación directa, la integral converge. **Para Análisis:** su valor es $\frac{\sqrt\pi}{2}$; el cálculo usa integrales dobles. Esta integral es fundamental en Probabilidad.
+
+6.  Para cada $n\in\mathbb{N}$, la integral $\int_1^\infty x^ne^{-x}\,dx$ converge: por la regla de L'Hôpital, $\frac{x^ne^{-x}}{1/x^2}=\frac{x^{n+2}}{e^x}\to0$, y se aplica la comparación en el límite con $L=0$. **Para Análisis:** la función $\Gamma(s)=\int_0^\infty x^{s-1}e^{-x}\,dx$, definida para $s>0$, cumple $\Gamma(n+1)=n!$ (véanse los ejercicios) y extiende el factorial a los números reales positivos.
+:::
+
+## Convergencia absoluta {#r-convergencia-absoluta}
+
+Los criterios de comparación sólo se aplican a funciones no negativas. Para funciones que cambian de signo se usa la siguiente noción.
+
+::: {.definition}
+**Definición 23.** Decimos que $\int_a^\infty f$ *converge absolutamente* si $\int_a^\infty|f|$ converge. Si $\int_a^\infty f$ converge pero no absolutamente, decimos que converge *condicionalmente*.
+:::
+
+::: {#r-teo-absoluta .theorem}
+**Teorema 24.** *Si $f$ es integrable en $[a,b]$ para todo $b>a$ y $\int_a^\infty|f|$ converge, entonces $\int_a^\infty f$ converge, y $\left|\int_a^\infty f\right|\leq\int_a^\infty|f|$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Se tiene $0\leq f+|f|\leq2|f|$, así que $\int_a^\infty(f+|f|)$ converge por la comparación directa. Como $f=(f+|f|)-|f|$ y el límite de una diferencia es la diferencia de los límites, $\int_a^\infty f$ converge. La desigualdad se obtiene tomando límites en $\left|\int_a^bf\right|\leq\int_a^b|f|$.
+:::
+
+::: {#r-ej-dirichlet .example}
+**Ejemplo 25.**
+
+1.  $$\int_1^\infty\frac{\operatorname{sen}x}{x^2}\,dx$$ converge absolutamente, pues $$\left|\frac{\operatorname{sen}x}{x^2}\right|\leq\frac{1}{x^2}.$$
+
+2.  $$\int_1^\infty\frac{\operatorname{sen}x}{x}\,dx$$ converge condicionalmente. Integrando por partes, $$\int_1^b\frac{\operatorname{sen}x}{x}\,dx=-\frac{\cos x}{x}\Big|_1^b-\int_1^b\frac{\cos x}{x^2}\,dx=\cos1-\frac{\cos b}{b}-\int_1^b\frac{\cos x}{x^2}\,dx.$$ Cuando $b\to\infty$, $\frac{\cos b}{b}\to0$, y la última integral converge (absolutamente, como en el inciso anterior). Así, la integral converge. En cambio, $\int_1^\infty\frac{|\operatorname{sen}x|}{x}\,dx$ diverge (véanse los ejercicios). El recíproco del Teorema [24](#r-teo-absoluta) es falso.
+:::
+
+## Ejercicios
+
+1.  Decida si converge y, en su caso, calcule:\
+    (a) $\int_0^\infty xe^{-x}\,dx$,  (b) $\int_2^\infty\frac{dx}{x\ln x}$,  (c) $\int_2^\infty\frac{dx}{x(\ln x)^2}$,  (d) $\int_{-\infty}^\infty\frac{dx}{x^2+2x+5}$,  (e) $\int_0^3\frac{dx}{\sqrt{9-x^2}}$,  (f) $\int_0^2\frac{dx}{(x-1)^{2/3}}$,  (g) $\int_{-\infty}^\infty xe^{-x^2}\,dx$.
+
+2.  Decida si converge, sin calcular:\
+    (a) $\int_1^\infty\frac{\sqrt x}{x^2+1}\,dx$,  (b) $\int_1^\infty\frac{dx}{\sqrt{x^3+x}}$,  (c) $\int_1^\infty\frac{\ln x}{x^2}\,dx$,  (d) $\int_0^1\frac{dx}{\sqrt{x}+x^2}$,  (e) $\int_0^{\pi/2}\frac{dx}{\operatorname{sen}x}$,  (f) $\int_1^\infty\frac{\cos^2x}{x^2}\,dx$,  (g) $\int_0^\infty\frac{dx}{\sqrt{x}(1+x)}$.
+
+3.  Demuestre que si $\int_{-\infty}^cf$ e $\int_c^\infty f$ convergen, entonces para todo $d$ también convergen $\int_{-\infty}^df$ e $\int_d^\infty f$, y la suma es la misma.
+
+4.  Demuestre que $\int_0^\infty x^ne^{-x}\,dx=n!$ para todo $n\in\mathbb{N}\cup\{0\}$. *Sugerencia:* integre por partes e inducción.
+
+5.  Demuestre que $\int_1^\infty\frac{|\operatorname{sen}x|}{x}\,dx$ diverge.\
+    *Sugerencia:* $$|\operatorname{sen}x|\geq\operatorname{sen}^2x=\frac{1-\cos2x}{2},$$ y $\int_1^\infty\frac{\cos2x}{x}\,dx$ converge (como en el Ejemplo [25](#r-ej-dirichlet)).
+
+6.  Dé un ejemplo de una función continua $f\geq0$ tal que $\int_0^\infty f$ converja pero $f(x)$ no tienda a $0$ cuando $x\to\infty$. *Sugerencia:* picos triangulares de altura $1$ y bases cada vez más angostas.
+
+7.  ¿Para qué valores de $p$ converge $\int_2^\infty\frac{dx}{x(\ln x)^p}$?
+
+::: {.pasos}
+[Anterior: 4.12. Sustitución trigonométrica](4-12-sustitucion-trigonometrica.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.14. Área entre dos curvas](4-14-area-entre-dos-curvas.qmd){.siguiente}
+:::

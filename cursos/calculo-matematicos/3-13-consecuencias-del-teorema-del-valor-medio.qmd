@@ -1,0 +1,144 @@
+---
+title: "3.13. Consecuencias del Teorema del valor medio"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 9
+description: "Contenido: Monotonía y funciones con derivada cero; Desigualdades; Ecuaciones con exactamente una solución."
+---
+
+## Monotonía y funciones con derivada cero {#r-monotonía-y-funciones-con-derivada-cero}
+
+::: {#r-teo-monotonia .theorem}
+**Teorema 9.** *Sean $I$ un intervalo y $f:I\to\mathbb{R}$ continua en $I$ y derivable en el interior de $I$.*
+
+1.  *Si $f'(x)>0$ para todo $x$ en el interior de $I$, entonces $f$ es creciente en $I$.*
+
+2.  *Si $f'(x)\geq0$ para todo $x$ en el interior de $I$, entonces $f$ es no decreciente en $I$.*
+
+3.  *Si $f'(x)<0$ (respectivamente, $\leq0$), entonces $f$ es decreciente (no creciente) en $I$.*
+
+4.  *Si $f'(x)=0$ para todo $x$ en el interior de $I$, entonces $f$ es constante en $I$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sean $x_1<x_2$ en $I$. Como $I$ es un intervalo, $[x_1,x_2]\subseteq I$, y $f$ es continua en $[x_1,x_2]$ y derivable en $(x_1,x_2)$. Por el Teorema del valor medio, existe $c\in(x_1,x_2)$ con $$f(x_2)-f(x_1)=f'(c)\,(x_2-x_1).$$ Como $x_2-x_1>0$, el signo de $f(x_2)-f(x_1)$ es el de $f'(c)$, lo que prueba (1), (2) y (3). En (4), $f(x_2)=f(x_1)$ para todos $x_1,x_2\in I$.
+:::
+
+::: {#r-cor-primitivas .corollary}
+**Corolario 10.** *Si $f,g$ son continuas en un intervalo $I$, derivables en su interior y $f'=g'$ ahí, entonces existe una constante $C$ tal que $f=g+C$ en $I$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Aplique el inciso (4) del Teorema [9](#r-teo-monotonia) a $f-g$.
+:::
+
+Este corolario será la base del cálculo de integrales: dos funciones con la misma derivada en un intervalo difieren en una constante (Semanas 12 y 13).
+
+::: {#r-obs-intervalo .observacion}
+**Observación 11.**
+
+1.  *El dominio debe ser un intervalo.* La función $f(x)=\frac1x$ tiene $f'(x)=-\frac{1}{x^2}<0$ en todo su dominio $\mathbb{R}\setminus\{0\}$, y sin embargo no es decreciente en él: $f(-1)=-1<1=f(1)$. Lo que sí es cierto es que es decreciente en $(-\infty,0)$ y en $(0,\infty)$ por separado. Del mismo modo, la función $f(x)=\arctan x+\arctan\frac1x$ de la Semana 8 tiene derivada cero en $\mathbb{R}\setminus\{0\}$, así que es constante en cada intervalo: $f(x)=f(1)=\frac\pi2$ si $x>0$ y $f(x)=f(-1)=-\frac\pi2$ si $x<0$. No es constante en su dominio.
+
+2.  *El recíproco de (1) es falso:* $x^3$ es creciente en $\mathbb{R}$ y su derivada se anula en $0$. En cambio, el recíproco de (2) sí es cierto: si $f$ es no decreciente y derivable, entonces $f'\geq0$, pues los cocientes $\frac{f(x)-f(x_0)}{x-x_0}$ son $\geq0$.
+
+3.  *El signo de la derivada en un solo punto no basta.* Que $f'(x_0)>0$ no implica que $f$ sea creciente en un intervalo alrededor de $x_0$ (véanse los ejercicios). El teorema requiere el signo de $f'$ en todo un intervalo.
+:::
+
+::: {#r-ej-monotonia .example}
+**Ejemplo 12.**
+
+1.  Sea $f(x)=x^3-3x$. Como $f'(x)=3(x-1)(x+1)$, se tiene $f'>0$ en $(-\infty,-1)$ y en $(1,\infty)$, y $f'<0$ en $(-1,1)$. Por el Teorema [9](#r-teo-monotonia), $f$ es creciente en $(-\infty,-1]$ y en $[1,\infty)$, y decreciente en $[-1,1]$ (observe que se pueden incluir los extremos, por la continuidad). Esto confirma lo que muestra la Figura [1](3-11-extremos-locales-y-el-teorema-de-fermat.qmd#r-fig-fermat).
+
+2.  $\operatorname{arcsen}x+\arccos x=\frac\pi2$ para todo $x\in[-1,1]$: la función es continua en $[-1,1]$ y su derivada en $(-1,1)$ es $\frac{1}{\sqrt{1-x^2}}-\frac{1}{\sqrt{1-x^2}}=0$, así que es constante, igual a su valor en $0$, que es $0+\frac\pi2$.
+
+3.  Si $f:\mathbb{R}\to\mathbb{R}$ es derivable y $f'=f$, entonces $f(x)=Ce^x$ con $C=f(0)$. En efecto, $g(x)=f(x)e^{-x}$ cumple $g'(x)=f'(x)e^{-x}-f(x)e^{-x}=0$, así que $g$ es constante, igual a $g(0)=f(0)$. Así, la exponencial queda caracterizada como la única función derivable con $f'=f$ y $f(0)=1$.
+:::
+
+## Desigualdades {#r-desigualdades}
+
+El Teorema del valor medio permite comparar diferencias de valores de $f$ con diferencias de valores de $x$, si se tiene información sobre $f'$.
+
+::: {#r-prop-lipschitz .proposition}
+**Proposición 13.** *Sea $f$ continua en un intervalo $I$ y derivable en su interior, con $|f'(x)|\leq K$ para todo $x$ en el interior de $I$. Entonces $|f(x)-f(y)|\leq K|x-y|$ para todos $x,y\in I$. En particular, $f$ es de Lipschitz y uniformemente continua en $I$ (Semana 6).*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $x<y$, por el Teorema del valor medio $|f(y)-f(x)|=|f'(c)|\,|y-x|\leq K|y-x|$.
+:::
+
+::: {#r-ej-desigualdades .example}
+**Ejemplo 14.**
+
+1.  $|\operatorname{sen}a-\operatorname{sen}b|\leq|a-b|$ para todos $a,b\in\mathbb{R}$, por la Proposición [13](#r-prop-lipschitz), ya que $|(\operatorname{sen}x)'|=|\cos x|\leq1$. Con $b=0$ se obtiene $|\operatorname{sen}a|\leq|a|$, la desigualdad que admitimos en la Semana 2. (¡Cuidado! Esto no es una demostración independiente de esa desigualdad: para derivar el seno usamos su continuidad en $0$, que en la Semana 4 se probó justamente a partir de $|\operatorname{sen}x|\leq|x|$. Lo nuevo es la versión general, con $a$ y $b$ arbitrarios.)
+
+2.  $e^x\geq1+x$ para todo $x\in\mathbb{R}$, con igualdad sólo en $x=0$. Sea $g(x)=e^x-1-x$. Entonces $g'(x)=e^x-1$, que es negativa en $(-\infty,0)$ y positiva en $(0,\infty)$. Por el Teorema [9](#r-teo-monotonia), $g$ es decreciente en $(-\infty,0]$ y creciente en $[0,\infty)$, así que $g(x)>g(0)=0$ para $x\neq0$. Geométricamente, la gráfica de $e^x$ está por encima de su recta tangente en $0$.
+
+3.  $\dfrac{x}{1+x}<\ln(1+x)<x$ para $x>0$. Por el Teorema del valor medio aplicado a $\ln$ en $[1,1+x]$, existe $c\in(1,1+x)$ con $\ln(1+x)-\ln1=\frac1c\,x$. Como $1<c<1+x$, se tiene $\frac{1}{1+x}<\frac1c<1$, y multiplicando por $x>0$ se obtiene el resultado.
+:::
+
+## Ecuaciones con exactamente una solución {#r-ecuaciones-con-exactamente-una-solución}
+
+El Teorema de Bolzano garantiza la *existencia* de soluciones; el Teorema de Rolle (o la monotonía) permite probar su *unicidad*.
+
+::: {#r-ej-unica .example}
+**Ejemplo 15.**
+
+1.  La ecuación $x^5+x-1=0$ tiene exactamente una solución real. Sea $p(x)=x^5+x-1$. Como $p(0)=-1<0<1=p(1)$, por el Teorema de Bolzano hay una raíz en $(0,1)$. Si hubiera dos raíces $r_1<r_2$, por el Teorema de Rolle existiría $c\in(r_1,r_2)$ con $p'(c)=0$; pero $p'(x)=5x^4+1>0$ para todo $x$. Así, la raíz es única.
+
+2.  La ecuación $\cos x=x$ tiene exactamente una solución. Sea $g(x)=x-\cos x$. Por la Semana 5 hay una solución en $[0,1]$. Para la unicidad, $g'(x)=1+\operatorname{sen}x\geq0$, así que $g$ es no decreciente; si tuviera dos raíces $r_1<r_2$, sería constante en $[r_1,r_2]$, de modo que $g'=0$ en todo el intervalo $(r_1,r_2)$. Pero $g'(x)=0$ sólo en los puntos aislados $x=-\frac\pi2+2k\pi$. Así, la raíz es única.
+:::
+
+## El límite de la derivada y el Teorema de Darboux {#r-el-límite-de-la-derivada-y-el-teorema-de-darboux}
+
+En la Semana 7 advertimos que, para calcular la derivada de una función a trozos en el punto de unión, no basta con derivar cada fórmula. El Teorema del valor medio dice cuándo sí basta.
+
+::: {#r-prop-limite-derivada .proposition}
+**Proposición 16.** *Sea $f$ continua en $(x_0-\delta,x_0+\delta)$ y derivable en $(x_0-\delta,x_0)\cup(x_0,x_0+\delta)$. Si $\lim_{x\to x_0}f'(x)=L$, entonces $f$ es derivable en $x_0$ y $f'(x_0)=L$. Lo mismo vale para derivadas laterales.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $0<|x-x_0|<\delta$. Por el Teorema del valor medio en el intervalo de extremos $x_0$ y $x$, existe $c_x$ entre $x_0$ y $x$ con $\frac{f(x)-f(x_0)}{x-x_0}=f'(c_x)$. Dado $\varepsilon>0$, sea $\eta\in(0,\delta)$ tal que $|f'(t)-L|<\varepsilon$ si $0<|t-x_0|<\eta$. Si $0<|x-x_0|<\eta$, entonces $0<|c_x-x_0|<\eta$, y así $$\left|\frac{f(x)-f(x_0)}{x-x_0}-L\right|=|f'(c_x)-L|<\varepsilon.$$
+:::
+
+::: {.observacion}
+**Observación 17.**
+
+1.  La continuidad en $x_0$ es indispensable: para la función $h(x)=x^2$ si $x<1$, $h(x)=x^2+1$ si $x\geq1$ de la Semana 7, $h'(x)=2x\to2$ por ambos lados, pero $h$ no es derivable en $1$, pues no es continua ahí.
+
+2.  El recíproco es falso: $f(x)=x^2\operatorname{sen}\frac1x$ (con $f(0)=0$) es derivable en $0$, pero $\lim_{x\to0}f'(x)$ no existe (Semana 8).
+
+3.  En particular, si $f$ es derivable en un intervalo, $f'$ no puede tener una discontinuidad evitable ni de salto en el que ambos límites laterales de $f'$ existan: si $\lim_{x\to x_0^\pm}f'(x)$ existen, ambos deben ser iguales a $f'(x_0)$. El siguiente teorema dice más.
+:::
+
+::: {#r-teo-darboux .theorem}
+**Teorema 18 (Darboux).** *Sea $f$ derivable en $[a,b]$ (con derivadas laterales en los extremos). Si $y$ es un número entre $f'(a)$ y $f'(b)$, existe $c\in[a,b]$ tal que $f'(c)=y$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos $f'(a)<y<f'(b)$ (el otro caso es análogo) y sea $g(x)=f(x)-yx$, derivable en $[a,b]$ con $g'(a)=f'(a)-y<0$ y $g'(b)=f'(b)-y>0$. Por el Teorema de los valores extremos, $g$ alcanza su mínimo en algún $c\in[a,b]$. El mínimo no está en $a$: como $\lim_{x\to a^+}\frac{g(x)-g(a)}{x-a}=g'(a)<0$, para $x$ cercano a $a$ por la derecha el cociente es negativo, es decir, $g(x)<g(a)$. Análogamente, como $g'(b)>0$, hay puntos $x<b$ cercanos a $b$ con $g(x)<g(b)$. Así, $c\in(a,b)$ es un mínimo local de $g$, y por el Teorema de Fermat $g'(c)=0$, es decir, $f'(c)=y$.
+:::
+
+Así, aunque una derivada no tiene por qué ser continua, siempre tiene la propiedad del valor intermedio. En consecuencia, *una derivada no puede tener discontinuidades de salto*. Por ejemplo, la función signo y la parte entera no son la derivada de ninguna función definida en un intervalo que contenga a sus discontinuidades.
+
+## Ejercicios
+
+1.  Determine los intervalos donde cada función es creciente o decreciente:  (a) $x^4-2x^2$,  (b) $xe^{-x}$,  (c) $\frac{x}{x^2+1}$,  (d) $x-\ln x$,  (e) $x+\operatorname{sen}x$.
+
+2.  Demuestre las desigualdades:  (a) $|\arctan a-\arctan b|\leq|a-b|$,  (b) $\ln x\leq x-1$ para $x>0$,  (c) $x-\frac{x^3}{6}<\operatorname{sen}x<x$ para $x>0$,  (d) $(1+x)^r\geq1+rx$ para $x>-1$ y $r\geq1$.
+
+3.  Demuestre que la ecuación tiene exactamente una solución:  (a) $x^3+3x+1=0$,  (b) $e^x=2-x$,  (c) $2x-1=\operatorname{sen}x$.
+
+4.  Demuestre que $$2\arctan x+\operatorname{arcsen}\dfrac{2x}{1+x^2}=\pi$$ para $x\geq1$.
+
+5.  Sea $f$ derivable en $\mathbb{R}$ con $f'(x)=kf(x)$ para todo $x$. Demuestre que $f(x)=f(0)e^{kx}$.
+
+6.  Sea $f(x)=x+2x^2\operatorname{sen}\frac1x$ para $x\neq0$ y $f(0)=0$. Demuestre que $f'(0)=1>0$ pero que $f$ no es creciente en ningún intervalo que contenga a $0$. *Sugerencia:* calcule $f'$ en los puntos $\frac{1}{2k\pi}$.
+
+7.  Use la Proposición [16](#r-prop-limite-derivada) para estudiar la derivabilidad en $0$ de $f(x)=x^2+x$ si $x\leq0$ y $f(x)=\operatorname{sen}x$ si $x>0$.
+
+::: {.pasos}
+[Anterior: 3.12. Los teoremas de Rolle y del valor medio](3-12-los-teoremas-de-rolle-y-del-valor-medio.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.14. El Teorema de Cauchy y la regla de L’Hôpital](3-14-el-teorema-de-cauchy-y-la-regla-de-lhopital.qmd){.siguiente}
+:::

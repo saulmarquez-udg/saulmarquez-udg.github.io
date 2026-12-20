@@ -15,7 +15,7 @@ Las aplicaciones acompañan a la teoría desde el principio. Cada unidad parte d
 
 ## Notas del curso
 
-Las entradas con enlace ya están disponibles. Cada unidad abre con un problema de la profesión, con gráficas que usted puede modificar. Las respuestas se abren con un clic, para que usted las intente primero.
+Cada unidad abre con un problema de la profesión, con gráficas que usted puede modificar. Las respuestas se abren con un clic, para que usted las intente primero.
 
 ### Unidad 1. Funciones y sus gráficas
 
@@ -24,23 +24,23 @@ Las entradas con enlace ya están disponibles. Cada unidad abre con un problema 
 
 ### Unidad 2. Límites y continuidad
 
-- [2.1. Interpretación geométrica del límite](nota-1-limites.qmd)
-- 2.2. Lidocaína en infusión continua
+- [2.1. ¿A dónde llega la concentración, y con qué rapidez sube?](problema-2-lidocaina.qmd)
+- [2.2. Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd)
 
 ### Unidad 3. Derivadas y sus aplicaciones
 
 - [3.1. La derivada como rapidez de cambio](leccion-derivada.qmd)
-- 3.2. El criterio de la segunda derivada y la concavidad
+- [3.2. Concavidad y el criterio de la segunda derivada](nota-concavidad.qmd)
 
 ### Unidad 4. Integrales y sus aplicaciones
 
-- 4.1. ¿Es bioequivalente el genérico?
-- 4.2. El teorema fundamental del cálculo y la integración por partes
+- [4.1. ¿Es bioequivalente el genérico?](problema-4-bioequivalencia.qmd)
+- [4.2. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd)
 
 ### Unidad 5. Ecuaciones diferenciales
 
-- [5.1. Eliminación de un fármaco](farmaco.qmd)
-- 5.2. Una arritmia a las dos de la madrugada
+- [5.1. Una arritmia a las dos de la madrugada](problema-5-arritmia.qmd)
+- [5.2. Eliminación de un fármaco](farmaco.qmd)
 
 ## Programa
 

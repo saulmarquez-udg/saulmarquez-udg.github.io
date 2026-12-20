@@ -1,0 +1,304 @@
+---
+title: "1.8. Paridad, monotonía y acotación"
+subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 2
+description: "Por ejemplo, $\\mathbb{R}$, $\\mathbb{R}\\setminus\\{0\\}$ y $[-a,a]$ con $a>0$ son simétricos, pero $[0,\\infty)$ y $[-1,2]$ no lo son."
+---
+
+## Funciones pares e impares {#r-funciones-pares-e-impares}
+
+::: {.definition}
+**Definición 32.** Decimos que un conjunto $A\subseteq\mathbb{R}$ es *simétrico* (respecto al origen) si $-x\in A$ para todo $x\in A$; equivalentemente, si $-A=A$.
+:::
+
+Por ejemplo, $\mathbb{R}$, $\mathbb{R}\setminus\{0\}$ y $[-a,a]$ con $a>0$ son simétricos, pero $[0,\infty)$ y $[-1,2]$ no lo son. La simetría del dominio es necesaria para la siguiente definición: si $x\in A$ pero $-x\notin A$, entonces $f(-x)$ no está definido y no tiene sentido comparar $f(-x)$ con $f(x)$.
+
+::: {.definition}
+**Definición 33.** Sea $A\subseteq\mathbb{R}$ un conjunto simétrico y sea $f:A\to\mathbb{R}$.
+
+1.  Decimos que $f$ es *par* si $f(-x)=f(x)$ para todo $x\in A$.
+
+2.  Decimos que $f$ es *impar* si $f(-x)=-f(x)$ para todo $x\in A$.
+:::
+
+Geométricamente, por la Proposición [14](1-6-funciones.qmd#r-prop-transformaciones), $f$ es par si y sólo si su gráfica coincide con su reflexión respecto al eje $y$, es decir, si $(-x,y)\in\operatorname{graf}(f)$ siempre que $(x,y)\in\operatorname{graf}(f)$. Análogamente, $f$ es impar si y sólo si su gráfica es simétrica respecto al origen: $(-x,-y)\in\operatorname{graf}(f)$ siempre que $(x,y)\in\operatorname{graf}(f)$ (Figura [4](#r-fig-paridad)).
+
+::: {#r-fig-paridad .figura}
+![](figuras/semana02-fig6.svg){fig-alt="La gráfica de una función par es simétrica respecto al eje y; la de una función impar es simétrica respecto al origen." width="44%"} ![](figuras/semana02-fig7.svg){fig-alt="La gráfica de una función par es simétrica respecto al eje y; la de una función impar es simétrica respecto al origen." width="44%"}
+
+**Figura 4.** La gráfica de una función par es simétrica respecto al eje $y$; la de una función impar es simétrica respecto al origen.
+:::
+
+::: {.example}
+**Ejemplo 34.**
+
+1.  La función $f(x)=x^2$ es par, pues $f(-x)=(-x)^2=x^2=f(x)$ para todo $x\in\mathbb{R}$.
+
+2.  La función identidad $\mathrm{id}_{\mathbb{R}}$ es impar, pues $$\mathrm{id}_{\mathbb{R}}(-x)=-x=-\mathrm{id}_{\mathbb{R}}(x).$$
+
+3.  La función valor absoluto es par, pues $|-x|=|x|$ para todo $x\in\mathbb{R}$.
+
+4.  La función $f:\mathbb{R}\setminus\{0\}\to\mathbb{R}$ dada por $f(x)=1/x$ es impar, pues $f(-x)=\dfrac{1}{-x}=-\dfrac{1}{x}=-f(x)$.
+
+5.  La función de Dirichlet es par, pues $-x\in\mathbb{Q}$ si y sólo si $x\in\mathbb{Q}$.
+
+6.  La función $f(x)=x^2+x$ no es par ni impar: $f(1)=2$ y $f(-1)=0$, de modo que $f(-1)\neq f(1)$ y $f(-1)\neq -f(1)$.
+:::
+
+::: {.observacion}
+**Observación 35.** La función constante cero es la única función que es par e impar a la vez. En efecto, si $f:A\to\mathbb{R}$ es par e impar, entonces $f(x)=f(-x)=-f(x)$ para todo $x\in A$, de donde $f(x)=0$.
+:::
+
+::: {.theorem}
+**Teorema 36.** *Sea $A\subseteq\mathbb{R}$ un conjunto simétrico. Toda función $f:A\to\mathbb{R}$ se puede escribir de manera única como $f=P+I$, donde $P:A\to\mathbb{R}$ es par e $I:A\to\mathbb{R}$ es impar.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+*Existencia.* Definimos $P,I:A\to\mathbb{R}$ por $$P(x)=\frac{f(x)+f(-x)}{2}, \qquad I(x)=\frac{f(x)-f(-x)}{2}.$$ Claramente $P(x)+I(x)=f(x)$ para todo $x\in A$. Además, $$P(-x)=\frac{f(-x)+f(x)}{2}=P(x), \qquad I(-x)=\frac{f(-x)-f(x)}{2}=-I(x),$$ de modo que $P$ es par e $I$ es impar.
+
+*Unicidad.* Supongamos que $f=P_1+I_1=P_2+I_2$, con $P_1,P_2$ pares e $I_1,I_2$ impares. Entonces la función $h=P_1-P_2=I_2-I_1$ es par e impar a la vez, pues $$h(-x)=P_1(-x)-P_2(-x)=P_1(x)-P_2(x)=h(x)$$ y $$h(-x)=I_2(-x)-I_1(-x)=-I_2(x)+I_1(x)=-h(x).$$ Por la observación anterior, $h=0$. Por lo tanto, $P_1=P_2$ e $I_1=I_2$.
+:::
+
+::: {.proposition}
+**Proposición 37.** *Sea $A\subseteq\mathbb{R}$ un conjunto simétrico y sean $f,g:A\to\mathbb{R}$.*
+
+1.  *Si $f$ y $g$ son pares, entonces $f+g$ y $fg$ son pares.*
+
+2.  *Si $f$ y $g$ son impares, entonces $f+g$ es impar y $fg$ es par.*
+
+3.  *Si una de las funciones es par y la otra impar, entonces $fg$ es impar.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Probamos (2) y (3); el inciso (1) es análogo y se deja como ejercicio.
+
+\(2\) Si $f$ y $g$ son impares, para todo $x\in A$ se tiene $$(f+g)(-x)=f(-x)+g(-x)=-f(x)-g(x)=-(f+g)(x)$$ y $$(fg)(-x)=f(-x)\,g(-x)=\big(-f(x)\big)\big(-g(x)\big)=(fg)(x).$$
+
+\(3\) Supongamos que $f$ es par y $g$ es impar; el otro caso es simétrico. Para todo $x\in A$, $$(fg)(-x)=f(-x)\,g(-x)=f(x)\big(-g(x)\big)=-(fg)(x).$$
+:::
+
+::: {.observacion}
+**Observación 38.** La suma de una función par y una impar no es necesariamente par ni impar. Por ejemplo, $x^2$ es par, $\mathrm{id}_{\mathbb{R}}$ es impar y, como vimos, $x^2+x$ no es par ni impar.
+:::
+
+::: {.proposition}
+**Proposición 39.** *Sean $A,B\subseteq\mathbb{R}$, con $A$ simétrico, y sean $g:A\to\mathbb{R}$ y $f:B\to\mathbb{R}$ tales que $g(A)\subseteq B$.*
+
+1.  *Si $g$ es par, entonces $f\circ g$ es par, sin importar cómo sea $f$.*
+
+2.  *Si $g$ es impar y $f$ es par, entonces $f\circ g$ es par.*
+
+3.  *Si $g$ y $f$ son impares, entonces $f\circ g$ es impar.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Para todo $x\in A$, $$(f\circ g)(-x)=f\big(g(-x)\big)=f\big(g(x)\big)=(f\circ g)(x).$$
+
+\(2\) Para todo $x\in A$, $$(f\circ g)(-x)=f\big(g(-x)\big)=f\big(-g(x)\big)=f\big(g(x)\big)=(f\circ g)(x).$$
+
+Observe que en (2) y (3) el punto $-g(x)=g(-x)$ pertenece a $g(A)\subseteq B$, así que $f(-g(x))$ está definido. La prueba de (3) se deja como ejercicio.
+:::
+
+## Funciones monótonas {#r-funciones-monótonas}
+
+::: {.definition}
+**Definición 41.** Sean $A\subseteq\mathbb{R}$ y $f:A\to\mathbb{R}$. Decimos que $f$ es
+
+1.  *creciente* si para cualesquiera $x_1,x_2\in A$, $x_1<x_2$ implica $f(x_1)<f(x_2)$;
+
+2.  *decreciente* si para cualesquiera $x_1,x_2\in A$, $x_1<x_2$ implica $f(x_1)>f(x_2)$;
+
+3.  *no decreciente* si para cualesquiera $x_1,x_2\in A$, $x_1<x_2$ implica $f(x_1)\leq f(x_2)$;
+
+4.  *no creciente* si para cualesquiera $x_1,x_2\in A$, $x_1<x_2$ implica $f(x_1)\geq f(x_2)$.
+
+Decimos que $f$ es *monótona* si cumple alguna de estas cuatro condiciones, y *estrictamente monótona* si es creciente o decreciente. Si $S\subseteq A$, decimos que $f$ es creciente en $S$ si $f|_S$ es creciente, y análogamente para las demás propiedades.
+:::
+
+::: {.observacion}
+**Observación 42.**
+
+1.  La terminología no es uniforme: muchos textos llaman *creciente* a lo que aquí llamamos no decreciente, y *estrictamente creciente* a lo que aquí llamamos creciente. Conviene revisar la convención de cada libro.
+
+2.  "No decreciente" no es la negación de "decreciente". Por ejemplo, $f:\mathbb{R}\to\mathbb{R}$, $f(x)=x^2$, no es decreciente, pero tampoco es no decreciente.
+
+3.  Una función constante es no creciente y no decreciente a la vez, pero no es creciente ni decreciente.
+:::
+
+::: {.example}
+**Ejemplo 43.**
+
+1.  La función $f(x)=x^2$ es creciente en $[0,\infty)$ y decreciente en $(-\infty,0]$. En efecto, si $x_1<x_2$, entonces $$f(x_2)-f(x_1)=(x_2-x_1)(x_2+x_1).$$ El primer factor es positivo. Si $0\leq x_1<x_2$, el segundo factor es positivo, así que $f(x_1)<f(x_2)$; si $x_1<x_2\leq 0$, el segundo factor es negativo, así que $f(x_1)>f(x_2)$.
+
+2.  La función $g(x)=x^2-5x+2$ es decreciente en $(-\infty,\tfrac52]$ y creciente en $[\tfrac52,\infty)$. En efecto, si $x_1<x_2$, entonces $$g(x_2)-g(x_1)=(x_2^2-x_1^2)-5(x_2-x_1)=(x_2-x_1)(x_1+x_2-5).$$ Si $x_1<x_2\leq\tfrac52$, entonces $x_1+x_2<5$ y $g(x_2)<g(x_1)$; si $\tfrac52\leq x_1<x_2$, entonces $x_1+x_2>5$ y $g(x_2)>g(x_1)$. En particular, $g$ no es monótona en $\mathbb{R}$: por ejemplo, $g(0)=2>-4=g(2)$, pero $g(2)<g(5)=2$.
+:::
+
+::: {#r-prop-monotona-inyectiva .proposition}
+**Proposición 44.** *Sea $f:A\to\mathbb{R}$ estrictamente monótona. Entonces $f$ es inyectiva, de modo que $f:A\to f(A)$ es biyectiva. Además, si $f$ es creciente, $f^{-1}:f(A)\to A$ es creciente, y si $f$ es decreciente, $f^{-1}$ es decreciente.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $f$ es creciente; el caso decreciente es análogo. Si $x_1\neq x_2$, digamos $x_1<x_2$, entonces $f(x_1)<f(x_2)$; en particular, $f(x_1)\neq f(x_2)$. Así, $f$ es inyectiva.
+
+Sean $y_1<y_2$ en $f(A)$ y sean $x_i=f^{-1}(y_i)$. Si fuera $x_1\geq x_2$, como $f$ es creciente tendríamos $y_1=f(x_1)\geq f(x_2)=y_2$, lo cual es falso. Por lo tanto, $f^{-1}(y_1)=x_1<x_2=f^{-1}(y_2)$.
+:::
+
+::: {.proposition}
+**Proposición 45.** *Sean $f,g:A\to\mathbb{R}$ crecientes y tales que $f(x)>0$ y $g(x)>0$ para todo $x\in A$. Entonces $fg$ es creciente.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sean $x_1<x_2$ en $A$. Entonces $0<f(x_1)<f(x_2)$ y $0<g(x_1)<g(x_2)$. Usando primero que $g(x_1)>0$ y después que $f(x_2)>0$, $$f(x_1)\,g(x_1)<f(x_2)\,g(x_1)<f(x_2)\,g(x_2).$$
+:::
+
+Para relacionar la monotonía con la paridad, si $A\subseteq\mathbb{R}$ escribimos $A^+=A\cap[0,\infty)$ y $A^-=A\cap(-\infty,0]$.
+
+::: {#r-teo-paridad-monotonia .theorem}
+**Teorema 46.** *Sean $A\subseteq\mathbb{R}$ un conjunto simétrico y $f:A\to\mathbb{R}$.*
+
+1.  *Si $f$ es par y creciente en $A^+$, entonces $f$ es decreciente en $A^-$.*
+
+2.  *Si $f$ es impar y creciente en $A^+$, entonces $f$ es creciente en $A^-$.*
+
+*Los mismos enunciados valen intercambiando "creciente" y "decreciente" en las hipótesis y en las conclusiones.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sean $x_1<x_2$ en $A^-$. Entonces $-x_1,-x_2\in A^+$, pues $A$ es simétrico, y $-x_2<-x_1$. Como $f$ es creciente en $A^+$, se tiene $f(-x_2)<f(-x_1)$.
+
+\(1\) Si $f$ es par, la desigualdad anterior dice que $f(x_2)<f(x_1)$, así que $f$ es decreciente en $A^-$.
+
+\(2\) Si $f$ es impar, la desigualdad anterior dice que $-f(x_2)<-f(x_1)$, es decir, $f(x_1)<f(x_2)$, así que $f$ es creciente en $A^-$.
+
+Para la última afirmación, basta aplicar (1) y (2) a la función $-f$, que es par o impar si $f$ lo es, y es creciente en un conjunto si y sólo si $f$ es decreciente en él.
+:::
+
+::: {.observacion}
+**Observación 47.** En el inciso (2) no se puede concluir, en general, que $f$ sea creciente en todo $A$. La función $f:\mathbb{R}\setminus\{0\}\to\mathbb{R}$, $f(x)=-1/x$, es impar y creciente tanto en $(0,\infty)$ como en $(-\infty,0)$, pero $f(-1)=1>-1=f(1)$. La conclusión sí es válida si $0\in A$ (véanse los ejercicios).
+:::
+
+## Funciones acotadas {#r-funciones-acotadas}
+
+::: {.definition}
+**Definición 49.** Sean $A\subseteq\mathbb{R}$ y $f:A\to\mathbb{R}$. Decimos que $f$ es
+
+1.  *acotada superiormente* si existe $M\in\mathbb{R}$ tal que $f(x)\leq M$ para todo $x\in A$;
+
+2.  *acotada inferiormente* si existe $m\in\mathbb{R}$ tal que $m\leq f(x)$ para todo $x\in A$;
+
+3.  *acotada* si es acotada superior e inferiormente.
+:::
+
+Es decir, $f$ es acotada (superior o inferiormente) si su imagen $f(A)$ es un conjunto acotado (superior o inferiormente). Geométricamente, $f$ es acotada si y sólo si su gráfica está contenida en una franja horizontal $\{(x,y) : m\leq y\leq M\}$.
+
+::: {.proposition}
+**Proposición 50.** *Una función $f:A\to\mathbb{R}$ es acotada si y sólo si existe $N\geq 0$ tal que $|f(x)|\leq N$ para todo $x\in A$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+($\Rightarrow$) Si $m\leq f(x)\leq M$ para todo $x\in A$, tomamos $N=\max\{|m|,|M|\}$. Entonces $-N\leq -|m|\leq m\leq f(x)\leq M\leq |M|\leq N$, es decir, $|f(x)|\leq N$.
+
+($\Leftarrow$) Si $|f(x)|\leq N$, entonces $-N\leq f(x)\leq N$, así que basta tomar $m=-N$ y $M=N$.
+:::
+
+Negando la definición, $f$ *no* es acotada superiormente si para cada $M\in\mathbb{R}$ existe $x\in A$ tal que $f(x)>M$. Análogamente, $f$ no es acotada si para cada $N\geq 0$ existe $x\in A$ tal que $|f(x)|>N$.
+
+::: {.example}
+**Ejemplo 51.**
+
+1.  La función $f:\mathbb{R}\to\mathbb{R}$, $f(x)=\dfrac{1}{1+x^2}$, es acotada, pues $0<f(x)\leq 1$ para todo $x\in\mathbb{R}$.
+
+2.  La función de Dirichlet es acotada, pues toma sólo los valores $0$ y $1$.
+
+3.  La función raíz cuadrada $f:[0,\infty)\to\mathbb{R}$ es acotada inferiormente por $0$, pero no es acotada superiormente: dado $M\in\mathbb{R}$, el punto $x=(|M|+1)^2$ cumple $f(x)=|M|+1>M$.
+
+4.  La acotación depende del dominio. La función $f(x)=1/x$ es acotada en $[1,\infty)$, pues ahí $0<f(x)\leq 1$, pero no es acotada en $(0,\infty)$: dado $M>0$, el punto $x=\dfrac{1}{M+1}$ cumple $f(x)=M+1>M$.
+:::
+
+### Supremo e ínfimo de una función {#r-supremo-e-ínfimo-de-una-función .unnumbered}
+
+Si $f:A\to\mathbb{R}$ es acotada superiormente y $A\neq\varnothing$, su imagen $f(A)$ es un conjunto no vacío y acotado superiormente, así que, por el axioma del supremo (Semana 1), tiene supremo. Esto permite trasladar a las funciones los conceptos de supremo, ínfimo, máximo y mínimo.
+
+::: {.definition}
+**Definición 52.** Sean $A\subseteq\mathbb{R}$ no vacío y $f:A\to\mathbb{R}$.
+
+1.  Si $f$ es acotada superiormente, el *supremo* de $f$ en $A$ es $$\sup_{x\in A} f(x)=\sup f(A).$$ Si $f$ es acotada inferiormente, el *ínfimo* de $f$ en $A$ es $\inf_{x\in A} f(x)=\inf f(A)$.
+
+2.  Decimos que $f$ *alcanza su máximo* en $x_0\in A$ si $f(x)\leq f(x_0)$ para todo $x\in A$; es decir, si $f(x_0)=\max f(A)$. En tal caso escribimos $\max_{x\in A}f(x)=f(x_0)$. Análogamente, $f$ *alcanza su mínimo* en $x_0$ si $f(x_0)\leq f(x)$ para todo $x\in A$.
+:::
+
+Por la caracterización del supremo (Semana 1), un número $\alpha$ es el supremo de $f$ en $A$ si y sólo si
+
+1.  $f(x)\leq\alpha$ para todo $x\in A$, y
+
+2.  para cada $\varepsilon>0$ existe $x\in A$ tal que $f(x)>\alpha-\varepsilon$.
+
+La condición (i) dice que $\alpha$ es cota superior de los valores de $f$, y la (ii) que ningún número menor que $\alpha$ lo es. Hay una caracterización análoga del ínfimo. Una función acotada siempre tiene supremo e ínfimo, pero puede no alcanzar su máximo o su mínimo: el supremo es el máximo exactamente cuando $\sup f(A)\in f(A)$.
+
+::: {#r-ej-sup-funcion .example}
+**Ejemplo 53.**
+
+1.  Sea $f:\mathbb{R}\to\mathbb{R}$, $f(x)=\dfrac{1}{1+x^2}$. Como $1+x^2\geq 1$, se tiene $f(x)\leq 1=f(0)$ para todo $x$, así que $f$ alcanza su máximo en $0$ y $$\sup_{x\in\mathbb{R}}f(x)=\max_{x\in\mathbb{R}}f(x)=1.$$
+
+    Veamos que $\inf_{x\in\mathbb{R}}f(x)=0$ y que $f$ no alcanza su mínimo. Claramente $0$ es cota inferior, pues $f(x)>0$ para todo $x$; esto mismo dice que $0\notin f(\mathbb{R})$, así que $0$ no es el mínimo. Sea $\varepsilon>0$. Por la propiedad arquimediana existe $n\in\mathbb{N}$ con $n>\frac1\varepsilon$, y entonces $$f(n)=\frac{1}{1+n^2}<\frac{1}{n}<\varepsilon=0+\varepsilon.$$ Por la caracterización del ínfimo, $\inf_{x\in\mathbb{R}}f(x)=0$.
+
+2.  La función $g:(0,1)\to\mathbb{R}$, $g(x)=x$, tiene supremo $1$ e ínfimo $0$, pero no alcanza su máximo ni su mínimo.
+
+3.  La función $h:[0,1]\to\mathbb{R}$ dada por $h(x)=x$ si $0\leq x<1$ y $h(1)=0$ es acotada, $\sup_{x\in[0,1]}h(x)=1$, pero $h$ no alcanza su máximo: $1\notin h([0,1])=[0,1)$. Compare con el Teorema de los valores extremos (Semana 5): una función *continua* en un intervalo cerrado y acotado siempre alcanza su máximo y su mínimo. La función $h$ muestra que la continuidad no se puede omitir.
+:::
+
+::: {#r-prop-sup-suma .proposition}
+**Proposición 54.** *Sean $A\neq\varnothing$ y $f,g:A\to\mathbb{R}$ acotadas superiormente. Entonces $f+g$ es acotada superiormente y $$\sup_{x\in A}\big(f(x)+g(x)\big)\leq\sup_{x\in A}f(x)+\sup_{x\in A}g(x).$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sean $\alpha=\sup_A f$ y $\beta=\sup_A g$. Para todo $x\in A$ se tiene $f(x)\leq\alpha$ y $g(x)\leq\beta$, así que $f(x)+g(x)\leq\alpha+\beta$. Entonces $\alpha+\beta$ es cota superior de $(f+g)(A)$ y, como el supremo es la mínima cota superior, $\sup_A(f+g)\leq\alpha+\beta$.
+:::
+
+::: {.observacion}
+**Observación 55.** La desigualdad puede ser estricta: los supremos de $f$ y de $g$ se pueden "alcanzar" en puntos distintos. Si $f,g:[0,1]\to\mathbb{R}$ son $f(x)=x$ y $g(x)=-x$, entonces $\sup f=1$ y $\sup g=0$, pero $f+g=0$ tiene supremo $0<1+0$.
+:::
+
+## Ejercicios
+
+1.  Determine si cada función es par, impar o ninguna de las dos:  (a) $x^3-x$,  (b) $x|x|$,  (c) $\sqrt{1-x^2}$,  (d) $\dfrac{x}{x^2+1}+1$,  (e) $\dfrac{1}{x-1}$ en su dominio natural.
+
+2.  Escriba $f(x)=\dfrac{1}{1+x}$, definida en $(-1,1)$, como suma de una función par y una impar.
+
+3.  Demuestre el inciso (1) de la proposición sobre sumas y productos, y el inciso (3) de la proposición sobre composiciones.
+
+4.  Sea $f:A\to\mathbb{R}$ impar con $0\in A$. Demuestre que $f(0)=0$. ¿Qué se puede decir si $f$ es par?
+
+5.  Sea $f:A\to B$ biyectiva, con $A$ y $B$ simétricos. Demuestre que si $f$ es impar, entonces $f^{-1}$ es impar. ¿Puede ser biyectiva una función par?
+
+6.  Demuestre que $f(x)=x^3$ es creciente en $\mathbb{R}$. *Sugerencia:* $x_2^3-x_1^3=(x_2-x_1)(x_2^2+x_1x_2+x_1^2)$.
+
+7.  Sean $A$ simétrico con $0\in A$ y $f:A\to\mathbb{R}$ impar y creciente en $A^+$. Demuestre que $f$ es creciente en $A$.
+
+8.  Muestre con un ejemplo que la hipótesis de positividad es necesaria en la proposición sobre el producto de funciones crecientes.
+
+9.  Sea $f:A\to\mathbb{R}$ con $f(x)>0$ para todo $x\in A$. Demuestre que si $f$ es creciente, entonces $\frac1f$ es decreciente, y que si $f$ es decreciente, entonces $\frac1f$ es creciente.
+
+10.  Sean $f:A\to\mathbb{R}$ y $g:B\to\mathbb{R}$ con $f(A)\subseteq B$. Demuestre que si $f$ y $g$ son crecientes, o ambas decrecientes, entonces $g\circ f$ es creciente; y que si una es creciente y la otra decreciente, entonces $g\circ f$ es decreciente.
+
+11.  Demuestre que $f(x)=\sqrt{x}$ es creciente en $[0,\infty)$ de dos maneras: directamente, usando $$\sqrt{x_2}-\sqrt{x_1}=\dfrac{x_2-x_1}{\sqrt{x_2}+\sqrt{x_1}},$$ y usando la Proposición [44](#r-prop-monotona-inyectiva).
+
+12.  Demuestre que $h:(0,1)\to\mathbb{R}$, $h(x)=1/x^3$, no es acotada.
+
+13.  Demuestre que si $f,g:A\to\mathbb{R}$ son acotadas, entonces $f+g$ y $fg$ son acotadas. ¿Es cierto el recíproco?
+
+14.  Encuentre, si existen, el supremo, el ínfimo, el máximo y el mínimo de cada función, y justifique:  (a) $x^2$ en $(-1,2]$,  (b) $\dfrac{x}{1+|x|}$ en $\mathbb{R}$,  (c) $\chi_{\mathbb{Q}}$ en $[0,1]$,  (d) $1-\dfrac1x$ en $[1,\infty)$.
+
+15.  Sea $f:A\to\mathbb{R}$ acotada, con $A\neq\varnothing$. Demuestre que $\sup_A(-f)=-\inf_A f$ y que $\sup_A(cf)=c\sup_A f$ si $c>0$. ¿Qué pasa si $c<0$?
+
+16.  Enuncie y demuestre el análogo de la Proposición [54](#r-prop-sup-suma) para el ínfimo.
+
+17.  Sea $f:[a,b]\to\mathbb{R}$ no decreciente. Demuestre que $f$ es acotada, que alcanza su mínimo en $a$ y su máximo en $b$.
+
+::: {.pasos}
+[Anterior: 1.7. Funciones inyectivas, sobreyectivas y biyectivas](1-7-funciones-inyectivas-sobreyectivas-y-biyectivas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.9. Funciones elementales](1-9-funciones-elementales.qmd){.siguiente}
+:::

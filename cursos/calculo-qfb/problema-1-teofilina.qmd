@@ -85,5 +85,5 @@ Una sola función, $C(t)$, bastó para responder todas las preguntas. Cambiar la
 
 ::: {.pasos}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: Transformaciones de funciones](transformaciones.qmd){.siguiente}
+[Siguiente: 1.2. Transformaciones de funciones](transformaciones.qmd){.siguiente}
 :::

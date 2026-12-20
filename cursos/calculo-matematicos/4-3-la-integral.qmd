@@ -1,0 +1,65 @@
+---
+title: "4.3. La integral"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 12
+description: "Por el Corolario 4, el conjunto de todas las sumas inferiores está acotado superiormente (por cualquier suma superior), y el de todas las sumas superiores está acotado inferiormente."
+---
+
+## Definición {#r-definición}
+
+Por el Corolario [4](4-2-sumas-superiores-e-inferiores.qmd#r-cor-inferior-superior), el conjunto de todas las sumas inferiores está acotado superiormente (por cualquier suma superior), y el de todas las sumas superiores está acotado inferiormente. Por el axioma del supremo, las siguientes definiciones tienen sentido.
+
+::: {.definition}
+**Definición 6.** Sea $f:[a,b]\to\mathbb{R}$ acotada. La *integral inferior* y la *integral superior* de $f$ en $[a,b]$ son $$\begin{aligned}
+        \underline{\int_a^b}f&=\sup\{L(f,P): P \text{ partición de } [a,b]\},\\
+        \overline{\int_a^b}f&=\inf\{U(f,P): P \text{ partición de } [a,b]\}.
+\end{aligned}$$ Por el Corolario [4](4-2-sumas-superiores-e-inferiores.qmd#r-cor-inferior-superior) y el Teorema [A](4-1-el-problema-del-area.qmd#r-teo-A)(1), $\underline{\int_a^b}f\leq\overline{\int_a^b}f$. Decimos que $f$ es *integrable* (en el sentido de Riemann) en $[a,b]$ si $\underline{\int_a^b}f=\overline{\int_a^b}f$, y en tal caso este número se llama la *integral* de $f$ en $[a,b]$ y se denota $$\int_a^bf \qquad\text{o}\qquad \int_a^bf(x)\,dx.$$
+:::
+
+::: {.observacion}
+**Observación 7.**
+
+1.  En la notación $\int_a^bf(x)\,dx$, debida a Leibniz, el símbolo $\int$ es una "S" alargada (de *suma*) y $dx$ recuerda a los $\Delta x_i$. La variable $x$ es muda: $\int_a^bf(x)\,dx=\int_a^bf(t)\,dt$.
+
+2.  Para una función integrable, la integral es el único número $I$ tal que $L(f,P)\leq I\leq U(f,P)$ para toda partición $P$. Si $f\geq0$ es integrable, *definimos* el área de la región bajo su gráfica como $\int_a^bf$.
+
+3.  **Para Análisis:** Riemann definió la integral como el límite de las sumas de Riemann cuando $\|P\|\to0$. Se demuestra que esta definición es equivalente a la de Darboux que usamos aquí.
+:::
+
+::: {#r-ej-dirichlet .example}
+**Ejemplo 8.** *La función de Dirichlet no es integrable.* Sea $f=\chi_{\mathbb{Q}}$ en $[0,1]$. En cada subintervalo $[x_{i-1},x_i]$ hay números racionales e irracionales (Semana 1), así que $m_i=0$ y $M_i=1$. Por lo tanto, $L(f,P)=0$ y $U(f,P)=1$ para toda partición $P$, y $$\underline{\int_0^1}f=0<1=\overline{\int_0^1}f.$$ No hay manera razonable de asignarle un "área" a la región bajo su gráfica.
+:::
+
+## Sucesiones de particiones {#r-sucesiones-de-particiones}
+
+Para probar que una función es integrable y calcular su integral, es útil el siguiente resultado.
+
+::: {#r-prop-sucesiones .proposition}
+**Proposición 9.** *Sea $f:[a,b]\to\mathbb{R}$ acotada. Entonces $f$ es integrable si y sólo si existe una sucesión de particiones $(P_n)$ de $[a,b]$ tal que $$\lim_{n\to\infty}\big(U(f,P_n)-L(f,P_n)\big)=0.$$ En tal caso, $$\int_a^bf=\lim_{n\to\infty}L(f,P_n)=\lim_{n\to\infty}U(f,P_n)=\lim_{n\to\infty}S(f,P_n,T_n),$$ para cualquier elección de puntos $T_n$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+($\Leftarrow$) Para cada $n$, por definición de integral inferior y superior, $$L(f,P_n)\leq\underline{\int_a^b}f\leq\overline{\int_a^b}f\leq U(f,P_n),$$ así que $$0\leq\overline{\int_a^b}f-\underline{\int_a^b}f\leq U(f,P_n)-L(f,P_n)\to0.$$ Por lo tanto, la diferencia es cero y $f$ es integrable. Además, si $I=\int_a^bf$, entonces $0\leq I-L(f,P_n)\leq U(f,P_n)-L(f,P_n)\to0$, de modo que $L(f,P_n)\to I$; del mismo modo, $U(f,P_n)\to I$, y como $L(f,P_n)\leq S(f,P_n,T_n)\leq U(f,P_n)$, el sándwich da $S(f,P_n,T_n)\to I$.
+
+($\Rightarrow$) Sea $I=\int_a^bf$. Por el Teorema [A](4-1-el-problema-del-area.qmd#r-teo-A)(3), existen particiones $Q_n$ y $R_n$ con $L(f,Q_n)\to I$ y $U(f,R_n)\to I$. Sea $P_n=Q_n\cup R_n$. Por el lema del refinamiento, $L(f,Q_n)\leq L(f,P_n)\leq U(f,P_n)\leq U(f,R_n)$, y así $$0\leq U(f,P_n)-L(f,P_n)\leq U(f,R_n)-L(f,Q_n)\to I-I=0.$$
+:::
+
+::: {#r-ej-integrales-definicion .example}
+**Ejemplo 10.**
+
+1.  Si $f(x)=c$ es constante, $L(f,P)=U(f,P)=c(b-a)$ para toda partición, así que $\int_a^bc\,dx=c(b-a)$.
+
+2.  $\displaystyle\int_a^bx\,dx=\frac{b^2-a^2}{2}$. Sea $P_n$ la partición homogénea, con $\Delta=\frac{b-a}{n}$ y $x_i=a+i\Delta$. Como $f(x)=x$ es creciente, $m_i=x_{i-1}$ y $M_i=x_i$, y $$U(f,P_n)=\sum_{i=1}^n(a+i\Delta)\Delta=na\Delta+\Delta^2\frac{n(n+1)}{2}=a(b-a)+\frac{(b-a)^2}{2}\cdot\frac{n+1}{n},$$ mientras que $$U(f,P_n)-L(f,P_n)=\sum_{i=1}^n(x_i-x_{i-1})\Delta=n\Delta^2=\frac{(b-a)^2}{n}\to0.$$ Por la Proposición [9](#r-prop-sucesiones), $f$ es integrable y $$\int_a^bx\,dx=\lim_{n\to\infty}U(f,P_n)=a(b-a)+\frac{(b-a)^2}{2}=\frac{b^2-a^2}{2}.$$ Si $0\leq a<b$, éste es el área del trapecio bajo la recta $y=x$, como debía ser.
+
+3.  $\displaystyle\int_0^bx^2\,dx=\frac{b^3}{3}$ para $b>0$. Con la partición homogénea, $x_i=\frac{ib}{n}$, y como $x^2$ es creciente en $[0,b]$, $$U(f,P_n)=\sum_{i=1}^n\left(\frac{ib}{n}\right)^2\frac bn=\frac{b^3}{n^3}\cdot\frac{n(n+1)(2n+1)}{6}\longrightarrow\frac{b^3}{3},$$ y $$U(f,P_n)-L(f,P_n)=\frac{b^3}{n^3}\left(n^2-0^2\right)=\frac{b^3}{n}\to0,$$ pues la diferencia es una suma telescópica. Con $b=1$ recuperamos el resultado de Arquímedes.
+
+4.  Sea $f:[0,1]\to\mathbb{R}$ con $f(x)=0$ para $x\neq\frac12$ y $f\left(\frac12\right)=1$. Para $n\geq3$, sea $$P_n=\left\{0,\frac12-\frac1n,\frac12+\frac1n,1\right\}.$$ Entonces $L(f,P_n)=0$ y $U(f,P_n)=\frac2n\to0$. Así, $f$ es integrable y $\int_0^1f=0$, aunque $f$ no es la función cero. Cambiar el valor de una función en un punto no altera su integral.
+:::
+
+::: {.pasos}
+[Anterior: 4.2. Sumas superiores e inferiores](4-2-sumas-superiores-e-inferiores.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.4. Funciones integrables](4-4-funciones-integrables.qmd){.siguiente}
+:::

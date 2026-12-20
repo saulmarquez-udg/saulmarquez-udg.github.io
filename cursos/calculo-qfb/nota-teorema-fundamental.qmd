@@ -1,0 +1,70 @@
+---
+title: "4.2. El teorema fundamental del cálculo"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "La exposición acumulada, su derivada y por qué el área bajo una curva se calcula con una antiderivada."
+date: 2026-12-20
+categories: [Cálculo para QFB]
+---
+
+Newton y Leibniz descubrieron que el área bajo una curva y la antiderivada están ligadas de una manera muy simple. Ese descubrimiento convirtió el cálculo de áreas, que desde Arquímedes requería ingenio para cada caso, en un procedimiento mecánico. La conexión aparece al estudiar cómo crece el área cuando se mueve su extremo derecho.
+
+## La exposición acumulada
+
+Si $f$ es continua en $[a,b]$, la función
+$$A(x)=\int_a^x f(t)\,dt$$
+da el área acumulada desde $a$ hasta $x$. Si $f$ es la concentración de un fármaco, $A(x)$ es la exposición acumulada hasta el instante $x$. Cuando $x$ aumenta un poco, en $h$, el área aumenta en una franja delgada cuya altura es casi $f(x)$; así, $A(x+h)-A(x)\approx f(x)\,h$. Al dividir entre $h$ y tomar el límite se obtiene $A'(x)=f(x)$.
+
+::: {#thm-tfc}
+## Teorema fundamental del cálculo
+Sea $f$ continua en $[a,b]$.
+
+(i) La función $A(x)=\int_a^x f(t)\,dt$ es derivable y $A'(x)=f(x)$.
+
+(ii) Si $F$ es cualquier antiderivada de $f$, entonces $\displaystyle\int_a^b f(x)\,dx=F(b)-F(a)$.
+:::
+
+## Explore. El área acumulada y su pendiente
+
+La curva marrón es la concentración de ibuprofeno de la referencia, $C(t)=60\left(e^{-0.35t}-e^{-1.8t}\right)$. La curva verde es la exposición acumulada $A(x)=\int_0^x C(t)\,dt$. Mueva $b$.
+
+::: {.grafica f="60*(exp(-0.35*x)-exp(-1.8*x))" integral="0, b" acumulada="si" controles="b: 0, 3, 20, 0.05" etiquetas="b: Tiempo en horas, b" nombre="C" unidades-area="mg·h/L" x="-0.8,20.5" y="-8,150" desde="0" ejes="t (h)"}
+:::
+
+1. Compare la pendiente de la curva verde con la altura de la curva marrón en el mismo instante. ¿Qué afirma la parte (i) del teorema?
+2. ¿Dónde es más inclinada la curva de exposición? ¿Por qué?
+3. ¿Hacia qué valor se acerca la exposición cuando $x$ crece?
+
+::: {.desplegable titulo="Respuestas"}
+1. Coinciden: la rapidez con que se acumula la exposición es la concentración, $A'(x)=C(x)$.
+2. Cerca de $t\approx1.13$ h, donde la concentración es máxima.
+3. A $60\left(\frac1{0.35}-\frac1{1.8}\right)\approx138.1$ mg·h/L, el AUC total.
+:::
+
+## Calcular con el teorema
+
+La parte (ii) es la que se usa para calcular: basta encontrar una antiderivada y restar sus valores en los extremos. Por ejemplo,
+$$\int_0^{12}60\left(e^{-0.35t}-e^{-1.8t}\right)dt=60\left[-\frac{e^{-0.35t}}{0.35}+\frac{e^{-1.8t}}{1.8}\right]_0^{12}\approx135.5\ \text{mg·h/L},$$
+el valor al que se acercaban las sumas de rectángulos de la [entrada 4.1](problema-4-bioequivalencia.qmd).
+
+## Integración por partes
+
+La regla del producto también tiene su versión inversa. Al integrar $d(uv)=u\,dv+v\,du$ y despejar se obtiene
+$$\int u\,dv=uv-\int v\,du.$$
+Sirve para integrar productos de funciones de familias distintas, como $t\,e^{-kt}$, que aparece en farmacocinética.
+
+**Ejemplo: tiempo medio de residencia.** Para $C(t)=10e^{-0.5t}$, el tiempo medio que una molécula permanece en el organismo es $\dfrac{\int_0^\infty t\,C(t)\,dt}{\int_0^\infty C(t)\,dt}$. Con $u=t$ y $dv=e^{-0.5t}dt$,
+$$\int_0^b t\,e^{-0.5t}\,dt=\Bigl[-2t\,e^{-0.5t}\Bigr]_0^b+2\int_0^b e^{-0.5t}\,dt\ \longrightarrow\ 0+4=4\quad(b\to\infty).$$
+Así, el numerador vale $40$, el denominador $20$ y el tiempo medio de residencia es $2$ h, igual a $\frac1k$.
+
+::: {.callout-important icon=false}
+## Idea clave
+Derivar una cantidad acumulada devuelve la rapidez con que se acumula. Por eso el área bajo una curva se calcula con una antiderivada.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 4.1. ¿Es bioequivalente el genérico?](problema-4-bioequivalencia.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 5.1. Una arritmia a las dos de la madrugada](problema-5-arritmia.qmd){.siguiente}
+:::

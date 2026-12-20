@@ -1,0 +1,119 @@
+---
+title: "1.3. Valor absoluto"
+subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 1
+description: "Geométricamente, $|x|$ es la distancia de $x$ a $0$ en la recta real, y $|x-a|$ es la distancia entre $x$ y $a$."
+---
+
+::: {.definition}
+**Definición 14.** El *valor absoluto* de $x\in\mathbb{R}$ es $$|x|=\begin{cases}
+            x & \text{si } x\geq 0,\\
+            -x & \text{si } x<0.
+        \end{cases}$$
+:::
+
+Geométricamente, $|x|$ es la distancia de $x$ a $0$ en la recta real, y $|x-a|$ es la distancia entre $x$ y $a$. Por ejemplo, $|-3|=3$ y $|14|=14$.
+
+::: {#r-prop-abs .proposition}
+**Proposición 15.** *Para cualesquiera $a,b\in\mathbb{R}$:*
+
+1.  *$|a|\geq 0$, y $|a|=0$ si y sólo si $a=0$;*
+
+2.  *$|-a|=|a|$ y $|a|^2=a^2$;*
+
+3.  *$|ab|=|a|\,|b|$, y si $b\neq 0$, $\left|\frac ab\right|=\frac{|a|}{|b|}$;*
+
+4.  *$-|a|\leq a\leq|a|$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Todas las afirmaciones se prueban separando los casos $a\geq 0$ y $a<0$ (y lo mismo para $b$). Probamos (4): si $a\geq 0$, entonces $|a|=a$ y $-|a|=-a\leq 0\leq a$; si $a<0$, entonces $|a|=-a>0>a$ y $-|a|=a$. Los demás incisos se dejan como ejercicio.
+:::
+
+El siguiente resultado traduce desigualdades con valor absoluto en desigualdades sin él. Lo usaremos constantemente a partir de la Semana 3, en las definiciones de límite.
+
+::: {#r-teo-abs-desigualdad .theorem}
+**Teorema 16.** *Sean $x,a\in\mathbb{R}$ con $a\geq 0$.*
+
+1.  *$|x|\leq a$ si y sólo si $-a\leq x\leq a$, es decir, $x\in[-a,a]$.*
+
+2.  *$|x|\geq a$ si y sólo si $x\leq -a$ o $x\geq a$.*
+
+*Las mismas equivalencias valen con desigualdades estrictas.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Si $|x|\leq a$, por la Proposición [15](#r-prop-abs)(4), $x\leq|x|\leq a$ y $-x\leq|x|\leq a$; de la segunda desigualdad, $x\geq -a$. Recíprocamente, si $-a\leq x\leq a$, entonces $x\leq a$ y $-x\leq a$; como $|x|$ es igual a $x$ o a $-x$, se tiene $|x|\leq a$. El inciso (2) se sigue de (1) por contraposición, y el caso estricto es análogo.
+:::
+
+En particular, si $\delta>0$, entonces $$|x-a|<\delta \iff a-\delta<x<a+\delta \iff x\in(a-\delta,a+\delta).$$ Es decir, el conjunto de los puntos que están a distancia menor que $\delta$ de $a$ es un intervalo abierto centrado en $a$ (véase la Figura [1](#r-fig-vecindad)).
+
+::: {#r-fig-vecindad .figura}
+![](figuras/semana01-fig1.svg){fig-alt="El conjunto x: |x-a|<delta es el intervalo abierto (a-delta,a+delta)." width="62%"}
+
+**Figura 1.** El conjunto $\{x: |x-a|<\delta\}$ es el intervalo abierto $(a-\delta,a+\delta)$.
+:::
+
+::: {#r-teo-triangulo .theorem}
+**Teorema 17 (Desigualdad del triángulo).** *Para cualesquiera $a,b\in\mathbb{R}$, $$|a+b|\leq|a|+|b|.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por la Proposición [15](#r-prop-abs)(4), $-|a|\leq a\leq|a|$ y $-|b|\leq b\leq|b|$. Sumando estas desigualdades, $$-\big(|a|+|b|\big)\leq a+b\leq|a|+|b|,$$ y por el Teorema [16](#r-teo-abs-desigualdad), aplicado al número $a+b$ y a la cota $|a|+|b|\geq 0$, se obtiene $|a+b|\leq|a|+|b|$.
+:::
+
+::: {#r-cor-triangulo .corollary}
+**Corolario 18.** *Para cualesquiera $a,b,c\in\mathbb{R}$:*
+
+1.  *$|a-b|\leq|a|+|b|$;*
+
+2.  *$|a-c|\leq|a-b|+|b-c|$;*
+
+3.  *$\big||a|-|b|\big|\leq|a-b|$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Aplique el Teorema [17](#r-teo-triangulo) a $a$ y $-b$. (2) Aplíquelo a $a-b$ y $b-c$. (3) Como $a=(a-b)+b$, se tiene $|a|\leq|a-b|+|b|$, es decir, $|a|-|b|\leq|a-b|$. Intercambiando los papeles de $a$ y $b$, también $|b|-|a|\leq|b-a|=|a-b|$. Por el Teorema [16](#r-teo-abs-desigualdad), $\big||a|-|b|\big|\leq|a-b|$.
+:::
+
+::: {.observacion}
+**Observación 19.** El inciso (2) explica el nombre de la desigualdad: la distancia de $a$ a $c$ es menor o igual que la distancia de $a$ a $b$ más la de $b$ a $c$, como en un triángulo. El inciso (3) se usará, por ejemplo, para probar que si $x$ está cerca de $a$, entonces $|x|$ está cerca de $|a|$. Observe que en general $|a+b|\neq|a|+|b|$: por ejemplo, $|1+(-1)|=0<2$.
+:::
+
+::: {.example}
+**Ejemplo 20.**
+
+1.  Resolvamos $|x-3|=8$. Si $x-3\geq 0$, la ecuación es $x-3=8$, es decir, $x=11$; si $x-3<0$, es $3-x=8$, es decir, $x=-5$. El conjunto solución es $\{-5,11\}$.
+
+2.  Resolvamos $|3x-3|\leq 2x+1$. Si $2x+1<0$ no hay soluciones, pues $|3x-3|\geq 0$. Si $2x+1\geq 0$, por el Teorema [16](#r-teo-abs-desigualdad), $$-(2x+1)\leq 3x-3\leq 2x+1.$$ La primera desigualdad equivale a $x\geq\frac25$ y la segunda a $x\leq 4$. Como en $\left[\frac25,4\right]$ se cumple $2x+1\geq 0$, el conjunto solución es $\left[\frac25,4\right]$.
+
+3.  Resolvamos $|2x+1|-|3x+2|<1$. Los puntos donde cambian de signo los argumentos son $-\frac12$ y $-\frac23$, y dividen la recta en tres intervalos:
+
+    - si $x\leq-\frac23$, ambos argumentos son no positivos y la desigualdad es $-(2x+1)+(3x+2)<1$, es decir, $x<0$, que se cumple en todo el intervalo;
+
+    - si $-\frac23<x<-\frac12$, la desigualdad es $-(2x+1)-(3x+2)<1$, es decir, $x>-\frac45$, que también se cumple;
+
+    - si $x\geq-\frac12$, la desigualdad es $(2x+1)-(3x+2)<1$, es decir, $x>-2$, que también se cumple.
+
+    Así, el conjunto solución es todo $\mathbb{R}$.
+:::
+
+## Ejercicios
+
+1.  Demuestre los incisos (1), (2) y (3) de la Proposición [15](#r-prop-abs).
+
+2.  Demuestre la desigualdad del triángulo por casos, según los signos de $a$, $b$ y $a+b$.
+
+3.  Demuestre que $|a_1+\cdots+a_n|\leq|a_1|+\cdots+|a_n|$ para todo $n\geq 1$.
+
+4.  Resuelva:  (a) $|x-3|<8$,  (b) $|3x-3|>2x+1$,  (c) $|x-1|\,|x+2|=3$,  (d) $|x-1|+|x-2|>1$.
+
+5.  Demuestre que si $|x-2|<1$, entonces $|x^2-4|<5|x-2|$. *(Este tipo de estimación será la clave de las demostraciones de límites.)*
+
+::: {.pasos}
+[Anterior: 1.2. Los axiomas de orden](1-2-los-axiomas-de-orden.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.4. Cotas, supremo e ínfimo](1-4-cotas-supremo-e-infimo.qmd){.siguiente}
+:::

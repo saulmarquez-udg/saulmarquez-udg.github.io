@@ -1,0 +1,93 @@
+---
+title: "4.6. El Primer Teorema Fundamental del Cálculo"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 13
+description: "En la Semana 12 definimos la integral como un número que se obtiene con un proceso de aproximación, y vimos lo laborioso que es calcularla con la definición, incluso para $x^2$."
+---
+
+En la Semana 12 definimos la integral como un número que se obtiene con un proceso de aproximación, y vimos lo laborioso que es calcularla con la definición, incluso para $x^2$. En esta semana demostramos los dos Teoremas Fundamentales del Cálculo, que relacionan la integral con la derivada: derivar e integrar son, en un sentido preciso, operaciones inversas. Como consecuencia, calcular una integral se reduce a encontrar una función cuya derivada es el integrando. Usaremos además la integral para dar, por fin, una definición rigurosa del logaritmo y de la exponencial, y demostrar las propiedades que admitimos en las Semanas 2 y 8.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Semanas 9 y 12).**
+
+1.  *Toda función continua en $[a,b]$ es integrable. La integral es lineal, aditiva respecto al intervalo y monótona; en particular, si $m\leq f\leq M$ en $[a,b]$, entonces $m(b-a)\leq\int_a^bf\leq M(b-a)$.*
+
+2.  *Para toda partición $P$ y cualquier elección de puntos $t_i\in[x_{i-1},x_i]$, se tiene $L(f,P)\leq\sum_if(t_i)\Delta x_i\leq U(f,P)$; y la integral es el único número que está entre $L(f,P)$ y $U(f,P)$ para toda $P$.*
+
+3.  *(Valor medio) Si $F$ es continua en $[a,b]$ y derivable en $(a,b)$, existe $c\in(a,b)$ con $F(b)-F(a)=F'(c)(b-a)$. Si $F'=G'$ en un intervalo, $F-G$ es constante ahí.*
+:::
+:::
+
+## La función integral {#r-la-función-integral}
+
+Sea $f$ integrable en $[a,b]$. Por la aditividad, $f$ es integrable en $[a,x]$ para cada $x\in[a,b]$, y podemos definir $$F(x)=\int_a^xf(t)\,dt, \qquad x\in[a,b].$$ Si $f\geq0$, $F(x)$ es el área bajo la gráfica de $f$ entre $a$ y $x$; la función $F$ mide cómo crece esa área cuando $x$ se mueve a la derecha.
+
+::: {#r-prop-F-continua .proposition}
+**Proposición 1.** *Si $f$ es integrable en $[a,b]$ y $|f(t)|\leq K$ para todo $t$, entonces $|F(x)-F(y)|\leq K|x-y|$ para todos $x,y\in[a,b]$. En particular, $F$ es (uniformemente) continua en $[a,b]$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $y<x$, por la aditividad $F(x)-F(y)=\int_y^xf$, y por la monotonía, $-K(x-y)\leq\int_y^xf\leq K(x-y)$.
+:::
+
+Así, la integración "mejora" a las funciones: aunque $f$ sea discontinua, $F$ es continua. El Primer Teorema Fundamental dice que, en los puntos donde $f$ es continua, la mejora es aún mayor: $F$ es derivable.
+
+::: {#r-teo-tfc1 .theorem}
+**Teorema 2 (Primer Teorema Fundamental del Cálculo).** *Sea $f$ integrable en $[a,b]$ y $F(x)=\int_a^xf$. Si $f$ es continua en $c\in(a,b)$, entonces $F$ es derivable en $c$ y $$F'(c)=f(c).$$ Si $f$ es continua en $a$ (o en $b$), lo mismo vale para la derivada lateral correspondiente. En particular, si $f$ es continua en $[a,b]$, entonces $F$ es derivable en $[a,b]$ y $F'=f$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $\varepsilon>0$. Por la continuidad de $f$ en $c$, existe $\delta>0$ tal que $|f(t)-f(c)|<\varepsilon$ si $t\in[a,b]$ y $|t-c|<\delta$. Sea $0<|h|<\delta$ con $c+h\in[a,b]$. Como $\int_c^{c+h}f(c)\,dt=hf(c)$, $$\frac{F(c+h)-F(c)}{h}-f(c)=\frac1h\int_c^{c+h}f(t)\,dt-f(c)=\frac1h\int_c^{c+h}\big(f(t)-f(c)\big)\,dt.$$ Para $t$ entre $c$ y $c+h$ se tiene $|t-c|<\delta$, así que $|f(t)-f(c)|<\varepsilon$, y por la monotonía de la integral (con cuidado del orden de los límites si $h<0$), $$\left|\frac{F(c+h)-F(c)}{h}-f(c)\right|\leq\frac{1}{|h|}\cdot\varepsilon|h|=\varepsilon.$$ Esto prueba que $F'(c)=f(c)$.
+:::
+
+Geométricamente: el incremento del área, $F(c+h)-F(c)$, es aproximadamente el área de un rectángulo de base $h$ y altura $f(c)$; dividiendo entre $h$ queda $f(c)$.
+
+::: {#r-cor-primitivas .corollary}
+**Corolario 3.** *Toda función continua en un intervalo $I$ tiene una antiderivada en $I$: si $a\in I$, la función $F(x)=\int_a^xf$ cumple $F'=f$ en $I$.*
+:::
+
+::: {.observacion}
+**Observación 4.** Esto vale aunque la antiderivada no se pueda expresar con funciones elementales. Por ejemplo, $F(x)=\int_0^xe^{-t^2}\,dt$ es una función derivable con $F'(x)=e^{-x^2}$, pero se puede demostrar (es un teorema de Liouville) que no existe una fórmula para $F$ en términos de polinomios, exponenciales, logaritmos y funciones trigonométricas. La integral *define* funciones nuevas; el logaritmo, como veremos, es una de ellas.
+:::
+
+::: {#r-ej-salto .example}
+**Ejemplo 5.** *Un salto de $f$ produce un pico de $F$.* Sea $f:[-1,1]\to\mathbb{R}$ con $f(t)=0$ si $t<0$ y $f(t)=1$ si $t\geq0$. Para $x\leq0$, $F(x)=\int_{-1}^x0\,dt=0$; para $x>0$, $F(x)=\int_{-1}^00+\int_0^x1=x$. Así, $F(x)=\max\{x,0\}$ (Figura [1](#r-fig-salto)). La función $F$ es continua en todo $[-1,1]$, como garantiza la Proposición [1](#r-prop-F-continua), y es derivable con $F'=f$ en todo punto donde $f$ es continua; en $0$, donde $f$ salta, $F$ tiene una esquina: $F'_-(0)=0$ y $F'_+(0)=1$.
+:::
+
+::: {#r-fig-salto .figura}
+![](figuras/semana13-fig1.svg){fig-alt="Un salto de f en 0 se convierte en una esquina de F: F es continua pero no es derivable en 0." width="44%"} ![](figuras/semana13-fig2.svg){fig-alt="Un salto de f en 0 se convierte en una esquina de F: F es continua pero no es derivable en 0." width="44%"}
+
+**Figura 1.** Un salto de $f$ en $0$ se convierte en una esquina de $F$: $F$ es continua pero no es derivable en $0$.
+:::
+
+::: {.observacion}
+**Observación 6.** La continuidad de $f$ en $c$ es una hipótesis suficiente, pero la conclusión $F'(c)=f(c)$ puede fallar aunque $F$ sea derivable en $c$. Si $f(t)=0$ para $t\neq0$ y $f(0)=1$, entonces $F\equiv0$ (cambiar un punto no altera la integral), así que $F'(0)=0\neq1=f(0)$.
+:::
+
+## El Teorema del valor medio para integrales {#r-el-teorema-del-valor-medio-para-integrales}
+
+::: {#r-teo-vm-integrales .theorem}
+**Teorema 7 (Valor medio para integrales).** *Si $f$ es continua en $[a,b]$, existe $c\in[a,b]$ tal que $$\int_a^bf=f(c)\,(b-a).$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sean $m$ y $M$ el mínimo y el máximo de $f$ en $[a,b]$, que existen por el Teorema de los valores extremos. Por la monotonía, $m\leq\frac{1}{b-a}\int_a^bf\leq M$, y por el Teorema del valor intermedio, $f$ toma ese valor en algún $c\in[a,b]$.
+:::
+
+El número $\frac{1}{b-a}\int_a^bf$ se llama *valor promedio* de $f$ en $[a,b]$: es la altura del rectángulo de base $[a,b]$ que tiene la misma área (con signo) que la región bajo la gráfica. El teorema dice que una función continua alcanza su valor promedio. Observe también que, aplicando el Teorema del valor medio de Lagrange a $F(x)=\int_a^xf$, se obtiene otra demostración (con $c\in(a,b)$).
+
+## Explore: la función integral
+
+La curva verde es $F(x)=\int_0^x f$, con $f(x)=\operatorname{sen}x+0.3$ (marrón). Mueva $b$: el área sombreada es $F(b)$, y la pendiente de $F$ en cada punto coincide con el valor de $f$, como afirma el teorema.
+
+::: {.grafica f="sin(x)+0.3" integral="0, b" acumulada="si" controles="b: 0, 2, 7, 0.05" etiquetas="b: Extremo superior, b" x="-0.8,7.3" y="-1.5,3.5" ejes="x, y"}
+:::
+
+::: {.pasos}
+[Anterior: 4.5. Propiedades de la integral](4-5-propiedades-de-la-integral.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.7. El Segundo Teorema Fundamental del Cálculo](4-7-el-segundo-teorema-fundamental-del-calculo.qmd){.siguiente}
+:::

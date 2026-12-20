@@ -1,0 +1,50 @@
+---
+title: "4.9. Derivadas de integrales con límites variables"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 13
+description: "Cómo derivar una integral cuyos límites dependen de la variable, combinando el Primer Teorema Fundamental con la regla de la cadena."
+---
+
+::: {#r-prop-limites-variables .proposition}
+**Proposición 13.** *Sea $f$ continua en un intervalo $I$ y sean $u,v$ derivables, con valores en $I$. Entonces $$\frac{d}{dx}\int_{u(x)}^{v(x)}f(t)\,dt=f\big(v(x)\big)\,v'(x)-f\big(u(x)\big)\,u'(x).$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Fijemos $a\in I$ y sea $G(y)=\int_a^yf$, que cumple $G'=f$ en $I$ por el Primer Teorema Fundamental. Por la aditividad, $\int_{u(x)}^{v(x)}f=G(v(x))-G(u(x))$, y la regla de la cadena da el resultado.
+:::
+
+::: {.example}
+**Ejemplo 14.**
+
+1.  $$\frac{d}{dx}\int_0^{x^2}\operatorname{sen}(t^2)\,dt=\operatorname{sen}(x^4)\cdot2x.$$
+
+2.  $$\frac{d}{dx}\int_x^{x^3}e^{-t^2}\,dt=3x^2e^{-x^6}-e^{-x^2}.$$
+
+3.  $$\lim_{x\to0}\frac{1}{x^3}\int_0^x\operatorname{sen}(t^2)\,dt=\lim_{x\to0}\frac{\operatorname{sen}(x^2)}{3x^2}=\frac13,$$ por la regla de L'Hôpital: numerador y denominador tienden a $0$, y la derivada del numerador es $\operatorname{sen}(x^2)$ por el Primer Teorema Fundamental.
+:::
+
+::: {#r-ej-g-integral .example}
+**Ejemplo 15.** *Estudiar $g$ a partir de la gráfica de $f$.* Sea $f(x)=(x-1)(x-3)$ en $[0,4]$ y $g(x)=\int_0^xf$. Sin calcular $g$, el Primer Teorema Fundamental da $g'=f$ y $g''=f'$. Así:
+
+- $g$ es creciente donde $f>0$, es decir, en $[0,1]$ y en $[3,4]$, y decreciente en $[1,3]$;
+
+- $g$ tiene un máximo local en $1$ (donde $f$ pasa de positiva a negativa) y un mínimo local en $3$;
+
+- $g$ es cóncava donde $f$ decrece, en $[0,2]$, y convexa donde $f$ crece, en $[2,4]$; el punto de inflexión de $g$ está en $2$, donde $f$ tiene su mínimo.
+
+En este caso podemos comprobarlo: $g(x)=\frac{x^3}{3}-2x^2+3x$ (Figura [2](#r-fig-g-integral)). Observe que $g(3)=0$: el área sobre el eje en $[0,1]$ se cancela exactamente con el área bajo el eje en $[1,3]$.
+:::
+
+::: {#r-fig-g-integral .figura}
+![](figuras/semana13-fig3.svg){fig-alt="Los ceros de f son los extremos locales de g, y el mínimo de f es el punto de inflexión de g." width="44%"} ![](figuras/semana13-fig4.svg){fig-alt="Los ceros de f son los extremos locales de g, y el mínimo de f es el punto de inflexión de g." width="44%"}
+
+**Figura 2.** Los ceros de $f$ son los extremos locales de $g$, y el mínimo de $f$ es el punto de inflexión de $g$.
+:::
+
+::: {.pasos}
+[Anterior: 4.8. Antiderivadas e integral indefinida](4-8-antiderivadas-e-integral-indefinida.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.10. El logaritmo y la exponencial](4-10-el-logaritmo-y-la-exponencial.qmd){.siguiente}
+:::

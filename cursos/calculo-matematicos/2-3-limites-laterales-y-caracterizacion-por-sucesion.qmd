@@ -1,0 +1,147 @@
+---
+title: "2.3. Límites laterales y caracterización por sucesiones"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 4
+description: "En la Semana 3 definimos el límite de una función con $\\varepsilon$ y $\\delta$, y lo usamos para demostrar límites concretos."
+---
+
+En la Semana 3 definimos el límite de una función con $\varepsilon$ y $\delta$, y lo usamos para demostrar límites concretos. Ese método es indispensable para entender qué significa un límite, pero resulta poco práctico para calcularlo. En esta semana desarrollamos las herramientas de cálculo: la *caracterización por sucesiones*, que permite trasladar a las funciones todo lo que sabemos de sucesiones; el *álgebra de límites* y el *teorema del sándwich*; el límite fundamental $\lim_{x\to0}\frac{\operatorname{sen} x}{x}=1$; y las extensiones de la definición a los casos en que $x$ o $f(x)$ "tienden a infinito".
+
+Recordamos los resultados de semanas anteriores que usaremos con más frecuencia.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Sucesiones convergentes, Semana 3).** *Sean $a_n\to L$ y $b_n\to M$.*
+
+1.  *$a_n+b_n\to L+M$,  $a_nb_n\to LM$, y si $M\neq0$ y $b_n\neq0$ para todo $n$, $\frac{a_n}{b_n}\to\frac LM$.*
+
+2.  *Si $a_n\leq b_n$ para todo $n$ suficientemente grande, entonces $L\leq M$.*
+
+3.  *(Sándwich) Si $a_n\leq c_n\leq b_n$ para $n$ suficientemente grande y $L=M$, entonces $c_n\to L$.*
+
+4.  *Si $a_n\geq 0$ para todo $n$, entonces $\sqrt{a_n}\to\sqrt L$.*
+:::
+::: {#r-teo-B .teorema}
+**Teorema B (Seno y coseno, Semana 2).** *Para todos $x,y\in\mathbb{R}$: $\operatorname{sen}^2x+\cos^2x=1$; $\operatorname{sen}$ es impar y $\cos$ es par; $$\operatorname{sen}(x+y)=\operatorname{sen} x\cos y+\cos x\operatorname{sen} y;$$  $$\cos(x+y)=\cos x\cos y-\operatorname{sen} x\operatorname{sen} y;$$  $\cos 2x=1-2\operatorname{sen}^2x$;  $|\operatorname{sen} x|\leq|x|$; y $\operatorname{sen} x>0$, $\cos x>0$ para $x\in\left(0,\frac\pi2\right)$.*
+:::
+:::
+
+## Límites laterales {#r-límites-laterales}
+
+A veces una función se comporta de manera distinta a cada lado de un punto. Por ejemplo, la función de Heaviside vale $0$ a la izquierda de $0$ y $1$ a la derecha; en la Semana 3 vimos que no tiene límite en $0$, pero cada "mitad" sí lo tiene.
+
+::: {.definition}
+**Definición 1.** Sean $f:A\to\mathbb{R}$, $x_0\in\mathbb{R}$ y $L\in\mathbb{R}$.
+
+1.  Si $x_0$ es punto de acumulación de $A\cap(x_0,\infty)$, decimos que el *límite por la derecha* de $f$ en $x_0$ es $L$, y escribimos $\displaystyle\lim_{x\to x_0^+}f(x)=L$, si para cada $\varepsilon>0$ existe $\delta>0$ tal que $$\text{si } x\in A \text{ y } x_0<x<x_0+\delta, \text{ entonces } |f(x)-L|<\varepsilon.$$
+
+2.  Si $x_0$ es punto de acumulación de $A\cap(-\infty,x_0)$, el *límite por la izquierda* $\displaystyle\lim_{x\to x_0^-}f(x)=L$ se define igual, cambiando la condición por $x_0-\delta<x<x_0$.
+:::
+
+Dicho de otro modo, $\lim_{x\to x_0^+}f(x)$ es el límite en $x_0$ de la restricción de $f$ a $A\cap(x_0,\infty)$. En particular, los límites laterales son únicos (Semana 3) y les aplica todo lo que probemos para límites.
+
+::: {#r-teo-laterales .theorem}
+**Teorema 2.** *Sea $f:A\to\mathbb{R}$ y supongamos que $x_0$ es punto de acumulación de $A\cap(x_0,\infty)$ y de $A\cap(-\infty,x_0)$. Entonces $\lim_{x\to x_0}f(x)=L$ si y sólo si $$\lim_{x\to x_0^-}f(x)=L \qquad\text{y}\qquad \lim_{x\to x_0^+}f(x)=L.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+($\Rightarrow$) Si $\delta$ funciona para $\varepsilon$ en la definición de $\lim_{x\to x_0}f(x)=L$, también funciona en la de cada límite lateral, pues las condiciones $x_0<x<x_0+\delta$ y $x_0-\delta<x<x_0$ implican $0<|x-x_0|<\delta$.
+
+($\Leftarrow$) Sea $\varepsilon>0$, y sean $\delta_1$ y $\delta_2$ los números correspondientes a $\varepsilon$ en las definiciones de los límites por la izquierda y por la derecha. Si $\delta=\min\{\delta_1,\delta_2\}$ y $x\in A$ cumple $0<|x-x_0|<\delta$, entonces $x_0-\delta_1<x<x_0$ o bien $x_0<x<x_0+\delta_2$; en ambos casos, $|f(x)-L|<\varepsilon$.
+:::
+
+::: {#r-ej-laterales .example}
+**Ejemplo 3.**
+
+1.  Para la función de Heaviside,$$\lim_{x\to0^-}H(x)=0 \qquad\text{y}\qquad \lim_{x\to0^+}H(x)=1$$(cualquier $\delta$ sirve, pues $H$ es constante a cada lado). Como los límites laterales son distintos, el Teorema [2](#r-teo-laterales) confirma que $\lim_{x\to0}H(x)$ no existe.
+
+2.  Para $f(x)=\dfrac{|x|}{x}$, con dominio $\mathbb{R}\setminus\{0\}$, se tiene $f(x)=1$ si $x>0$ y $f(x)=-1$ si $x<0$. Así, $\lim_{x\to0^+}f(x)=1$ y $\lim_{x\to0^-}f(x)=-1$, y $\lim_{x\to0}f(x)$ no existe.
+
+3.  Para la parte entera y $n\in\mathbb{Z}$: si $n-1<x<n$, entonces $\lfloor x\rfloor=n-1$, y si $n<x<n+1$, entonces $\lfloor x\rfloor=n$. Por lo tanto, $\lim_{x\to n^-}\lfloor x\rfloor=n-1$ y $\lim_{x\to n^+}\lfloor x\rfloor=n$. En cambio, si $x_0\notin\mathbb{Z}$, la parte entera es constante en un intervalo alrededor de $x_0$, y $\lim_{x\to x_0}\lfloor x\rfloor=\lfloor x_0\rfloor$.
+
+4.  Sea $g(x)=x^2$ si $x<1$, $g(1)=2$ y $g(x)=4-x$ si $x>1$ (Figura [1](#r-fig-laterales)). Entonces $\lim_{x\to1^-}g(x)=1$ y $\lim_{x\to1^+}g(x)=3$, por los límites de la Semana 3 aplicados a cada fórmula; el valor $g(1)=2$ no interviene.
+:::
+
+::: {#r-fig-laterales .figura}
+![](figuras/semana04-fig1.svg){fig-alt="Funciones con límites laterales distintos en un punto" width="44%"} ![](figuras/semana04-fig2.svg){fig-alt="Funciones con límites laterales distintos en un punto" width="44%"}
+
+**Figura 1.** Funciones con límites laterales distintos en un punto. En la segunda, $\lim_{x\to1^-}g(x)=1$, $\lim_{x\to1^+}g(x)=3$ y $g(1)=2$.
+:::
+
+::: {.observacion}
+**Observación 4.** Si $x_0$ es un extremo del dominio, sólo tiene sentido uno de los límites laterales, y éste coincide con el límite. Por ejemplo, para $f(x)=\sqrt x$, con dominio $[0,\infty)$, la definición de $\lim_{x\to0}\sqrt x$ sólo involucra puntos $x>0$, de modo que $\lim_{x\to0}\sqrt x=\lim_{x\to0^+}\sqrt x$. No hay que decir que "el límite no existe porque $\sqrt x$ no está definida a la izquierda de $0$".
+:::
+
+## Caracterización por sucesiones {#r-caracterización-por-sucesiones}
+
+El siguiente teorema relaciona las dos partes de la Semana 3 y es la herramienta principal de esta semana.
+
+::: {#r-teo-sucesiones .theorem}
+**Teorema 5 (Caracterización por sucesiones).** *Sean $f:A\to\mathbb{R}$, $x_0$ un punto de acumulación de $A$ y $L\in\mathbb{R}$. Son equivalentes:*
+
+1.  *$\displaystyle\lim_{x\to x_0}f(x)=L$.*
+
+2.  *Para toda sucesión $(x_n)$ en $A\setminus\{x_0\}$ tal que $x_n\to x_0$, se tiene $f(x_n)\to L$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1)$\Rightarrow$(2). Sea $(x_n)$ una sucesión en $A\setminus\{x_0\}$ con $x_n\to x_0$, y sea $\varepsilon>0$. Por (1) existe $\delta>0$ tal que $|f(x)-L|<\varepsilon$ para todo $x\in A$ con $0<|x-x_0|<\delta$. Como $x_n\to x_0$, existe $N$ tal que $|x_n-x_0|<\delta$ para $n\geq N$; además $x_n\neq x_0$, así que $0<|x_n-x_0|<\delta$ y, por lo tanto, $|f(x_n)-L|<\varepsilon$ para $n\geq N$. Esto prueba que $f(x_n)\to L$.
+
+(2)$\Rightarrow$(1). Probamos la contrapositiva: supongamos que $f(x)$ no tiende a $L$ cuando $x\to x_0$. Por la negación de la definición (Semana 3), existe $\varepsilon_0>0$ tal que para todo $\delta>0$ hay un $x\in A$ con $0<|x-x_0|<\delta$ y $|f(x)-L|\geq\varepsilon_0$. Aplicando esto con $\delta=\frac1n$, para cada $n\in\mathbb{N}$ elegimos $x_n\in A$ con $$0<|x_n-x_0|<\frac1n \qquad\text{y}\qquad |f(x_n)-L|\geq\varepsilon_0.$$ Entonces $(x_n)$ es una sucesión en $A\setminus\{x_0\}$ y $x_n\to x_0$, por el sándwich, pues $x_0-\frac1n<x_n<x_0+\frac1n$. Pero $f(x_n)$ no converge a $L$, ya que todos sus términos distan al menos $\varepsilon_0$ de $L$. Así, (2) falla.
+:::
+
+::: {.observacion}
+**Observación 6.**
+
+1.  La condición (2) pide que $f(x_n)\to L$ para *toda* sucesión; comprobarlo para una sola sucesión, o para varias, no basta para afirmar que el límite existe. Por eso, para *probar* que un límite existe usaremos el teorema de manera indirecta, a través del álgebra de límites de la siguiente sección, mientras que para *probar que no existe* basta exhibir sucesiones adecuadas.
+
+2.  Lo mismo vale para límites laterales, con sucesiones en $A\cap(x_0,\infty)$ o en $A\cap(-\infty,x_0)$.
+
+3.  En la segunda parte de la demostración se elige un punto $x_n$ para cada $n$ sin dar una regla explícita. **Para Análisis:** este tipo de elección se justifica con el axioma de elección (en su versión numerable).
+:::
+
+::: {#r-cor-no-existe .corollary}
+**Corolario 7 (Criterios de no existencia).** *Sean $f:A\to\mathbb{R}$ y $x_0$ un punto de acumulación de $A$.*
+
+1.  *Si existe una sucesión $(x_n)$ en $A\setminus\{x_0\}$ con $x_n\to x_0$ tal que $(f(x_n))$ diverge, entonces $\lim_{x\to x_0}f(x)$ no existe.*
+
+2.  *Si existen sucesiones $(x_n)$ y $(y_n)$ en $A\setminus\{x_0\}$ que convergen a $x_0$ y tales que $f(x_n)\to L_1$ y $f(y_n)\to L_2$ con $L_1\neq L_2$, entonces $\lim_{x\to x_0}f(x)$ no existe.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si el límite existiera y valiera $L$, por el Teorema [5](#r-teo-sucesiones) tendríamos $f(x_n)\to L$, lo que contradice (1); y en (2), $f(x_n)\to L$ y $f(y_n)\to L$, de donde $L_1=L=L_2$ por la unicidad del límite de sucesiones.
+:::
+
+::: {#r-ej-sen1x .example}
+**Ejemplo 8.** El límite $\displaystyle\lim_{x\to0}\operatorname{sen}\frac1x$ no existe. Sean $$x_n=\frac{1}{n\pi} \qquad\text{y}\qquad y_n=\frac{1}{\frac\pi2+2n\pi}.$$ Ambas sucesiones están en $\mathbb{R}\setminus\{0\}$ y tienden a $0$ (por ejemplo, $0<y_n<\frac{1}{n}$). Pero $$\operatorname{sen}\frac{1}{x_n}=\operatorname{sen}(n\pi)=0\to0,$$ mientras que $$\operatorname{sen}\frac{1}{y_n}=\operatorname{sen}\left(\frac\pi2+2n\pi\right)=1\to1.$$ Por el Corolario [7](#r-cor-no-existe), el límite no existe. Geométricamente, la gráfica oscila entre $-1$ y $1$ una infinidad de veces en cualquier intervalo alrededor de $0$ (Figura [2](#r-fig-sen1x)). Observe que en este ejemplo tampoco existen los límites laterales.
+:::
+
+::: {#r-fig-sen1x .figura}
+![](figuras/semana04-fig3.svg){fig-alt="Izquierda: senfrac1x oscila entre -1 y 1 cerca de 0 y no tiene límite" width="44%"} ![](figuras/semana04-fig4.svg){fig-alt="Izquierda: senfrac1x oscila entre -1 y 1 cerca de 0 y no tiene límite" width="44%"}
+
+**Figura 2.** Izquierda: $\operatorname{sen}\frac1x$ oscila entre $-1$ y $1$ cerca de $0$ y no tiene límite. Derecha: $x\operatorname{sen}\frac1x$ queda atrapada entre $-|x|$ y $|x|$, y tiende a $0$.
+:::
+
+::: {#r-ej-dirichlet .example}
+**Ejemplo 9.** Con el Corolario [7](#r-cor-no-existe) se prueba de nuevo que la función de Dirichlet no tiene límite en ningún punto $x_0$: por la densidad (Semana 1), para cada $n$ existen un racional $q_n$ y un irracional $r_n$ en $\left(x_0,x_0+\frac1n\right)$. Ambas sucesiones tienden a $x_0$ y no toman el valor $x_0$, pero $\chi_{\mathbb{Q}}(q_n)=1\to1$ y $\chi_{\mathbb{Q}}(r_n)=0\to0$.
+:::
+
+## Ejercicios
+
+1.  Calcule los límites laterales en el punto indicado y decida si el límite existe:  (a) $\dfrac{|x-2|}{x-2}$ en $2$,  (b) $\lfloor x\rfloor+\lfloor -x\rfloor$ en $1$,  (c) $x-\lfloor x\rfloor$ en $3$,  (d) $\dfrac{x^2-x}{|x|}$ en $0$.
+
+2.  Sea $f(x)=x^2+a$ si $x<2$ y $f(x)=3x-1$ si $x\geq 2$. ¿Para qué valores de $a$ existe $\lim_{x\to2}f(x)$?
+
+3.  Demuestre que $\lim_{x\to0}\cos\frac1x$ y $\lim_{x\to0}\frac1x\operatorname{sen}\frac1x$ no existen.
+
+4.  Demuestre que $\lim_{x\to x_0}x\,\chi_{\mathbb{Q}}(x)$ no existe si $x_0\neq0$.
+
+5.  Sea $f:\mathbb{R}\to\mathbb{R}$ tal que $\lim_{x\to0}f(x)=L$. Demuestre que $\lim_{x\to0}f(x^2)=L$ y que $\lim_{x\to0}f(2x)=L$. ¿Es cierto que si $\lim_{x\to0}f(x^2)$ existe, entonces $\lim_{x\to0}f(x)$ existe?
+
+::: {.pasos}
+[Anterior: 2.2. Límite de una función](2-2-limite-de-una-funcion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.4. Álgebra de límites y teorema del sándwich](2-4-algebra-de-limites-y-teorema-del-sandwich.qmd){.siguiente}
+:::

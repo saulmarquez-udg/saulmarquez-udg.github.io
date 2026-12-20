@@ -1,0 +1,157 @@
+---
+title: "1.7. Funciones inyectivas, sobreyectivas y biyectivas"
+subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 2
+description: "En esta sección $A$, $B$ y $C$ denotan conjuntos cualesquiera, aunque en los ejemplos serán subconjuntos de $\\mathbb{R}$."
+---
+
+## Definiciones y ejemplos {#r-definiciones-y-ejemplos}
+
+En esta sección $A$, $B$ y $C$ denotan conjuntos cualesquiera, aunque en los ejemplos serán subconjuntos de $\mathbb{R}$. Para un conjunto $A$, la *función identidad* en $A$ es $\mathrm{id}_A:A\to A$, dada por $\mathrm{id}_A(x)=x$. La composición se define como antes: si $f:A\to B$ y $g:B\to C$, entonces $g\circ f:A\to C$ está dada por $(g\circ f)(x)=g\big(f(x)\big)$. Observe que la composición es asociativa: $h\circ(g\circ f)=(h\circ g)\circ f$, pues ambas funciones asignan a $x$ el valor $h\big(g(f(x))\big)$.
+
+::: {.definition}
+**Definición 17.** Sea $f:A\to B$.
+
+1.  Decimos que $f$ es *inyectiva* si para cualesquiera $x_1,x_2\in A$, la igualdad $f(x_1)=f(x_2)$ implica $x_1=x_2$. Equivalentemente, si $x_1\neq x_2$ implica $f(x_1)\neq f(x_2)$.
+
+2.  Decimos que $f$ es *sobreyectiva* (o *suprayectiva*) si para cada $y\in B$ existe $x\in A$ tal que $f(x)=y$; es decir, si $f(A)=B$.
+
+3.  Decimos que $f$ es *biyectiva* si es inyectiva y sobreyectiva.
+:::
+
+Cuando $A,B\subseteq\mathbb{R}$, estas propiedades se leen en la gráfica: $f$ es inyectiva si y sólo si toda recta horizontal corta a $\operatorname{graf}(f)$ en a lo más un punto, y $f$ es sobreyectiva si y sólo si toda recta horizontal $y=b$ con $b\in B$ corta a $\operatorname{graf}(f)$ en al menos un punto.
+
+::: {.observacion}
+**Observación 18.** La suprayectividad depende del codominio que se elija. Toda función $f:A\to B$ da lugar a una función sobreyectiva $A\to f(A)$, $x\mapsto f(x)$. En particular, si $f$ es inyectiva, entonces $f:A\to f(A)$ es biyectiva.
+:::
+
+::: {#r-ej-inyectivas .example}
+**Ejemplo 19.**
+
+1.  Para cualquier conjunto $A$, la función $\mathrm{id}_A$ es biyectiva.
+
+2.  La función $f:\mathbb{R}\to\mathbb{R}$, $f(x)=x^2$, no es inyectiva, pues $f(-1)=f(1)$, ni sobreyectiva, pues $-1\notin f(\mathbb{R})$. Sin embargo, la función $g:[0,\infty)\to[0,\infty)$, $g(x)=x^2$, es biyectiva. En efecto, si $x_1,x_2\geq 0$ y $x_1^2=x_2^2$, entonces $(x_1-x_2)(x_1+x_2)=0$; si $x_1+x_2=0$, entonces $x_1=x_2=0$, y en otro caso $x_1-x_2=0$. Además, cada $y\geq 0$ se escribe como $y=g(\sqrt{y})$.
+
+3.  La función $f:(-\infty,-1]\to\mathbb{R}$, $f(x)=11-\sqrt{x^2-4x-5}$, es inyectiva. Primero observe que $x^2-4x-5=(x-5)(x+1)\geq 0$ para $x\leq -1$, así que $f$ está bien definida. Si $f(x_1)=f(x_2)$, entonces $\sqrt{x_1^2-4x_1-5}=\sqrt{x_2^2-4x_2-5}$ y, elevando al cuadrado y completando el cuadrado, $$(x_1-2)^2-9=(x_2-2)^2-9, \qquad\text{es decir,}\qquad |x_1-2|=|x_2-2|.$$ Como $x_1,x_2\leq -1$, ambos números $x_1-2$ y $x_2-2$ son negativos, así que $2-x_1=2-x_2$ y, por lo tanto, $x_1=x_2$.
+
+4.  La función de Dirichlet $\chi_{\mathbb{Q}}:\mathbb{R}\to\mathbb{R}$ no es inyectiva, pues $\chi_{\mathbb{Q}}(0)=\chi_{\mathbb{Q}}(1)$, ni sobreyectiva, pues su imagen es $\{0,1\}$.
+:::
+
+::: {#r-prop-composicion-biyectiva .proposition}
+**Proposición 20.** *Sean $f:A\to B$ y $g:B\to C$.*
+
+1.  *Si $f$ y $g$ son inyectivas, entonces $g\circ f$ es inyectiva.*
+
+2.  *Si $f$ y $g$ son sobreyectivas, entonces $g\circ f$ es sobreyectiva.*
+
+3.  *Si $f$ y $g$ son biyectivas, entonces $g\circ f$ es biyectiva.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Sean $x_1,x_2\in A$ tales que $g\big(f(x_1)\big)=g\big(f(x_2)\big)$. Como $g$ es inyectiva, $f(x_1)=f(x_2)$, y como $f$ es inyectiva, $x_1=x_2$.
+
+\(2\) Sea $c\in C$. Como $g$ es sobreyectiva, existe $b\in B$ tal que $g(b)=c$, y como $f$ es sobreyectiva, existe $a\in A$ tal que $f(a)=b$. Entonces $(g\circ f)(a)=g(b)=c$.
+
+\(3\) Se sigue de (1) y (2).
+:::
+
+## La función inversa {#r-la-función-inversa}
+
+::: {.definition}
+**Definición 21.** Decimos que $f:A\to B$ es *invertible* si existe una función $g:B\to A$ tal que $$g\circ f=\mathrm{id}_A \qquad\text{y}\qquad f\circ g=\mathrm{id}_B.$$
+:::
+
+::: {.lemma}
+**Lema 22.** *Si $f:A\to B$ es invertible, la función $g$ de la definición anterior es única.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $g,h:B\to A$ cumplen $g\circ f=h\circ f=\mathrm{id}_A$ y $f\circ g=f\circ h=\mathrm{id}_B$. Por la asociatividad de la composición, $$g=g\circ\mathrm{id}_B=g\circ(f\circ h)=(g\circ f)\circ h=\mathrm{id}_A\circ h=h.$$
+:::
+
+Gracias al lema, si $f$ es invertible podemos hablar de *la* función inversa de $f$, que denotamos por $f^{-1}:B\to A$. Así, $f^{-1}$ queda caracterizada por $$f^{-1}(y)=x \iff f(x)=y, \qquad x\in A,\ y\in B.$$
+
+::: {.observacion}
+**Observación 23.** La notación $f^{-1}$ no debe confundirse con la función $1/f$. Por ejemplo, si $f:\mathbb{R}\to\mathbb{R}$ está dada por $f(x)=2x$, entonces $f^{-1}(x)=x/2$, mientras que $(1/f)(x)=1/(2x)$.
+:::
+
+::: {.theorem}
+**Teorema 24.** *Una función $f:A\to B$ es invertible si y sólo si es biyectiva.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+($\Rightarrow$) Sea $g:B\to A$ tal que $g\circ f=\mathrm{id}_A$ y $f\circ g=\mathrm{id}_B$. Si $f(x_1)=f(x_2)$, aplicando $g$ obtenemos $$x_1=(g\circ f)(x_1)=g\big(f(x_1)\big)=g\big(f(x_2)\big)=(g\circ f)(x_2)=x_2,$$ así que $f$ es inyectiva. Si $y\in B$, el punto $x=g(y)\in A$ cumple $f(x)=(f\circ g)(y)=y$, así que $f$ es sobreyectiva.
+
+($\Leftarrow$) Supongamos que $f$ es biyectiva. Para cada $y\in B$ existe, por la suprayectividad, algún $x\in A$ con $f(x)=y$, y por la inyectividad este $x$ es único. Definimos $g:B\to A$ asignando a cada $y$ dicho $x$; es decir, $g(y)=x$ si y sólo si $f(x)=y$. Entonces, para $x\in A$, el punto $g\big(f(x)\big)$ es el único elemento de $A$ cuya imagen es $f(x)$, que es $x$; así que $g\circ f=\mathrm{id}_A$. Y para $y\in B$, por definición $f\big(g(y)\big)=y$, así que $f\circ g=\mathrm{id}_B$.
+:::
+
+::: {.corollary}
+**Corolario 25.** *Sean $f:A\to B$ y $g:B\to C$ biyectivas. Entonces:*
+
+1.  *$f^{-1}$ es biyectiva y $(f^{-1})^{-1}=f$.*
+
+2.  *$g\circ f$ es biyectiva y $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Las igualdades $f^{-1}\circ f=\mathrm{id}_A$ y $f\circ f^{-1}=\mathrm{id}_B$ dicen también que $f$ es una inversa de $f^{-1}$. Por el teorema anterior, $f^{-1}$ es biyectiva, y por la unicidad de la inversa, $(f^{-1})^{-1}=f$.
+
+\(2\) Por la Proposición [20](#r-prop-composicion-biyectiva), $g\circ f$ es biyectiva. Además, usando la asociatividad, $$(f^{-1}\circ g^{-1})\circ(g\circ f)=f^{-1}\circ(g^{-1}\circ g)\circ f=f^{-1}\circ f=\mathrm{id}_A,$$ y análogamente $(g\circ f)\circ(f^{-1}\circ g^{-1})=\mathrm{id}_C$. Por la unicidad de la inversa, $(g\circ f)^{-1}=f^{-1}\circ g^{-1}$.
+:::
+
+Observe el orden en el inciso (2): para deshacer "primero $f$, después $g$" hay que aplicar primero $g^{-1}$ y después $f^{-1}$.
+
+::: {.proposition}
+**Proposición 26.** *Sean $A,B\subseteq\mathbb{R}$ y $f:A\to B$ biyectiva. Entonces $$\operatorname{graf}(f^{-1})=\{\,(y,x) : (x,y)\in\operatorname{graf}(f)\,\}.$$ Es decir, la gráfica de $f^{-1}$ es la reflexión de la gráfica de $f$ respecto a la recta $y=x$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Para $(u,v)\in\mathbb{R}^2$, $$\begin{aligned}
+        (u,v)\in\operatorname{graf}(f^{-1})
+        &\iff u\in B \text{ y } v=f^{-1}(u)\\
+        &\iff v\in A \text{ y } f(v)=u\\
+        &\iff (v,u)\in\operatorname{graf}(f).
+\end{aligned}$$
+:::
+
+::: {.example}
+**Ejemplo 27.** Por el Ejemplo [19](#r-ej-inyectivas), la función $g:[0,\infty)\to[0,\infty)$, $g(x)=x^2$, es biyectiva. Su inversa es la función raíz cuadrada, $g^{-1}(y)=\sqrt{y}$, pues para $x,y\geq 0$ se tiene $x^2=y$ si y sólo si $x=\sqrt{y}$ (véase la Figura [3](#r-fig-inversa)).
+:::
+
+::: {#r-ej-inversa-racional .example}
+**Ejemplo 28.** Sea $$f:\mathbb{R}\setminus\{2\}\to\mathbb{R}\setminus\{1\}$$ dada por $f(x)=\dfrac{x+1}{x-2}$. Primero observe que $f$ está bien definida, es decir, que $f(x)\neq 1$ para todo $x\neq 2$: si fuera $\frac{x+1}{x-2}=1$, tendríamos $x+1=x-2$, lo cual es imposible.
+
+Para ver que $f$ es biyectiva, fijamos $y\neq 1$ y buscamos las soluciones $x\neq 2$ de la ecuación $f(x)=y$: $$\frac{x+1}{x-2}=y \iff x+1=y(x-2) \iff x(y-1)=2y+1 \iff x=\frac{2y+1}{y-1},$$ donde usamos que $x\neq 2$ en el primer paso y que $y\neq 1$ en el último. Además, el número $x=\frac{2y+1}{y-1}$ es distinto de $2$, pues $\frac{2y+1}{y-1}=2$ implicaría $2y+1=2y-2$. Así, para cada $y\in\mathbb{R}\setminus\{1\}$ la ecuación $f(x)=y$ tiene *exactamente una* solución en el dominio: la existencia dice que $f$ es sobreyectiva y la unicidad que es inyectiva. Por lo tanto, $f$ es biyectiva y $$f^{-1}:\mathbb{R}\setminus\{1\}\to\mathbb{R}\setminus\{2\}, \qquad f^{-1}(y)=\frac{2y+1}{y-1}.$$
+:::
+
+::: {.observacion}
+**Observación 29.** El procedimiento de "despejar $x$" en la ecuación $f(x)=y$ prueba la inyectividad y la sobreyectividad al mismo tiempo, pero sólo si se cuida que cada paso sea una equivalencia y que la solución encontrada pertenezca al dominio. Por ejemplo, de $y=x^2$ no se puede despejar "$x=\sqrt{y}$" en $\mathbb{R}$: la ecuación tiene dos soluciones si $y>0$, que es otra forma de decir que $x^2$ no es inyectiva en $\mathbb{R}$.
+:::
+
+::: {#r-fig-inversa .figura}
+![](figuras/semana02-fig5.svg){fig-alt="Las gráficas de x^2 y sqrtx en 0,infty) son reflexiones una de la otra respecto a la recta y=x: el punto (a,b) está en una si y sólo si (b,a" width="62%"}
+
+**Figura 3.** Las gráficas de $x^2$ y $\sqrt{x}$ en $[0,\infty)$ son reflexiones una de la otra respecto a la recta $y=x$: el punto $(a,b)$ está en una si y sólo si $(b,a)$ está en la otra.
+:::
+
+::: {.observacion}
+**Observación 30.** Sea $f:A\to B$ con $A\neq\varnothing$. Se puede demostrar que $f$ es inyectiva si y sólo si tiene una *inversa izquierda*, es decir, una función $g:B\to A$ con $g\circ f=\mathrm{id}_A$; y que $f$ es sobreyectiva si y sólo si tiene una *inversa derecha*, es decir, una función $h:B\to A$ con $f\circ h=\mathrm{id}_B$. La segunda equivalencia requiere, en general, el axioma de elección: para construir $h$ hay que elegir, para cada $y\in B$, un elemento de $\{x\in A : f(x)=y\}$.
+:::
+
+## Ejercicios
+
+1.  Demuestre que $f:\mathbb{R}\to\mathbb{R}$, $f(x)=-2x+1$, es biyectiva y encuentre $f^{-1}$.
+
+2.  Sean $f:A\to B$ y $g:B\to C$. Demuestre que si $g\circ f$ es inyectiva, entonces $f$ es inyectiva, y que si $g\circ f$ es sobreyectiva, entonces $g$ es sobreyectiva. Dé ejemplos que muestren que $g$ no tiene que ser inyectiva y $f$ no tiene que ser sobreyectiva.
+
+3.  Demuestre que cada función es biyectiva entre los conjuntos indicados y encuentre su inversa:  (a) $$f:\mathbb{R}\setminus\{-3\}\to\mathbb{R}\setminus\{2\},$$ $f(x)=\dfrac{2x-1}{x+3}$;  (b) $g:[2,\infty)\to[-3,\infty)$, $g(x)=x^2-4x+1$.
+
+4.  Demuestre la primera equivalencia de la observación anterior: si $A\neq\varnothing$, entonces $f:A\to B$ es inyectiva si y sólo si tiene una inversa izquierda.
+
+::: {.pasos}
+[Anterior: 1.6. Funciones](1-6-funciones.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.8. Paridad, monotonía y acotación](1-8-paridad-monotonia-y-acotacion.qmd){.siguiente}
+:::

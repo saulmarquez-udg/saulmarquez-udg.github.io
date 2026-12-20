@@ -1,0 +1,133 @@
+---
+title: "2.4. Álgebra de límites y teorema del sándwich"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 4
+description: "Gracias a la caracterización por sucesiones, las propiedades de los límites de funciones se deducen de las propiedades análogas para sucesiones."
+---
+
+## Álgebra de límites {#r-álgebra-de-límites}
+
+Gracias a la caracterización por sucesiones, las propiedades de los límites de funciones se deducen de las propiedades análogas para sucesiones. En esta sección, $f,g:A\to\mathbb{R}$ y $x_0$ es un punto de acumulación de $A$.
+
+::: {#r-teo-algebra .theorem}
+**Teorema 11 (Álgebra de límites).** *Supongamos que $\lim_{x\to x_0}f(x)=L$ y $\lim_{x\to x_0}g(x)=M$, y sea $c\in\mathbb{R}$. Entonces:*
+
+1.  *$$\lim_{x\to x_0}\big(f(x)+g(x)\big)=L+M$$  y  $\displaystyle\lim_{x\to x_0}c\,f(x)=cL$;*
+
+2.  *$\displaystyle\lim_{x\to x_0}f(x)g(x)=LM$;*
+
+3.  *si $M\neq 0$, entonces $$\lim_{x\to x_0}\frac{f(x)}{g(x)}=\frac LM.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) y (2). Sea $(x_n)$ una sucesión en $A\setminus\{x_0\}$ con $x_n\to x_0$. Por el Teorema [5](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-sucesiones), $f(x_n)\to L$ y $g(x_n)\to M$. Por el Teorema [A](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-A), $f(x_n)+g(x_n)\to L+M$ y $f(x_n)g(x_n)\to LM$; tomando $g=c$ constante se obtiene $cf(x_n)\to cL$. Como la sucesión era arbitraria, el Teorema [5](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-sucesiones) da las conclusiones.
+
+\(3\) Hay que cuidar el dominio: $\frac fg$ está definida en $D=\{x\in A: g(x)\neq0\}$. Supongamos $M>0$ (el caso $M<0$ es análogo). Por la conservación del signo (Semana 3), existe $\delta_0>0$ tal que $g(x)>\frac M2>0$ para $x\in A$ con $0<|x-x_0|<\delta_0$; así, todos esos puntos están en $D$, y $x_0$ es punto de acumulación de $D$. Ahora, si $(x_n)$ es una sucesión en $D\setminus\{x_0\}$ con $x_n\to x_0$, entonces $f(x_n)\to L$, $g(x_n)\to M\neq0$ y $g(x_n)\neq0$, así que $\frac{f(x_n)}{g(x_n)}\to\frac LM$ por el Teorema [A](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-A).
+:::
+
+::: {#r-cor-polinomios .corollary}
+**Corolario 12.** *Si $p$ es un polinomio, entonces $\lim_{x\to x_0}p(x)=p(x_0)$ para todo $x_0\in\mathbb{R}$. Si $r=\frac pq$ es una función racional y $q(x_0)\neq0$, entonces $\lim_{x\to x_0}r(x)=r(x_0)$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sabemos que $\lim_{x\to x_0}c=c$ y $\lim_{x\to x_0}x=x_0$ (Semana 3). Aplicando el inciso (2) del teorema e inducción, $\lim_{x\to x_0}x^k=x_0^k$ para todo $k\in\mathbb{N}$; y por el inciso (1), $$\lim_{x\to x_0}\sum_{k=0}^na_kx^k=\sum_{k=0}^na_kx_0^k.$$ La afirmación sobre $r$ se sigue del inciso (3).
+:::
+
+::: {.example}
+**Ejemplo 13.**
+
+1.  $$\lim_{x\to2}\frac{5x-12}{2x+10}=\frac{10-12}{4+10}=-\frac17,$$ por el Corolario [12](#r-cor-polinomios), pues el denominador no se anula en $2$. Compare con la demostración $\varepsilon$-$\delta$ de un límite similar en la Semana 3.
+
+2.  Si $f(x)\geq0$ y $\lim_{x\to x_0}f(x)=L$, entonces $\lim_{x\to x_0}\sqrt{f(x)}=\sqrt L$, por el Teorema [5](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-sucesiones) y el Teorema [A](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-A)(4). Por ejemplo, $\lim_{x\to3}\sqrt{x^2+7}=\sqrt{16}=4$.
+:::
+
+::: {#r-obs-reciproco .observacion}
+**Observación 14.** El álgebra de límites da condiciones *suficientes*. Que $f+g$ o $fg$ tengan límite no implica que $f$ y $g$ lo tengan: la función de Dirichlet $\chi_{\mathbb{Q}}$ y la función $-\chi_{\mathbb{Q}}$ no tienen límite en ningún punto, pero su suma es la función cero, cuyo límite es $0$ en todo punto. Del mismo modo, $$\chi_{\mathbb{Q}}\cdot\chi_{\mathbb{R}\setminus\mathbb{Q}}=0.$$ Además, el inciso (3) no dice nada cuando $M=0$: ese caso, que es justamente el de la derivada, requiere las técnicas de la Sección [2.7](2-7-formas-indeterminadas-y-tecnicas-algebraicas.qmd).
+:::
+
+::: {#r-prop-cambio .proposition}
+**Proposición 15 (Cambio de variable).** *Sean $g:A\to\mathbb{R}$ y $f:B\to\mathbb{R}$ con $g(A)\subseteq B$, $x_0$ un punto de acumulación de $A$ y $y_0$ un punto de acumulación de $B$. Supongamos que*
+
+1.  *$\lim_{x\to x_0}g(x)=y_0$;*
+
+2.  *existe $\delta_0>0$ tal que $g(x)\neq y_0$ para todo $x\in A$ con $0<|x-x_0|<\delta_0$; y*
+
+3.  *$\lim_{y\to y_0}f(y)=L$.*
+
+*Entonces $\lim_{x\to x_0}f\big(g(x)\big)=L$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $(x_n)$ en $A\setminus\{x_0\}$ con $x_n\to x_0$. Por (i), $y_n=g(x_n)\to y_0$, y por (ii), $y_n\neq y_0$ para $n$ suficientemente grande. Así, salvo un número finito de términos, $(y_n)$ es una sucesión en $B\setminus\{y_0\}$ que converge a $y_0$, y por (iii) y el Teorema [5](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-sucesiones), $f(y_n)\to L$. Es decir, $f(g(x_n))\to L$, y el Teorema [5](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-sucesiones) da la conclusión.
+:::
+
+::: {.observacion}
+**Observación 16.** La hipótesis (ii) no se puede omitir. Sea $f(y)=0$ si $y\neq0$ y $f(0)=1$, de modo que $\lim_{y\to0}f(y)=0$, y sea $g(x)=0$ para todo $x$. Entonces $\lim_{x\to0}g(x)=0$, pero $f(g(x))=1$ para todo $x$, así que $\lim_{x\to0}f(g(x))=1\neq0$. En la Semana 5 veremos que, cuando $f$ es continua en $y_0$, la hipótesis (ii) es innecesaria.
+:::
+
+::: {#r-prop-orden .proposition}
+**Proposición 17.** *Supongamos que $\lim_{x\to x_0}f(x)=L$, $\lim_{x\to x_0}g(x)=M$ y que existe $\delta_0>0$ tal que $f(x)\leq g(x)$ para todo $x\in A$ con $0<|x-x_0|<\delta_0$. Entonces $L\leq M$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Como $x_0$ es punto de acumulación de $A$, existe una sucesión $(x_n)$ en $A\setminus\{x_0\}$ con $x_n\to x_0$ (tomando $x_n$ con $0<|x_n-x_0|<\frac1n$). Para $n$ suficientemente grande, $0<|x_n-x_0|<\delta_0$ y $f(x_n)\leq g(x_n)$. Como $f(x_n)\to L$ y $g(x_n)\to M$, el Teorema [A](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-A)(2) da $L\leq M$.
+:::
+
+## El teorema del sándwich {#r-el-teorema-del-sándwich}
+
+::: {#r-teo-sandwich .theorem}
+**Teorema 18 (Teorema del sándwich).** *Sean $f,g,h:A\to\mathbb{R}$ y $x_0$ un punto de acumulación de $A$. Supongamos que existe $\delta_0>0$ tal que $$f(x)\leq g(x)\leq h(x) \qquad\text{para todo } x\in A \text{ con } 0<|x-x_0|<\delta_0,$$ y que $\lim_{x\to x_0}f(x)=\lim_{x\to x_0}h(x)=L$. Entonces $\lim_{x\to x_0}g(x)=L$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $(x_n)$ en $A\setminus\{x_0\}$ con $x_n\to x_0$. Para $n$ suficientemente grande, $0<|x_n-x_0|<\delta_0$, así que $f(x_n)\leq g(x_n)\leq h(x_n)$. Como $f(x_n)\to L$ y $h(x_n)\to L$, por el sándwich para sucesiones, $g(x_n)\to L$. Por el Teorema [5](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-sucesiones), $\lim_{x\to x_0}g(x)=L$.
+:::
+
+::: {#r-cor-cero-acotada .corollary}
+**Corolario 19.** *Si $\lim_{x\to x_0}f(x)=0$ y $g$ es acotada en $\{x\in A:0<|x-x_0|<\delta_0\}$ para algún $\delta_0>0$, entonces $\lim_{x\to x_0}f(x)g(x)=0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $|g(x)|\leq K$ en ese conjunto, entonces $-K|f(x)|\leq f(x)g(x)\leq K|f(x)|$ ahí, y $K|f(x)|\to0$. Aplique el teorema del sándwich.
+:::
+
+::: {#r-ej-xsen1x .example}
+**Ejemplo 20.**
+
+1.  $$\lim_{x\to0}x\operatorname{sen}\frac1x=0,$$ por el Corolario [19](#r-cor-cero-acotada), ya que $x\to0$ y $\left|\operatorname{sen}\frac1x\right|\leq1$ (Figura [2](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-fig-sen1x)). Compare con el Ejemplo [8](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-ej-sen1x): multiplicar por $x$ "apaga" la oscilación.
+
+2.  $\displaystyle\lim_{x\to0}x^2\cos\frac{1}{x^2}=0$ y $\displaystyle\lim_{x\to0}x\,\chi_{\mathbb{Q}}(x)=0$, por el mismo argumento.
+:::
+
+## Explore: el teorema del sándwich
+
+La función $x\operatorname{sen}\frac1x$ (marrón) oscila infinitas veces cerca de $0$, pero queda atrapada entre $-|x|$ y $|x|$. Acerque la vista al origen con la rueda del ratón y la tecla Mayúsculas, o con dos dedos en la pantalla.
+
+::: {.grafica f="x*sin(1/x)" g="abs(x)" h="-abs(x)" x="-1,1" y="-1,1" iguales="si" ejes="x, y"}
+:::
+
+## Ejercicios
+
+1.  Calcule, justificando con los resultados de esta sección:
+    
+    1.  $\displaystyle\lim_{x\to-1}\frac{x^3+2x}{x^2+1}$
+    
+    2.  $\displaystyle\lim_{x\to4}\sqrt{\frac{x+5}{x-3}}$
+    
+    3.  $$\lim_{x\to0}x^2\left(1+\operatorname{sen}^2\frac1x\right)$$
+
+2.  Demuestre que si $\lim_{x\to x_0}f(x)=L$, entonces $\lim_{x\to x_0}|f(x)|=|L|$. ¿Es cierto el recíproco?
+
+3.  Demuestre el inciso (1) del Teorema [11](#r-teo-algebra) directamente con la definición $\varepsilon$-$\delta$.
+
+4.  Sean $f$ y $g$ tales que $\lim_{x\to x_0}f(x)$ existe y $\lim_{x\to x_0}g(x)$ no existe. Demuestre que $\lim_{x\to x_0}(f+g)(x)$ no existe. ¿Qué puede decirse del producto?
+
+5.  Sea $f:\mathbb{R}\to\mathbb{R}$ tal que $|f(x)-3|\leq 2|x-1|^2$ para todo $x$. Calcule $\lim_{x\to1}f(x)$.
+
+::: {.pasos}
+[Anterior: 2.3. Límites laterales y caracterización por sucesiones](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.5. Límites trigonométricos](2-5-limites-trigonometricos.qmd){.siguiente}
+:::

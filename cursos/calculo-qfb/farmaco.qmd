@@ -1,5 +1,5 @@
 ---
-title: "5.1. Eliminación de un fármaco"
+title: "5.2. Eliminación de un fármaco"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "El modelo exponencial de primer orden y la vida media."
 date: 2026-12-20
@@ -24,6 +24,6 @@ $$t_{1/2} = \frac{\ln 2}{k}.$$
 **Explore.** ¿La vida media cambia al mover $A$? ¿Y al mover $k$?
 
 ::: {.pasos}
-[Anterior: La derivada como rapidez de cambio](leccion-derivada.qmd){.anterior}
+[Anterior: 5.1. Una arritmia a las dos de la madrugada](problema-5-arritmia.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
 :::

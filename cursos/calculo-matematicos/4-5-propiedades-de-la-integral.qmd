@@ -1,0 +1,101 @@
+---
+title: "4.5. Propiedades de la integral"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 12
+description: "Contenido: Linealidad; Aditividad respecto al intervalo; Monotonía y desigualdades."
+---
+
+## Linealidad {#r-linealidad}
+
+::: {#r-teo-linealidad .theorem}
+**Teorema 15 (Linealidad).** *Si $f,g$ son integrables en $[a,b]$ y $c\in\mathbb{R}$, entonces $f+g$ y $cf$ son integrables y $$\int_a^b(f+g)=\int_a^bf+\int_a^bg, \qquad \int_a^bcf=c\int_a^bf.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+*Suma.* Por la Proposición [9](4-3-la-integral.qmd#r-prop-sucesiones) existen particiones $Q_n$ y $R_n$ con $U(f,Q_n)-L(f,Q_n)\to0$ y $U(g,R_n)-L(g,R_n)\to0$. Por el lema del refinamiento, $P_n=Q_n\cup R_n$ cumple lo mismo para $f$ y para $g$. En cada subintervalo de $P_n$, por el Teorema [A](4-1-el-problema-del-area.qmd#r-teo-A)(4), $\inf f+\inf g\leq\inf(f+g)$ y $\sup(f+g)\leq\sup f+\sup g$; sumando, $$L(f,P_n)+L(g,P_n)\leq L(f+g,P_n)\leq U(f+g,P_n)\leq U(f,P_n)+U(g,P_n).$$ Así, $$U(f+g,P_n)-L(f+g,P_n)\leq\big(U(f,P_n)-L(f,P_n)\big)+\big(U(g,P_n)-L(g,P_n)\big)\to0,$$ y $f+g$ es integrable; además, $\int_a^b(f+g)=\lim L(f+g,P_n)$, que por el sándwich es igual a $$\lim\big(L(f,P_n)+L(g,P_n)\big)=\int_a^bf+\int_a^bg.$$
+
+*Múltiplo.* Si $c\geq0$, entonces $\inf(cf)=c\inf f$ y $\sup(cf)=c\sup f$ en cada subintervalo, así que $L(cf,P)=cL(f,P)$ y $U(cf,P)=cU(f,P)$. Si $c<0$, los papeles se intercambian: $L(cf,P)=cU(f,P)$ y $U(cf,P)=cL(f,P)$. En ambos casos, con las particiones $P_n$ de $f$ se obtiene $$U(cf,P_n)-L(cf,P_n)=|c|\big(U(f,P_n)-L(f,P_n)\big)\to0,$$ y la integral es $c\int_a^bf$.
+:::
+
+## Aditividad respecto al intervalo {#r-aditividad-respecto-al-intervalo}
+
+::: {#r-teo-aditividad .theorem}
+**Teorema 16 (Aditividad).** *Sea $f:[a,b]\to\mathbb{R}$ acotada y $a<c<b$. Entonces $f$ es integrable en $[a,b]$ si y sólo si es integrable en $[a,c]$ y en $[c,b]$, y en tal caso $$\int_a^bf=\int_a^cf+\int_c^bf.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $P$ es una partición de $[a,b]$ que contiene a $c$, entonces $P_1=P\cap[a,c]$ y $P_2=P\cap[c,b]$ son particiones de $[a,c]$ y de $[c,b]$, y $$L(f,P)=L(f,P_1)+L(f,P_2), \qquad U(f,P)=U(f,P_1)+U(f,P_2).$$ ($\Leftarrow$) Si $(P_{1,n})$ y $(P_{2,n})$ son sucesiones de particiones de $[a,c]$ y $[c,b]$ como en la Proposición [9](4-3-la-integral.qmd#r-prop-sucesiones), entonces $P_n=P_{1,n}\cup P_{2,n}$ es una partición de $[a,b]$ con $U(f,P_n)-L(f,P_n)\to0$, y tomando límites en las igualdades anteriores se obtiene la fórmula. ($\Rightarrow$) Si $(P_n)$ es una sucesión para $f$ en $[a,b]$, al agregarle el punto $c$ la diferencia $U-L$ no aumenta (lema del refinamiento), y como $U(f,P_n)-L(f,P_n)$ es la suma de las diferencias correspondientes en $[a,c]$ y $[c,b]$, que son no negativas, ambas tienden a $0$.
+:::
+
+Es conveniente definir, para $a<b$, $$\int_a^af=0, \qquad \int_b^af=-\int_a^bf.$$ Con estas convenciones, la fórmula $\int_a^bf=\int_a^cf+\int_c^bf$ vale para cualesquiera $a,b,c$ en un intervalo donde $f$ es integrable, sin importar su orden (ejercicio).
+
+## Monotonía y desigualdades {#r-monotonía-y-desigualdades}
+
+::: {#r-teo-monotonia .theorem}
+**Teorema 17 (Monotonía).** *Si $f,g$ son integrables en $[a,b]$ y $f(x)\leq g(x)$ para todo $x\in[a,b]$, entonces $\int_a^bf\leq\int_a^bg$. En particular, si $m\leq f\leq M$ en $[a,b]$, entonces $$m(b-a)\leq\int_a^bf\leq M(b-a).$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Para toda partición, $L(f,P)\leq L(g,P)$, pues $\inf f\leq\inf g$ en cada subintervalo. Tomando supremos, $\int_a^bf\leq\int_a^bg$. La segunda afirmación se obtiene comparando $f$ con las funciones constantes $m$ y $M$.
+:::
+
+::: {#r-prop-valor-absoluto .proposition}
+**Proposición 18.** *Si $f$ es integrable en $[a,b]$, entonces $|f|$ también lo es, y $$\left|\int_a^bf\right|\leq\int_a^b|f|.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+En cada subintervalo, para $x,y$ en él, $\big||f(x)|-|f(y)|\big|\leq|f(x)-f(y)|\leq M_i-m_i$; así, $\sup|f|-\inf|f|\leq M_i-m_i$ en cada subintervalo, y $U(|f|,P)-L(|f|,P)\leq U(f,P)-L(f,P)$. Con la Proposición [9](4-3-la-integral.qmd#r-prop-sucesiones), $|f|$ es integrable. Como $-|f|\leq f\leq|f|$, por la monotonía y la linealidad, $-\int_a^b|f|\leq\int_a^bf\leq\int_a^b|f|$.
+:::
+
+::: {#r-ej-valor-absoluto .example}
+**Ejemplo 19.** *El recíproco es falso.* Sea $f(x)=1$ si $x\in\mathbb{Q}$ y $f(x)=-1$ si $x\notin\mathbb{Q}$, en $[0,1]$. Entonces $|f|=1$ es integrable, pero $L(f,P)=-1$ y $U(f,P)=1$ para toda partición, así que $f$ no es integrable.
+:::
+
+::: {#r-prop-integral-cero .proposition}
+**Proposición 20.** *Si $f$ es continua en $[a,b]$, $f\geq0$ y $\int_a^bf=0$, entonces $f(x)=0$ para todo $x\in[a,b]$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $f(c)>0$ para algún $c\in[a,b]$. Por la conservación del signo, existe un intervalo $[\alpha,\beta]\subseteq[a,b]$, con $\alpha<\beta$ y $c\in[\alpha,\beta]$, en el que $f(x)\geq\frac{f(c)}{2}$. Por la aditividad y la monotonía (y como $f\geq0$ en el resto), $$\int_a^bf\geq\int_\alpha^\beta f\geq\frac{f(c)}{2}(\beta-\alpha)>0,$$ lo cual es una contradicción.
+:::
+
+La continuidad es necesaria: la función del Ejemplo [10](4-3-la-integral.qmd#r-ej-integrales-definicion)(4) es no negativa, tiene integral $0$ y no es la función cero. Y sin la hipótesis $f\geq0$ la conclusión también falla: $\int_{-1}^1x\,dx=0$.
+
+## Áreas con signo {#r-áreas-con-signo}
+
+Si $f\geq0$, la integral $\int_a^bf$ es el área de la región bajo la gráfica. Si $f\leq0$, por la linealidad, $\int_a^bf=-\int_a^b(-f)$ es el *negativo* del área de la región entre la gráfica y el eje $x$. En general, si $f$ cambia de signo, la integral cuenta con signo positivo las áreas por encima del eje $x$ y con signo negativo las que están por debajo: $$\int_a^bf=(\text{área sobre el eje})-(\text{área bajo el eje}).$$ El área total de la región entre la gráfica y el eje $x$, sin signo, es $\int_a^b|f|$.
+
+::: {.example}
+**Ejemplo 21.** $\int_{-1}^2x\,dx=\frac{4-1}{2}=\frac32$. Geométricamente, es el área del triángulo sobre el eje, $\frac12\cdot2\cdot2=2$, menos la del triángulo bajo el eje, $\frac12\cdot1\cdot1=\frac12$ (Figura [4](#r-fig-signo)). En cambio, el área total es $\int_{-1}^2|x|\,dx=2+\frac12=\frac52$.
+:::
+
+::: {#r-fig-signo .figura}
+![](figuras/semana12-fig5.svg){fig-alt="int_-1^2x,dx=2-frac12: el área sobre el eje se cuenta positiva y el área bajo el eje, negativa." width="62%"}
+
+**Figura 4.** $\int_{-1}^2x\,dx=2-\frac12$: el área sobre el eje se cuenta positiva y el área bajo el eje, negativa.
+:::
+
+## Ejercicios
+
+1.  Sin calcular las integrales, demuestre que\
+    $$\frac23\leq\int_0^1\frac{dx}{1+x^2}\leq1,$$  $\displaystyle\int_0^1x^3\,dx\leq\int_0^1x^2\,dx$  y  $\displaystyle\int_1^2\frac{dx}{x}\leq\frac34$. (*Sugerencia para la última:* divida en $\left[1,\frac32\right]$ y $\left[\frac32,2\right]$.)
+
+2.  Use los ejemplos de esta semana y las propiedades para calcular $\int_{-2}^3(2x^2-5x+1)\,dx$. Interprete el resultado como área con signo.
+
+3.  Use la geometría para calcular $\int_{-r}^r\sqrt{r^2-x^2}\,dx$ y $\int_0^3|x-1|\,dx$.
+
+4.  Demuestre que si $f$ es integrable e impar en $[-a,a]$, entonces $\int_{-a}^af=0$; y que si es par, $\int_{-a}^af=2\int_0^af$. (*Sugerencia:* relacione las sumas de $f$ en particiones simétricas.)
+
+5.  Demuestre que si $f$ y $g$ son integrables, también lo es $\max\{f,g\}$. *Sugerencia:* $\max\{f,g\}=\frac{f+g+|f-g|}{2}$.
+
+6.  Sean $f$ integrable en $[a,b]$ y $g$ una función que difiere de $f$ sólo en un número finito de puntos. Demuestre que $g$ es integrable y $\int_a^bg=\int_a^bf$.
+
+7.  Demuestre la fórmula $\int_a^bf=\int_a^cf+\int_c^bf$ para cualquier orden de $a,b,c$, usando las convenciones.
+
+::: {.pasos}
+[Anterior: 4.4. Funciones integrables](4-4-funciones-integrables.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.6. El Primer Teorema Fundamental del Cálculo](4-6-el-primer-teorema-fundamental-del-calculo.qmd){.siguiente}
+:::

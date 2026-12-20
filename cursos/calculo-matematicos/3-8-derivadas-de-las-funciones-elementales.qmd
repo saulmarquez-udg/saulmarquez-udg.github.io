@@ -1,0 +1,136 @@
+---
+title: "3.8. Derivadas de las funciones elementales"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 8
+description: "Este es el lugar donde se usa de manera esencial que medimos los ángulos en radianes: si $x$ se mide en grados, la derivada del seno es $\\frac{\\pi}{180}\\cos x$."
+---
+
+## Funciones trigonométricas {#r-funciones-trigonométricas}
+
+::: {#r-prop-trig .proposition}
+**Proposición 9.** *Las funciones $\operatorname{sen}$ y $\cos$ son derivables en $\mathbb{R}$, con $$(\operatorname{sen}x)'=\cos x, \qquad (\cos x)'=-\operatorname{sen}x.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por la fórmula de adición, para $h\neq0$, $$\begin{aligned}
+        \frac{\operatorname{sen}(x+h)-\operatorname{sen}x}{h}&=\operatorname{sen}x\cdot\frac{\cos h-1}{h}+\cos x\cdot\frac{\operatorname{sen}h}{h}\\
+        &\xrightarrow[h\to0]{}\operatorname{sen}x\cdot0+\cos x\cdot1=\cos x,
+\end{aligned}$$ por el Teorema [B](3-7-la-regla-de-la-cadena.qmd#r-teo-B)(1). Análogamente, $$\frac{\cos(x+h)-\cos x}{h}=\cos x\cdot\frac{\cos h-1}{h}-\operatorname{sen}x\cdot\frac{\operatorname{sen}h}{h}\to-\operatorname{sen}x.$$
+:::
+
+Este es el lugar donde se usa de manera esencial que medimos los ángulos en radianes: si $x$ se mide en grados, la derivada del seno es $\frac{\pi}{180}\cos x$. Con la regla del cociente se obtienen las demás: $$(\tan x)'=\frac{\cos^2x+\operatorname{sen}^2x}{\cos^2x}=\sec^2x=1+\tan^2x, \qquad (\cot x)'=-\csc^2x,$$ $$(\sec x)'=\sec x\tan x, \qquad (\csc x)'=-\csc x\cot x,$$ cada una en el dominio de la función correspondiente.
+
+## La exponencial y el logaritmo {#r-la-exponencial-y-el-logaritmo}
+
+Para derivar $a^x$ calculamos el cociente $$\frac{a^{x+h}-a^x}{h}=a^x\cdot\frac{a^h-1}{h}.$$ Todo depende, entonces, del límite de $\frac{a^h-1}{h}$ cuando $h\to0$, que es la derivada de $a^x$ en $0$. Numéricamente:
+
+::: {.center}
+|        $h$        |  $0.1$   |  $0.01$  | $0.001$  |
+|:-----------------:|:--------:|:--------:|:--------:|
+| $\frac{2^h-1}{h}$ | $0.7177$ | $0.6956$ | $0.6934$ |
+| $\frac{e^h-1}{h}$ | $1.0517$ | $1.0050$ | $1.0005$ |
+| $\frac{3^h-1}{h}$ | $1.1612$ | $1.1047$ | $1.0992$ |
+:::
+
+Para $a=2$ el límite parece ser menor que $1$, para $a=3$ mayor que $1$, y para la base $e=2.71828\ldots$ parece ser exactamente $1$. Esto es lo que hace especial al número $e$. Con las herramientas que tenemos no podemos demostrarlo, así que lo admitimos.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-C .teorema}
+**Teorema C (Admitido).** *$\displaystyle\lim_{h\to0}\frac{e^h-1}{h}=1$.*
+:::
+:::
+
+::: {.observacion}
+**Observación 10.** En la Semana 13 definiremos $\ln x=\int_1^x\frac{dt}{t}$; el Teorema Fundamental del Cálculo dará directamente $(\ln x)'=\frac1x$, y de ahí, con el Teorema [4](3-7-la-regla-de-la-cadena.qmd#r-teo-inversa), se obtendrá el Teorema [C](#r-teo-C). Así, el resultado admitido quedará demostrado. **Para Análisis:** si $e^x$ se define con la serie $\sum_{n=0}^\infty\frac{x^n}{n!}$, entonces $$\frac{e^h-1}{h}=1+\frac h2+\frac{h^2}{6}+\cdots\to1.$$
+:::
+
+::: {#r-prop-exp-log .proposition}
+**Proposición 11.**
+
+1.  *$(e^x)'=e^x$ para todo $x\in\mathbb{R}$.*
+
+2.  *$(\ln x)'=\dfrac1x$ para $x>0$, y $(\ln|x|)'=\dfrac1x$ para $x\neq0$.*
+
+3.  *Si $a>0$, $(a^x)'=a^x\ln a$; si además $a\neq1$, $(\log_ax)'=\dfrac{1}{x\ln a}$ para $x>0$.*
+
+4.  *Si $r\in\mathbb{R}$, $(x^r)'=r\,x^{r-1}$ para $x>0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) $$\dfrac{e^{x+h}-e^x}{h}=e^x\,\dfrac{e^h-1}{h}\to e^x,$$ por el Teorema [C](#r-teo-C).
+
+\(2\) La función $e^x$ es continua, creciente y derivable en $\mathbb{R}$, con derivada $e^x>0$. Por el Teorema [4](3-7-la-regla-de-la-cadena.qmd#r-teo-inversa), su inversa $\ln$ es derivable en $(0,\infty)$ y $(\ln y)'=\frac{1}{e^{\ln y}}=\frac1y$. Si $x<0$, por la regla de la cadena, $(\ln|x|)'=(\ln(-x))'=\frac{1}{-x}\cdot(-1)=\frac1x$.
+
+\(3\) Como $a^x=e^{x\ln a}$, por la regla de la cadena $(a^x)'=e^{x\ln a}\ln a=a^x\ln a$. Y como $\log_ax=\frac{\ln x}{\ln a}$, $(\log_ax)'=\frac{1}{x\ln a}$.
+
+\(4\) Como $x^r=e^{r\ln x}$ para $x>0$, $$(x^r)'=e^{r\ln x}\cdot\frac rx=x^r\cdot\frac rx=rx^{r-1}.$$
+:::
+
+En particular, la derivada de $a^x$ en $0$ es $\ln a$, lo que explica la tabla: $\ln2\approx0.6931$ y $\ln3\approx1.0986$. Como $\ln$ es inyectiva, $e$ es la *única* base cuya exponencial es su propia derivada (en el sentido de que $(a^x)'=a^x$ si y sólo si $\ln a=1$), como anunciamos en la Semana 2.
+
+::: {.example}
+**Ejemplo 12 (Derivación logarítmica).** Para derivar $f(x)=x^x$, con $x>0$, no sirve ni la regla de la potencia (el exponente no es constante) ni la de la exponencial (la base no es constante). Escribimos $x^x=e^{x\ln x}$, y por la regla de la cadena, $$(x^x)'=e^{x\ln x}\left(\ln x+x\cdot\frac1x\right)=x^x(\ln x+1).$$ En general, para $f(x)>0$, la igualdad $(\ln f(x))'=\frac{f'(x)}{f(x)}$ permite derivar productos y cocientes complicados tomando primero el logaritmo.
+:::
+
+## Funciones trigonométricas inversas {#r-funciones-trigonométricas-inversas}
+
+::: {#r-prop-trig-inversas .proposition}
+**Proposición 13.**
+
+1.  *$\operatorname{arcsen}$ es derivable en $(-1,1)$ y $(\operatorname{arcsen}x)'=\dfrac{1}{\sqrt{1-x^2}}$.*
+
+2.  *$\arccos$ es derivable en $(-1,1)$ y $(\arccos x)'=-\dfrac{1}{\sqrt{1-x^2}}$.*
+
+3.  *$\arctan$ es derivable en $\mathbb{R}$ y $(\arctan x)'=\dfrac{1}{1+x^2}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) El seno es continuo, creciente y derivable en $\left(-\frac\pi2,\frac\pi2\right)$, con derivada $\cos y>0$. Por el Teorema [4](3-7-la-regla-de-la-cadena.qmd#r-teo-inversa), $\operatorname{arcsen}$ es derivable en $(-1,1)$ y $$(\operatorname{arcsen}x)'=\frac{1}{\cos(\operatorname{arcsen}x)}=\frac{1}{\sqrt{1-x^2}},$$ donde usamos la identidad $\cos(\operatorname{arcsen}x)=\sqrt{1-x^2}$ de la Semana 2. En $x=\pm1$ el teorema no se aplica, pues $\cos\left(\pm\frac\pi2\right)=0$: la gráfica de $\operatorname{arcsen}$ tiene tangentes verticales en sus extremos.
+
+\(2\) Es análogo, con $\cos$ en $(0,\pi)$ y $\operatorname{sen}(\arccos x)=\sqrt{1-x^2}$.
+
+\(3\) La tangente es continua, creciente y derivable en $\left(-\frac\pi2,\frac\pi2\right)$, con derivada $1+\tan^2y>0$. Así, $$(\arctan x)'=\frac{1}{1+\tan^2(\arctan x)}=\frac{1}{1+x^2}.$$
+:::
+
+Observe que las derivadas de $\operatorname{arcsen}$ y $\arctan$ son funciones algebraicas, aunque las funciones mismas no lo sean. Esto será importante en el cálculo de integrales (Semanas 13 y 14).
+
+::: {.center}
+| $f(x)$ | $f'(x)$ | donde | $f(x)$ | $f'(x)$ | donde |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| $x^r$ | $rx^{r-1}$ | $x>0$ | $\tan x$ | $\sec^2x$ | $\cos x\neq0$ |
+| $e^x$ | $e^x$ | $\mathbb{R}$ | $\operatorname{arcsen}x$ | $\frac{1}{\sqrt{1-x^2}}$ | $|x|<1$ |
+| $\ln|x|$ | $\frac1x$ | $x\neq0$ | $\arccos x$ | $-\frac{1}{\sqrt{1-x^2}}$ | $|x|<1$ |
+| $a^x$ | $a^x\ln a$ | $\mathbb{R}$ | $\arctan x$ | $\frac{1}{1+x^2}$ | $\mathbb{R}$ |
+| $\operatorname{sen}x$ | $\cos x$ | $\mathbb{R}$ | $\sec x$ | $\sec x\tan x$ | $\cos x\neq0$ |
+| $\cos x$ | $-\operatorname{sen}x$ | $\mathbb{R}$ | $\cot x$ | $-\csc^2x$ | $\operatorname{sen}x\neq0$ |
+:::
+
+::: {.example}
+**Ejemplo 14.**
+
+1.  $\left(e^{-x^2}\right)'=-2x\,e^{-x^2}$  y  $\left(\ln(x^2+1)\right)'=\dfrac{2x}{x^2+1}$.
+
+2.  $\left(\operatorname{sen}(e^x)\right)'=e^x\cos(e^x)$  y  $$\left(e^{\operatorname{sen}x}\right)'=e^{\operatorname{sen}x}\cos x.$$
+
+3.  Sea $f(x)=\arctan x+\arctan\frac1x$, para $x\neq0$. Por la regla de la cadena, $$f'(x)=\frac{1}{1+x^2}+\frac{1}{1+\frac{1}{x^2}}\cdot\left(-\frac{1}{x^2}\right)=\frac{1}{1+x^2}-\frac{1}{x^2+1}=0.$$ En la Semana 9 veremos que esto implica que $f$ es constante en cada uno de los intervalos $(0,\infty)$ y $(-\infty,0)$; evaluando en $x=\pm1$, $f(x)=\frac\pi2$ si $x>0$ y $f(x)=-\frac\pi2$ si $x<0$. ¡No es constante en su dominio!
+:::
+
+## Ejercicios
+
+1.  Derive, indicando dónde existe la derivada:  (a) $\tan^3(2x)$,  (b) $\operatorname{sen}\sqrt{x}$,  (c) $e^{x}\cos x$,  (d) $\ln(\ln x)$,  (e) $\operatorname{arcsen}(2x-1)$,  (f) $\arctan\frac{1+x}{1-x}$,  (g) $x^{\operatorname{sen}x}$,  (h) $\log_2(x^2+3)$.
+
+2.  Demuestre que $(\sec x)'=\sec x\tan x$ y que $(\arccos x)'=-\frac{1}{\sqrt{1-x^2}}$.
+
+3.  Demuestre que $\operatorname{arcsen}x+\arccos x$ tiene derivada cero en $(-1,1)$. ¿Cuánto vale?
+
+4.  Use derivación logarítmica para derivar $f(x)=\dfrac{(x^2+1)^3\sqrt{x+2}}{(x-1)^4}$.
+
+5.  Encuentre los puntos donde la tangente a $y=xe^{-x}$ es horizontal, y la ecuación de la tangente a $y=\ln x$ que pasa por el origen.
+
+::: {.pasos}
+[Anterior: 3.7. La regla de la cadena](3-7-la-regla-de-la-cadena.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.9. Derivadas de orden superior](3-9-derivadas-de-orden-superior.qmd){.siguiente}
+:::

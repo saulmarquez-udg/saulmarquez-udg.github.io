@@ -1,0 +1,98 @@
+---
+title: "2.5. Límites trigonométricos"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 4
+description: "Los límites de $\\frac{\\operatorname{sen} x}{x}$ y $\\frac{1-\\cos x}{x}$ cuando $x\\to 0$, y cómo usarlos para calcular otros límites trigonométricos."
+---
+
+::: {#r-prop-sen-cos .proposition}
+**Proposición 22.** *Para todo $x_0\in\mathbb{R}$,  $$\lim_{x\to x_0}\operatorname{sen} x=\operatorname{sen} x_0$$  y  $\lim_{x\to x_0}\cos x=\cos x_0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+*En $x_0=0$.* Como $-|x|\leq\operatorname{sen} x\leq|x|$ (Teorema [B](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd#r-teo-B)) y $|x|\to0$, por el sándwich $\lim_{x\to0}\operatorname{sen} x=0$. Por el cambio de variable (Proposición [15](2-4-algebra-de-limites-y-teorema-del-sandwich.qmd#r-prop-cambio), con $g(x)=\frac x2$) y el álgebra de límites, $\operatorname{sen}^2\frac x2\to0$, y entonces $\cos x=1-2\operatorname{sen}^2\frac x2\to1$.
+
+*En $x_0$ arbitrario.* Por un ejercicio de la Semana 3, basta probar que $\operatorname{sen}(x_0+h)\to\operatorname{sen} x_0$ cuando $h\to0$. Por la fórmula de adición, $$\operatorname{sen}(x_0+h)=\operatorname{sen} x_0\cos h+\cos x_0\operatorname{sen} h\xrightarrow[h\to0]{}\operatorname{sen} x_0\cdot1+\cos x_0\cdot0=\operatorname{sen} x_0.$$ Análogamente, $$\cos(x_0+h)=\cos x_0\cos h-\operatorname{sen} x_0\operatorname{sen} h\to\cos x_0.$$
+:::
+
+Por el álgebra de límites, también $\lim_{x\to x_0}\tan x=\tan x_0$ en todo punto del dominio de la tangente, y lo mismo para $\sec$, $\csc$ y $\cot$. El límite trigonométrico más importante es el siguiente, en el que no se puede "sustituir".
+
+::: {#r-teo-senx-x .theorem}
+**Teorema 23.** *$$\lim_{x\to0}\frac{\operatorname{sen} x}{x}=1.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $0<x<\frac\pi2$ y consideremos, en la circunferencia unitaria, los puntos $O=(0,0)$, $A=(1,0)$, $P=(\cos x,\operatorname{sen} x)$ y $T=(1,\tan x)$, que es el punto en el que la recta $OP$ corta a la recta tangente $x=1$ (Figura [3](#r-fig-senx-x)). El triángulo $OAP$ está contenido en el sector circular $OAP$, y éste en el triángulo $OAT$. Comparando las áreas, $$\frac{\operatorname{sen} x}{2}<\frac{x}{2}<\frac{\tan x}{2},$$ pues el triángulo $OAP$ tiene base $1$ y altura $\operatorname{sen} x$, el sector de ángulo $x$ en un círculo de radio $1$ tiene área $\frac x2$, y el triángulo $OAT$ tiene base $1$ y altura $\tan x$. Como $\operatorname{sen} x>0$ y $\cos x>0$, dividiendo entre $\frac{\operatorname{sen} x}{2}$ y tomando recíprocos, $$1<\frac{x}{\operatorname{sen} x}<\frac{1}{\cos x} \qquad\Longrightarrow\qquad \cos x<\frac{\operatorname{sen} x}{x}<1.$$ Las tres expresiones son funciones pares, así que la desigualdad vale también para $-\frac\pi2<x<0$. Como $\lim_{x\to0}\cos x=1$, el teorema del sándwich da el resultado.
+:::
+
+::: {#r-fig-senx-x .figura}
+![](figuras/semana04-fig5.svg){fig-alt="Para 0<x<fracpi2: área del triángulo OAP < área del sector OAP (sombreado) < área del triángulo OAT." width="62%"}
+
+**Figura 3.** Para $0<x<\frac\pi2$: área del triángulo $OAP$ $<$ área del sector $OAP$ (sombreado) $<$ área del triángulo $OAT$.
+:::
+
+::: {.observacion}
+**Observación 24.**
+
+1.  La demostración usa que el área de un sector circular de ángulo $x$ (en radianes) y radio $1$ es $\frac x2$, lo cual depende de la definición de radián y de una noción de área que precisaremos con la integral (Semanas 12 y 15). **Para Análisis:** si $\operatorname{sen}$ se define mediante su serie de potencias, el límite se obtiene directamente de $$\frac{\operatorname{sen} x}{x}=1-\frac{x^2}{3!}+\frac{x^4}{5!}-\cdots.$$
+
+2.  El límite sólo vale con $x$ medido en radianes. Si $x$ se mide en grados, el límite correspondiente es $\frac{\pi}{180}$.
+
+3.  En la Semana 8 usaremos este límite para probar que la derivada de $\operatorname{sen}$ es $\cos$. Por eso sería circular "calcularlo" con la regla de L'Hôpital, que requiere conocer esa derivada.
+:::
+
+::: {#r-cor-trig .corollary}
+**Corolario 25.**
+
+1.  *$\displaystyle\lim_{x\to0}\frac{1-\cos x}{x}=0$  y  $$\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.$$*
+
+2.  *$\displaystyle\lim_{x\to0}\frac{\tan x}{x}=1$.*
+
+3.  *Si $a\neq0$, $$\lim_{x\to0}\frac{\operatorname{sen}(ax)}{x}=a.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Para $0<|x|<\frac\pi2$ se tiene $1+\cos x\neq0$ y $$\frac{1-\cos x}{x^2}=\frac{1-\cos^2x}{x^2(1+\cos x)}=\left(\frac{\operatorname{sen} x}{x}\right)^2\cdot\frac{1}{1+\cos x}\longrightarrow1\cdot\frac12=\frac12.$$ Entonces $$\frac{1-\cos x}{x}=x\cdot\frac{1-\cos x}{x^2}\to0\cdot\frac12=0.$$
+
+\(2\) $$\dfrac{\tan x}{x}=\dfrac{\operatorname{sen} x}{x}\cdot\dfrac{1}{\cos x}\to1\cdot1=1.$$
+
+\(3\) Para $x\neq0$, $$\dfrac{\operatorname{sen}(ax)}{x}=a\cdot\dfrac{\operatorname{sen}(ax)}{ax}.$$ Por la Proposición [15](2-4-algebra-de-limites-y-teorema-del-sandwich.qmd#r-prop-cambio) con $g(x)=ax$, que tiende a $0$ y no se anula si $x\neq0$, se tiene $\frac{\operatorname{sen}(ax)}{ax}\to1$.
+:::
+
+::: {.example}
+**Ejemplo 26.**
+
+1.  $$\lim_{x\to0}\frac{\operatorname{sen}5x}{\operatorname{sen}3x}=\lim_{x\to0}\frac{\frac{\operatorname{sen}5x}{x}}{\frac{\operatorname{sen}3x}{x}}=\frac53.$$
+
+2.  $$\lim_{x\to0}\frac{x+\operatorname{sen} x}{x^2-\operatorname{sen} x}=\lim_{x\to0}\frac{1+\frac{\operatorname{sen} x}{x}}{x-\frac{\operatorname{sen} x}{x}}=\frac{1+1}{0-1}=-2.$$
+
+3.  $$\lim_{x\to1}\frac{\operatorname{sen}(x^2-1)}{x-1}=2.$$ En efecto, para $x$ cerca de $1$ con $x\neq\pm1$, $$\frac{\operatorname{sen}(x^2-1)}{x-1}=\frac{\operatorname{sen}(x^2-1)}{x^2-1}\cdot(x+1),$$ y por el cambio de variable con $g(x)=x^2-1$, que tiende a $0$ y no se anula cerca de $1$ (salvo en $1$), el primer factor tiende a $1$.
+:::
+
+## Ejercicios
+
+1.  Calcule:
+    
+    1.  $$\lim_{x\to0}\frac{\operatorname{sen}^2 3x}{x^2}$$
+    
+    2.  $$\lim_{x\to0}\frac{\tan 2x}{\operatorname{sen}5x}$$
+    
+    3.  $$\lim_{x\to0}\frac{x\operatorname{sen} x}{1-\cos x}$$
+    
+    4.  $\displaystyle\lim_{x\to0}\frac{\tan^2x+2x}{x+x^2}$
+    
+    5.  $$\lim_{x\to\pi}\frac{\operatorname{sen} x}{x-\pi}$$
+
+2.  Demuestre que $\displaystyle\lim_{x\to0}\frac{\sec x-1}{x}=0$.
+
+3.  Demuestre que $\displaystyle\lim_{x\to0}\frac{\arctan x}{x}=1$. *Sugerencia:* cambio de variable $y=\arctan x$; admita que $\lim_{x\to0}\arctan x=0$ (Semana 5).
+
+4.  Calcule $$\lim_{x\to0}\frac{x^2(3+\operatorname{sen} x)}{(x+\operatorname{sen} x)^2}.$$
+
+::: {.pasos}
+[Anterior: 2.4. Álgebra de límites y teorema del sándwich](2-4-algebra-de-limites-y-teorema-del-sandwich.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.6. Límites en el infinito y límites infinitos](2-6-limites-en-el-infinito-y-limites-infinitos.qmd){.siguiente}
+:::

@@ -1,0 +1,149 @@
+---
+title: "2.10. Monotonía, continuidad y funciones inversas"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 6
+description: "En esta semana cerramos el estudio de la continuidad con dos temas."
+---
+
+En esta semana cerramos el estudio de la continuidad con dos temas. El primero completa una deuda pendiente desde la Semana 2: probar que las funciones elementales que definimos como inversas (raíces, logaritmos, funciones trigonométricas inversas) son continuas. El segundo es una forma más fuerte de continuidad, la *continuidad uniforme*, en la que un mismo $\delta$ sirve para todos los puntos del dominio; la usaremos en la Semana 12 para demostrar que las funciones continuas en un intervalo cerrado son integrables. Al final se incluye una guía de repaso para el primer examen parcial.
+
+Recordamos los resultados que usaremos.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Semana 5).** *Sea $I$ un intervalo.*
+
+1.  *Si $f:I\to\mathbb{R}$ es continua, entonces $f(I)$ es un intervalo (Teorema del valor intermedio).*
+
+2.  *Un conjunto $J\subseteq\mathbb{R}$ es un intervalo si y sólo si para cualesquiera $u<w$ en $J$ y todo $v$ con $u<v<w$, se tiene $v\in J$.*
+
+3.  *Si $f:[a,b]\to\mathbb{R}$ es continua, $f$ alcanza su máximo y su mínimo (Teorema de los valores extremos).*
+:::
+::: {#r-teo-B .teorema}
+**Teorema B (Semanas 2 y 4).**
+
+1.  *Si $f:A\to\mathbb{R}$ es estrictamente monótona, entonces es inyectiva, y su inversa $f^{-1}:f(A)\to A$ es estrictamente monótona del mismo tipo (creciente si $f$ es creciente y decreciente si $f$ es decreciente).*
+
+2.  *Si $x_0$ es punto de acumulación de $A\cap(-\infty,x_0)$ y de $A\cap(x_0,\infty)$, entonces $\lim_{x\to x_0}f(x)=L$ si y sólo si ambos límites laterales existen y valen $L$.*
+:::
+:::
+
+## Límites laterales de funciones monótonas {#r-límites-laterales-de-funciones-monótonas}
+
+Las funciones monótonas tienen un comportamiento muy regular: en cada punto tienen límites laterales, de modo que sus únicas discontinuidades posibles son saltos.
+
+::: {#r-prop-laterales-monotona .proposition}
+**Proposición 1.** *Sean $f:(a,b)\to\mathbb{R}$ no decreciente y $x_0\in(a,b)$. Entonces los límites laterales de $f$ en $x_0$ existen y $$\begin{aligned}
+        \lim_{x\to x_0^-}f(x)&=\sup\{f(x): a<x<x_0\}\leq f(x_0),\\
+        \lim_{x\to x_0^+}f(x)&=\inf\{f(x): x_0<x<b\}\geq f(x_0).
+\end{aligned}$$ Para $f$ no creciente vale lo análogo, con las desigualdades invertidas.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+El conjunto $\{f(x): a<x<x_0\}$ es no vacío y acotado superiormente por $f(x_0)$, pues $f$ es no decreciente; sea $\alpha$ su supremo, de modo que $\alpha\leq f(x_0)$. Sea $\varepsilon>0$. Por la caracterización del supremo, existe $x_1\in(a,x_0)$ con $f(x_1)>\alpha-\varepsilon$. Si $\delta=x_0-x_1$ y $x_0-\delta<x<x_0$, entonces $x_1<x<x_0$ y $$\alpha-\varepsilon<f(x_1)\leq f(x)\leq\alpha,$$ así que $|f(x)-\alpha|<\varepsilon$. Esto prueba que $\lim_{x\to x_0^-}f(x)=\alpha$. El límite por la derecha se trata igual, con el ínfimo.
+:::
+
+Así, una función no decreciente $f$ es continua en $x_0$ si y sólo si sus dos límites laterales en $x_0$ coinciden; si no, tiene un salto en $x_0$ (Teorema [B](#r-teo-B)(2)). Cuando hay un salto, los valores que quedan "dentro del salto" (salvo, quizás, $f(x_0)$) no son tomados por $f$. El siguiente teorema aprovecha esta observación.
+
+## Monotonía y continuidad {#r-monotonía-y-continuidad}
+
+::: {#r-teo-monotona-continua .theorem}
+**Teorema 2.** *Sean $I$ un intervalo y $f:I\to\mathbb{R}$ monótona. Si $f(I)$ es un intervalo, entonces $f$ es continua.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $f$ es no decreciente; el otro caso se obtiene aplicando éste a $-f$. Sea $x_0\in I$ y supongamos que $x_0$ no es el extremo izquierdo de $I$. Probemos que $\lim_{x\to x_0^-}f(x)=f(x_0)$.
+
+Sea $a\in I$ con $a<x_0$. El conjunto $\{f(x): x\in I,\ x<x_0\}$ es no vacío y está acotado superiormente por $f(x_0)$; sea $\ell$ su supremo, de modo que $\ell\leq f(x_0)$. Exactamente como en la demostración de la Proposición [1](#r-prop-laterales-monotona), se tiene $\ell=\lim_{x\to x_0^-}f(x)$. Supongamos que $\ell<f(x_0)$ y sea $y$ con $\ell<y<f(x_0)$. Entonces $y$ no es un valor de $f$:
+
+- si $x<x_0$, entonces $f(x)\leq\ell<y$;
+
+- si $x\geq x_0$, entonces $f(x)\geq f(x_0)>y$.
+
+Pero $f(a)\leq\ell<y<f(x_0)$, con $f(a)$ y $f(x_0)$ en $f(I)$; como $f(I)$ es un intervalo, $y\in f(I)$ por el Teorema [A](#r-teo-A)(2). Esta contradicción prueba que $\ell=f(x_0)$.
+
+Del mismo modo, si $x_0$ no es el extremo derecho de $I$, se prueba que el límite por la derecha en $x_0$ es $f(x_0)$. Si $x_0$ es un punto interior de $I$, ambos límites laterales valen $f(x_0)$ y, por el Teorema [B](#r-teo-B)(2), $\lim_{x\to x_0}f(x)=f(x_0)$; si $x_0$ es un extremo de $I$, sólo interviene un límite lateral. En cualquier caso, $f$ es continua en $x_0$.
+:::
+
+::: {.observacion}
+**Observación 3.** Junto con el Teorema del valor intermedio, esto da una caracterización: *una función monótona en un intervalo es continua si y sólo si su imagen es un intervalo*. La hipótesis de monotonía es necesaria: la función $f(x)=\operatorname{sen}\frac1x$ en $(0,1]$, junto con $f(0)=0$, tiene como imagen el intervalo $[-1,1]$ y no es continua en $0$.
+:::
+
+## Continuidad de la función inversa {#r-continuidad-de-la-función-inversa}
+
+::: {#r-teo-inversa .theorem}
+**Teorema 4 (Continuidad de la inversa).** *Sean $I$ un intervalo y $f:I\to\mathbb{R}$ continua y estrictamente monótona. Entonces $J=f(I)$ es un intervalo, $f:I\to J$ es biyectiva, y su inversa $f^{-1}:J\to I$ es continua y estrictamente monótona del mismo tipo que $f$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Teorema [A](#r-teo-A)(1), $J$ es un intervalo. Por el Teorema [B](#r-teo-B)(1), $f:I\to J$ es biyectiva y $f^{-1}$ es estrictamente monótona del mismo tipo. Finalmente, $f^{-1}$ es una función monótona definida en el intervalo $J$ cuya imagen, $f^{-1}(J)=I$, es un intervalo; por el Teorema [2](#r-teo-monotona-continua), $f^{-1}$ es continua.
+:::
+
+Geométricamente el resultado es claro: la gráfica de $f^{-1}$ es la reflexión de la de $f$ respecto a la recta $y=x$, y una reflexión no puede introducir saltos. La hipótesis de que el dominio sea un intervalo es, sin embargo, indispensable.
+
+::: {#r-ej-inversa-discontinua .example}
+**Ejemplo 5.** Sea $A=[0,1]\cup(2,3]$ y sea $f:A\to[0,2]$ dada por $f(x)=x$ si $0\leq x\leq1$ y $f(x)=x-1$ si $2<x\leq3$. La función $f$ es continua (en cada punto de $A$ coincide con un polinomio cerca del punto), estrictamente creciente y biyectiva. Su inversa es $$f^{-1}(y)=\begin{cases}
+            y & \text{si } 0\leq y\leq1,\\
+            y+1 & \text{si } 1<y\leq2,
+        \end{cases}$$ que es discontinua en $y=1$: $\lim_{y\to1^+}f^{-1}(y)=2\neq1=f^{-1}(1)$. El problema es que el dominio de $f$ "tiene un hueco", y su inversa tiene que saltarlo.
+:::
+
+::: {#r-cor-elementales .corollary}
+**Corolario 6 (Continuidad de las funciones elementales).** *Las siguientes funciones son continuas en sus dominios:*
+
+1.  *$\sqrt[n]{x}$, en $[0,\infty)$, y si $n$ es impar, en $\mathbb{R}$;*
+
+2.  *$\operatorname{arcsen}$ y $\arccos$, en $[-1,1]$, y $\arctan$, en $\mathbb{R}$;*
+
+3.  *$a^x$, en $\mathbb{R}$, y $\log_a x$, en $(0,\infty)$, para $a>0$, $a\neq1$;*
+
+4.  *$x^r=e^{r\ln x}$, en $(0,\infty)$, para cada $r\in\mathbb{R}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) La función $x^n$ es continua y creciente en el intervalo $[0,\infty)$, y su imagen es $[0,\infty)$ (Semana 5); por el Teorema [4](#r-teo-inversa), su inversa $\sqrt[n]{x}$ es continua. Si $n$ es impar, $x^n$ es creciente en $\mathbb{R}$ con imagen $\mathbb{R}$, y se argumenta igual.
+
+\(2\) Son las inversas de las restricciones de $\operatorname{sen}$ a $\left[-\frac\pi2,\frac\pi2\right]$, de $\cos$ a $[0,\pi]$ y de $\tan$ a $\left(-\frac\pi2,\frac\pi2\right)$, que son continuas y estrictamente monótonas en intervalos (Semanas 2 y 5).
+
+\(3\) Por las propiedades admitidas en la Semana 2, si $a>1$ la función $x\mapsto a^x$ es creciente en $\mathbb{R}$ y su imagen es el intervalo $(0,\infty)$; por el Teorema [2](#r-teo-monotona-continua), es continua. Si $0<a<1$ es decreciente y se argumenta igual. Por el Teorema [4](#r-teo-inversa), su inversa $\log_a$ es continua.
+
+\(4\) Es la composición de funciones continuas $x\mapsto\ln x$, $u\mapsto ru$ y $v\mapsto e^v$.
+:::
+
+Con esto, todas las funciones que se obtienen de las funciones elementales de la Semana 2 mediante operaciones algebraicas y composiciones son continuas en sus dominios. Esto permite calcular muchos límites por simple sustitución, y además justifica cambios de variable que antes teníamos que admitir.
+
+::: {.example}
+**Ejemplo 7.**
+
+1.  $$\lim_{x\to0}\frac{\operatorname{arcsen}x}{x}=1.$$ Sea $g(x)=\operatorname{arcsen}x$. Como $g$ es continua en $0$, $g(x)\to0$ cuando $x\to0$, y $g(x)\neq0$ si $x\neq0$, pues $g$ es inyectiva. Por el cambio de variable de la Semana 4, con $y=\operatorname{arcsen}x$, es decir, $x=\operatorname{sen}y$, $$\lim_{x\to0}\frac{\operatorname{arcsen}x}{x}=\lim_{y\to0}\frac{y}{\operatorname{sen}y}=1.$$ Del mismo modo se justifica que $\lim_{x\to0}\frac{\arctan x}{x}=1$ (ejercicio de la Semana 4).
+
+2.  $\displaystyle\lim_{x\to\infty}\arctan x=\frac\pi2$. Sea $0<\varepsilon<\pi$ y sea $K=\tan\left(\frac\pi2-\varepsilon\right)$. Si $x>K$, como $\arctan$ es creciente, $$\frac\pi2-\varepsilon=\arctan K<\arctan x<\frac\pi2.$$ Así, $y=\frac\pi2$ es asíntota horizontal de $\arctan$ en $\infty$, y $y=-\frac\pi2$ lo es en $-\infty$, por ser impar.
+
+3.  $$\lim_{x\to2}\ln\left(\frac{x^2+5}{x+1}\right)=\ln 3,$$ por la continuidad de $\ln$ en $3$ y la Proposición de límites de composiciones de la Semana 5.
+:::
+
+## Ejercicios
+
+1.  Sea $f:\mathbb{R}\to\mathbb{R}$, $f(x)=x^3+x$. Demuestre que $f$ es biyectiva y que $f^{-1}$ es continua. (No intente encontrar una fórmula para $f^{-1}$.)
+
+2.  Sea $f:[0,1]\cup[2,3]\to\mathbb{R}$, $f(x)=x$ si $x\leq1$ y $f(x)=4-x$ si $x\geq2$. ¿Es $f$ inyectiva? ¿Es monótona? ¿Es continua su inversa en $f([0,1]\cup[2,3])$?
+
+3.  Demuestre que si $f:I\to\mathbb{R}$ es continua e inyectiva en un intervalo $I$, entonces $f$ es estrictamente monótona. *Sugerencia:* si no lo fuera, existirían $x<y<z$ en $I$ con $f(y)$ mayor (o menor) que $f(x)$ y que $f(z)$; aplique el Teorema del valor intermedio en $[x,y]$ y en $[y,z]$ para contradecir la inyectividad.
+
+4.  Calcule:
+    
+    1.  $\displaystyle\lim_{x\to\infty}\arctan(x^2-x)$
+    
+    2.  $$\lim_{x\to0}\frac{\arctan 3x}{\operatorname{sen}2x}$$
+    
+    3.  $$\lim_{x\to1}\operatorname{arcsen}\frac{x^2-1}{2x^2-2}$$
+
+5.  Sea $f:(a,b)\to\mathbb{R}$ monótona. Demuestre que el conjunto de puntos donde $f$ es discontinua es a lo más numerable. *Sugerencia:* asocie a cada salto un número racional dentro de él. (**Para Análisis.**)
+
+::: {.pasos}
+[Anterior: 2.9. Funciones continuas en intervalos](2-9-funciones-continuas-en-intervalos.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.11. Continuidad uniforme](2-11-continuidad-uniforme.qmd){.siguiente}
+:::

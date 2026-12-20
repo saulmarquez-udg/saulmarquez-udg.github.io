@@ -74,7 +74,7 @@ Bosqueje a partir de una gráfica básica:
 :::
 
 ::: {.pasos}
-[Anterior: ¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd){.anterior}
+[Anterior: 1.1. ¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: Interpretación geométrica del límite](nota-1-limites.qmd){.siguiente}
+[Siguiente: 2.1. ¿A dónde llega la concentración, y con qué rapidez sube?](problema-2-lidocaina.qmd){.siguiente}
 :::

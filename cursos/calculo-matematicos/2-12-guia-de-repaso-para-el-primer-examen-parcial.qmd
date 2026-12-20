@@ -1,0 +1,94 @@
+---
+title: "2.12. Guía de repaso para el primer examen parcial"
+subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 6
+description: "El primer examen cubre las Semanas 1 a 5. La siguiente lista resume lo que conviene dominar; no sustituye a las notas de cada semana."
+---
+
+El primer examen cubre las Semanas 1 a 5. La siguiente lista resume lo que conviene dominar; no sustituye a las notas de cada semana.
+
+## Definiciones que hay que saber enunciar con precisión {#r-definiciones-que-hay-que-saber-enunciar-con-precisión .unnumbered}
+
+- Cota superior, supremo, máximo (y sus análogos inferiores); el axioma del supremo; la caracterización del supremo con $\varepsilon$.
+
+- Función, dominio, imagen, preimagen; función inyectiva, sobreyectiva, biyectiva; función inversa; funciones pares, impares, monótonas y acotadas; supremo de una función.
+
+- Sucesión convergente (definición $\varepsilon$-$N$); sucesión divergente a $\infty$.
+
+- Punto de acumulación; límite de una función (definición $\varepsilon$-$\delta$); límites laterales; límites infinitos y en el infinito; asíntotas.
+
+- Continuidad en un punto y en un conjunto; tipos de discontinuidad; extensión continua.
+
+## Resultados que hay que saber enunciar, con sus hipótesis, y demostrar {#r-resultados-que-hay-que-saber-enunciar-con-sus-hipótesis-y-demostrar .unnumbered}
+
+- La propiedad arquimediana y la densidad de $\mathbb{Q}$ en $\mathbb{R}$.
+
+- Una función es invertible si y sólo si es biyectiva; una función estrictamente monótona es inyectiva.
+
+- Unicidad del límite (de sucesiones y de funciones); toda sucesión convergente es acotada; el teorema del sándwich.
+
+- Toda sucesión monótona y acotada converge.
+
+- Caracterización del límite y de la continuidad por sucesiones; criterios de no existencia.
+
+- $$\lim_{x\to0}\frac{\operatorname{sen}x}{x}=1.$$
+
+- Teorema de Bolzano y Teorema del valor intermedio.
+
+## Sutilezas frecuentes {#r-sutilezas-frecuentes .unnumbered}
+
+- El supremo de un conjunto no tiene por qué pertenecer al conjunto; cuando pertenece, es el máximo.
+
+- Dos funciones con la misma regla y distinto dominio son distintas: $\frac{x^2-1}{x-1}\neq x+1$.
+
+- El límite en $x_0$ no depende de $f(x_0)$, ni siquiera de que $f(x_0)$ esté definido. La continuidad, en cambio, sólo tiene sentido en puntos del dominio: $\frac1x$ es continua.
+
+- Para probar que un límite *existe* no basta con una sucesión; para probar que *no existe* basta con dos sucesiones con límites distintos (o una para la que $f(x_n)$ diverge).
+
+- El álgebra de límites sólo se aplica si los límites de las partes existen (y, en el cociente, el del denominador no es cero). Las formas $\infty-\infty$, $0\cdot\infty$, $\frac00$ y $\frac\infty\infty$ no tienen un valor determinado.
+
+- "Tomar límite en una recurrencia" sólo es válido si ya se sabe que la sucesión converge.
+
+- Las hipótesis del Teorema de Bolzano y del de los valores extremos (continuidad en todo el intervalo, intervalo cerrado y acotado) son todas necesarias; conviene conocer un contraejemplo para cada una.
+
+## Problemas de práctica {#r-problemas-de-práctica .unnumbered}
+
+1.  Sea $A=\left\{\frac{n}{n+1}: n\in\mathbb{N}\right\}$. Encuentre $\sup A$ e $\inf A$, demuestre que lo son y decida si son máximo o mínimo.
+
+2.  Sea $$f:\mathbb{R}\setminus\{-1\}\to\mathbb{R}\setminus\{2\},$$ $f(x)=\frac{2x-3}{x+1}$. Demuestre que $f$ es biyectiva y encuentre $f^{-1}$.
+
+3.  Demuestre con la definición que $\dfrac{3n-1}{n+4}\to3$.
+
+4.  Sea $a_1=1$ y $a_{n+1}=\sqrt{3a_n}$. Demuestre que $(a_n)$ converge y calcule su límite.
+
+5.  Demuestre con la definición $\varepsilon$-$\delta$ que $\displaystyle\lim_{x\to2}(x^2-3x)=-2$.
+
+6.  Demuestre que $\displaystyle\lim_{x\to0}\cos\frac1x$ no existe y que $\displaystyle\lim_{x\to0}x^2\cos\frac1x=0$.
+
+7.  Calcule, justificando cada paso:
+
+    1.  $$\lim_{x\to3}\frac{x^2-9}{\sqrt{x+1}-2}$$
+
+    2.  $$\lim_{x\to0}\frac{1-\cos 4x}{x\operatorname{sen}x}$$
+
+    3.  $$\lim_{x\to-\infty}\frac{\sqrt{x^2+5}}{2x-1}$$
+
+    4.  $$\lim_{x\to\infty}\left(\sqrt{x^2+4x}-x\right)$$
+
+8.  Encuentre todas las asíntotas de $f(x)=\dfrac{2x^2+1}{x-3}$.
+
+9.  Encuentre $a$ y $b$ tales que la función $f(x)=ax+1$ si $x<1$, $f(1)=b$, $f(x)=x^2-a$ si $x>1$, sea continua en $\mathbb{R}$.
+
+10. Demuestre que la ecuación $x^3=2^{-x}$ tiene una solución en $[0,1]$.
+
+11. Sea $f:[0,2]\to\mathbb{R}$ continua con $f(0)=f(2)$. Demuestre que existe $c\in[0,1]$ con $f(c)=f(c+1)$.
+
+12. Para cada una de las hipótesis del Teorema de los valores extremos, dé una función que cumpla las demás y no alcance su máximo.
+
+::: {.pasos}
+[Anterior: 2.11. Continuidad uniforme](2-11-continuidad-uniforme.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.1. Rectas tangentes y razones de cambio](3-1-tangentes-y-razones-de-cambio.qmd){.siguiente}
+:::

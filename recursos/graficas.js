@@ -1,7 +1,7 @@
 /* Convierte cada bloque  ::: {.grafica ...}  en una gráfica con controles.
    No necesitas modificar este archivo. La guía de uso está en LEEME.md */
 (function () {
-  var COLORES = { f: '#123460', g: '#c7650f', h: '#4a78a8', tangente: '#267355' };
+  var COLORES = { f: '#5a2a1e', g: '#c0801a', h: '#8a6d3b', tangente: '#2f6b5b' };
 
   function leer(div, nombre) {
     return div.getAttribute('data-' + nombre) || div.getAttribute(nombre) || '';
@@ -69,14 +69,14 @@
       return fn;
     }
 
-    var f1 = null;
+    var f1 = null, curvas = {}, evals = {};
     var franja = leer(div, 'franja') ? rango(leer(div, 'franja')) : null;
     var desde = leer(div, 'desde') === '' ? -Infinity : Number(leer(div, 'desde'));
     var unidades = leer(div, 'unidades').split(',').map(function (s) { return s.trim(); });
     if (franja) {
       b.create('polygon', [[x[0] - 1e4, franja[0]], [x[1] + 1e4, franja[0]], [x[1] + 1e4, franja[1]], [x[0] - 1e4, franja[1]]],
-        { fillColor: '#267355', fillOpacity: 0.14, highlight: false, fixed: true, hasInnerPoints: false,
-          vertices: { visible: false, fixed: true }, borders: { strokeColor: '#267355', strokeWidth: 1, dash: 2, highlight: false, fixed: true } });
+        { fillColor: '#2f6b5b', fillOpacity: 0.14, highlight: false, fixed: true, hasInnerPoints: false,
+          vertices: { visible: false, fixed: true }, borders: { strokeColor: '#2f6b5b', strokeWidth: 1, dash: 2, highlight: false, fixed: true } });
     }
     if (leer(div, 'tenue')) {
       var ft = compilar(leer(div, 'tenue'), ['x']);
@@ -100,7 +100,8 @@
       }
       if (desde > -Infinity) { var libre = evaluar; evaluar = function (t) { return t < desde ? NaN : libre(t); }; }
       if (n === 'f') f1 = evaluar;
-      b.create('functiongraph', [evaluar], { strokeColor: COLORES[n], strokeWidth: 3, highlight: false });
+      evals[n] = evaluar;
+      curvas[n] = b.create('functiongraph', [evaluar], { strokeColor: COLORES[n], strokeWidth: 3, highlight: false });
     });
     if (implicita) {
       var F = compilar(implicita, ['x', 'y']);
@@ -168,6 +169,72 @@
           '.  Rapidez en ' + numero(A()) + ' (tangente): ' + numero(d) + up + '.' +
           (dif === null ? '' : '  Diferencia: ' + dif.toFixed(1) + ' %.');
       };
+    }
+
+    var num = function (s) { s = s.trim(); return isNaN(Number(s)) ? control(s) : { valor: Number(s) }; };
+    var una2 = function (v) { return numero(Math.round(v * 100) / 100); };
+    var simpson = function (g, a, z) {
+      if (z === a) return 0;
+      var m = 200, h = (z - a) / m, s = g(a) + g(z);
+      for (var i = 1; i < m; i++) s += (i % 2 ? 4 : 2) * g(a + i * h);
+      return s * h / 3;
+    };
+
+    // riemann="n, a, b, lower+upper": rectángulos bajo f; n puede ser un control.
+    if (leer(div, 'riemann') && f1) {
+      var rp = leer(div, 'riemann').split(','), rn = num(rp[0]), ra = Number(rp[1]), rb = Number(rp[2]);
+      var tipos = (rp[3] || 'left').trim().split('+'), sumas = {};
+      var colR = ['#c0801a', '#2f6b5b'];
+      tipos.forEach(function (ti, k) {
+        sumas[ti] = b.create('riemannsum', [f1, function () { return Math.round(rn.valor); }, ti, ra, rb],
+          { fillColor: colR[k % 2], fillOpacity: tipos.length > 1 ? 0.22 : 0.3, strokeColor: colR[k % 2], strokeWidth: 1, highlight: false });
+      });
+      var exacta = simpson(f1, ra, rb), nombres = { left: 'Suma con el extremo izquierdo', right: 'Suma con el extremo derecho', middle: 'Suma con el punto medio', lower: 'Suma inferior', upper: 'Suma superior', trapezoidal: 'Regla del trapecio' };
+      var ua = leer(div, 'unidades-area');
+      lectura = document.createElement('p'); lectura.className = 'lectura';
+      actualizarLectura = function () {
+        var v = tipos.map(function (ti) { return nombres[ti] + ': ' + una2(sumas[ti].Value()) + (ua ? ' ' + ua : ''); });
+        if (tipos.indexOf('lower') >= 0 && tipos.indexOf('upper') >= 0)
+          v.push('Diferencia: ' + una2(sumas.upper.Value() - sumas.lower.Value()));
+        lectura.textContent = 'Con ' + Math.round(rn.valor) + ' rectángulos. ' + v.join('. ') + '. Área exacta: ' + una2(exacta) + (ua ? ' ' + ua : '') + '.';
+      };
+    }
+
+    // integral="a, x": sombrea el área bajo f (y bajo g, si existe) entre a y el control x.
+    if (leer(div, 'integral') && f1) {
+      var ip = leer(div, 'integral').split(','), ia = num(ip[0]), ix = control(ip[1].trim());
+      var lim = function () { return [Math.min(ia.valor, ix.valor), Math.max(ia.valor, ix.valor)]; };
+      // relleno como polígono que se recalcula
+      var relleno = function (g, col) {
+        var pol = b.create('curve', [[], []], { strokeWidth: 0, fillColor: col, fillOpacity: 0.25, highlight: false });
+        pol.updateDataArray = function () {
+          var l = lim(), m = 120, X = [l[0]], Y = [0];
+          for (var i = 0; i <= m; i++) { var s = l[0] + (l[1] - l[0]) * i / m; X.push(s); Y.push(g(s)); }
+          X.push(l[1]); Y.push(0); this.dataX = X; this.dataY = Y;
+        };
+      };
+      relleno(f1, COLORES.f);
+      if (evals.g) relleno(evals.g, COLORES.g);
+      if (leer(div, 'acumulada') === 'si')
+        b.create('functiongraph', [function (s) { return simpson(f1, ia.valor, s); }], { strokeColor: COLORES.tangente, strokeWidth: 2.5, dash: 0, highlight: false });
+      var ui = leer(div, 'unidades-area');
+      lectura = document.createElement('p'); lectura.className = 'lectura';
+      actualizarLectura = function () {
+        var A = simpson(f1, ia.valor, ix.valor), s = 'Área bajo ' + (leer(div, 'nombre') || 'f') + ' entre ' + numero(ia.valor) + ' y ' + numero(ix.valor) + ': ' + una2(A) + (ui ? ' ' + ui : '') + '.';
+        if (evals.g) {
+          var G = simpson(evals.g, ia.valor, ix.valor);
+          s += '  Bajo ' + (leer(div, 'nombre2') || 'g') + ': ' + una2(G) + (ui ? ' ' + ui : '') + '.  Cociente: ' + (A ? (100 * G / A).toFixed(1) + ' %' : '—') + '.';
+        }
+        if (leer(div, 'acumulada') === 'si') s += '  Pendiente de la curva acumulada en ' + numero(ix.valor) + ': ' + una2(f1(ix.valor)) + '.';
+        lectura.textContent = s;
+      };
+    }
+
+    // campo="expresión en x, y": campo de pendientes de y' = F(x, y).
+    if (leer(div, 'campo')) {
+      var F2 = compilar(leer(div, 'campo'), ['x', 'y']);
+      b.create('slopefield', [function (s, t) { return F2.apply(null, [s, t].concat(valores())); },
+        [x[0], 24, x[1]], [y[0], 14, y[1]]], { strokeColor: '#b9a98c', strokeWidth: 1, highlight: false, scale: 0.8 });
     }
 
     if (franja && f1) {

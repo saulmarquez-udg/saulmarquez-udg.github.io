@@ -1,0 +1,62 @@
+---
+title: "4.1. ¿Es bioequivalente el genérico?"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "Dos curvas de concentración distintas y la pregunta de cuánto fármaco entregan: el área bajo la curva."
+date: 2026-12-20
+categories: [Cálculo para QFB]
+---
+
+Un laboratorio mexicano acaba de desarrollar una versión genérica del ibuprofeno. Antes de venderla debe demostrar ante la autoridad sanitaria que es **bioequivalente** al medicamento de referencia: que entrega a la sangre la misma cantidad de fármaco y con una rapidez semejante. En un estudio con voluntarios sanos, cada uno toma una tableta de cada producto, en semanas distintas, y se mide la concentración del fármaco cada hora durante doce horas.
+
+Las concentraciones medias siguen, aproximadamente, los modelos
+$$C_R(t)=60\left(e^{-0.35t}-e^{-1.8t}\right),\qquad C_G(t)=68\left(e^{-0.35t}-e^{-1.2t}\right),$$
+en mg/L, con $t$ en horas, para la referencia y el genérico.
+
+La tableta de referencia alcanza un máximo de 32.6 mg/L poco después de la primera hora. El genérico sube más despacio y su máximo es menor, 29 mg/L, pero permanece más tiempo en la sangre. ¿Cuál entrega más fármaco? La altura del pico no lo dice: una curva alta y estrecha puede representar menos fármaco que una baja y ancha. Lo que importa es la **exposición**, el área bajo la curva o **AUC**.
+
+## Explore 1. Rectángulos bajo la curva
+
+Si la concentración fuera constante, la exposición sería concentración por tiempo: el área de un rectángulo. Como cambia, se divide el intervalo en partes cortas y se suman rectángulos. Aumente el número de rectángulos.
+
+::: {.grafica f="60*(exp(-0.35*x)-exp(-1.8*x))" riemann="n, 0, 12, left" controles="n: 1, 4, 96, 1" etiquetas="n: Número de rectángulos, n" unidades-area="mg·h/L" x="-0.8,12.6" y="-3,37" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con rectángulos de una hora ($n=12$), ¿cuánto vale la suma? ¿Y con $n=48$?
+2. ¿Por qué con pocos rectángulos la suma se queda corta?
+3. ¿Hacia qué valor se acercan las sumas?
+
+::: {.desplegable titulo="Respuestas"}
+1. Unos 128.2 mg·h/L con $n=12$, y 135.0 con $n=48$.
+2. Cada rectángulo toma la altura de su extremo izquierdo. En el primer tramo la curva sube muy rápido desde $0$, y el rectángulo pierde casi toda esa área.
+3. A unos 135.5 mg·h/L, el área exacta entre 0 y 12 h. Ese límite de las sumas es la **integral definida** $\int_0^{12}C_R(t)\,dt$.
+:::
+
+## Explore 2. Comparar las dos exposiciones
+
+La curva marrón es la referencia y la ocre, el genérico. Mueva el extremo derecho y compare las áreas acumuladas.
+
+::: {.grafica f="60*(exp(-0.35*x)-exp(-1.8*x))" g="68*(exp(-0.35*x)-exp(-1.2*x))" integral="0, T" controles="T: 0.5, 2, 24, 0.1" etiquetas="T: Hasta la hora, T" nombre="la referencia" nombre2="el genérico" unidades-area="mg·h/L" x="-0.8,24.5" y="-3,37" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Durante las primeras dos horas, ¿cuál producto entrega más fármaco?
+2. ¿Qué pasa con el cociente de las áreas a las 12 h y a las 24 h?
+3. La norma mexicana (NOM-177-SSA1) acepta la bioequivalencia si el cociente de las AUC está entre 80 y 125 %. ¿Se cumple?
+
+::: {.desplegable titulo="Respuestas"}
+1. La referencia, porque se absorbe más rápido.
+2. A las 12 h es de 99.4 %, y a las 24 h, de 99.6 %. El genérico recupera la diferencia porque desciende con más lentitud.
+3. Sí, holgadamente. Con las integrales hasta el infinito, que se calculan en la unidad 4, las AUC son 138.1 y 137.6 mg·h/L, y el cociente es 99.6 %.
+:::
+
+::: {.callout-important icon=false}
+## Idea clave
+Dos curvas visiblemente distintas pueden entregar la misma cantidad de fármaco. La integral mide lo que se acumula, y en farmacocinética ese acumulado es el AUC.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos.*
+
+::: {.pasos}
+[Anterior: 3.2. Concavidad y el criterio de la segunda derivada](nota-concavidad.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.2. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd){.siguiente}
+:::

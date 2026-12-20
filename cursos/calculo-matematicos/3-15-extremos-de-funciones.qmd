@@ -1,0 +1,142 @@
+---
+title: "3.15. Extremos de funciones"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 10
+description: "Con los teoremas del valor medio de la Semana 9 podemos ya extraer de la derivada casi toda la información relevante sobre la forma de una gráfica."
+---
+
+Con los teoremas del valor medio de la Semana 9 podemos ya extraer de la derivada casi toda la información relevante sobre la forma de una gráfica. En esta semana organizamos esa información: cómo localizar los extremos de una función (dónde buscarlos y cómo decidir si un candidato es máximo o mínimo), cómo describir la "curvatura" de la gráfica mediante la convexidad, y cómo combinar todo para trazar la gráfica de una función. En la Semana 11 aplicaremos estas herramientas a problemas de optimización.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Semanas 5 y 9).**
+
+1.  *(Valores extremos) Si $f:[a,b]\to\mathbb{R}$ es continua, alcanza su máximo y su mínimo en $[a,b]$.*
+
+2.  *(Fermat) Si $f$ tiene un extremo local en $x_0$ y es derivable en $x_0$, entonces $f'(x_0)=0$.*
+
+3.  *(Monotonía) Si $f$ es continua en un intervalo $I$ y derivable en su interior con $f'>0$ (respectivamente $f'\geq0$), entonces $f$ es creciente (no decreciente) en $I$; análogamente para $f'<0$ y $f'\leq0$.*
+
+4.  *(Darboux) Si $f$ es derivable en un intervalo, $f'$ tiene la propiedad del valor intermedio.*
+:::
+:::
+
+## Puntos críticos {#r-puntos-críticos}
+
+Recordemos (Semana 9) que $f:A\to\mathbb{R}$ tiene un máximo *global* en $x_0$ si $f(x)\leq f(x_0)$ para todo $x\in A$, y un máximo *local* en $x_0$ si existe $\delta>0$ con $(x_0-\delta,x_0+\delta)\subseteq A$ y $f(x)\leq f(x_0)$ para todo $x$ en ese intervalo; análogamente para mínimos. Un extremo global en un punto interior es, en particular, un extremo local; en cambio, un extremo global en un extremo del dominio no es un extremo local con nuestra convención.
+
+::: {.definition}
+**Definición 1.** Sea $f:A\to\mathbb{R}$. Un punto $x_0$ es un *punto crítico* de $f$ si $x_0$ es un punto interior de $A$ y, o bien $f'(x_0)=0$, o bien $f$ no es derivable en $x_0$. Si $f'(x_0)=0$, decimos además que $x_0$ es un *punto estacionario*.
+:::
+
+::: {#r-prop-criticos .proposition}
+**Proposición 2.** *Si $f$ tiene un extremo local en $x_0$, entonces $x_0$ es un punto crítico de $f$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por definición de extremo local, $x_0$ es un punto interior. Si $f$ no es derivable en $x_0$, es un punto crítico; si lo es, $f'(x_0)=0$ por el Teorema de Fermat.
+:::
+
+::: {.observacion}
+**Observación 3.**
+
+1.  El recíproco es falso: $0$ es un punto estacionario de $x^3$ y un punto crítico de $\sqrt[3]{x}$, y ninguna de las dos funciones tiene un extremo en $0$. Los puntos críticos son sólo *candidatos* a extremos locales.
+
+2.  Con nuestra convención, los extremos de un intervalo $[a,b]$ no son puntos críticos, pues no son puntos interiores. Algunos textos sí los incluyen en la lista de puntos críticos; lo importante, con cualquier convención, es no olvidarlos al buscar extremos *globales*, como en el método siguiente.
+
+3.  Por ejemplo, $0$ es un punto crítico de $|x|$ y de $x^{2/3}$ (que no son derivables en $0$), y en ambos casos hay un mínimo.
+:::
+
+## El método del intervalo cerrado {#r-el-método-del-intervalo-cerrado}
+
+::: {#r-teo-intervalo-cerrado .theorem}
+**Teorema 4 (Método del intervalo cerrado).** *Sea $f:[a,b]\to\mathbb{R}$ continua. Entonces $f$ alcanza su máximo y su mínimo globales en $[a,b]$, y cada uno se alcanza en un punto crítico de $f$ en $(a,b)$ o en uno de los extremos $a$, $b$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+La existencia es el Teorema de los valores extremos. Si el máximo (o el mínimo) global se alcanza en un punto $c\in(a,b)$, entonces $c$ es un punto interior y $f(x)\leq f(c)$ en un intervalo alrededor de $c$, es decir, $f$ tiene un máximo local en $c$; por la Proposición [2](#r-prop-criticos), $c$ es un punto crítico.
+:::
+
+En la práctica: (1) se encuentran los puntos críticos de $f$ en $(a,b)$; (2) se evalúa $f$ en ellos y en $a$ y $b$; (3) el mayor de esos valores es el máximo global y el menor es el mínimo global. No hace falta decidir si cada punto crítico es máximo o mínimo local.
+
+::: {#r-ej-intervalo-cerrado .example}
+**Ejemplo 5.**
+
+1.  Sea $f(x)=x^3-3x^2+1$ en $\left[-\frac12,4\right]$. Como $f'(x)=3x(x-2)$, los puntos críticos son $0$ y $2$. Evaluando, $$f\left(-\tfrac12\right)=\tfrac18, \qquad f(0)=1, \qquad f(2)=-3, \qquad f(4)=17.$$ El máximo global es $17$, en $x=4$, y el mínimo global es $-3$, en $x=2$.
+
+2.  Sea $f(x)=x^{2/3}$ en $[-1,8]$. Para $x\neq0$, $f'(x)=\frac23x^{-1/3}$, que no se anula; y en $0$, $f$ no es derivable, pues $\frac{f(h)-f(0)}{h}=h^{-1/3}$ no tiene límite (los límites laterales son $\pm\infty$). Así, el único punto crítico es $0$, y $$f(-1)=1, \qquad f(0)=0, \qquad f(8)=4.$$ El máximo global es $4$, en $8$, y el mínimo global es $0$, en $0$, un punto donde $f'$ no existe (Figura [2](3-16-convexidad.qmd#r-fig-cuspide)).
+:::
+
+## Los criterios de la primera y la segunda derivada {#r-los-criterios-de-la-primera-y-la-segunda-derivada}
+
+Para decidir si un punto crítico es un máximo o un mínimo local se usa el signo de la derivada a cada lado.
+
+::: {#r-teo-primera .theorem}
+**Teorema 6 (Criterio de la primera derivada).** *Sea $f$ continua en $(x_0-\delta,x_0+\delta)$ y derivable en $(x_0-\delta,x_0)\cup(x_0,x_0+\delta)$.*
+
+1.  *Si $f'>0$ en $(x_0-\delta,x_0)$ y $f'<0$ en $(x_0,x_0+\delta)$, entonces $f$ tiene un máximo local estricto en $x_0$.*
+
+2.  *Si $f'<0$ en $(x_0-\delta,x_0)$ y $f'>0$ en $(x_0,x_0+\delta)$, entonces $f$ tiene un mínimo local estricto en $x_0$.*
+
+3.  *Si $f'$ tiene el mismo signo en ambos intervalos, entonces $f$ es estrictamente monótona en $(x_0-\delta,x_0+\delta)$ y no tiene un extremo local en $x_0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Por el Teorema [A](#r-teo-A)(3), aplicado en los intervalos $(x_0-\delta,x_0]$ y $[x_0,x_0+\delta)$, en los que $f$ es continua, $f$ es creciente en el primero y decreciente en el segundo. Así, $f(x)<f(x_0)$ para todo $x\neq x_0$ en $(x_0-\delta,x_0+\delta)$. (2) es análogo. (3) Si, por ejemplo, $f'>0$ en ambos intervalos, $f$ es creciente en $(x_0-\delta,x_0]$ y en $[x_0,x_0+\delta)$, y por lo tanto en $(x_0-\delta,x_0+\delta)$; así, hay valores mayores y menores que $f(x_0)$ arbitrariamente cerca de $x_0$.
+:::
+
+Observe que el criterio no requiere que $f$ sea derivable en $x_0$, sólo continua; por eso se aplica a $|x|$ y a $x^{2/3}$ en $0$. La continuidad sí es necesaria: si $f(x)=x^2$ para $x\neq0$ y $f(0)=1$, entonces $f'<0$ a la izquierda de $0$ y $f'>0$ a la derecha, como en el inciso (2), y sin embargo $f$ tiene en $0$ un máximo local, no un mínimo.
+
+::: {#r-teo-segunda .theorem}
+**Teorema 7 (Criterio de la segunda derivada).** *Sea $f$ derivable en un intervalo abierto que contiene a $x_0$, con $f'(x_0)=0$, y supongamos que $f''(x_0)$ existe.*
+
+1.  *Si $f''(x_0)>0$, entonces $f$ tiene un mínimo local estricto en $x_0$.*
+
+2.  *Si $f''(x_0)<0$, entonces $f$ tiene un máximo local estricto en $x_0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Como $f'(x_0)=0$, $$f''(x_0)=\lim_{x\to x_0}\frac{f'(x)-f'(x_0)}{x-x_0}=\lim_{x\to x_0}\frac{f'(x)}{x-x_0}>0.$$ Por la conservación del signo, existe $\delta>0$ tal que $\frac{f'(x)}{x-x_0}>0$ para $0<|x-x_0|<\delta$. Es decir, $f'(x)<0$ si $x_0-\delta<x<x_0$ y $f'(x)>0$ si $x_0<x<x_0+\delta$. Por el criterio de la primera derivada, $f$ tiene un mínimo local estricto en $x_0$. (2) es análogo.
+:::
+
+::: {#r-obs-segunda .observacion}
+**Observación 8.** Si $f'(x_0)=f''(x_0)=0$, el criterio no decide: en $x_0=0$, la función $x^3$ no tiene extremo, $x^4$ tiene un mínimo y $-x^4$ tiene un máximo, y las tres cumplen $f'(0)=f''(0)=0$. En esos casos hay que volver al criterio de la primera derivada (véanse también los ejercicios). Además, el criterio de la segunda derivada sólo se aplica en puntos estacionarios: no dice nada en puntos donde $f$ no es derivable.
+:::
+
+::: {.example}
+**Ejemplo 9.** Sea $f(x)=x^4-4x^3$. Entonces $f'(x)=4x^2(x-3)$ y $f''(x)=12x^2-24x=12x(x-2)$. Los puntos críticos son $0$ y $3$. En $3$, $f''(3)=36>0$, así que hay un mínimo local. En $0$, $f''(0)=0$ y el criterio no decide; pero $f'(x)=4x^2(x-3)<0$ para $x<3$, $x\neq0$, así que $f'$ no cambia de signo en $0$ y, por el criterio de la primera derivada, no hay extremo ahí.
+:::
+
+## Un único extremo local en un intervalo {#r-un-único-extremo-local-en-un-intervalo}
+
+En los problemas de optimización (Semana 11) es frecuente encontrar un único punto crítico en un intervalo que no es cerrado. El siguiente resultado garantiza que, en esa situación, un extremo local es global.
+
+::: {#r-prop-unico .proposition}
+**Proposición 10.** *Sean $I$ un intervalo, $f:I\to\mathbb{R}$ continua y $x_0$ un punto interior de $I$ tal que $f$ es derivable en $I\setminus\{x_0\}$ (salvo, quizás, en los extremos de $I$) con $f'(x)\neq0$ para todo $x\neq x_0$ en el interior de $I$. Si $f$ tiene un mínimo local en $x_0$, entonces tiene un mínimo global en $x_0$. Lo análogo vale para máximos.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $J$ la parte de $I$ a la derecha de $x_0$ (sin incluir el extremo derecho de $I$, si lo tiene). En el intervalo abierto $J$, $f$ es derivable y $f'$ no se anula; por el Teorema de Darboux, $f'$ no puede tomar valores de signos opuestos en $J$, así que tiene un signo constante. Si fuera $f'<0$ en $J$, $f$ sería decreciente en $[x_0,\sup J)$ y tomaría valores menores que $f(x_0)$ arbitrariamente cerca de $x_0$, lo que contradice que haya un mínimo local. Así, $f'>0$ en $J$, y $f$ es creciente a la derecha de $x_0$ (incluyendo el extremo derecho de $I$, si pertenece a $I$, por la continuidad). Análogamente, $f$ es decreciente a la izquierda de $x_0$. Por lo tanto, $f(x)>f(x_0)$ para todo $x\in I$, $x\neq x_0$.
+:::
+
+La hipótesis de que $I$ sea un intervalo es esencial, como siempre que se usa la monotonía.
+
+## Ejercicios
+
+1.  Encuentre el máximo y el mínimo globales en el intervalo indicado:  (a) $x^3-12x$ en $[-3,5]$,  (b) $\frac{x}{x^2+1}$ en $[0,3]$,  (c) $x-2\operatorname{sen}x$ en $[0,2\pi]$,  (d) $x^{2/3}(x-5)$ en $[-1,4]$,  (e) $|x^2-4x|$ en $[-1,5]$.
+
+2.  Encuentre los puntos críticos y clasifíquelos:  (a) $x^4-2x^2$,  (b) $x^2e^{-x}$,  (c) $\frac{\ln x}{x}$,  (d) $x^{1/3}(x+4)$,  (e) $x^5-5x^4$.
+
+3.  Muestre con un ejemplo que la Proposición [10](#r-prop-unico) es falsa si el dominio no es un intervalo. ¿Es cierta si $f$ tiene dos puntos críticos, uno de los cuales es un mínimo local?
+
+4.  Sea $n\geq2$ y $f(x)=x^n$. Demuestre que $f$ tiene un mínimo en $0$ si $n$ es par y que no tiene un extremo en $0$ si $n$ es impar, aunque $f'(0)=\dots=f^{(n-1)}(0)=0$ en ambos casos.
+
+5.  Sea $f(x)=x^4\left(2+\operatorname{sen}\frac1x\right)$ para $x\neq0$ y $f(0)=0$. Demuestre que $f$ tiene un mínimo global en $0$, pero que $f'$ toma valores positivos y negativos en cualquier intervalo $(0,\delta)$. (El criterio de la primera derivada es suficiente, no necesario.)
+
+::: {.pasos}
+[Anterior: 3.14. El Teorema de Cauchy y la regla de L’Hôpital](3-14-el-teorema-de-cauchy-y-la-regla-de-lhopital.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.16. Convexidad](3-16-convexidad.qmd){.siguiente}
+:::

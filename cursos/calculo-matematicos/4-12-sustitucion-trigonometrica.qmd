@@ -1,0 +1,112 @@
+---
+title: "4.12. Sustitución trigonométrica"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 14
+description: "Esta semana completa las técnicas de integración con la sustitución trigonométrica, que permite integrar expresiones con raíces cuadradas de polinomios de grado dos y, en particular, calcular el área del círculo."
+---
+
+Esta semana completa las técnicas de integración con la sustitución trigonométrica, que permite integrar expresiones con raíces cuadradas de polinomios de grado dos y, en particular, calcular el área del círculo. En la segunda parte extendemos la integral a intervalos no acotados y a funciones no acotadas, mediante un límite: las *integrales impropias*. Veremos que una región no acotada puede tener área finita, y aprenderemos a decidir la convergencia de una integral impropia sin calcularla.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Semanas 8 y 13).**
+
+1.  *(Sustitución) Si $g$ es de clase $C^1$ en $[\alpha,\beta]$ y $f$ es continua en un intervalo que contiene a $g([\alpha,\beta])$, entonces $$\int_\alpha^\beta f(g(t))\,g'(t)\,dt=\int_{g(\alpha)}^{g(\beta)}f(x)\,dx.$$*
+
+2.  *(Barrow) Si $F$ es continua en $[a,b]$ y $F'=f$ en $(a,b)$, con $f$ integrable, entonces $\int_a^bf=F(b)-F(a)$.*
+
+3.  *(Derivada de la inversa) Si $g$ es continua, estrictamente monótona y derivable en un intervalo abierto con $g'\neq0$, entonces $g^{-1}$ es derivable y $(g^{-1})'(x)=\frac{1}{g'(g^{-1}(x))}$.*
+:::
+:::
+
+## La sustitución inversa {#r-la-sustitución-inversa}
+
+En el método de sustitución de la Semana 13 se reconoce en el integrando una expresión de la forma $f(g(t))\,g'(t)$ y se introduce la nueva variable $x=g(t)$. En la *sustitución inversa* se hace lo contrario: se parte de $\int f(x)\,dx$ y se escribe $x=g(t)$ para una función $g$ elegida convenientemente, aunque $g'(t)$ no aparezca en el integrando.
+
+::: {#r-teo-inversa .theorem}
+**Teorema 1 (Sustitución inversa).** *Sean $I$ y $J$ intervalos, $f$ continua en $I$ y $g:J\to I$ biyectiva y de clase $C^1$ con $g'(t)\neq0$ en el interior de $J$. Si $H$ es una antiderivada de $f(g(t))\,g'(t)$ en $J$, entonces $G(x)=H\big(g^{-1}(x)\big)$ es una antiderivada de $f$ en el interior de $I$. Es decir, $$\int f(x)\,dx=\left[\int f(g(t))\,g'(t)\,dt\right]_{t=g^{-1}(x)}.$$ Para integrales definidas, si $a=g(\alpha)$ y $b=g(\beta)$, entonces $$\int_a^bf(x)\,dx=\int_\alpha^\beta f(g(t))\,g'(t)\,dt.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Teorema [A](#r-teo-A)(3), $g^{-1}$ es derivable en el interior de $I$. Si $x$ está en el interior de $I$ y $t=g^{-1}(x)$, por la regla de la cadena, $$G'(x)=H'(t)\,(g^{-1})'(x)=f(g(t))\,g'(t)\cdot\frac{1}{g'(t)}=f(g(t))=f(x).$$ La versión definida es el Teorema [A](#r-teo-A)(1) leído de derecha a izquierda.
+:::
+
+La hipótesis de que $g$ sea biyectiva es la que permite regresar a la variable $x$ en una integral indefinida. En una integral definida basta elegir $\alpha$ y $\beta$ con $g(\alpha)=a$ y $g(\beta)=b$, y no hace falta regresar.
+
+## Los tres casos {#r-los-tres-casos}
+
+Las identidades $1-\operatorname{sen}^2t=\cos^2t$, $1+\tan^2t=\sec^2t$ y $\sec^2t-1=\tan^2t$ permiten eliminar raíces cuadradas de tres tipos. En cada caso hay que elegir un intervalo para $t$ en el que la sustitución sea biyectiva y en el que se conozca el signo de la función trigonométrica que queda bajo la raíz (con $a>0$):
+
+::: {.center}
+| Expresión | Sustitución | Intervalo para $t$ | Resultado |
+|:--:|:--:|:--:|:--:|
+| $\sqrt{a^2-x^2}$ | $x=a\operatorname{sen}t$ | $-\frac\pi2\leq t\leq\frac\pi2$ | $a\cos t$ |
+| $\sqrt{a^2+x^2}$ | $x=a\tan t$ | $-\frac\pi2<t<\frac\pi2$ | $a\sec t$ |
+| $\sqrt{x^2-a^2}$ | $x=a\sec t$ | $0\leq t<\frac\pi2$  (si $x\geq a$) | $a\tan t$ |
+:::
+
+Por ejemplo, en el primer caso, $$\sqrt{a^2-a^2\operatorname{sen}^2t}=a\sqrt{\cos^2t}=a|\cos t|=a\cos t,$$ porque $\cos t\geq0$ en $\left[-\frac\pi2,\frac\pi2\right]$; en otro intervalo habría que escribir $-a\cos t$. Para regresar a la variable $x$ es útil dibujar un triángulo rectángulo con un ángulo $t$ cuyos lados estén dados por la sustitución (Figura [1](#r-fig-triangulos)).
+
+::: {#r-fig-triangulos .figura}
+![](figuras/semana14-fig1.svg){fig-alt="Triángulos auxiliares para regresar a la variable x" width="31%"} ![](figuras/semana14-fig2.svg){fig-alt="Triángulos auxiliares para regresar a la variable x" width="31%"} ![](figuras/semana14-fig3.svg){fig-alt="Triángulos auxiliares para regresar a la variable x" width="31%"}
+
+**Figura 1.** Triángulos auxiliares para regresar a la variable $x$. Por ejemplo, en el primero, $\cos t=\frac{\sqrt{a^2-x^2}}{a}$ y $\tan t=\frac{x}{\sqrt{a^2-x^2}}$.
+:::
+
+Usaremos las siguientes integrales trigonométricas, que se verifican derivando: $$\int\cos^2t\,dt=\frac{t+\operatorname{sen}t\cos t}{2}+C, \qquad \int\sec t\,dt=\ln|\sec t+\tan t|+C.$$ La primera se obtiene de $\cos^2t=\frac{1+\cos2t}{2}$; para la segunda, $$\frac{d}{dt}\ln|\sec t+\tan t|=\frac{\sec t\tan t+\sec^2t}{\sec t+\tan t}=\sec t.$$
+
+::: {#r-ej-circulo .example}
+**Ejemplo 2 (El área del círculo).** Calculemos $\int\sqrt{a^2-x^2}\,dx$ en $(-a,a)$. Con $x=a\operatorname{sen}t$, $t\in\left(-\frac\pi2,\frac\pi2\right)$, se tiene $dx=a\cos t\,dt$ y $\sqrt{a^2-x^2}=a\cos t$, así que $$\int\sqrt{a^2-x^2}\,dx=a^2\int\cos^2t\,dt=\frac{a^2}{2}\left(t+\operatorname{sen}t\cos t\right)+C.$$ Regresando con $t=\operatorname{arcsen}\frac xa$, $\operatorname{sen}t=\frac xa$ y $\cos t=\frac{\sqrt{a^2-x^2}}{a}$, $$\int\sqrt{a^2-x^2}\,dx=\frac12\left(x\sqrt{a^2-x^2}+a^2\operatorname{arcsen}\frac xa\right)+C.$$ La región bajo la gráfica de $\sqrt{a^2-x^2}$ en $[0,a]$ es un cuarto del círculo de radio $a$. Usando la versión definida, con $t$ de $0$ a $\frac\pi2$, $$\text{área del círculo}=4\int_0^a\sqrt{a^2-x^2}\,dx=4a^2\int_0^{\pi/2}\cos^2t\,dt=4a^2\cdot\frac\pi4=\pi a^2.$$ Éste es el primer lugar del curso en el que *demostramos* la fórmula del área del círculo, a partir de la definición de área como integral. (Observe que en el camino no se usa la fórmula del área de un sector circular, que admitimos en la Semana 4; de hecho, ahora también se puede deducir.)
+:::
+
+::: {.example}
+**Ejemplo 3 (El área de la elipse).** La elipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}\leq1$ es simétrica respecto a ambos ejes, y su parte en el primer cuadrante es la región bajo $y=\frac ba\sqrt{a^2-x^2}$ en $[0,a]$. Por el ejemplo anterior, $$\text{área de la elipse}=4\cdot\frac ba\int_0^a\sqrt{a^2-x^2}\,dx=4\cdot\frac ba\cdot\frac{\pi a^2}{4}=\pi ab.$$ Con $a=b$ se recupera el área del círculo.
+:::
+
+::: {#r-ej-tangente .example}
+**Ejemplo 4.** Calculemos $\int\frac{dx}{\sqrt{x^2+a^2}}$. Con $x=a\tan t$, $t\in\left(-\frac\pi2,\frac\pi2\right)$, se tiene $dx=a\sec^2t\,dt$ y $\sqrt{x^2+a^2}=a\sec t$, así que $$\begin{aligned}
+        \int\frac{dx}{\sqrt{x^2+a^2}}&=\int\sec t\,dt=\ln|\sec t+\tan t|+C\\
+        &=\ln\left(\frac{\sqrt{x^2+a^2}+x}{a}\right)+C=\ln\left(x+\sqrt{x^2+a^2}\right)+C',
+\end{aligned}$$ donde $C'=C-\ln a$ y quitamos el valor absoluto porque $x+\sqrt{x^2+a^2}>0$.
+:::
+
+::: {#r-ej-secante .example}
+**Ejemplo 5.** Calculemos $\int\frac{\sqrt{x^2-9}}{x}\,dx$ para $x>3$. Con $x=3\sec t$, $t\in\left(0,\frac\pi2\right)$, se tiene $dx=3\sec t\tan t\,dt$ y $\sqrt{x^2-9}=3\tan t$, así que $$\begin{aligned}
+        \int\frac{\sqrt{x^2-9}}{x}\,dx&=\int\frac{3\tan t}{3\sec t}\,3\sec t\tan t\,dt=3\int\tan^2t\,dt\\
+        &=3\int(\sec^2t-1)\,dt=3\tan t-3t+C.
+\end{aligned}$$ Como $\sec t=\frac x3$, es decir, $\cos t=\frac3x$, se tiene $t=\arccos\frac3x$ y $\tan t=\frac{\sqrt{x^2-9}}{3}$. Así, $$\int\frac{\sqrt{x^2-9}}{x}\,dx=\sqrt{x^2-9}-3\arccos\frac3x+C.$$ Para $x<-3$ habría que usar $t\in\left(\frac\pi2,\pi\right)$, donde $\tan t<0$ y $\sqrt{x^2-9}=-3\tan t$.
+:::
+
+## Completar cuadrados {#r-completar-cuadrados}
+
+Cuando bajo la raíz aparece un polinomio de grado dos con término lineal, se completa el cuadrado y se hace una traslación antes de la sustitución trigonométrica.
+
+::: {.example}
+**Ejemplo 6.**
+
+1.  Como $5-4x-x^2=9-(x+2)^2$, con $u=x+2$, $$\int\frac{dx}{\sqrt{5-4x-x^2}}=\int\frac{du}{\sqrt{9-u^2}}=\operatorname{arcsen}\frac u3+C=\operatorname{arcsen}\frac{x+2}{3}+C.$$ (La última integral se obtiene con $u=3\operatorname{sen}t$, o reconociendo la derivada del arcoseno.)
+
+2.  Como $x^2+2x+5=(x+1)^2+4$, con $u=x+1$ y después $u=2\tan t$, $$\int\frac{dx}{x^2+2x+5}=\int\frac{du}{u^2+4}=\frac12\arctan\frac u2+C=\frac12\arctan\frac{x+1}{2}+C.$$
+:::
+
+## Ejercicios
+
+1.  Calcule:  (a) $\int\frac{x^2}{\sqrt{4-x^2}}\,dx$,  (b) $\int\frac{dx}{x^2\sqrt{x^2+1}}$,  (c) $\int\frac{dx}{(x^2+9)^{3/2}}$,  (d) $\int\frac{dx}{x\sqrt{x^2-4}}$ para $x>2$,  (e) $\int_0^{3/2}\frac{dx}{\sqrt{9-x^2}}$.
+
+2.  Demuestre por partes que $$\int\sec^3t\,dt=\frac12\left(\sec t\tan t+\ln|\sec t+\tan t|\right)+C,$$ y úselo para calcular $\int\sqrt{1+x^2}\,dx$.
+
+3.  Calcule:  (a) $\int\frac{dx}{\sqrt{x^2+6x+13}}$,  (b) $\int\sqrt{2x-x^2}\,dx$,  (c) $\int_1^3\frac{dx}{x^2-2x+5}$.
+
+4.  Calcule el área de la región limitada por la hipérbola $x^2-y^2=1$ y la recta $x=2$.
+
+5.  Calcule el área del segmento circular que la recta $y=\frac a2$ corta del círculo $x^2+y^2\leq a^2$ (la parte con $y\geq\frac a2$).
+
+6.  Use la sustitución trigonométrica para deducir la fórmula del área de un sector circular de radio $a$ y ángulo $\theta\in\left(0,\frac\pi2\right)$. *Sugerencia:* descomponga el sector en un triángulo y una región bajo la gráfica de $\sqrt{a^2-x^2}$.
+
+::: {.pasos}
+[Anterior: 4.11. Métodos de integración](4-11-metodos-de-integracion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.13. Integrales impropias](4-13-integrales-impropias.qmd){.siguiente}
+:::

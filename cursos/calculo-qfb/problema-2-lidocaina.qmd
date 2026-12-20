@@ -1,0 +1,75 @@
+---
+title: "2.1. ¿A dónde llega la concentración, y con qué rapidez sube?"
+subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
+description: "La lidocaína en infusión continua: un estado estacionario que nunca se alcanza y una rapidez en un instante."
+date: 2026-12-20
+categories: [Cálculo para QFB]
+---
+
+En la unidad coronaria de un hospital, un paciente presenta una arritmia ventricular después de un infarto, y el cardiólogo indica **lidocaína** en infusión intravenosa continua, a razón de 2 mg por minuto. La lidocaína es eficaz entre 1.5 y 5 mg/L en el plasma; por encima de ese intervalo puede causar somnolencia, confusión y convulsiones. A partir del peso del paciente y de los parámetros del fármaco, el farmacéutico clínico calcula que la concentración seguirá la curva
+$$C(t)=4.4\left(1-e^{-0.35t}\right)\ \text{mg/L},$$
+con $t$ en horas.
+
+La curva plantea dos preguntas que las funciones del capítulo 1 no pueden contestar:
+
+- **¿A dónde llega la concentración?** La fórmula dice que sube cada vez más despacio hacia 4.4 mg/L, pero que nunca llega, porque $e^{-0.35t}$ es positivo para todo $t$. ¿Qué significa, entonces, que 4.4 mg/L sea la concentración de *estado estacionario*?
+- **¿Qué tan rápido sube al inicio?** Una rapidez promedio se calcula dividiendo un cambio entre un intervalo de tiempo, pero en un instante no transcurre tiempo ni cambia la concentración: el cociente sería $\frac00$.
+
+Las dos preguntas tienen la misma respuesta: el **límite**.
+
+## Explore 1. El estado estacionario
+
+El control cambia la velocidad de infusión. La franja verde es el intervalo eficaz, y la recta naranja es el valor al que se acerca la concentración.
+
+::: {.grafica f="2.2*R*(1-exp(-0.35*x))" g="2.2*R" controles="R: 0.5, 2, 4, 0.1" etiquetas="R: Velocidad de infusión en mg/min, R" x="-1.5,24" y="-0.8,9.5" desde="0" franja="1.5,5" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $R=2$ mg/min, ¿cuándo entra el paciente al intervalo eficaz? ¿Lo rebasa alguna vez?
+2. ¿Hacia qué valor se acerca la concentración cuando $t$ crece? ¿Cómo depende ese valor de $R$?
+3. ¿Cuál es la velocidad de infusión más alta que nunca rebasa los 5 mg/L?
+
+::: {.desplegable titulo="Respuestas"}
+1. Entra hacia las 1.2 h y no lo rebasa: la concentración se acerca a 4.4 mg/L sin alcanzarla.
+2. Se acerca a $2.2R$ mg/L. Se escribe $\displaystyle\lim_{t\to\infty}C(t)=2.2R$: el estado estacionario es proporcional a la velocidad de infusión.
+3. Alrededor de 2.27 mg/min, porque $2.2R\le5$ si $R\le 2.27$. Con una velocidad mayor, el límite queda por encima del intervalo y la concentración termina por rebasarlo.
+:::
+
+El límite responde la primera pregunta con precisión: la concentración nunca vale 4.4 mg/L, pero se acerca tanto como se quiera a ese valor si se espera lo suficiente. Por ejemplo, el 90 % del estado estacionario se alcanza cuando $e^{-0.35t}=0.1$, es decir, a las $\frac{\ln 10}{0.35}\approx 6.6$ h.
+
+## Explore 2. La rapidez en un instante
+
+La recta naranja es la secante entre $t=0$ y $t=h$; su pendiente es la rapidez promedio en ese intervalo. Reproduzca la animación para acortar $h$.
+
+::: {.grafica f="4.4*(1-exp(-0.35*x))" secante="0, h" animar="h: 4, 0.01, 8" controles="h: 0.01, 1, 4, 0.01" etiquetas="h: Duración del intervalo en horas, h" unidades="h, mg/L" x="-0.6,6" y="-0.4,5" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+| Intervalo | $\Delta t$ (h) | $\Delta C$ (mg/L) | $\frac{\Delta C}{\Delta t}$ (mg/(L·h)) |
+|:--|:--:|:--:|:--:|
+| $[0,1]$ | 1 | 1.30 | 1.30 |
+| $[0,0.1]$ | 0.1 | 0.151 | 1.51 |
+| $[0,0.01]$ | 0.01 | 0.0154 | 1.54 |
+
+: Rapidez promedio en intervalos cada vez más cortos que empiezan en $t=0$.
+
+1. ¿Hacia qué valor se acercan las rapideces promedio?
+2. ¿Por qué no se puede calcular directamente con $h=0$?
+3. Compare la secante con la recta verde. ¿Qué representa la recta verde?
+
+::: {.desplegable titulo="Respuestas"}
+1. A 1.54 mg/(L·h). Es el límite $\displaystyle\lim_{h\to0}\frac{C(h)-C(0)}{h}$.
+2. Con $h=0$ el cociente es $\frac{0}{0}$, que no tiene valor. El límite estudia lo que ocurre *cerca* de $h=0$, sin evaluar en $h=0$.
+3. Es la tangente en $t=0$. Su pendiente es el valor límite de las pendientes de las secantes; en la unidad 3 recibirá el nombre de derivada.
+:::
+
+::: {.callout-important icon=false}
+## Idea clave
+Un límite describe el valor al que se acerca una cantidad, aunque nunca lo alcance o no pueda evaluarse ahí. Con él se definen el estado estacionario, las asíntotas y la rapidez en un instante.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sirve para decidir tratamientos.*
+
+::: {.pasos}
+[Anterior: 1.2. Transformaciones de funciones](transformaciones.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.2. Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd){.siguiente}
+:::

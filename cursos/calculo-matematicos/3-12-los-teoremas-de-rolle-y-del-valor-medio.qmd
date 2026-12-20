@@ -1,0 +1,52 @@
+---
+title: "3.12. Los teoremas de Rolle y del valor medio"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 9
+description: "Geométricamente, en algún punto intermedio la recta tangente es paralela a la secante que une los extremos de la gráfica (Figura 2)."
+---
+
+::: {#r-teo-rolle .theorem}
+**Teorema 5 (Rolle).** *Sea $f:[a,b]\to\mathbb{R}$ continua en $[a,b]$ y derivable en $(a,b)$. Si $f(a)=f(b)$, existe $c\in(a,b)$ tal que $f'(c)=0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Teorema de los valores extremos, $f$ alcanza su máximo $M$ y su mínimo $m$ en $[a,b]$. Si ambos se alcanzan en los extremos del intervalo, entonces $M=m=f(a)$, la función es constante y $f'(c)=0$ para todo $c\in(a,b)$. Si no, alguno de los dos se alcanza en un punto $c\in(a,b)$; ahí $f$ tiene un extremo local (pues $c$ es interior) y es derivable, así que $f'(c)=0$ por el Teorema de Fermat.
+:::
+
+::: {#r-obs-rolle .observacion}
+**Observación 6.** Las hipótesis son todas necesarias. La función $|x|$ en $[-1,1]$ es continua y $|{-1}|=|1|$, pero $f'(x)=\pm1$ para $x\neq0$: falla la derivabilidad en un solo punto. La función $f(x)=x$ en $[0,1)$, con $f(1)=0$, es derivable en $(0,1)$ y $f(0)=f(1)$, pero $f'=1$: falla la continuidad en un extremo. Observe también que la demostración usa el Teorema de los valores extremos, es decir, el axioma del supremo.
+:::
+
+::: {#r-teo-tvm .theorem}
+**Teorema 7 (Valor medio de Lagrange).** *Sea $f:[a,b]\to\mathbb{R}$ continua en $[a,b]$ y derivable en $(a,b)$. Existe $c\in(a,b)$ tal que $$f'(c)=\frac{f(b)-f(a)}{b-a}, \qquad\text{es decir,}\qquad f(b)-f(a)=f'(c)\,(b-a).$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $\ell(x)=f(a)+\frac{f(b)-f(a)}{b-a}(x-a)$ la recta secante por $(a,f(a))$ y $(b,f(b))$, y sea $g=f-\ell$. Entonces $g$ es continua en $[a,b]$, derivable en $(a,b)$ y $g(a)=g(b)=0$. Por el Teorema de Rolle, existe $c\in(a,b)$ con $0=g'(c)=f'(c)-\frac{f(b)-f(a)}{b-a}$.
+:::
+
+Geométricamente, en algún punto intermedio la recta tangente es paralela a la secante que une los extremos de la gráfica (Figura [2](#r-fig-tvm)). Físicamente, si $f(t)$ es la posición de un móvil, en algún instante la velocidad instantánea es igual a la velocidad promedio: si un automóvil recorre 150 km en una hora y media, en algún momento su velocímetro marcó exactamente 100 km/h. El teorema garantiza la existencia de $c$, pero no dice dónde está ni si es único.
+
+::: {#r-fig-tvm .figura}
+![](figuras/semana09-fig2.svg){fig-alt="Teorema del valor medio: las tangentes en c_1 y en c_2 (en gris) son paralelas a la secante que une (a,f(a)) con (b,f(b))" width="62%"}
+
+**Figura 2.** Teorema del valor medio: las tangentes en $c_1$ y en $c_2$ (en gris) son paralelas a la secante que une $(a,f(a))$ con $(b,f(b))$. En este ejemplo hay dos puntos que cumplen la conclusión.
+:::
+
+## Ejercicios
+
+1.  Verifique las hipótesis del Teorema del valor medio y encuentre todos los $c$ que cumplen la conclusión:  (a) $x^2$ en $[1,3]$,  (b) $x^3$ en $[-1,2]$,  (c) $\frac1x$ en $[1,4]$,  (d) $\sqrt x$ en $[0,4]$.
+
+2.  ¿Se puede aplicar el Teorema del valor medio a $\frac1x$ en $[-1,1]$? ¿A $x^{2/3}$ en $[-1,8]$? ¿Existe $c$ en cada caso?
+
+3.  Sea $p$ un polinomio. Demuestre que entre dos raíces de $p$ hay una raíz de $p'$. Deduzca que si $p'$ tiene $k$ raíces reales, entonces $p$ tiene a lo más $k+1$.
+
+4.  Sea $f$ dos veces derivable en $[a,b]$ con $f(a)=f(b)=0$ y $f(c)>0$ para algún $c\in(a,b)$. Demuestre que existe $\xi\in(a,b)$ con $f''(\xi)<0$.
+
+::: {.pasos}
+[Anterior: 3.11. Extremos locales y el Teorema de Fermat](3-11-extremos-locales-y-el-teorema-de-fermat.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.13. Consecuencias del Teorema del valor medio](3-13-consecuencias-del-teorema-del-valor-medio.qmd){.siguiente}
+:::

@@ -1,0 +1,40 @@
+---
+title: "4.7. El Segundo Teorema Fundamental del Cálculo"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 13
+description: "Escribimos $F(x)\\Big|_a^b=F(b)-F(a)$. Observe que la demostración no usa el Primer Teorema Fundamental, ni que $f$ sea continua; sólo que es integrable y tiene una antiderivada."
+---
+
+::: {#r-teo-tfc2 .theorem}
+**Teorema 8 (Segundo Teorema Fundamental (regla de Barrow)).** *Sea $f$ integrable en $[a,b]$, y sea $F$ continua en $[a,b]$, derivable en $(a,b)$, con $F'(x)=f(x)$ para todo $x\in(a,b)$. Entonces $$\int_a^bf=F(b)-F(a).$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $P=\{x_0,\dots,x_n\}$ una partición de $[a,b]$. Por el Teorema del valor medio aplicado a $F$ en cada $[x_{i-1},x_i]$, existe $t_i\in(x_{i-1},x_i)$ con $$F(x_i)-F(x_{i-1})=F'(t_i)\Delta x_i=f(t_i)\Delta x_i.$$ Sumando (la suma de la izquierda es telescópica), $$F(b)-F(a)=\sum_{i=1}^n\big(F(x_i)-F(x_{i-1})\big)=\sum_{i=1}^nf(t_i)\,\Delta x_i.$$ El lado derecho es una suma de Riemann, así que $L(f,P)\leq F(b)-F(a)\leq U(f,P)$. Como esto vale para toda partición $P$ y $f$ es integrable, $F(b)-F(a)=\int_a^bf$ (Teorema [A](4-6-el-primer-teorema-fundamental-del-calculo.qmd#r-teo-A)(2)).
+:::
+
+Escribimos $F(x)\Big|_a^b=F(b)-F(a)$. Observe que la demostración no usa el Primer Teorema Fundamental, ni que $f$ sea continua; sólo que es integrable y tiene una antiderivada. Si $f$ es continua, hay otra demostración: $G(x)=\int_a^xf$ y $F$ tienen la misma derivada en $(a,b)$, así que $F=G+C$, y entonces $F(b)-F(a)=G(b)-G(a)=\int_a^bf$.
+
+::: {#r-ej-barrow .example}
+**Ejemplo 9.**
+
+1.  $$\int_0^1x^2\,dx=\frac{x^3}{3}\Big|_0^1=\frac13.$$ Compare con el trabajo que requirió este cálculo en la Semana 12.
+
+2.  $$\int_0^\pi\operatorname{sen}x\,dx=-\cos x\Big|_0^\pi=1+1=2,$$  y  $$\int_0^{2\pi}\operatorname{sen}x\,dx=0:$$ las áreas sobre y bajo el eje se cancelan.
+
+3.  El área de la región entre las curvas $y=x$ y $y=x^2$, que se cortan en $x=0$ y $x=1$, con $x^2\leq x$ en $[0,1]$, es $$\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16.$$
+
+4.  $$\int_0^1\frac{dx}{1+x^2}=\arctan x\Big|_0^1=\frac\pi4.$$ Así, una integral de una función racional produce el número $\pi$.
+:::
+
+::: {#r-ej-error .example}
+**Ejemplo 10.** *Un error frecuente.* El cálculo $$\int_{-1}^1\frac{dx}{x^2}=-\frac1x\Big|_{-1}^1=-1-1=-2$$ es incorrecto, y el resultado es absurdo: el integrando es positivo, así que la integral, si existiera, sería positiva. El problema es que no se cumplen las hipótesis del Teorema [8](#r-teo-tfc2): la función $\frac{1}{x^2}$ no está definida en $0$ y no es acotada en $[-1,1]$, así que no es integrable en el sentido de Riemann; y $-\frac1x$ no es continua en $[-1,1]$. En la Semana 14 veremos que esta integral, como integral impropia, diverge.
+:::
+
+::: {.pasos}
+[Anterior: 4.6. El Primer Teorema Fundamental del Cálculo](4-6-el-primer-teorema-fundamental-del-calculo.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.8. Antiderivadas e integral indefinida](4-8-antiderivadas-e-integral-indefinida.qmd){.siguiente}
+:::

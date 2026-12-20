@@ -1,0 +1,39 @@
+---
+title: "4.16. Problemas integradores para el repaso final"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 15
+description: "Los siguientes problemas combinan temas de varias de las cuatro unidades del curso: números reales, límites y continuidad, derivadas e integrales."
+---
+
+Los siguientes problemas combinan temas de varias de las cuatro unidades del curso: números reales, límites y continuidad, derivadas e integrales. Están pensados para el taller del viernes y para el repaso del examen final.
+
+1.  Sea $A=\left\{\int_0^1x^n\,dx: n\in\mathbb{N}\right\}$. Encuentre $\sup A$ e $\inf A$ y decida si son máximo o mínimo.
+
+2.  Sea $a_n=\sum_{k=1}^n\frac{1}{n+k}$. Interprete $a_n$ como una suma de Riemann de $\frac1x$ en $[1,2]$ y demuestre que $a_n\to\ln2$.
+
+3.  (La constante de Euler.) Sea $\gamma_n=\sum_{k=1}^n\frac1k-\ln n$. Demuestre que $(\gamma_n)$ es decreciente y que $\gamma_n\geq0$, comparando $\frac1k$ con $\int_k^{k+1}\frac{dx}{x}$. Concluya que $(\gamma_n)$ converge. (Su límite, $\gamma\approx0.5772$, es la constante de Euler.)
+
+4.  Sea $F(x)=\int_0^xe^{-t^2}\,dt$. Demuestre que $F$ es impar, creciente, cóncava en $[0,\infty)$ y acotada, y que $\lim_{x\to\infty}F(x)$ existe. Esboce su gráfica, con sus asíntotas.
+
+5.  Calcule $$\lim_{x\to0}\frac{\int_0^x\operatorname{sen}(t^2)\,dt}{x-\operatorname{sen}x}.$$
+
+6.  Sea $f:[0,1]\to[0,1]$ continua con $\int_0^1f=\frac12$. Demuestre que existe $c\in[0,1]$ con $f(c)=c$. (*Sugerencia:* $\int_0^1(f(x)-x)\,dx=0$.)
+
+7.  Encuentre el valor de $a$ que maximiza $\int_a^{a+1}e^{-x^2}\,dx$, y justifique que el máximo es global.
+
+8.  Sea $F(x)=\int_1^x\frac{\ln t}{1+t^2}\,dt$ para $x>0$. Demuestre que $F\left(\frac1x\right)=F(x)$. *Sugerencia:* sustitución $t=\frac1u$, o derive $F(1/x)-F(x)$.
+
+9.  Sea $f(x)=xe^{-x}$. Encuentre su máximo global en $[0,\infty)$, sus puntos de inflexión, y el área de la región no acotada entre su gráfica y el eje $x$ para $x\geq0$.
+
+10. Sea $f:\mathbb{R}\to\mathbb{R}$ continua tal que $f(x)=1+\int_0^xf(t)\,dt$ para todo $x$. Demuestre que $f$ es derivable, que $f'=f$ y que $f(x)=e^x$.
+
+11. Demuestre que $\sqrt x$ es uniformemente continua en $[0,\infty)$, que no es de Lipschitz en $[0,1]$, y calcule $\int_0^4\sqrt x\,dx$ de dos maneras: con la regla de Barrow y con el área de una región respecto a $y$.
+
+12. Sea $I_n=\int_0^1\frac{x^n}{1+x}\,dx$. Demuestre que $0\leq I_n\leq\frac{1}{n+1}$ y que $I_n+I_{n-1}=\frac1n$. Deduzca que $$1-\frac12+\frac13-\cdots+\frac{(-1)^{n+1}}{n}\to\ln2.$$
+
+::: {.pasos}
+[Anterior: 4.15. Guía de repaso para el tercer examen parcial](4-15-guia-de-repaso-para-el-tercer-examen-parcial.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+:::

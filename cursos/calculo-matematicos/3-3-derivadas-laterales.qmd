@@ -1,10 +1,10 @@
 ---
 title: "3.3. Derivadas laterales"
-subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
-description: "Cómo estudiar la derivabilidad en los puntos donde una función cambia de fórmula."
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 2
 date: 2026-12-20
-categories: [Cálculo para Matemáticos]
+categories: [Teoría del Cálculo I]
+description: "El límite que define a la derivada puede estudiarse por la izquierda y por la derecha."
 ---
 
 El límite que define a la derivada puede estudiarse por la izquierda y por la derecha. Las derivadas laterales permiten decidir si una función definida a trozos es derivable en el punto de unión.
@@ -101,7 +101,7 @@ En gris, la recta $y=2x-1$, tangente a la parábola en $(1,1)$. ¿Para qué valo
 El tercer ejemplo mostró que una función discontinua no puede ser derivable. En la siguiente entrada demostramos ese resultado y estudiamos por qué su recíproco es falso.
 
 ::: {.pasos}
-[Anterior: Definición de derivada](3-2-definicion-de-derivada.qmd){.anterior}
+[Anterior: 3.2. Definición de derivada](3-2-definicion-de-derivada.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: Derivabilidad y continuidad](3-4-derivabilidad-y-continuidad.qmd){.siguiente}
+[Siguiente: 3.4. Derivabilidad y continuidad](3-4-derivabilidad-y-continuidad.qmd){.siguiente}
 :::

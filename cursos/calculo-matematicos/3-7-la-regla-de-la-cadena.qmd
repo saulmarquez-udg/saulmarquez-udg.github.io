@@ -1,0 +1,131 @@
+---
+title: "3.7. La regla de la cadena"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 8
+description: "En la Semana 7 aprendimos a derivar sumas, productos y cocientes."
+---
+
+En la Semana 7 aprendimos a derivar sumas, productos y cocientes. Falta la operación más importante: la composición. En esta semana demostramos la regla de la cadena y la regla para derivar la función inversa, y con ellas obtenemos las derivadas de todas las funciones elementales de la Semana 2. Terminamos con las derivadas de orden superior y con la derivación implícita.
+
+::: {.desplegable titulo="Recordatorio de resultados anteriores"}
+::: {#r-teo-A .teorema}
+**Teorema A (Semana 7).** *Sean $f:A\to\mathbb{R}$ y $x_0$ un punto interior de $A$.*
+
+1.  *(Carathéodory) $f$ es derivable en $x_0$ si y sólo si existe $\varphi:A\to\mathbb{R}$, continua en $x_0$, con $f(x)-f(x_0)=\varphi(x)(x-x_0)$ para todo $x\in A$; en tal caso, $\varphi(x_0)=f'(x_0)$.*
+
+2.  *Si $f$ es derivable en $x_0$, entonces es continua en $x_0$.*
+
+3.  *Las reglas de la suma, el producto, el recíproco y el cociente, y $(x^n)'=nx^{n-1}$ para $n\in\mathbb{Z}$.*
+:::
+::: {#r-teo-B .teorema}
+**Teorema B (Semanas 4 y 6).**
+
+1.  *$$\lim_{h\to0}\frac{\operatorname{sen}h}{h}=1$$  y  $\displaystyle\lim_{h\to0}\frac{1-\cos h}{h}=0$.*
+
+2.  *Si $f$ es continua y estrictamente monótona en un intervalo $I$, entonces $f^{-1}:f(I)\to I$ es continua.*
+:::
+:::
+
+## Enunciado y demostración {#r-enunciado-y-demostración}
+
+Consideremos $h(x)=(x^2+1)^{10}$. Desarrollar la potencia y derivar término a término es posible, pero penoso. La función es la composición $h=g\circ f$ de $f(x)=x^2+1$ y $g(u)=u^{10}$, y uno esperaría que su derivada se pudiera calcular a partir de $f'(x)=2x$ y $g'(u)=10u^9$.
+
+*Un intento ingenuo.* Para $x\neq x_0$ podríamos escribir $$\frac{g(f(x))-g(f(x_0))}{x-x_0}=\frac{g(f(x))-g(f(x_0))}{f(x)-f(x_0)}\cdot\frac{f(x)-f(x_0)}{x-x_0}.$$ Cuando $x\to x_0$, se tiene $f(x)\to f(x_0)$, así que el primer factor "debería" tender a $g'(f(x_0))$ y el segundo tiende a $f'(x_0)$. El problema es que el primer factor no está definido cuando $f(x)=f(x_0)$, y esto puede ocurrir para $x$ arbitrariamente cerca de $x_0$. Por ejemplo, si $f$ es constante, el cociente no está definido para ningún $x$; y si $f(x)=x^2\operatorname{sen}\frac1x$ con $f(0)=0$, entonces $f$ se anula en todos los puntos $\frac{1}{k\pi}$, que se acumulan en $0$. El argumento sólo funciona si $f(x)\neq f(x_0)$ para $x$ cerca de $x_0$. El Teorema de Carathéodory evita este problema, porque no divide entre $f(x)-f(x_0)$.
+
+::: {#r-teo-cadena .theorem}
+**Teorema 1 (Regla de la cadena).** *Sean $f:A\to\mathbb{R}$ y $g:B\to\mathbb{R}$ con $f(A)\subseteq B$, sea $x_0$ un punto interior de $A$ y supongamos que $y_0=f(x_0)$ es un punto interior de $B$. Si $f$ es derivable en $x_0$ y $g$ es derivable en $y_0$, entonces $g\circ f$ es derivable en $x_0$ y $$(g\circ f)'(x_0)=g'\big(f(x_0)\big)\,f'(x_0).$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Teorema de Carathéodory, existen $\varphi:A\to\mathbb{R}$ continua en $x_0$ y $\psi:B\to\mathbb{R}$ continua en $y_0$ tales que $$f(x)-f(x_0)=\varphi(x)(x-x_0) \quad (x\in A), \qquad g(y)-g(y_0)=\psi(y)(y-y_0) \quad (y\in B),$$ con $\varphi(x_0)=f'(x_0)$ y $\psi(y_0)=g'(y_0)$. Para $x\in A$, aplicando la segunda igualdad con $y=f(x)$ y después la primera, $$g(f(x))-g(f(x_0))=\psi(f(x))\,\big(f(x)-f(x_0)\big)=\big[\psi(f(x))\,\varphi(x)\big](x-x_0).$$ La función $x\mapsto\psi(f(x))$ es continua en $x_0$, por ser composición de $f$, continua en $x_0$ (Teorema [A](#r-teo-A)(2)), con $\psi$, continua en $f(x_0)$. Así, $x\mapsto\psi(f(x))\varphi(x)$ es continua en $x_0$, y por el Teorema de Carathéodory, $g\circ f$ es derivable en $x_0$ con $$(g\circ f)'(x_0)=\psi(f(x_0))\,\varphi(x_0)=g'(f(x_0))\,f'(x_0).$$
+:::
+
+Observe que la división entre $f(x)-f(x_0)$ desapareció: la función $\psi$ está definida y es continua en $y_0$ aunque $f(x)=y_0$.
+
+En la notación de Leibniz, si $y=g(u)$ y $u=f(x)$, la regla de la cadena se escribe $$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx},$$ lo que parece una simple cancelación de $du$. La notación es muy cómoda, pero hay que recordar que $\frac{dy}{du}$ se evalúa en $u=f(x)$ y que no es un cociente; el "intento ingenuo" muestra que la cancelación no es una demostración.
+
+::: {#r-ej-cadena .example}
+**Ejemplo 2.**
+
+1.  $$\left((x^2+1)^{10}\right)'=10(x^2+1)^9\cdot2x=20x(x^2+1)^9.$$
+
+2.  Si $f$ es derivable y $n\in\mathbb{Z}$, entonces $\left(f(x)^n\right)'=n\,f(x)^{n-1}f'(x)$ (donde $f(x)\neq0$ si $n\leq0$). Por ejemplo, $$\left(\frac{1}{(x^3-x)^2}\right)'=-2(x^3-x)^{-3}(3x^2-1),$$ para $x\neq0,\pm1$.
+
+3.  $$\left(\sqrt{1+x^2}\right)'=\dfrac{1}{2\sqrt{1+x^2}}\cdot2x=\dfrac{x}{\sqrt{1+x^2}}$$ para todo $x$, pues $1+x^2>0$ es un punto interior del dominio de la raíz, donde ésta es derivable.
+
+4.  Si $f$ es derivable en $x_0$ y $f(x_0)\neq0$, entonces $|f|$ es derivable en $x_0$ y $|f|'(x_0)=\operatorname{sgn}(f(x_0))\,f'(x_0)$, pues $|u|'=\operatorname{sgn}(u)$ para $u\neq0$. Si $f(x_0)=0$, la regla de la cadena no se aplica, y $|f|$ puede o no ser derivable: $|x|$ no lo es en $0$, y $|x^2|=x^2$ sí.
+
+5.  La regla de la cadena se aplica repetidamente a composiciones de más funciones: $$(h\circ g\circ f)'(x)=h'(g(f(x)))\,g'(f(x))\,f'(x).$$ Por ejemplo, $$\left(\sqrt{1+(x^2-3)^4}\right)'=\dfrac{4(x^2-3)^3\cdot2x}{2\sqrt{1+(x^2-3)^4}}.$$
+:::
+
+::: {#r-prop-paridad .proposition}
+**Proposición 3.** *Sea $f:(-a,a)\to\mathbb{R}$ derivable. Si $f$ es par, entonces $f'$ es impar; si $f$ es impar, entonces $f'$ es par.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $f$ es par, $f(x)=f(-x)$ para todo $x$. Derivando ambos lados, el derecho con la regla de la cadena, se obtiene $f'(x)=f'(-x)\cdot(-1)$, es decir, $f'(-x)=-f'(x)$. El caso impar es análogo.
+:::
+
+Por ejemplo, $(x^4)'=4x^3$ y $(x^3)'=3x^2$. En particular, si $f$ es par y derivable en $0$, entonces $f'(0)=0$.
+
+## Derivada de la función inversa {#r-derivada-de-la-función-inversa}
+
+Si $f$ es derivable e invertible, ¿es $f^{-1}$ derivable? Geométricamente, la gráfica de $f^{-1}$ es la reflexión de la de $f$ respecto a la recta $y=x$, y la reflexión de una recta de pendiente $m\neq0$ es una recta de pendiente $\frac1m$ (Figura [1](#r-fig-inversa)). Esto sugiere que $(f^{-1})'(y_0)=\frac{1}{f'(x_0)}$ cuando $y_0=f(x_0)$, siempre que $f'(x_0)\neq0$: si $f'(x_0)=0$, la tangente es horizontal y su reflexión es vertical.
+
+::: {#r-fig-inversa .figura}
+![](figuras/semana08-fig1.svg){fig-alt="La tangente a f(x)=x^2 en (x_0,y_0) tiene pendiente m=2x_0; su reflexión respecto a y=x es la tangente a f^-1(x)=sqrt x en (y_0,x_0), con pe" width="62%"}
+
+**Figura 1.** La tangente a $f(x)=x^2$ en $(x_0,y_0)$ tiene pendiente $m=2x_0$; su reflexión respecto a $y=x$ es la tangente a $f^{-1}(x)=\sqrt x$ en $(y_0,x_0)$, con pendiente $\frac1m$.
+:::
+
+::: {#r-teo-inversa .theorem}
+**Teorema 4 (Derivada de la función inversa).** *Sean $I$ un intervalo abierto y $f:I\to\mathbb{R}$ continua y estrictamente monótona, de modo que $J=f(I)$ es un intervalo abierto y $f^{-1}:J\to I$ es continua. Si $f$ es derivable en $x_0\in I$ y $f'(x_0)\neq0$, entonces $f^{-1}$ es derivable en $y_0=f(x_0)$ y $$(f^{-1})'(y_0)=\frac{1}{f'(x_0)}=\frac{1}{f'\big(f^{-1}(y_0)\big)}.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Que $J$ es un intervalo se sigue del Teorema del valor intermedio; es abierto porque una función estrictamente monótona en un intervalo abierto no alcanza un máximo ni un mínimo. La continuidad de $f^{-1}$ es el Teorema [B](#r-teo-B)(2).
+
+Por el Teorema de Carathéodory existe $\varphi:I\to\mathbb{R}$, continua en $x_0$, con $f(x)-f(x_0)=\varphi(x)(x-x_0)$ y $\varphi(x_0)=f'(x_0)\neq0$. Además, $\varphi(x)\neq0$ para $x\neq x_0$, pues $f$ es inyectiva y entonces $f(x)-f(x_0)\neq0$. Así, $\varphi$ no se anula en $I$. Para $y\in J$, sea $x=f^{-1}(y)$; sustituyendo, $$y-y_0=\varphi\big(f^{-1}(y)\big)\big(f^{-1}(y)-f^{-1}(y_0)\big),$$ es decir, $$f^{-1}(y)-f^{-1}(y_0)=\frac{1}{\varphi\big(f^{-1}(y)\big)}\,(y-y_0).$$ La función $y\mapsto\frac{1}{\varphi(f^{-1}(y))}$ es continua en $y_0$, pues $f^{-1}$ es continua en $y_0$, $\varphi$ es continua en $f^{-1}(y_0)=x_0$ y $\varphi(x_0)\neq0$. Por el Teorema de Carathéodory, $f^{-1}$ es derivable en $y_0$ y $$(f^{-1})'(y_0)=\frac{1}{\varphi(x_0)}=\frac{1}{f'(x_0)}.$$
+:::
+
+::: {.observacion}
+**Observación 5.**
+
+1.  Si ya se sabe que $f^{-1}$ es derivable, la fórmula se obtiene derivando $f(f^{-1}(y))=y$ con la regla de la cadena: $f'(f^{-1}(y))\,(f^{-1})'(y)=1$. Pero esto no prueba que $f^{-1}$ sea derivable; ésa es la parte importante del teorema.
+
+2.  La hipótesis $f'(x_0)\neq0$ es necesaria. Si $f^{-1}$ fuera derivable en $y_0$, el cálculo anterior daría $f'(x_0)\,(f^{-1})'(y_0)=1$, lo cual es imposible si $f'(x_0)=0$. Por ejemplo, $f(x)=x^3$ es derivable y creciente en $\mathbb{R}$, con $f'(0)=0$, y su inversa $\sqrt[3]{y}$ no es derivable en $0$: su gráfica tiene una tangente vertical (Semana 7).
+:::
+
+::: {#r-ej-inversa-punto .example}
+**Ejemplo 6.** Sea $f(x)=x^3+x$. Como $f'(x)=3x^2+1>0$, $f$ es creciente (esto se puede verificar directamente, o con la Semana 9), y su imagen es $\mathbb{R}$, por el Teorema del valor intermedio y porque $f(x)\to\pm\infty$ cuando $x\to\pm\infty$. Su inversa $g=f^{-1}$ no tiene una fórmula sencilla, pero podemos calcular su derivada en cualquier punto. Por ejemplo, como $f(1)=2$, se tiene $g(2)=1$ y $$g'(2)=\frac{1}{f'(1)}=\frac14.$$ La tangente a la gráfica de $g$ en $(2,1)$ es $y=1+\frac14(x-2)$.
+:::
+
+::: {#r-cor-racionales .corollary}
+**Corolario 7 (Potencias racionales).** *Para $r=\frac pq$ con $p\in\mathbb{Z}$, $q\in\mathbb{N}$, la función $x^r$ es derivable en $(0,\infty)$ y $(x^r)'=r\,x^{r-1}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+La función $x^q$ es continua, creciente y derivable en $(0,\infty)$, con derivada $qx^{q-1}>0$. Por el Teorema [4](#r-teo-inversa), su inversa $x^{1/q}$ es derivable y $$\left(x^{1/q}\right)'=\frac{1}{q\left(x^{1/q}\right)^{q-1}}=\frac1q\,x^{\frac1q-1}.$$ Por la regla de la cadena, $$\left(x^{p/q}\right)'=\left(\left(x^{1/q}\right)^p\right)'=p\left(x^{1/q}\right)^{p-1}\cdot\frac1q\,x^{\frac1q-1}=\frac pq\,x^{\frac pq-1}.$$
+:::
+
+## Ejercicios
+
+1.  Derive, indicando dónde existe la derivada:  (a) $(3x^2-5)^7$,  (b) $\sqrt{x^2-4}$,  (c) $\dfrac{1}{\sqrt[3]{x^2+1}}$,  (d) $\left(\dfrac{x}{x+1}\right)^4$,  (e) $\sqrt{x+\sqrt{x}}$,  (f) $|x^2-1|$.
+
+2.  Sea $g$ derivable en $\mathbb{R}$. Exprese $f'$ en términos de $g'$ si:  (a) $f(x)=g(x^2)$,  (b) $f(x)=g(x)^2$,  (c) $f(x)=g(g(x))$,  (d) $f(x)=g(x+g(x_0))$.
+
+3.  Sea $f(x)=x^5+2x+1$. Demuestre que $f$ tiene inversa $g$ derivable en $\mathbb{R}$ y calcule $g'(1)$ y $g'(4)$.
+
+4.  Demuestre la segunda mitad de la Proposición [3](#r-prop-paridad). ¿Es cierto que si $f'$ es par, entonces $f$ es impar?
+
+5.  Sea $f$ derivable y periódica de periodo $T$. Demuestre que $f'$ es periódica de periodo $T$.
+
+6.  Dé un ejemplo de funciones $f$ y $g$ tales que $g\circ f$ sea derivable en $0$, pero $g$ no sea derivable en $f(0)$.
+
+::: {.pasos}
+[Anterior: 3.6. Reglas de derivación](3-6-reglas-de-derivacion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.8. Derivadas de las funciones elementales](3-8-derivadas-de-las-funciones-elementales.qmd){.siguiente}
+:::

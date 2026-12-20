@@ -1,0 +1,79 @@
+---
+title: "4.2. Sumas superiores e inferiores"
+subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 12
+description: "Un refinamiento se obtiene agregando puntos, lo que subdivide los subintervalos."
+---
+
+## Particiones {#r-particiones}
+
+::: {.definition}
+**Definición 1.** Sea $[a,b]$ un intervalo con $a<b$. Una *partición* de $[a,b]$ es un conjunto finito $P=\{x_0,x_1,\dots,x_n\}$ con $$a=x_0<x_1<\dots<x_n=b.$$ Los intervalos $[x_{i-1},x_i]$ se llaman *subintervalos* de $P$, y escribimos $\Delta x_i=x_i-x_{i-1}$. La *norma* de $P$ es $\|P\|=\max\{\Delta x_1,\dots,\Delta x_n\}$. Si $P$ y $Q$ son particiones de $[a,b]$ con $P\subseteq Q$, decimos que $Q$ es un *refinamiento* de $P$.
+:::
+
+Un refinamiento se obtiene agregando puntos, lo que subdivide los subintervalos. Dadas dos particiones $P$ y $Q$, la partición $P\cup Q$ es un refinamiento de ambas. La *partición homogénea* de $[a,b]$ en $n$ partes es $P_n=\{x_0,\dots,x_n\}$ con $x_i=a+i\,\frac{b-a}{n}$; su norma es $\frac{b-a}{n}$.
+
+## Sumas superiores e inferiores {#r-sumas-superiores-e-inferiores-1}
+
+En esta sección y en las siguientes, $f:[a,b]\to\mathbb{R}$ es una función *acotada*: existen $m$ y $M$ con $m\leq f(x)\leq M$ para todo $x\in[a,b]$.
+
+::: {.definition}
+**Definición 2.** Sea $P=\{x_0,\dots,x_n\}$ una partición de $[a,b]$. Para cada $i$ sean $$m_i=\inf\{f(x): x\in[x_{i-1},x_i]\}, \qquad M_i=\sup\{f(x): x\in[x_{i-1},x_i]\}.$$ La *suma inferior* y la *suma superior* de $f$ respecto a $P$ son $$L(f,P)=\sum_{i=1}^nm_i\,\Delta x_i, \qquad U(f,P)=\sum_{i=1}^nM_i\,\Delta x_i.$$
+:::
+
+Los ínfimos y supremos existen porque $f$ es acotada; no se necesita que $f$ alcance esos valores. Si $f\geq0$, $L(f,P)$ es el área de una unión de rectángulos contenida en la región bajo la gráfica, y $U(f,P)$ la de una unión que la contiene (Figura [3](#r-fig-sumas)). Como $m\leq m_i\leq M_i\leq M$, $$m(b-a)\leq L(f,P)\leq U(f,P)\leq M(b-a).$$
+
+::: {#r-fig-sumas .figura}
+![](figuras/semana12-fig4.svg){fig-alt="En el subintervalo x_i-1,x_i, el rectángulo oscuro (altura m_i) contribuye a L(f,P) y el rectángulo completo (altura M_i) a U(f,P)." width="62%"}
+
+**Figura 3.** En el subintervalo $[x_{i-1},x_i]$, el rectángulo oscuro (altura $m_i$) contribuye a $L(f,P)$ y el rectángulo completo (altura $M_i$) a $U(f,P)$.
+:::
+
+::: {#r-lema-refinamiento .lemma}
+**Lema 3 (Lema del refinamiento).** *Si $Q$ es un refinamiento de $P$, entonces $$L(f,P)\leq L(f,Q)\leq U(f,Q)\leq U(f,P).$$ Es decir, al refinar una partición las sumas inferiores crecen y las superiores decrecen.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+La desigualdad central es clara, pues $m_i\leq M_i$ en cada subintervalo. Para las otras, supongamos primero que $Q$ tiene un solo punto más que $P$, digamos $y$ con $x_{k-1}<y<x_k$. Las sumas $L(f,P)$ y $L(f,Q)$ sólo difieren en el término correspondiente a $[x_{k-1},x_k]$, que en $L(f,Q)$ se sustituye por dos términos. Sean $m'=\inf_{[x_{k-1},y]}f$ y $m''=\inf_{[y,x_k]}f$. Como $[x_{k-1},y]$ y $[y,x_k]$ están contenidos en $[x_{k-1},x_k]$, se tiene $m'\geq m_k$ y $m''\geq m_k$ (Teorema [A](4-1-el-problema-del-area.qmd#r-teo-A)(2)). Así, $$m'(y-x_{k-1})+m''(x_k-y)\geq m_k(y-x_{k-1})+m_k(x_k-y)=m_k\,\Delta x_k,$$ y $L(f,Q)\geq L(f,P)$. Del mismo modo, $U(f,Q)\leq U(f,P)$. En general, $Q$ se obtiene de $P$ agregando un número finito de puntos de uno en uno, y basta aplicar lo anterior en cada paso.
+:::
+
+::: {#r-cor-inferior-superior .corollary}
+**Corolario 4.** *Si $P$ y $Q$ son particiones cualesquiera de $[a,b]$, entonces $L(f,P)\leq U(f,Q)$. Es decir, toda suma inferior es menor o igual que toda suma superior.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+La partición $P\cup Q$ refina a ambas, y por el Lema [3](#r-lema-refinamiento), $$L(f,P)\leq L(f,P\cup Q)\leq U(f,P\cup Q)\leq U(f,Q).$$
+:::
+
+Observe que el corolario no es obvio: $P$ y $Q$ pueden no tener ninguna relación entre sí. Geométricamente, dice que ninguna aproximación por dentro puede tener más área que una aproximación por fuera.
+
+## Sumas de Riemann {#r-sumas-de-riemann}
+
+Si en cada subintervalo de $P$ se elige un punto $t_i\in[x_{i-1},x_i]$, la suma $$S(f,P,T)=\sum_{i=1}^nf(t_i)\,\Delta x_i, \qquad T=\{t_1,\dots,t_n\},$$ se llama *suma de Riemann*. Como $m_i\leq f(t_i)\leq M_i$, se tiene $L(f,P)\leq S(f,P,T)\leq U(f,P)$. Las sumas de Riemann son más fáciles de calcular que las superiores e inferiores, porque no requieren ínfimos ni supremos; las más usadas toman como $t_i$ el extremo izquierdo, el derecho o el punto medio de cada subintervalo.
+
+## Explore: sumas inferiores y superiores
+
+Para $f(x)=x^2$ en $[0,2]$, la suma inferior (verde) y la superior (ocre) encierran el área. Aumente el número de subintervalos y observe cómo la diferencia entre ambas tiende a cero.
+
+::: {.grafica f="x^2" riemann="n, 0, 2, lower+upper" controles="n: 1, 4, 60, 1" etiquetas="n: Número de subintervalos, n" x="-0.3,2.3" y="-0.4,4.5" ejes="x, y"}
+:::
+
+## Ejercicios
+
+1.  Para $f(x)=x^2$ en $[0,2]$ y la partición $P=\left\{0,\frac12,1,\frac32,2\right\}$, calcule $L(f,P)$, $U(f,P)$ y la suma de Riemann con los puntos medios.
+
+2.  Para $f(x)=1-x^2$ en $[-1,1]$ y la partición homogénea en $4$ partes, calcule $L(f,P)$ y $U(f,P)$. (Cuidado: $f$ no es monótona.)
+
+3.  Sea $f$ acotada en $[a,b]$ y $P$ una partición. Demuestre que $U(-f,P)=-L(f,P)$.
+
+4.  Demuestre la segunda desigualdad del Lema [3](#r-lema-refinamiento): $U(f,Q)\leq U(f,P)$ si $Q\supseteq P$.
+
+5.  Muestre con un ejemplo que $\|Q\|\leq\|P\|$ no implica que $Q$ sea un refinamiento de $P$, ni que $U(f,Q)\leq U(f,P)$.
+
+::: {.pasos}
+[Anterior: 4.1. El problema del área](4-1-el-problema-del-area.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.3. La integral](4-3-la-integral.qmd){.siguiente}
+:::

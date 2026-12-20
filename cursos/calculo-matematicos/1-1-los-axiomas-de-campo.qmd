@@ -1,0 +1,109 @@
+---
+title: "1.1. Los axiomas de campo"
+subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 1
+description: "Todo lo que haremos en este curso (límites, continuidad, derivadas e integrales) descansa en las propiedades de los números reales."
+---
+
+Todo lo que haremos en este curso (límites, continuidad, derivadas e integrales) descansa en las propiedades de los números reales. En cursos anteriores hemos trabajado con ellos de manera intuitiva, como puntos de una recta, y hemos usado con libertad sus propiedades algebraicas y de orden. En esta semana hacemos explícitas esas propiedades: las enunciamos como *axiomas* y deducimos de ellas los resultados que usaremos a lo largo del curso.
+
+La mayoría de los axiomas que veremos los cumplen también los números racionales. La diferencia esencial entre $\mathbb{Q}$ y $\mathbb{R}$ está en un último axioma, el *axioma del supremo*, que expresa que la recta real "no tiene huecos". Este axioma es la herramienta que hará funcionar los teoremas centrales del curso, como el Teorema del valor intermedio o la existencia de la integral de funciones continuas.
+
+::: {.observacion}
+**Observación 1.** En este curso suponemos que existe un conjunto $\mathbb{R}$, con dos operaciones y un orden, que satisface los axiomas que enunciaremos; no lo *construimos*. La construcción de $\mathbb{R}$ a partir de $\mathbb{Q}$, por ejemplo mediante cortaduras de Dedekind o mediante sucesiones de Cauchy, y la demostración de que los axiomas determinan a $\mathbb{R}$ de manera esencialmente única, se estudian en los cursos de Análisis.
+:::
+
+::: {#r-def-campo .definition}
+**Definición 2 (Axiomas de campo).** El conjunto $\mathbb{R}$ de los números reales está dotado de dos operaciones, la suma $+$ y el producto $\cdot$, que satisfacen las siguientes propiedades para cualesquiera $a,b,c\in\mathbb{R}$.
+
+::: center
+|  |  |
+|:---|:---|
+| **Suma** | **Producto** |
+| (S1) *Cerradura:* $a+b\in\mathbb{R}$ | (M1) *Cerradura:* $ab\in\mathbb{R}$ |
+| (S2) *Conmutatividad:* $a+b=b+a$ | (M2) *Conmutatividad:* $ab=ba$ |
+| (S3) *Asociatividad:* $a+(b+c)=(a+b)+c$ | (M3) *Asociatividad:* $a(bc)=(ab)c$ |
+| (S4) *Neutro:* existe $0$ con $a+0=a$ | (M4) *Neutro:* existe $1$ con $a\cdot 1=a$ |
+| (S5) *Inverso:* existe $-a$ con $a+(-a)=0$ | (M5) *Inverso:* si $a\neq 0$, existe $a^{-1}$ |
+|  | con $aa^{-1}=1$ |
+:::
+
+Además:
+
+- $1\neq 0$;
+
+- *(distributividad)* $a\cdot(b+c)=a\cdot b+a\cdot c$.
+:::
+
+Un conjunto con dos operaciones que cumplen estas propiedades se llama *campo*. Los números racionales $\mathbb{Q}$ y los complejos $\mathbb{C}$ también son campos; en cambio, los enteros $\mathbb{Z}$ no lo son, pues $2$ no tiene inverso multiplicativo en $\mathbb{Z}$. Escribimos $ab$ en lugar de $a\cdot b$, $a-b=a+(-b)$ y $\frac ab=a\,b^{-1}$ si $b\neq 0$.
+
+A partir de los axiomas se deducen todas las reglas del álgebra que conocemos. No es nuestro propósito deducirlas todas, sino ilustrar cómo se hace con algunas de ellas.
+
+::: {#r-prop-unicidad .proposition}
+**Proposición 3.**
+
+1.  *El neutro aditivo $0$ y el neutro multiplicativo $1$ son únicos.*
+
+2.  *Para cada $a\in\mathbb{R}$, el inverso aditivo $-a$ es único; para cada $a\neq 0$, el inverso multiplicativo $a^{-1}$ es único.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Probamos la unicidad de $0$ y de $-a$; las otras dos son análogas y se dejan como ejercicio.
+
+Si $0'$ también cumple (S4), entonces, usando (S4) para $0'$, después (S2) y después (S4) para $0$, $$0=0+0'=0'+0=0'.$$ Si $b$ y $c$ cumplen $a+b=0$ y $a+c=0$, entonces, por (S4), (S3) y (S2), $$b=b+0=b+(a+c)=(b+a)+c=0+c=c.$$
+:::
+
+::: {#r-prop-algebra .proposition}
+**Proposición 4.** *Para cualesquiera $a,b\in\mathbb{R}$:*
+
+1.  *$a\cdot 0=0$;*
+
+2.  *$-a=(-1)\,a$ y $-(-a)=a$;*
+
+3.  *$(-a)\,b=-(ab)$ y $(-a)(-b)=ab$;*
+
+4.  *si $ab=0$, entonces $a=0$ o $b=0$;*
+
+5.  **(cancelación)* si $a\neq 0$ y $ab=ac$, entonces $b=c$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Por (S4) y (D), $a\cdot 0=a\cdot(0+0)=a\cdot 0+a\cdot 0$. Sumando $-(a\cdot 0)$ a ambos lados y usando (S3), (S5) y (S4), obtenemos $0=a\cdot 0$.
+
+\(2\) Por la unicidad del inverso aditivo, basta ver que $a+(-1)a=0$. Usando (M4), (M2), (D), (S5) y el inciso (1), $$a+(-1)a=a\cdot 1+a\cdot(-1)=a\,\big(1+(-1)\big)=a\cdot 0=0.$$ Para la segunda afirmación, como $(-a)+a=0$, el número $a$ es un inverso aditivo de $-a$; por unicidad, $-(-a)=a$.
+
+\(4\) Supongamos que $ab=0$ y $a\neq 0$. Por (M5) existe $a^{-1}$, y por (M3), (M5), (M4) y el inciso (1), $$b=1\cdot b=(a^{-1}a)\,b=a^{-1}(ab)=a^{-1}\cdot 0=0.$$
+
+\(5\) Multiplicando $ab=ac$ por $a^{-1}$ y usando (M3), (M5) y (M4), se obtiene $b=c$. El inciso (3) se deja como ejercicio.
+:::
+
+::: {#r-cor-cuadrados .corollary}
+**Corolario 5.** *Para cualesquiera $x,y\in\mathbb{R}$, se tiene $x^2-y^2=(x-y)(x+y)$. En particular, si $x^2=y^2$, entonces $x=y$ o $x=-y$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+La identidad se obtiene desarrollando el lado derecho con (D) y la Proposición [4](#r-prop-algebra). Si $x^2=y^2$, entonces $(x-y)(x+y)=0$, y por el inciso (4) de la Proposición [4](#r-prop-algebra), $x-y=0$ o $x+y=0$.
+:::
+
+::: {.observacion}
+**Observación 6.** El inciso (4) de la Proposición [4](#r-prop-algebra) es el que justifica el método usual para resolver ecuaciones factorizando: de $(x-2)(x+5)=0$ concluimos que $x=2$ o $x=-5$. Observe que la regla de cancelación requiere $a\neq 0$: de $0\cdot 2=0\cdot 3$ no se sigue que $2=3$. Muchos "errores de álgebra" consisten en dividir entre una expresión que podría ser cero.
+:::
+
+## Ejercicios
+
+1.  Demuestre que $1$ y $a^{-1}$ (para $a\neq 0$) son únicos.
+
+2.  Demuestre el inciso (3) de la Proposición [4](#r-prop-algebra). Demuestre también, sin usar que $-(-a)=a$, que $-(-1)=1$.
+
+3.  Demuestre las identidades $x^3-y^3=(x-y)(x^2+xy+y^2)$ y $x^3+y^3=(x+y)(x^2-xy+y^2)$.
+
+4.  Sean $a,b,c,d\in\mathbb{R}$ con $b,d\neq 0$. Demuestre que $(bd)^{-1}=b^{-1}d^{-1}$ y que $$\frac ab+\frac cd=\frac{ad+bc}{bd}, \qquad \frac ab\cdot\frac cd=\frac{ac}{bd}.$$
+
+5.  ¿Es $\{0,1\}$, con la suma y el producto "módulo 2" (es decir, $1+1=0$), un campo? ¿Qué nos dice esto sobre la posibilidad de deducir $1+1\neq 0$ de los axiomas de campo?
+
+::: {.pasos}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.2. Los axiomas de orden](1-2-los-axiomas-de-orden.qmd){.siguiente}
+:::

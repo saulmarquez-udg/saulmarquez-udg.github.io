@@ -1,0 +1,145 @@
+---
+title: "3.16. Convexidad"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 10
+description: "Cuando $t$ recorre $[0,1]$, el punto $(1-t)x+ty$ recorre el segmento entre $x$ y $y$, y el punto $\\big((1-t)x+ty,\\ (1-t)f(x)+tf(y)\\big)$ recorre el segmento (la cuerda) entre $(x,f(x))$ y $(y,f(y))$."
+---
+
+## Funciones convexas y cóncavas {#r-funciones-convexas-y-cóncavas}
+
+::: {.definition}
+**Definición 12.** Sea $I$ un intervalo. Una función $f:I\to\mathbb{R}$ es *convexa* en $I$ si para todos $x,y\in I$ y todo $t\in[0,1]$, $$f\big((1-t)x+ty\big)\leq(1-t)f(x)+tf(y).$$ Es *estrictamente convexa* si la desigualdad es estricta cuando $x\neq y$ y $0<t<1$. Decimos que $f$ es *cóncava* (o estrictamente cóncava) si $-f$ es convexa (estrictamente convexa).
+:::
+
+Cuando $t$ recorre $[0,1]$, el punto $(1-t)x+ty$ recorre el segmento entre $x$ y $y$, y el punto $\big((1-t)x+ty,\ (1-t)f(x)+tf(y)\big)$ recorre el segmento (la *cuerda*) entre $(x,f(x))$ y $(y,f(y))$. Así, *$f$ es convexa si cada cuerda queda por encima de la gráfica* (Figura [1](#r-fig-convexa)). En algunos textos se dice "cóncava hacia arriba" en lugar de convexa, y "cóncava hacia abajo" en lugar de cóncava.
+
+::: {#r-fig-convexa .figura}
+![](figuras/semana10-fig1.svg){fig-alt="Una función convexa: cada cuerda queda por encima de la gráfica y cada recta tangente queda por debajo." width="62%"}
+
+**Figura 1.** Una función convexa: cada cuerda queda por encima de la gráfica y cada recta tangente queda por debajo.
+:::
+
+::: {.example}
+**Ejemplo 13.**
+
+1.  Las funciones lineales $mx+b$ son convexas y cóncavas a la vez (hay igualdad en la definición).
+
+2.  $f(x)=x^2$ es estrictamente convexa en $\mathbb{R}$: un cálculo directo da $$(1-t)x^2+ty^2-\big((1-t)x+ty\big)^2=t(1-t)(x-y)^2,$$ que es positivo si $x\neq y$ y $0<t<1$.
+
+3.  $|x|$ es convexa en $\mathbb{R}$, por la desigualdad del triángulo: $|(1-t)x+ty|\leq(1-t)|x|+t|y|$. No es estrictamente convexa.
+:::
+
+## El lema de la secante {#r-el-lema-de-la-secante}
+
+::: {#r-lema-secante .lemma}
+**Lema 14 (Lema de la secante).** *Sea $f:I\to\mathbb{R}$ convexa y sean $x<z<y$ en $I$. Entonces $$\frac{f(z)-f(x)}{z-x}\leq\frac{f(y)-f(x)}{y-x}\leq\frac{f(y)-f(z)}{y-z}.$$ Recíprocamente, si $f$ cumple estas desigualdades para todos $x<z<y$ en $I$, entonces es convexa.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Escribimos $z=(1-t)x+ty$ con $t=\frac{z-x}{y-x}\in(0,1)$. La convexidad dice $f(z)\leq(1-t)f(x)+tf(y)$, es decir, $$f(z)-f(x)\leq t\big(f(y)-f(x)\big)=\frac{z-x}{y-x}\big(f(y)-f(x)\big),$$ que es la primera desigualdad. Del mismo modo, $f(z)\leq(1-t)f(x)+tf(y)$ equivale a $$f(y)-f(z)\geq(1-t)\big(f(y)-f(x)\big)=\frac{y-z}{y-x}\big(f(y)-f(x)\big),$$ que es la segunda. Como cada paso es reversible, cualquiera de las dos desigualdades implica la convexidad.
+:::
+
+En palabras: para una función convexa, las pendientes de las secantes *crecen* cuando los puntos se mueven a la derecha.
+
+## Convexidad y derivadas {#r-convexidad-y-derivadas}
+
+::: {#r-teo-convexa-derivada .theorem}
+**Teorema 15.** *Sea $f$ derivable en un intervalo abierto $I$. Entonces $f$ es convexa en $I$ si y sólo si $f'$ es no decreciente en $I$. Si $f'$ es creciente, $f$ es estrictamente convexa.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+($\Leftarrow$) Sean $x<z<y$ en $I$. Por el Teorema del valor medio, existen $c_1\in(x,z)$ y $c_2\in(z,y)$ con $$\frac{f(z)-f(x)}{z-x}=f'(c_1)\leq f'(c_2)=\frac{f(y)-f(z)}{y-z},$$ pues $c_1<c_2$ y $f'$ es no decreciente. Si $A=\frac{f(z)-f(x)}{z-x}$ y $B=\frac{f(y)-f(z)}{y-z}$, entonces $\frac{f(y)-f(x)}{y-x}=\frac{(z-x)A+(y-z)B}{y-x}$ es un promedio ponderado de $A$ y $B$, y queda entre ellos. Así, se cumplen las desigualdades del Lema [14](#r-lema-secante), y $f$ es convexa. Si $f'$ es creciente, $A<B$ y las desigualdades son estrictas.
+
+($\Rightarrow$) Sean $x<y$ en $I$. Para $z\in(x,y)$, el Lema [14](#r-lema-secante) da $\frac{f(z)-f(x)}{z-x}\leq\frac{f(y)-f(x)}{y-x}$; haciendo $z\to x^+$, se obtiene $f'(x)\leq\frac{f(y)-f(x)}{y-x}$. Análogamente, con $\frac{f(y)-f(x)}{y-x}\leq\frac{f(y)-f(z)}{y-z}$ y $z\to y^-$, se obtiene $\frac{f(y)-f(x)}{y-x}\leq f'(y)$. Así, $f'(x)\leq f'(y)$.
+:::
+
+::: {#r-cor-segunda .corollary}
+**Corolario 16.** *Sea $f$ dos veces derivable en un intervalo abierto $I$. Entonces $f$ es convexa en $I$ si y sólo si $f''\geq0$ en $I$, y es cóncava si y sólo si $f''\leq0$. Si $f''>0$ en $I$, $f$ es estrictamente convexa.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por el Teorema [A](3-15-extremos-de-funciones.qmd#r-teo-A)(3) y su recíproco (Semana 9), $f'$ es no decreciente si y sólo si $f''\geq0$, y es creciente si $f''>0$. Aplique el Teorema [15](#r-teo-convexa-derivada).
+:::
+
+La condición $f''>0$ es suficiente, pero no necesaria, para la convexidad estricta: $x^4$ es estrictamente convexa ($f'=4x^3$ es creciente) y $f''(0)=0$.
+
+::: {.example}
+**Ejemplo 17.** $e^x$ es estrictamente convexa en $\mathbb{R}$, pues $(e^x)''=e^x>0$; $\ln x$ es estrictamente cóncava en $(0,\infty)$, pues $(\ln x)''=-\frac{1}{x^2}<0$; $x^3$ es cóncava en $(-\infty,0]$ y convexa en $[0,\infty)$; y $\operatorname{sen}$ es cóncava en $[0,\pi]$ y convexa en $[\pi,2\pi]$.
+:::
+
+::: {#r-teo-tangente .theorem}
+**Teorema 18 (La tangente como cota inferior).** *Sea $f$ derivable y convexa en un intervalo abierto $I$, y sea $x_0\in I$. Entonces $$f(x)\geq f(x_0)+f'(x_0)(x-x_0) \qquad\text{para todo } x\in I.$$ Es decir, la gráfica de $f$ queda por encima de cada una de sus rectas tangentes.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $g(x)=f(x)-f(x_0)-f'(x_0)(x-x_0)$. Entonces $g'(x)=f'(x)-f'(x_0)$, que es $\geq0$ para $x>x_0$ y $\leq0$ para $x<x_0$, porque $f'$ es no decreciente (Teorema [15](#r-teo-convexa-derivada)). Por la monotonía, $g$ es no creciente en $(-\infty,x_0]\cap I$ y no decreciente en $[x_0,\infty)\cap I$, así que $g(x)\geq g(x_0)=0$.
+:::
+
+::: {#r-cor-min-convexa .corollary}
+**Corolario 19.** *Si $f$ es derivable y convexa en un intervalo abierto $I$ y $f'(x_0)=0$, entonces $f$ tiene un mínimo global en $x_0$.*
+:::
+
+::: {.example}
+**Ejemplo 20.** Aplicando el Teorema [18](#r-teo-tangente) a $e^x$ en $x_0=0$ se obtiene de nuevo $e^x\geq1+x$; y aplicándolo a la función cóncava $\ln x$ en $x_0=1$ (con la desigualdad invertida), $\ln x\leq x-1$ para $x>0$.
+:::
+
+## Puntos de inflexión {#r-puntos-de-inflexión}
+
+::: {.definition}
+**Definición 21.** Sea $f:A\to\mathbb{R}$ y sea $x_0$ un punto interior de $A$ en el que $f$ es continua. Decimos que $x_0$ es un *punto de inflexión* de $f$ si existe $\delta>0$ tal que $f$ es convexa en $(x_0-\delta,x_0]$ y cóncava en $[x_0,x_0+\delta)$, o viceversa.
+:::
+
+Es decir, en un punto de inflexión la gráfica cambia de concavidad. Algunos textos piden además que la gráfica tenga recta tangente en $x_0$ (posiblemente vertical); en todos los ejemplos de este curso esa condición se cumple.
+
+::: {#r-prop-inflexion .proposition}
+**Proposición 22.** *Si $x_0$ es un punto de inflexión de $f$ y $f$ es dos veces derivable en un intervalo abierto que contiene a $x_0$, entonces $f''(x_0)=0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $f$ es convexa a la izquierda de $x_0$ y cóncava a la derecha. Por el Teorema [15](#r-teo-convexa-derivada), $f'$ es no decreciente en $(x_0-\delta,x_0]$ y no creciente en $[x_0,x_0+\delta)$ (aplicando el teorema en intervalos abiertos y usando la continuidad de $f'$, que es derivable). Así, $f'$ tiene un máximo local en $x_0$, y como $f'$ es derivable en $x_0$, el Teorema de Fermat aplicado a $f'$ da $f''(x_0)=0$.
+:::
+
+::: {#r-ej-inflexion .example}
+**Ejemplo 23.**
+
+1.  $x^3$ tiene un punto de inflexión en $0$, con $f''(0)=0$.
+
+2.  *El recíproco es falso.* $x^4$ cumple $f''(0)=0$, pero es convexa en todo $\mathbb{R}$, así que $0$ no es un punto de inflexión.
+
+3.  *Una inflexión donde $f''$ no existe.* $\sqrt[3]{x}$ es continua en $0$; para $x\neq0$, $f''(x)=-\frac29x^{-5/3}$, que es positiva si $x<0$ y negativa si $x>0$. Así, $\sqrt[3]{x}$ es convexa en $(-\infty,0]$ y cóncava en $[0,\infty)$, y $0$ es un punto de inflexión, aunque $f'(0)$ y $f''(0)$ no existen. La gráfica tiene ahí una tangente vertical (Figura [2](#r-fig-cuspide)).
+
+4.  *Un cambio de concavidad sin inflexión.* La función $\frac{x^2}{x-1}$ es cóncava en $(-\infty,1)$ y convexa en $(1,\infty)$ (Ejemplo [25](3-17-trazado-de-graficas.qmd#r-ej-grafica1)), pero $1$ no es punto de inflexión: no está en el dominio. Lo mismo ocurre con $\frac1x$ en $0$.
+:::
+
+::: {#r-fig-cuspide .figura}
+![](figuras/semana10-fig2.svg){fig-alt="Izquierda: x^2/3 tiene un mínimo en 0, donde f' no existe (una cúspide)" width="44%"} ![](figuras/semana10-fig3.svg){fig-alt="Izquierda: x^2/3 tiene un mínimo en 0, donde f' no existe (una cúspide)" width="44%"}
+
+**Figura 2.** Izquierda: $x^{2/3}$ tiene un mínimo en $0$, donde $f'$ no existe (una "cúspide"). Derecha: $\sqrt[3]x$ tiene un punto de inflexión en $0$, donde $f'$ y $f''$ no existen.
+:::
+
+## Explore: la tangente y la convexidad
+
+Mueva el punto de tangencia sobre $f(x)=x^3-3x$. Donde la función es convexa ($x>0$), la recta tangente queda por debajo de la gráfica; donde es cóncava ($x<0$), queda por encima. ¿Qué ocurre en $x_0=0$?
+
+::: {.grafica f="x^3-3*x" tangente="si" x="-2.6,2.6" y="-4,4" ejes="x, y"}
+:::
+
+## Ejercicios
+
+1.  Determine los intervalos de convexidad y concavidad y los puntos de inflexión:  (a) $x^4-6x^2$,  (b) $xe^{-x}$,  (c) $e^{-x^2}$,  (d) $\frac{1}{1+x^2}$,  (e) $x^{5/3}$,  (f) $\ln(1+x^2)$.
+
+2.  Demuestre con la definición que si $f$ y $g$ son convexas en $I$ y $c\geq0$, entonces $f+g$ y $cf$ son convexas. ¿Es convexo el producto de dos funciones convexas?
+
+3.  Demuestre que si $f$ es convexa y no decreciente y $g$ es convexa, entonces $f\circ g$ es convexa (cuando la composición está definida). Deduzca que $e^{x^2}$ es convexa.
+
+4.  (Desigualdad de Jensen.) Sea $f$ convexa en $I$. Demuestre por inducción que $$f\left(\sum_{i=1}^nt_ix_i\right)\leq\sum_{i=1}^nt_if(x_i)$$ si $x_i\in I$, $t_i\geq0$ y $\sum t_i=1$. Aplíquelo a $-\ln x$ para probar la desigualdad entre las medias aritmética y geométrica: $\sqrt[n]{x_1\cdots x_n}\leq\frac{x_1+\dots+x_n}{n}$ para $x_i>0$.
+
+5.  Demuestre que $\operatorname{sen}x\geq\frac{2}{\pi}x$ para $x\in\left[0,\frac\pi2\right]$. *Sugerencia:* el seno es cóncavo en ese intervalo; compárelo con su cuerda.
+
+::: {.pasos}
+[Anterior: 3.15. Extremos de funciones](3-15-extremos-de-funciones.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.17. Trazado de gráficas](3-17-trazado-de-graficas.qmd){.siguiente}
+:::

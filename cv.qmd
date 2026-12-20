@@ -13,8 +13,8 @@ title: "Curriculum vitae"
 ## Docencia
 
 - [Cálculo Diferencial e Integral (QFB)](cursos/calculo-qfb/index.qmd)
-- [Teoría del Cálculo I (Matemáticas)](cursos/calculo-matematicos/index.qmd)
-- [Geometría Analítica (Matemáticas)](cursos/geometria-analitica/index.qmd)
+- [Teoría del Cálculo I (Licenciatura en Matemáticas)](cursos/calculo-matematicos/index.qmd)
+- [Introducción Analítica a las Geometrías I (Licenciatura en Matemáticas)](cursos/geometria-analitica/index.qmd)
 
 ## Ponencias
 

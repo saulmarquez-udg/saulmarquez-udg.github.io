@@ -1,0 +1,73 @@
+---
+title: "3.9. Derivadas de orden superior"
+subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 8
+description: "Si $f$ es derivable en un intervalo abierto $I$, su derivada $f'$ es una nueva función en $I$, que a su vez puede ser derivable."
+---
+
+Si $f$ es derivable en un intervalo abierto $I$, su derivada $f'$ es una nueva función en $I$, que a su vez puede ser derivable. Su derivada se llama *segunda derivada* de $f$ y se denota $f''$, $f^{(2)}$ o $\frac{d^2f}{dx^2}$. En general, se define $f^{(0)}=f$ y $f^{(n+1)}=\left(f^{(n)}\right)'$, cuando esta derivada existe. Si $s(t)$ es la posición de un móvil, $s'(t)$ es su velocidad y $s''(t)$ su *aceleración*.
+
+::: {.definition}
+**Definición 16.** Sean $I$ un intervalo abierto y $n\in\mathbb{N}$. Decimos que $f:I\to\mathbb{R}$ es *de clase $C^n$* en $I$ si $f$ es $n$ veces derivable en $I$ y $f^{(n)}$ es continua en $I$. Decimos que $f$ es de clase $C^0$ si es continua, y de clase $C^\infty$ si es de clase $C^n$ para todo $n$.
+:::
+
+Como toda función derivable es continua, si $f$ es $n$ veces derivable, entonces $f,f',\dots,f^{(n-1)}$ son continuas. Así, $$C^\infty\subseteq\cdots\subseteq C^2\subseteq C^1\subseteq C^0.$$ Los polinomios, $\operatorname{sen}$, $\cos$ y $e^x$ son de clase $C^\infty$ en $\mathbb{R}$, y las funciones racionales y $\ln$, en sus dominios.
+
+::: {#r-ej-orden-superior .example}
+**Ejemplo 17.** Las fórmulas para $f^{(n)}$ se demuestran por inducción.
+
+1.  Si $p$ es un polinomio de grado $n$, entonces $p^{(n)}$ es constante (igual a $n!$ veces el coeficiente principal) y $p^{(k)}=0$ para $k>n$.
+
+2.  $\left(e^{ax}\right)^{(n)}=a^ne^{ax}$.
+
+3.  $$\left(\frac1x\right)^{(n)}=\dfrac{(-1)^nn!}{x^{n+1}}.$$ Para $n=0$ es claro, y si vale para $n$, entonces $$\begin{aligned}
+                \left(\frac1x\right)^{(n+1)}&=(-1)^nn!\,\left(x^{-n-1}\right)'=(-1)^nn!\,(-n-1)x^{-n-2}\\
+                &=\frac{(-1)^{n+1}(n+1)!}{x^{n+2}}.
+    \end{aligned}$$
+
+4.  De lo anterior, $$(\ln x)^{(n)}=\left(\frac1x\right)^{(n-1)}=\dfrac{(-1)^{n-1}(n-1)!}{x^n}$$ para $n\geq1$.
+
+5.  $$(\operatorname{sen}x)^{(n)}=\operatorname{sen}\left(x+\frac{n\pi}{2}\right),$$ pues $$(\operatorname{sen}x)'=\cos x=\operatorname{sen}\left(x+\frac\pi2\right);$$ el paso inductivo usa la regla de la cadena.
+:::
+
+Las clases $C^n$ son distintas entre sí, como muestran los siguientes ejemplos clave.
+
+::: {#r-ej-clases .example}
+**Ejemplo 18.**
+
+1.  *Una función de clase $C^1$ que no es dos veces derivable.* Sea $f(x)=x|x|$. Si $x>0$, $f(x)=x^2$ y $f'(x)=2x$; si $x<0$, $f(x)=-x^2$ y $f'(x)=-2x$; y en $0$, $f'(0)=\lim_{h\to0}\frac{h|h|}{h}=\lim_{h\to0}|h|=0$. Así, $f'(x)=2|x|$ para todo $x$, que es continua pero no derivable en $0$. Por lo tanto, $f\in C^1(\mathbb{R})$, pero $f''(0)$ no existe. Análogamente, $x^n|x|$ es de clase $C^n$ pero no $n+1$ veces derivable en $0$.
+
+2.  *Una función derivable cuya derivada no es continua.* Sea $f(x)=x^2\operatorname{sen}\frac1x$ para $x\neq0$ y $f(0)=0$. Para $x\neq0$, por las reglas de derivación, $$f'(x)=2x\operatorname{sen}\frac1x+x^2\cos\frac1x\cdot\left(-\frac{1}{x^2}\right)=2x\operatorname{sen}\frac1x-\cos\frac1x.$$ En $0$ hay que usar la definición: $$\left|\frac{f(h)-f(0)}{h}\right|=\left|h\operatorname{sen}\frac1h\right|\leq|h|\to0,$$ así que $f'(0)=0$. Así, $f$ es derivable en todo $\mathbb{R}$. Pero $f'$ no es continua en $0$: el término $2x\operatorname{sen}\frac1x$ tiende a $0$, mientras que $\cos\frac1x$ no tiene límite cuando $x\to0$, de modo que $\lim_{x\to0}f'(x)$ no existe (Figura [2](#r-fig-x2sen)). Así, $f$ es derivable pero no de clase $C^1$.
+:::
+
+::: {#r-fig-x2sen .figura}
+![](figuras/semana08-fig2.svg){fig-alt="Izquierda: f(x)=x^2senfrac1x, atrapada entre -x^2 y x^2, es derivable en 0 con f'(0)=0" width="44%"} ![](figuras/semana08-fig3.svg){fig-alt="Izquierda: f(x)=x^2senfrac1x, atrapada entre -x^2 y x^2, es derivable en 0 con f'(0)=0" width="44%"}
+
+**Figura 2.** Izquierda: $f(x)=x^2\operatorname{sen}\frac1x$, atrapada entre $-x^2$ y $x^2$, es derivable en $0$ con $f'(0)=0$. Derecha: su derivada oscila entre valores cercanos a $-1$ y $1$ cerca de $0$, así que no es continua ahí, aunque $f'(0)=0$ esté definido.
+:::
+
+::: {.observacion}
+**Observación 19.** En el segundo ejemplo, calcular $f'(0)$ como "$\lim_{x\to0}f'(x)$" sería un error: ese límite no existe y, sin embargo, $f'(0)$ sí. En la Semana 9 veremos que la situación opuesta no puede ocurrir: si $f$ es continua en $x_0$, derivable cerca de $x_0$ y $\lim_{x\to x_0}f'(x)=L$ existe, entonces $f'(x_0)=L$. También veremos que, aunque una derivada no tiene por qué ser continua, siempre tiene la propiedad del valor intermedio (Teorema de Darboux).
+:::
+
+## Ejercicios
+
+1.  Calcule $f''$ para:  (a) $\sqrt{1+x^2}$,  (b) $x^2e^{-x}$,  (c) $\tan x$,  (d) $\arctan x$.
+
+2.  Demuestre por inducción:  (a) $(\cos x)^{(n)}=\cos\left(x+\frac{n\pi}{2}\right)$,  (b) $$\left(\frac{1}{1-x}\right)^{(n)}=\frac{n!}{(1-x)^{n+1}},$$  (c) $(xe^x)^{(n)}=(x+n)e^x$.
+
+3.  (Fórmula de Leibniz.) Demuestre por inducción que $$(fg)^{(n)}=\sum_{k=0}^n\binom nk f^{(k)}g^{(n-k)}.$$
+
+4.  Demuestre que $x^2|x|$ es de clase $C^2$ en $\mathbb{R}$ pero no es tres veces derivable en $0$.
+
+5.  Sea $f(x)=x^3\operatorname{sen}\frac1x$ para $x\neq0$ y $f(0)=0$. Demuestre que $f$ es de clase $C^1$ en $\mathbb{R}$, pero que $f'$ no es derivable en $0$.
+
+6.  Encuentre $a$, $b$ y $c$ tales que $f(x)=e^x$ si $x\leq0$, $f(x)=ax^2+bx+c$ si $x>0$, sea de clase $C^2$ en $\mathbb{R}$.
+
+::: {.pasos}
+[Anterior: 3.8. Derivadas de las funciones elementales](3-8-derivadas-de-las-funciones-elementales.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.10. Derivación implícita](3-10-derivacion-implicita.qmd){.siguiente}
+:::

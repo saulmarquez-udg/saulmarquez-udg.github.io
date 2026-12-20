@@ -1,0 +1,137 @@
+---
+title: "1.5. El axioma del supremo"
+subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
+date: 2026-12-20
+categories: [Teoría del Cálculo I]
+semana: 1
+description: "Hasta ahora, nada garantiza que un conjunto acotado tenga supremo."
+---
+
+## El axioma y sus primeras consecuencias {#r-el-axioma-y-sus-primeras-consecuencias}
+
+Hasta ahora, nada garantiza que un conjunto acotado tenga supremo. El último axioma de los números reales afirma justamente eso.
+
+::: {.definition}
+**Definición 30 (Axioma del supremo).** Todo subconjunto no vacío de $\mathbb{R}$ que es acotado superiormente tiene supremo en $\mathbb{R}$.
+:::
+
+Los axiomas de campo, los de orden y el axioma del supremo son todas las propiedades de $\mathbb{R}$ que usaremos en el curso. Un campo ordenado que cumple el axioma del supremo se llama *completo*. Como veremos más adelante (Corolario [37](#r-cor-Q-incompleto)), $\mathbb{Q}$ es un campo ordenado que *no* es completo.
+
+::: {#r-teo-infimo .theorem}
+**Teorema 31.** *Todo subconjunto no vacío de $\mathbb{R}$ que es acotado inferiormente tiene ínfimo.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $A\neq\varnothing$ acotado inferiormente, con cota inferior $m$, y sea $-A=\{-a: a\in A\}$. Para todo $a\in A$ se tiene $m\leq a$, es decir, $-a\leq-m$; así, $-A$ es no vacío y acotado superiormente, y por el axioma del supremo existe $\alpha=\sup(-A)$. Veamos que $-\alpha=\inf A$. Para todo $a\in A$, $-a\leq\alpha$, es decir, $-\alpha\leq a$, así que $-\alpha$ es cota inferior de $A$. Si $m'$ es otra cota inferior de $A$, entonces $-m'$ es cota superior de $-A$, de modo que $\alpha\leq-m'$, es decir, $m'\leq-\alpha$. Por lo tanto, $-\alpha$ es la máxima cota inferior de $A$.
+:::
+
+::: {#r-teo-arquimedes .theorem}
+**Teorema 32 (Propiedad arquimediana).**
+
+1.  *El conjunto $\mathbb{N}$ de los números naturales no es acotado superiormente en $\mathbb{R}$.*
+
+2.  *Si $x>0$ y $y\in\mathbb{R}$, existe $n\in\mathbb{N}$ tal que $nx>y$.*
+
+3.  *Para todo $\varepsilon>0$ existe $n\in\mathbb{N}$ tal que $\frac1n<\varepsilon$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Supongamos que $\mathbb{N}$ es acotado superiormente. Por el axioma del supremo, existe $\alpha=\sup\mathbb{N}$. Por la Proposición [27](1-4-cotas-supremo-e-infimo.qmd#r-prop-caracterizacion) con $\varepsilon=1$, existe $n\in\mathbb{N}$ con $n>\alpha-1$. Pero entonces $n+1\in\mathbb{N}$ y $n+1>\alpha$, lo que contradice que $\alpha$ sea cota superior de $\mathbb{N}$.
+
+\(2\) Por (1), el número $\frac yx$ no es cota superior de $\mathbb{N}$, así que existe $n\in\mathbb{N}$ con $n>\frac yx$; como $x>0$, esto equivale a $nx>y$.
+
+\(3\) Aplique (2) con $x=\varepsilon$ y $y=1$: existe $n$ con $n\varepsilon>1$, es decir, $\frac1n<\varepsilon$.
+:::
+
+::: {.observacion}
+**Observación 33.** La propiedad arquimediana parece evidente, pero no se sigue de los axiomas de campo y de orden por sí solos: existen campos ordenados en los que $\mathbb{N}$ está acotado, que contienen elementos "infinitamente grandes" e "infinitesimales". Es el axioma del supremo el que los excluye.
+:::
+
+::: {#r-ej-supremos .example}
+**Ejemplo 34.**
+
+1.  Sea $A=\left\{\frac1n: n\in\mathbb{N}\right\}$. Entonces $\inf A=0$. En efecto, $0$ es cota inferior, y dado $\varepsilon>0$, por la propiedad arquimediana existe $n$ con $\frac1n<\varepsilon=0+\varepsilon$. Por la Proposición [27](1-4-cotas-supremo-e-infimo.qmd#r-prop-caracterizacion), $\inf A=0$. Esto completa el Ejemplo [25](1-4-cotas-supremo-e-infimo.qmd#r-ej-cotas): ningún número positivo es cota inferior de $A$.
+
+2.  Sea $B=\left\{2-\frac1n: n\in\mathbb{N}\right\}$. Su mínimo es $1$ (con $n=1$), así que $\inf B=1$. Veamos que $\sup B=2$. Claramente $2-\frac1n<2$ para todo $n$. Dado $\varepsilon>0$, buscamos $n$ con $2-\varepsilon<2-\frac1n$, es decir, $\frac1n<\varepsilon$; tal $n$ existe por la propiedad arquimediana. Observe que $2\notin B$, así que $B$ no tiene máximo.
+
+3.  Si $a<b$, entonces $\sup(a,b)=b$ e $\inf(a,b)=a$ (véanse los ejercicios).
+
+4.  El conjunto $C=\{x\in\mathbb{R}: x^2+x+1\geq 0\}$ no tiene supremo ni ínfimo: como $x^2+x+1=\left(x+\frac12\right)^2+\frac34>0$, se tiene $C=\mathbb{R}$, que no es acotado.
+:::
+
+## Existencia de raíces cuadradas {#r-existencia-de-raíces-cuadradas}
+
+Los axiomas de campo y de orden no garantizan la existencia de un número cuyo cuadrado sea $2$: el campo ordenado $\mathbb{Q}$ cumple todos esos axiomas y no contiene tal número. El axioma del supremo, en cambio, sí garantiza su existencia.
+
+::: {#r-prop-raiz2-irracional .proposition}
+**Proposición 35.** *No existe $r\in\mathbb{Q}$ tal que $r^2=2$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $r=\frac pq$ con $p,q$ enteros sin factores comunes y $r^2=2$. Entonces $p^2=2q^2$, así que $p^2$ es par, y por lo tanto $p$ es par, digamos $p=2k$. Sustituyendo, $4k^2=2q^2$, es decir, $q^2=2k^2$, y $q$ también es par. Esto contradice que $p$ y $q$ no tengan factores comunes.
+:::
+
+::: {#r-teo-raiz2 .theorem}
+**Teorema 36.** *Existe un único número real $\alpha>0$ tal que $\alpha^2=2$. Lo denotamos por $\sqrt2$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $S=\{x\in\mathbb{R}: x>0 \text{ y } x^2<2\}$. El conjunto $S$ es no vacío, pues $1\in S$, y es acotado superiormente por $2$: si $x>2$, entonces $x^2>4>2$. Por el axioma del supremo existe $\alpha=\sup S$, y $\alpha\geq 1>0$. Probaremos que $\alpha^2=2$ descartando las otras dos posibilidades.
+
+*Supongamos que $\alpha^2<2$.* Para $n\in\mathbb{N}$, $$\left(\alpha+\frac1n\right)^2=\alpha^2+\frac{2\alpha}{n}+\frac{1}{n^2}\leq\alpha^2+\frac{2\alpha+1}{n}.$$ Por la propiedad arquimediana, existe $n$ con $\frac{2\alpha+1}{n}<2-\alpha^2$, y para ese $n$ se tiene $\left(\alpha+\frac1n\right)^2<2$. Así, $\alpha+\frac1n\in S$ y es mayor que $\alpha$, lo que contradice que $\alpha$ sea cota superior de $S$.
+
+*Supongamos que $\alpha^2>2$.* Para $n\in\mathbb{N}$, $$\left(\alpha-\frac1n\right)^2=\alpha^2-\frac{2\alpha}{n}+\frac{1}{n^2}>\alpha^2-\frac{2\alpha}{n}.$$ Por la propiedad arquimediana, existe $n$ con $\frac{2\alpha}{n}<\alpha^2-2$ y $\frac1n<\alpha$. Para ese $n$, el número $\beta=\alpha-\frac1n$ es positivo y cumple $\beta^2>2$. Entonces $\beta$ es cota superior de $S$: si $x\in S$ y $x>\beta$, se tendría $x^2>\beta^2>2$, lo cual es imposible. Como $\beta<\alpha$, esto contradice que $\alpha$ sea la mínima cota superior.
+
+Por la tricotomía, $\alpha^2=2$. La unicidad se sigue del Corolario [5](1-1-los-axiomas-de-campo.qmd#r-cor-cuadrados): si $\alpha,\gamma>0$ cumplen $\alpha^2=\gamma^2=2$, entonces $\gamma=\alpha$ o $\gamma=-\alpha$, y la segunda opción es imposible porque $\gamma>0$.
+:::
+
+::: {#r-cor-Q-incompleto .corollary}
+**Corolario 37.** *El campo ordenado $\mathbb{Q}$ no cumple el axioma del supremo: el conjunto $$S_{\mathbb{Q}}=\{x\in\mathbb{Q}: x>0 \text{ y } x^2<2\}$$ es no vacío y acotado superiormente, pero no tiene supremo en $\mathbb{Q}$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Supongamos que $r\in\mathbb{Q}$ es una cota superior de $S_{\mathbb{Q}}$ menor o igual que todas las demás cotas superiores racionales. Por la Proposición [35](#r-prop-raiz2-irracional), $r^2\neq 2$. Si $r^2<2$, el argumento de la demostración anterior produce un racional $r+\frac1n\in S_{\mathbb{Q}}$ mayor que $r$; si $r^2>2$, produce una cota superior racional $r-\frac1n$ menor que $r$. En ambos casos obtenemos una contradicción.
+:::
+
+::: {.observacion}
+**Observación 38.** El mismo argumento, con más cuentas, prueba que para todo $a>0$ y todo $n\in\mathbb{N}$ existe un único $x>0$ con $x^n=a$, que denotamos por $\sqrt[n]{a}$. En la Semana 5 daremos una demostración mucho más sencilla de este hecho, como aplicación del Teorema del valor intermedio. A partir de ahora usaremos libremente la existencia de raíces $n$-ésimas de números positivos.
+:::
+
+## Densidad de los racionales y de los irracionales {#r-densidad-de-los-racionales-y-de-los-irracionales}
+
+::: {#r-teo-densidad .theorem}
+**Teorema 39 (Densidad).** *Sean $a<b$ números reales. Entonces existen un número racional y un número irracional en el intervalo $(a,b)$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+*Racional.* Por la propiedad arquimediana, existe $n\in\mathbb{N}$ con $n(b-a)>1$, es decir, $nb>na+1$. Consideremos el conjunto de enteros $K=\{k\in\mathbb{Z}: k>na\}$. Por la propiedad arquimediana, $K$ es no vacío, y está acotado inferiormente (por ejemplo, por $-j$, donde $j\in\mathbb{N}$ cumple $j>-na$). Como todo conjunto no vacío de enteros acotado inferiormente tiene un elemento mínimo, sea $m=\min K$. Entonces $m>na$ y $m-1\leq na$, de modo que $$na<m\leq na+1<nb.$$ Dividiendo entre $n>0$, obtenemos $a<\frac mn<b$.
+
+*Irracional.* Aplicando lo anterior al intervalo $\left(\frac{a}{\sqrt2},\frac{b}{\sqrt2}\right)$, obtenemos un racional $q$ con $\frac{a}{\sqrt2}<q<\frac{b}{\sqrt2}$; aplicándolo una vez más si es necesario, podemos suponer que $q\neq 0$. Entonces $a<q\sqrt2<b$, y $q\sqrt2$ es irracional: si fuera racional, también lo sería $\sqrt2=\frac{q\sqrt2}{q}$, lo que contradice la Proposición [35](#r-prop-raiz2-irracional).
+:::
+
+::: {.observacion}
+**Observación 40.** El teorema implica que entre dos números reales distintos hay *una infinidad* de racionales y de irracionales: basta aplicarlo repetidamente a intervalos cada vez más pequeños. Este hecho explica, por ejemplo, por qué la gráfica de la función de Dirichlet, que vale $1$ en los racionales y $0$ en los irracionales, no se puede dibujar fielmente. Sin embargo, en un sentido que se precisa en los cursos de Análisis, hay "muchos más" irracionales que racionales: los racionales forman un conjunto numerable y los irracionales no.
+:::
+
+## Ejercicios
+
+1.  Demuestre que si $a<b$, entonces $\sup(a,b)=b$ e $\inf(a,b)=a$.
+
+2.  Encuentre, si existen, el supremo, el ínfimo, el máximo y el mínimo de los siguientes conjuntos, y justifique sus respuestas: $$\begin{aligned}
+                &\text{(a) } \left\{\frac{n}{n+1}: n\in\mathbb{N}\right\}, &&\text{(b) } \left\{\frac{(-1)^n}{n}: n\in\mathbb{N}\right\},\\
+                &\text{(c) } \{x\in\mathbb{R}: x^2+x-1<0\}, &&\text{(d) } \{x\in\mathbb{Q}: x^2<3\}.
+    \end{aligned}$$
+
+3.  Sean $A\subseteq\mathbb{R}$ no vacío y acotado superiormente, y $\lambda>0$. Demuestre que $\sup(\lambda A)=\lambda\sup A$, donde $\lambda A=\{\lambda a: a\in A\}$. ¿Qué ocurre si $\lambda<0$?
+
+4.  Sean $A,B\subseteq\mathbb{R}$ no vacíos y acotados superiormente, y $A+B=\{a+b: a\in A,\ b\in B\}$. Demuestre que $\sup(A+B)=\sup A+\sup B$.
+
+5.  Demuestre que $\sqrt3$ es irracional y que existe $\alpha>0$ con $\alpha^2=3$, adaptando las demostraciones de esta sección.
+
+6.  Demuestre que si $x\geq 0$ y $x<\varepsilon$ para todo $\varepsilon>0$, entonces $x=0$. *(Este argumento, aparentemente trivial, aparecerá muchas veces en el curso.)*
+
+::: {.pasos}
+[Anterior: 1.4. Cotas, supremo e ínfimo](1-4-cotas-supremo-e-infimo.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.6. Funciones](1-6-funciones.qmd){.siguiente}
+:::

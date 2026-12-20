@@ -7,10 +7,10 @@ Aquí están organizadas las páginas de los cursos que imparto en el CUCEI de l
 
 ## Licenciatura en Matemáticas
 
-[Cálculo para Matemáticos](cursos/calculo-matematicos/index.qmd)
-:   Teoría del Cálculo I. Números reales, límites, continuidad, derivada e integral de Riemann, con demostraciones y contraejemplos.
+[Teoría del Cálculo I](cursos/calculo-matematicos/index.qmd)
+:   Números reales, límites, continuidad, derivada e integral de Riemann, con demostraciones y contraejemplos.
 
-[Geometría Analítica para Matemáticos](cursos/geometria-analitica/index.qmd)
+[Introducción Analítica a las Geometrías I](cursos/geometria-analitica/index.qmd)
 :   En preparación. Hay una primera nota sobre cónicas.
 
 ## Licenciatura en Química Farmacéutico Biológica
