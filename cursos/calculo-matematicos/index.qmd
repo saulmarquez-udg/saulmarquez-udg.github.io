@@ -1,0 +1,15 @@
+---
+title: "Cálculo para Matemáticos"
+---
+
+## Programa
+
+Escribe aquí los temas del curso, o enlaza el programa en PDF.
+
+## Notas
+
+- [La derivada como pendiente](derivada.qmd)
+
+## Archivos PDF
+
+- [Ejemplo de archivo PDF](../../pdf/ejemplo.pdf)

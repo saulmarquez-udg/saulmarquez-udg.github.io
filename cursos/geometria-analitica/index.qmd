@@ -1,0 +1,15 @@
+---
+title: "Geometría Analítica para Matemáticos"
+---
+
+## Programa
+
+Escribe aquí los temas del curso, o enlaza el programa en PDF.
+
+## Notas
+
+- [Una familia de cónicas](conicas.qmd)
+
+## Archivos PDF
+
+- [Ejemplo de archivo PDF](../../pdf/ejemplo.pdf)

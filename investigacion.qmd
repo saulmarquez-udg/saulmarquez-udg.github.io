@@ -1,0 +1,23 @@
+---
+title: "Investigación"
+---
+
+## Líneas de investigación
+
+Describe aquí tus temas en dos o tres frases.
+
+## Artículos
+
+- Autor, A. y Autor, B. *Título del artículo*. Revista, año. [Enlace](https://doi.org/)
+
+## Preprints
+
+- *Título del preprint*.
+
+## Ponencias
+
+- *Título*. Congreso, ciudad, año.
+
+## Tesis dirigidas
+
+- Nombre, *Título de la tesis*. Licenciatura, año.

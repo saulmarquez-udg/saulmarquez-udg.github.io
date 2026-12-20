@@ -1,0 +1,20 @@
+---
+title: "Eliminación de un fármaco"
+---
+
+En el modelo de primer orden, la concentración de un fármaco en la sangre disminuye a una razón proporcional a ella misma:
+$$C'(t) = -k\,C(t), \qquad C(0) = C_0.$$
+
+La solución es
+$$C(t) = C_0 e^{-kt}.$$
+
+En la gráfica, el eje horizontal es el tiempo $t$ y el vertical es la concentración.
+
+::: {.grafica f="A*exp(-k*x)" controles="A: 1, 8, 10; k: 0, 0.3, 1" x="-1,12" y="-1,11"}
+Aquí $A$ representa a $C_0$.
+:::
+
+La vida media es el tiempo en que la concentración se reduce a la mitad:
+$$t_{1/2} = \frac{\ln 2}{k}.$$
+
+**Para explorar.** ¿La vida media cambia al mover $A$? ¿Y al mover $k$?

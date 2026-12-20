@@ -1,0 +1,14 @@
+---
+title: "La elipse que se vuelve círculo"
+description: "Qué mide la excentricidad, vista con una gráfica."
+date: 2026-12-19
+categories: [geometría]
+---
+
+La elipse con semiejes $a$ y $b$ es el conjunto de puntos que satisfacen
+$$\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1.$$
+
+Si $a \ge b$, su excentricidad es $e = \sqrt{1 - b^2/a^2}$. Iguala los dos controles: la excentricidad se anula y aparece un círculo.
+
+::: {.grafica implicita="x^2/a^2 + y^2/b^2 - 1" controles="a: 1, 4, 5; b: 1, 2, 5" x="-6,6" y="-6,6"}
+:::

@@ -1,0 +1,11 @@
+---
+title: "Blog"
+subtitle: "Temas extra que no vemos en clase"
+listing:
+  contents: blog
+  sort: "date desc"
+  type: default
+  categories: true
+  fields: [date, title, description, categories]
+toc: false
+---

@@ -1,0 +1,43 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+  resources:
+    - pdf/
+
+website:
+  title: "Tu Nombre"            # <- cambia esto
+  navbar:
+    left:
+      - text: "Inicio"
+        href: index.qmd
+      - text: "Cursos"
+        menu:
+          - text: "Cálculo para QFB"
+            href: cursos/calculo-qfb/index.qmd
+          - text: "Cálculo para Matemáticos"
+            href: cursos/calculo-matematicos/index.qmd
+          - text: "Geometría Analítica"
+            href: cursos/geometria-analitica/index.qmd
+      - text: "Blog"
+        href: blog.qmd
+      - text: "Investigación"
+        href: investigacion.qmd
+      - text: "CV"
+        href: cv.qmd
+      - text: "Enlaces"
+        href: enlaces.qmd
+  search: true
+
+lang: es
+
+format:
+  html:
+    theme: [cosmo, recursos/estilo.scss]
+    toc: true
+    include-in-header: recursos/cabecera.html
+    resources:
+      - recursos/jsxgraphcore.js
+      - recursos/jsxgraph.css
+      - recursos/graficas.js

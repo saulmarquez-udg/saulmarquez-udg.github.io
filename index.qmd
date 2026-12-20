@@ -1,0 +1,17 @@
+---
+title: "Tu Nombre"
+subtitle: "Profesor de matemáticas · Tu universidad"
+toc: false
+---
+
+Bienvenidos. Aquí encontrarán notas, gráficas interactivas y material de mis cursos, además de información sobre mi trabajo académico.
+
+## Cursos
+
+- [Cálculo para QFB](cursos/calculo-qfb/index.qmd)
+- [Cálculo para Matemáticos](cursos/calculo-matematicos/index.qmd)
+- [Geometría Analítica para Matemáticos](cursos/geometria-analitica/index.qmd)
+
+## Contacto
+
+Correo: escribe aquí tu correo institucional

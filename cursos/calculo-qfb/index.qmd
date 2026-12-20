@@ -1,0 +1,15 @@
+---
+title: "Cálculo para QFB"
+---
+
+## Programa
+
+Escribe aquí los temas del curso, o enlaza el programa en PDF.
+
+## Notas
+
+- [Eliminación de un fármaco](farmaco.qmd)
+
+## Archivos PDF
+
+- [Ejemplo de archivo PDF](../../pdf/ejemplo.pdf)

@@ -1,0 +1,17 @@
+---
+title: "Curriculum vitae"
+---
+
+[Descargar en PDF](pdf/ejemplo.pdf)
+
+## Formación
+
+- Grado, institución, año.
+
+## Experiencia académica
+
+- Puesto, institución, periodo.
+
+## Distinciones
+
+- Distinción, año.
