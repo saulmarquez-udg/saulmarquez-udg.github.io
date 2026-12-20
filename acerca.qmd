@@ -1,13 +1,15 @@
 ---
 title: "Acerca de"
 toc: false
+aliases:
+  - enlaces.html
 ---
 
-**Matemático Anónimo** es el proyecto de divulgación y docencia de **Saúl René Márquez Sosa**, profesor de asignatura de la Universidad de Guadalajara. Reúne notas de cursos universitarios de matemáticas, gráficas interactivas y temas complementarios. Todo el material es de acceso gratuito y no tiene publicidad.
+**Matemático Anónimo** es el proyecto de divulgación y docencia de **Saúl René Márquez Sosa**, profesor de asignatura de la Universidad de Guadalajara. Reúne notas de cursos de matemáticas, gráficas interactivas y temas complementarios. Todo el material es de acceso gratuito y no tiene publicidad.
 
 ## Sobre el autor
 
-Me interesan la docencia, la divulgación y la investigación. Mis temas actuales y mis ponencias están en [Investigación](investigacion.qmd), y mi trayectoria en el [curriculum vitae](cv.qmd).
+Me interesan la docencia, la divulgación y la investigación. Mis temas actuales y mis ponencias están en [Actividad académica](actividad.qmd), y mi trayectoria en el [curriculum vitae](cv.qmd).
 
 - Correo: <saul.marquez@academicos.udg.mx>
 - ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)

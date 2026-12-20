@@ -1,10 +1,12 @@
 ---
-title: "Investigación"
+title: "Actividad académica"
+aliases:
+  - investigacion.html
 ---
 
 ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)
 
-## Temas
+## Temas de investigación
 
 - Diseño de experimentos con mezclas y medidas repetidas, con modelos bayesianos jerárquicos
 - Análisis en retículos de Banach

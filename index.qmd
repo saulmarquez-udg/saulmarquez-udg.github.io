@@ -1,5 +1,5 @@
 ---
-title: "Matemáticas universitarias, paso a paso"
+title: "Bienvenidos"
 pagetitle: "Matemático Anónimo"
 toc: false
 listing:
@@ -20,17 +20,17 @@ listing:
   filter-ui: false
 ---
 
-Este sitio reúne notas de cursos universitarios de matemáticas: teoría, ejemplos, demostraciones y ejercicios, con gráficas que usted puede modificar. Puede recorrer el material por curso en [Docencia](docencia.qmd) o leer las entradas más recientes.
+Este sitio reúne notas de mis cursos de matemáticas: teoría, ejemplos, demostraciones y ejercicios, con gráficas que usted puede modificar. Puede recorrer el material por curso en [Docencia](docencia.qmd) o leer las entradas más recientes.
 
 ## Entradas recientes
 
 ::: {#recientes}
 :::
 
-## Actividad académica
+## Actividad reciente
 
 2 de diciembre de 2026
-:   [Formulación de dietas óptimas](investigacion.qmd). Ponencia en el SEMAS, CUCEI.
+:   [Formulación de dietas óptimas](actividad.qmd). Ponencia en el SEMAS, CUCEI.
 
 8 de junio de 2026
-:   [Modelado bayesiano de medidas repetidas en diseños de experimentos con mezclas](investigacion.qmd). Coloquio Fibonacci de Matemáticas, CUCEI.
+:   [Modelado bayesiano de medidas repetidas en diseños de experimentos con mezclas](actividad.qmd). Coloquio Fibonacci de Matemáticas, CUCEI.

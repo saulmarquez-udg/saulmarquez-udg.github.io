@@ -10,7 +10,7 @@ Cada página es un archivo `.qmd`: Markdown con fórmulas de LaTeX. Al guardar u
 | La página de inicio | `index.qmd` |
 | Un curso | `cursos/<curso>/index.qmd` |
 | Entradas del blog | carpeta `blog/` |
-| Investigación, CV, enlaces | `investigacion.qmd`, `cv.qmd`, `enlaces.qmd` |
+| Actividad académica, CV, Acerca de | `actividad.qmd`, `cv.qmd`, `acerca.qmd` |
 | Archivos PDF | carpeta `pdf/` |
 
 No hace falta tocar la carpeta `recursos/`.
@@ -89,6 +89,14 @@ La opción correcta lleva `[x]` y la explicación va en `[...]{.retro}`:
 ```
 
 Sirven como práctica: no identifican al alumno ni guardan calificaciones, y las respuestas pueden leerse en este repositorio.
+
+## Demostraciones y soluciones desplegables
+
+```
+::: {.desplegable titulo="Solución"}
+Texto que se abre con un clic.
+:::
+```
 
 ## Videos
 

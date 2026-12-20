@@ -18,8 +18,8 @@ website:
         href: docencia.qmd
       - text: "Blog"
         href: blog.qmd
-      - text: "Investigación"
-        href: investigacion.qmd
+      - text: "Actividad académica"
+        href: actividad.qmd
       - text: "Acerca de"
         href: acerca.qmd
   search: true

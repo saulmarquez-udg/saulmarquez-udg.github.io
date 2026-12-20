@@ -23,4 +23,4 @@ title: "Curriculum vitae"
 - *La integral de Bochner en retículos de Banach: una generalización de los teoremas de convergencia*. Seminario de Análisis, CUCEI, Universidad de Guadalajara, 2022.
 - *Convergencia en el orden en retículos de Banach*. LII Congreso Nacional de la Sociedad Matemática Mexicana, Monterrey, 2019.
 
-Los resúmenes y las diapositivas están en [Investigación](investigacion.qmd).
+Los resúmenes y las diapositivas están en [Actividad académica](actividad.qmd).
