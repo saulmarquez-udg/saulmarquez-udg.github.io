@@ -1,6 +1,7 @@
 <script>
   // Carga las gráficas solo en las páginas que las usan.
   document.addEventListener('DOMContentLoaded', function () {
+    if (document.getElementById('listing-recientes')) document.body.classList.add('portada');
     var raiz = (document.querySelector('meta[name="quarto:offset"]') || {}).content || './';
     if (document.querySelector('.cuestionario')) {
       var q = document.createElement('script'); q.src = raiz + 'recursos/cuestionario.js'; document.head.appendChild(q);

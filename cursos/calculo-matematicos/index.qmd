@@ -5,41 +5,96 @@ aliases:
   - /teaching/teoria-del-calculo-i/index.html
 ---
 
-El cálculo versa sobre la noción de variación de una función. En este curso se trabaja con funciones que relacionan dos variables, una dependiente y otra independiente. Al terminar, usted podrá identificar las funciones fundamentales y utilizar las técnicas de derivación e integración para proponer y validar modelos matemáticos de situaciones teóricas y prácticas. Estas herramientas son la base de la asignatura Taller de Teoría del Cálculo I. En el curso posterior, Teoría del Cálculo II, se analizan funciones vectoriales y funciones de dos o más variables independientes.
+## Bienvenida
 
-## Conocimientos previos
+Este es un curso de Cálculo para el segundo semestre de la Licenciatura en Matemáticas. Se espera que usted adquiera destreza en el cálculo de límites, derivadas e integrales, pero sobre todo que comprenda las *definiciones* precisas de estos conceptos y los *teoremas* que los relacionan: con qué hipótesis valen, por qué son necesarias esas hipótesis y qué falla cuando se omiten. Por ello, a lo largo del curso se demuestran los resultados centrales y se presta especial atención a los contraejemplos.
 
-El curso puede llevarse después de acreditar todas las materias del módulo de soporte matemático. Se espera que usted domine el lenguaje numérico, algebraico y geométrico, y que pueda incorporar herramientas computacionales en la resolución de problemas.
+No es un curso de Análisis. Algunos resultados se enuncian sin demostración completa, o con herramientas que se justificarán más adelante; esos casos se señalan con el rubro *Para Análisis*.
 
-## Carga horaria semanal
+## Notas del curso
 
-- Teoría: 4 horas
-- Taller: 2 horas
-- Seminario: 1 hora
+Las entradas con enlace ya están disponibles. Las demás se publicarán a lo largo del semestre. Las demostraciones y las soluciones de los ejercicios se abren con un clic, para que usted las intente primero.
+
+### Unidad 1. Números reales y funciones
+
+- 1.1. Los números reales: axiomas de campo y de orden
+- 1.2. Valor absoluto, intervalos y desigualdades
+- 1.3. Supremo e ínfimo. El axioma del supremo
+- 1.4. Propiedad arquimediana y densidad de los racionales
+- 1.5. Funciones, composición y transformaciones de gráficas
+- 1.6. Funciones inyectivas, suprayectivas e inversas
+- 1.7. Paridad, monotonía y acotación
+- 1.8. Catálogo de funciones elementales
+
+### Unidad 2. Límites y continuidad
+
+- 2.1. Sucesiones convergentes
+- 2.2. Definición de límite de una función
+- 2.3. Límites laterales y caracterización por sucesiones
+- 2.4. Álgebra de límites y teorema del sándwich
+- 2.5. Límites trigonométricos
+- 2.6. Límites en el infinito, límites infinitos y asíntotas
+- 2.7. Formas indeterminadas
+- 2.8. Continuidad y tipos de discontinuidad
+- 2.9. Valor intermedio y valores extremos
+- 2.10. Monotonía, continuidad y función inversa
+- 2.11. Continuidad uniforme
+
+### Unidad 3. La derivada y sus aplicaciones
+
+- [3.1. Rectas tangentes y razones de cambio](3-1-tangentes-y-razones-de-cambio.qmd)
+- [3.2. Definición de derivada](3-2-definicion-de-derivada.qmd)
+- [3.3. Derivadas laterales](3-3-derivadas-laterales.qmd)
+- [3.4. Derivabilidad y continuidad](3-4-derivabilidad-y-continuidad.qmd)
+- [3.5. El teorema de Carathéodory](3-5-teorema-de-caratheodory.qmd)
+- [3.6. Reglas de derivación](3-6-reglas-de-derivacion.qmd)
+- 3.7. La regla de la cadena y la derivada de la función inversa
+- 3.8. Derivadas de las funciones elementales
+- 3.9. Derivadas de orden superior y derivación implícita
+- 3.10. Los teoremas de Fermat, de Rolle y del valor medio
+- 3.11. Consecuencias del teorema del valor medio
+- 3.12. El teorema de Cauchy y la regla de L'Hôpital
+- 3.13. Extremos de funciones
+- 3.14. Convexidad y trazado de gráficas
+- 3.15. Problemas de optimización
+
+### Unidad 4. La integral
+
+- 4.1. El problema del área y las sumas de Riemann
+- 4.2. La integral de Riemann y sus propiedades
+- 4.3. El primer teorema fundamental del cálculo
+- 4.4. El segundo teorema fundamental y las antiderivadas
+- 4.5. El logaritmo y la exponencial
+- 4.6. Sustitución e integración por partes
+- 4.7. Sustitución trigonométrica
+- 4.8. Integrales impropias
+- 4.9. Área entre curvas
+
+## Notas en PDF
+
+Las notas originales, semana por semana, para leer o imprimir.
+
+- [Semana 7. La derivada](../../pdf/teoria-calculo-semana-07.pdf)
+
+## Organización
+
+| Día | Duración | Actividad |
+|:---|:---:|:-------|
+| Martes | 2 horas | Teoría |
+| Jueves | 3 horas | Teoría |
+| Viernes | 2 horas | Taller de problemas |
+
+En el taller se resuelven problemas guiados, en el estilo de los exámenes, y los estudiantes pasan al pizarrón a resolver algunos.
 
 ## Evaluación
 
-Cada evaluación dura 3 horas: una para la fundamentación teórica, con definiciones formales y demostraciones, y dos para la resolución de problemas.
+| Examen | Contenido | Fecha |
+|:-----|:--------|:---|
+| Primer parcial | Semanas 1 a 5 | Semana 6 |
+| Segundo parcial | Semanas 6 a 10 y optimización | Semana 11 |
+| Tercer parcial | Semanas 12 a 14 y área entre curvas | Semana 15 |
+| Examen final | Todo el curso | Al término del curso |
 
-| Evaluación | Contenido | Ponderación |
-|:-----|:----------|:---:|
-| Primer examen parcial | Unidades 1, 2 y 3 | 15 % |
-| Segundo examen parcial | Unidades 4 y 5 | 20 % |
-| Examen final | Unidades 4, 5 y 6 | 35 % |
-| Tareas | Problemas prácticos y teóricos, cada dos semanas | 30 % |
+## Créditos
 
-La última unidad, sobre sucesiones y series, tiene un carácter operativo: estudia explícitamente el valor de convergencia de series de funciones y complementa el tratamiento abstracto de los cursos de Análisis Matemático.
-
-## Problemarios
-
-- Problemario I: axioma del supremo y propiedades de los reales *(en preparación)*
-- Problemario II: límites ($\varepsilon$, $\delta$) y continuidad uniforme *(en preparación)*
-- Problemario III: demostraciones de los teoremas de Rolle, del valor medio y de Taylor *(en preparación)*
-- Problemario IV: integrabilidad de Riemann y criterios de convergencia *(en preparación)*
-
-## Notas del seminario
-
-- [La derivada como pendiente](derivada.qmd)
-- El teorema del valor intermedio y el corolario de Bolzano *(en preparación)*
-- El teorema de Taylor y la aproximación polinomial *(en preparación)*
-- Integrales impropias y convergencia de series de funciones *(en preparación)*
+Notas de Saúl René Márquez Sosa. La distribución de los temas sigue en parte el temario de [El blog de Leo](https://blog.nekomath.com/cdi1), de Leonardo Martínez Sandoval y colaboradores.

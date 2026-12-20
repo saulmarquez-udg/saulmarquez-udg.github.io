@@ -1,5 +1,9 @@
 ---
-title: "Eliminación de un fármaco"
+title: "5.1. Eliminación de un fármaco"
+subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
+description: "El modelo exponencial de primer orden y la vida media."
+date: 2026-12-20
+categories: [Cálculo para QFB]
 ---
 
 En el modelo de primer orden, la concentración de un fármaco en la sangre disminuye a una razón proporcional a ella misma:
@@ -18,3 +22,8 @@ La vida media es el tiempo en que la concentración se reduce a la mitad:
 $$t_{1/2} = \frac{\ln 2}{k}.$$
 
 **Explore.** ¿La vida media cambia al mover $A$? ¿Y al mover $k$?
+
+::: {.pasos}
+[Anterior: La derivada como rapidez de cambio](leccion-derivada.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+:::

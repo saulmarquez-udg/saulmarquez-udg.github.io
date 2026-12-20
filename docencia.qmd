@@ -1,0 +1,19 @@
+---
+title: "Docencia"
+toc: false
+---
+
+Aquí están organizadas las páginas de los cursos que imparto en el CUCEI de la Universidad de Guadalajara. Cada curso se divide en unidades, y cada unidad en entradas cortas, una por tema, con teoría, ejemplos, gráficas interactivas y ejercicios.
+
+## Licenciatura en Matemáticas
+
+[Cálculo para Matemáticos](cursos/calculo-matematicos/index.qmd)
+:   Teoría del Cálculo I. Números reales, límites, continuidad, derivada e integral de Riemann, con demostraciones y contraejemplos.
+
+[Geometría Analítica para Matemáticos](cursos/geometria-analitica/index.qmd)
+:   En preparación. Hay una primera nota sobre cónicas.
+
+## Licenciatura en Química Farmacéutico Biológica
+
+[Cálculo para QFB](cursos/calculo-qfb/index.qmd)
+:   Cálculo diferencial e integral a partir de problemas de farmacia, química y biología.

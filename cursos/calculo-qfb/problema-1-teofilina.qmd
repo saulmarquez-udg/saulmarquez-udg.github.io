@@ -1,6 +1,10 @@
 ---
-title: "¿Cada cuánto debe tomar el paciente su medicamento?"
-subtitle: "Problema de inicio de la unidad 1: Funciones y sus gráficas"
+title: "1.1. ¿Cada cuánto debe tomar el paciente su medicamento?"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Una función y dos gráficas para encontrar el régimen de dosis de un fármaco."
+orden: 7
+date: 2026-12-20
+categories: [Cálculo para QFB]
 ---
 
 Un paciente con asma grave ingresa al hospital y el médico le prescribe **teofilina**, un broncodilatador que funciona bien solo dentro de una franja estrecha de concentraciones. Por debajo de unos 10 mg/L en el plasma apenas tiene efecto; por encima de 20 mg/L aparecen náuseas, taquicardia y, en casos graves, convulsiones. Esa franja se llama **ventana terapéutica**, y mantener al paciente dentro de ella es tarea del servicio de farmacia.
@@ -33,8 +37,7 @@ El control multiplica la dosis: 1 es la dosis prescrita, 2 es el doble. La curva
 3. Al duplicar la dosis, ¿se duplica la concentración máxima? ¿Se duplica el tiempo dentro de la ventana?
 4. ¿Cambia la hora a la que ocurre el máximo? Explíquelo con lo que sabe de estiramientos verticales.
 
-::: {.callout-tip collapse="true"}
-## Respuestas
+::: {.desplegable titulo="Respuestas"}
 1. Entra a la media hora y sale hacia las 9.2 h.
 2. Alrededor de 1.09 veces la dosis prescrita. Hay muy poco margen.
 3. El máximo sí se duplica, de 18.3 a 36.6 mg/L. El tiempo dentro de la ventana no: baja de 8.7 a unas 7.2 h, porque durante 8.7 h la concentración está *por encima* de ella.
@@ -59,8 +62,7 @@ La gráfica empieza con la propuesta «misma dosis cada ocho horas» durante tre
 3. Regrese a $T = 8$ y cambie las dosis. Busque un régimen que, después de entrar a la ventana, no vuelva a salir en los tres días.
 4. Pruebe $P = D = 0.5$. ¿Qué desventaja tiene para un paciente grave?
 
-::: {.callout-tip collapse="true"}
-## Respuestas
+::: {.desplegable titulo="Respuestas"}
 1. El fármaco se acumula. Desde la segunda dosis la concentración rebasa 20 mg/L, y llega a unos 35 mg/L.
 2. No. Con intervalos cortos rebasa la ventana; con intervalos largos, la concentración cae por debajo de 10 mg/L entre una dosis y otra, y aun así los máximos rebasan 20 mg/L.
 3. Hay varios. Por ejemplo, $P = 1$ y $D = 0.5$ cada 8 h: la concentración queda entre 10 y 18.4 mg/L.
@@ -78,6 +80,10 @@ Una sola función, $C(t)$, bastó para responder todas las preguntas. Cambiar la
 - La fórmula tiene sentido matemático para todo $t$. ¿Cuál es su dominio en este problema?
 - Si otro paciente elimina el fármaco más despacio, ¿qué número de la fórmula cambia? ¿Necesitaría dosis más o menos frecuentes?
 
-**Continúe con:** [Transformaciones de funciones](transformaciones.qmd) o [volver al curso](index.qmd)
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sirve para decidir tratamientos.*
+
+::: {.pasos}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: Transformaciones de funciones](transformaciones.qmd){.siguiente}
+:::

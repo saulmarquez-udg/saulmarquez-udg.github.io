@@ -1,0 +1,86 @@
+---
+title: "3.2. Definición de derivada"
+subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
+description: "La derivada en un punto interior y el cálculo, por definición, de las primeras derivadas."
+orden: 1
+date: 2026-12-20
+categories: [Cálculo para Matemáticos]
+---
+
+En la entrada anterior, la pendiente de la tangente y la velocidad instantánea resultaron ser el mismo límite. Aquí lo definimos con precisión y lo calculamos para constantes, potencias, el recíproco y la raíz cuadrada.
+
+Recordemos que $x_0$ es un *punto interior* de $A\subseteq\mathbb{R}$ si existe $\delta_0>0$ tal que $(x_0-\delta_0,x_0+\delta_0)\subseteq A$.
+
+::: {#r-def-derivada .definition}
+**Definición 1.** Sean $f:A\to\mathbb{R}$ y $x_0$ un punto interior de $A$. Decimos que $f$ es *derivable* (o *diferenciable*) en $x_0$ si existe el límite $$f'(x_0)=\lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0},$$ y en tal caso el número $f'(x_0)$ se llama *derivada* de $f$ en $x_0$. La *recta tangente* a la gráfica de $f$ en $(x_0,f(x_0))$ es la recta $$y=f(x_0)+f'(x_0)(x-x_0).$$
+:::
+
+Escribiendo $x=x_0+h$, la definición equivale a (Semana 3) $$f'(x_0)=\lim_{h\to0}\frac{f(x_0+h)-f(x_0)}{h}.$$ Si $U\subseteq A$ es un conjunto abierto (es decir, todos sus puntos son interiores; por ejemplo, un intervalo abierto) y $f$ es derivable en cada punto de $U$, decimos que $f$ es derivable en $U$, y la función $f':U\to\mathbb{R}$, $x\mapsto f'(x)$, se llama *función derivada* de $f$. Otras notaciones comunes son $$f'(x)=\frac{df}{dx}(x)=\frac{dy}{dx}=Df(x).$$ La notación $\frac{dy}{dx}$, debida a Leibniz, recuerda que la derivada es un límite de cocientes $\frac{\Delta y}{\Delta x}$, pero no es un cociente.
+
+::: {.observacion}
+*Observación 2*. Pedimos que $x_0$ sea un punto interior para que la función esté definida a ambos lados de $x_0$; ésta es la misma convención que usaremos para los extremos locales (Semana 10). Algunos textos, como el blog de Leo, sólo piden que $x_0$ esté en el dominio y sea punto de acumulación; con esa convención, en un extremo de un intervalo la derivada es lo que nosotros llamaremos una derivada lateral.
+:::
+
+::: {#r-ej-derivadas-basicas .example}
+**Ejemplo 3.**
+
+1.  *Constantes.* Si $f(x)=c$, el cociente $\frac{f(x)-f(x_0)}{x-x_0}$ vale $0$ para $x\neq x_0$, así que $f'(x_0)=0$ para todo $x_0$.
+
+2.  *Funciones lineales.* Si $f(x)=mx+b$, el cociente vale $\frac{m(x-x_0)}{x-x_0}=m$, así que $f'(x_0)=m$. La recta tangente a una recta es ella misma.
+
+3.  *Potencias naturales.* Sea $f(x)=x^n$ con $n\in\mathbb{N}$. Como en el teorema del factor (Semana 2), $$\frac{x^n-x_0^n}{x-x_0}=x^{n-1}+x^{n-2}x_0+\dots+xx_0^{n-2}+x_0^{n-1} \qquad (x\neq x_0),$$ que es un polinomio en $x$ con $n$ sumandos; por la continuidad de los polinomios, cuando $x\to x_0$ tiende a $n\,x_0^{n-1}$. Así, $$(x^n)'=n\,x^{n-1}.$$
+
+4.  *El recíproco.* Sea $f(x)=\frac1x$ y $x_0\neq0$ (un punto interior de $\mathbb{R}\setminus\{0\}$). Para $x\neq x_0$, $x\neq0$, $$\frac{\frac1x-\frac{1}{x_0}}{x-x_0}=\frac{x_0-x}{xx_0(x-x_0)}=-\frac{1}{xx_0}\longrightarrow-\frac{1}{x_0^2}.$$ Así, $\left(\frac1x\right)'=-\frac{1}{x^2}$ en $\mathbb{R}\setminus\{0\}$.
+
+5.  *La raíz cuadrada.* Sea $f(x)=\sqrt x$ y $x_0>0$. Racionalizando, $$\frac{\sqrt{x_0+h}-\sqrt{x_0}}{h}=\frac{(x_0+h)-x_0}{h\left(\sqrt{x_0+h}+\sqrt{x_0}\right)}=\frac{1}{\sqrt{x_0+h}+\sqrt{x_0}}\longrightarrow\frac{1}{2\sqrt{x_0}},$$ por la continuidad de la raíz. Así, $(\sqrt x)'=\frac{1}{2\sqrt x}$ en $(0,\infty)$. En $x_0=0$ la definición no se aplica, pues $0$ no es punto interior de $[0,\infty)$; véase el Ejemplo [6](3-3-derivadas-laterales.qmd#r-ej-laterales).
+:::
+
+::: {.example}
+**Ejemplo 4.** La recta tangente a $y=x^3$ en el punto $(1,1)$ tiene pendiente $3\cdot1^2=3$, así que su ecuación es $y=1+3(x-1)=3x-2$. En el origen, la pendiente es $0$ y la tangente es $y=0$, la recta que mencionamos al principio: tangente y, sin embargo, cruza la curva.
+:::
+
+## Ejercicios
+
+1.  Calcule con la definición la derivada de:  (a) $ax^2+bx+c$,  (b) $x^3-8$,  (c) $\frac{1}{x^2}$,  (d) $\frac{1}{\sqrt x}$,  (e) $\frac{x}{x+1}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $x_0$ un punto interior del dominio y $x\neq x_0$. En cada caso se simplifica el cociente y se toma el límite.
+    
+    (a) $\dfrac{a(x^2-x_0^2)+b(x-x_0)}{x-x_0}=a(x+x_0)+b\longrightarrow 2ax_0+b$.
+    
+    (b) $\dfrac{x^3-x_0^3}{x-x_0}=x^2+xx_0+x_0^2\longrightarrow 3x_0^2$.
+    
+    (c) $\dfrac{\frac1{x^2}-\frac1{x_0^2}}{x-x_0}=-\dfrac{x+x_0}{x^2x_0^2}\longrightarrow-\dfrac{2}{x_0^3}$, para $x_0\neq0$.
+    
+    (d) $\dfrac{\frac1{\sqrt x}-\frac1{\sqrt{x_0}}}{x-x_0}=\dfrac{\sqrt{x_0}-\sqrt x}{\sqrt x\sqrt{x_0}\,(x-x_0)}=-\dfrac{1}{\sqrt x\sqrt{x_0}\,(\sqrt x+\sqrt{x_0})}\longrightarrow-\dfrac{1}{2x_0\sqrt{x_0}}$, para $x_0>0$.
+    
+    (e) $\dfrac{\frac{x}{x+1}-\frac{x_0}{x_0+1}}{x-x_0}=\dfrac{1}{(x+1)(x_0+1)}\longrightarrow\dfrac{1}{(x_0+1)^2}$, para $x_0\neq-1$.
+    :::
+
+2.  Encuentre la ecuación de la recta tangente a $y=\sqrt x$ en $(4,2)$ y a $y=\frac1x$ en $\left(2,\frac12\right)$. ¿En qué puntos de la gráfica de $y=x^3-3x$ la tangente es horizontal?
+
+    ::: {.desplegable titulo="Solución"}
+    Como $(\sqrt x)'=\frac1{2\sqrt x}$, la pendiente en $x=4$ es $\frac14$ y la tangente es $y=2+\frac14(x-4)=\frac x4+1$.
+    
+    Como $\left(\frac1x\right)'=-\frac1{x^2}$, la pendiente en $x=2$ es $-\frac14$ y la tangente es $y=\frac12-\frac14(x-2)=1-\frac x4$.
+    
+    Para $y=x^3-3x$, el cociente es $(x^2+xx_0+x_0^2)-3$, que tiende a $3x_0^2-3$. Se anula si $x_0=\pm1$, así que la tangente es horizontal en $(1,-2)$ y en $(-1,2)$.
+    :::
+
+3.  Un objeto se lanza hacia arriba y su altura es $s(t)=20t-4.9t^2$. Calcule su velocidad en $t=1$ y el instante en que su velocidad es cero.
+
+    ::: {.desplegable titulo="Solución"}
+    $\dfrac{s(t)-s(t_0)}{t-t_0}=20-4.9(t+t_0)\longrightarrow 20-9.8t_0$.
+    
+    En $t=1$ la velocidad es $10.2$ m/s. Es cero cuando $t=\frac{20}{9.8}\approx2.04$ s, el instante en que el objeto alcanza su altura máxima.
+    :::
+
+## Más adelante
+
+La definición pide un punto interior. En los extremos de un intervalo, y en los puntos donde cambia la fórmula de una función a trozos, se necesita mirar cada lado por separado: son las derivadas laterales.
+
+::: {.pasos}
+[Anterior: Rectas tangentes y razones de cambio](3-1-tangentes-y-razones-de-cambio.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: Derivadas laterales](3-3-derivadas-laterales.qmd){.siguiente}
+:::

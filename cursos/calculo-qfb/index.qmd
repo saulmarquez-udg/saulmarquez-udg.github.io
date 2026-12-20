@@ -5,13 +5,44 @@ aliases:
   - /teaching/calculo-diferencial-integral/index.html
 ---
 
+## Bienvenida
+
 La concentración de un fármaco en la sangre, el número de bacterias de un cultivo y el pH de una titulación tienen algo en común: cambian. Este curso estudia el cálculo diferencial e integral como la herramienta para describir, medir y predecir ese cambio en los problemas de la química, la farmacia y la biología.
 
 La **derivada** mide la rapidez con que cambia una cantidad: la velocidad de una reacción, la actividad de una enzima, el momento en que un fármaco alcanza su concentración máxima. La **integral** acumula: a partir de una rapidez recupera la cantidad total, y permite calcular la exposición de un paciente a un medicamento. El curso termina con las **ecuaciones diferenciales**, de donde provienen los modelos de eliminación, infusión y crecimiento que se usan durante todo el semestre.
 
 Las aplicaciones acompañan a la teoría desde el principio. Cada unidad parte de un problema de la profesión, y el curso desarrolla las ideas necesarias para resolverlo.
 
-## Contenido
+## Notas del curso
+
+Las entradas con enlace ya están disponibles. Cada unidad abre con un problema de la profesión, con gráficas que usted puede modificar. Las respuestas se abren con un clic, para que usted las intente primero.
+
+### Unidad 1. Funciones y sus gráficas
+
+- [1.1. ¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd)
+- [1.2. Transformaciones de funciones](transformaciones.qmd)
+
+### Unidad 2. Límites y continuidad
+
+- [2.1. Interpretación geométrica del límite](nota-1-limites.qmd)
+- 2.2. Lidocaína en infusión continua
+
+### Unidad 3. Derivadas y sus aplicaciones
+
+- [3.1. La derivada como rapidez de cambio](leccion-derivada.qmd)
+- 3.2. El criterio de la segunda derivada y la concavidad
+
+### Unidad 4. Integrales y sus aplicaciones
+
+- 4.1. ¿Es bioequivalente el genérico?
+- 4.2. El teorema fundamental del cálculo y la integración por partes
+
+### Unidad 5. Ecuaciones diferenciales
+
+- [5.1. Eliminación de un fármaco](farmaco.qmd)
+- 5.2. Una arritmia a las dos de la madrugada
+
+## Programa
 
 | Unidad | Temas principales | Semanas |
 |:-----|:---------------------|:---:|
@@ -36,35 +67,6 @@ Usted podrá:
 ## Conocimientos previos
 
 Se espera que usted domine los temas de Precálculo: álgebra, funciones exponenciales y logarítmicas, y funciones e identidades trigonométricas. Este curso prepara para Fisicoquímica I y otras asignaturas de la carrera.
-
-## Lecciones y notas
-
-Cada unidad abre con un problema de inicio, con gráficas que usted puede modificar. Después siguen las notas de apoyo.
-
-### Unidad 1. Funciones y sus gráficas
-
-- Problema de inicio: [¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd)
-- [Transformaciones de funciones](transformaciones.qmd)
-
-### Unidad 2. Límites y continuidad
-
-- Problema de inicio: lidocaína en infusión continua *(en preparación)*
-- [Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd)
-
-### Unidad 3. Derivadas y sus aplicaciones
-
-- Lección: [La derivada como rapidez de cambio](leccion-derivada.qmd), con animaciones y cuestionario
-- El criterio de la segunda derivada y la concavidad *(en preparación)*
-
-### Unidad 4. Integrales y sus aplicaciones
-
-- Problema de inicio: ¿es bioequivalente el genérico? *(en preparación)*
-- El teorema fundamental del cálculo y la integración por partes *(en preparación)*
-
-### Unidad 5. Ecuaciones diferenciales
-
-- Problema de inicio: una arritmia a las dos de la madrugada *(en preparación)*
-- [Eliminación de un fármaco](farmaco.qmd)
 
 ## Horario
 
@@ -98,3 +100,7 @@ Los ejercicios se resuelven a mano, en hojas blancas, y se entregan en Classroom
 - Purcell, E. J., Varberg, D. y Rigdon, S. E. *Cálculo*, 9.ª ed. Pearson.
 - Thomas, G. B., Weir, M. D. y Hass, J. *Thomas. Cálculo: una variable*, 12.ª ed. Pearson.
 - Stewart, J. y Day, T. *Biocalculus: Calculus for the Life Sciences*. Cengage Learning.
+
+## Créditos
+
+Notas de Saúl René Márquez Sosa, adaptadas de su libro *Cálculo diferencial e integral para Química Farmacéutico Biológica*, versión preliminar de 2026.

@@ -1,0 +1,100 @@
+---
+title: "3.4. Derivabilidad y continuidad"
+subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
+description: "Toda función derivable es continua, y cuatro formas en que falla el recíproco."
+orden: 3
+date: 2026-12-20
+categories: [Cálculo para Matemáticos]
+---
+
+¿Qué relación hay entre ser continua y ser derivable en un punto? Una implicación siempre vale; la otra falla, y conviene conocer de cuántas maneras.
+
+::: {#r-teo-derivable-continua .theorem}
+**Teorema 9.** *Si $f:A\to\mathbb{R}$ es derivable en $x_0$, entonces $f$ es continua en $x_0$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+Para $x\in A$, $x\neq x_0$, $$f(x)=f(x_0)+\frac{f(x)-f(x_0)}{x-x_0}\,(x-x_0).$$ Cuando $x\to x_0$, el cociente tiende a $f'(x_0)$ y $x-x_0\to0$, así que, por el álgebra de límites, $f(x)\to f(x_0)+f'(x_0)\cdot0=f(x_0)$.
+:::
+
+La contrapositiva es útil: *si $f$ no es continua en $x_0$, no es derivable en $x_0$*. El recíproco del teorema es falso, y conviene conocer varias formas en que puede fallar.
+
+::: {#r-ej-continua-no-derivable .example}
+**Ejemplo 10.** Las siguientes funciones son continuas en $0$ y no son derivables en $0$ (Figura [3](#r-fig-no-derivables)).
+
+1.  $|x|$: *una esquina*. Las derivadas laterales existen y son distintas (Ejemplo [6](3-3-derivadas-laterales.qmd#r-ej-laterales)).
+
+2.  $\sqrt[3]{x}$: *una tangente vertical*. Para $x\neq0$, el cociente es $\frac{\sqrt[3]x}{x}=\frac{1}{\sqrt[3]{x^2}}\to\infty$. La gráfica tiene una recta tangente, la recta vertical $x=0$, pero su pendiente no es un número real.
+
+3.  $f(x)=x\operatorname{sen}\frac1x$ para $x\neq0$, $f(0)=0$: *una oscilación*. La función es continua en $0$ (Semana 4), pero el cociente es $\frac{f(h)-f(0)}{h}=\operatorname{sen}\frac1h$, que no tiene límite cuando $h\to0$. Ni siquiera existen las derivadas laterales.
+
+4.  $f(x)=x\,\chi_{\mathbb{Q}}(x)$: es continua en $0$ (Semana 5), y el cociente es $\frac{f(h)}{h}=\chi_{\mathbb{Q}}(h)$, que no tiene límite en $0$.
+:::
+
+::: {#r-fig-no-derivables .figura}
+![](figuras/semana07-fig4.svg){fig-alt="Tres funciones continuas en 0 que no son derivables en 0: una esquina, una tangente vertical y una oscilación." width="31%"} ![](figuras/semana07-fig5.svg){fig-alt="Tres funciones continuas en 0 que no son derivables en 0: una esquina, una tangente vertical y una oscilación." width="31%"} ![](figuras/semana07-fig6.svg){fig-alt="Tres funciones continuas en 0 que no son derivables en 0: una esquina, una tangente vertical y una oscilación." width="31%"}
+
+**Figura 3.** Tres funciones continuas en $0$ que no son derivables en $0$: una esquina, una tangente vertical y una oscilación.
+:::
+
+::: {.observacion}
+*Observación 11*. **Para Análisis:** existen funciones continuas en todo $\mathbb{R}$ que no son derivables en ningún punto; el primer ejemplo publicado se debe a Weierstrass (1872) y es de la forma $\sum_{n=0}^\infty a^n\cos(b^n\pi x)$. Así, la continuidad está muy lejos de garantizar la derivabilidad.
+:::
+
+El siguiente ejemplo muestra el fenómeno opuesto al de la función de Dirichlet: una función que es derivable en un solo punto.
+
+::: {#r-ej-x2chi .example}
+**Ejemplo 12.** Sea $f(x)=x^2\chi_{\mathbb{Q}}(x)$, es decir, $f(x)=x^2$ si $x\in\mathbb{Q}$ y $f(x)=0$ si $x\notin\mathbb{Q}$. Entonces $f$ es derivable en $0$, con $f'(0)=0$, y no es derivable en ningún otro punto.
+
+En $0$: para $h\neq0$, $$\left|\frac{f(h)-f(0)}{h}\right|=\frac{|f(h)|}{|h|}\leq\frac{h^2}{|h|}=|h|,$$ que tiende a $0$; por el sándwich, $f'(0)=0$.
+
+En $x_0\neq0$: por la densidad de $\mathbb{Q}$ y de $\mathbb{R}\setminus\mathbb{Q}$, hay sucesiones de racionales $q_n\to x_0$ y de irracionales $r_n\to x_0$, y $f(q_n)=q_n^2\to x_0^2$, $f(r_n)=0$. Como $x_0^2\neq0$, $f$ no es continua en $x_0$ y, por el Teorema [9](#r-teo-derivable-continua), no es derivable en $x_0$.
+:::
+
+## Ejercicios
+
+1.  Demuestre que $f(x)=x\,|x|$ es derivable en $\mathbb{R}$ y calcule $f'$. ¿Es derivable $f'$ en $0$?
+
+    ::: {.desplegable titulo="Solución"}
+    Si $x>0$, $f(x)=x^2$ cerca del punto y $f'(x)=2x$. Si $x<0$, $f(x)=-x^2$ y $f'(x)=-2x$. En $0$, $\frac{f(h)-f(0)}{h}=|h|\to0$, así que $f'(0)=0$. En los tres casos, $f'(x)=2|x|$.
+    
+    La función $f'$ no es derivable en $0$, porque $|x|$ no lo es.
+    :::
+
+2.  Demuestre que $f(x)=x^2\operatorname{sen}\frac1x$ para $x\neq0$, $f(0)=0$, es derivable en $0$ con $f'(0)=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $h\neq0$,
+    $$\left|\frac{f(h)-f(0)}{h}\right|=\left|h\operatorname{sen}\frac1h\right|\leq|h|\longrightarrow0.$$
+    Por el teorema del sándwich, $f'(0)=0$.
+    :::
+
+3.  Determine en qué puntos son derivables:  (a) $x^3\chi_{\mathbb{Q}}(x)$,  (b) $(x-1)^2\chi_{\mathbb{Q}}(x)$,  (c) $|x^2-1|$,  (d) $\sqrt{|x|}$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) Solo en $0$. Ahí el cociente cumple $\left|\frac{f(h)}{h}\right|\leq h^2\to0$. En $x_0\neq0$ la función no es continua: toma valores cercanos a $x_0^3\neq0$ en racionales y vale $0$ en irracionales.
+    
+    (b) Solo en $1$, por el mismo argumento: $\left|\frac{f(1+h)}{h}\right|\leq|h|\to0$, y en $x_0\neq1$ no es continua.
+    
+    (c) En todo $\mathbb{R}$ salvo $1$ y $-1$. Donde $x^2-1\neq0$, la función coincide cerca del punto con $x^2-1$ o con $1-x^2$. En $1$, el cociente es $|x+1|\frac{|x-1|}{x-1}$, con límites laterales $-2$ y $2$. En $-1$, es $|x-1|\frac{|x+1|}{x+1}$, también con límites laterales $-2$ y $2$.
+    
+    (d) En todo $\mathbb{R}\setminus\{0\}$. Para $x>0$ es $\sqrt x$, y para $x<0$ es $\sqrt{-x}$, cuya derivada por definición es $-\frac{1}{2\sqrt{-x}}$. En $0$, el cociente $\frac{\sqrt{|h|}}{h}$ tiende a $\infty$ por la derecha y a $-\infty$ por la izquierda.
+    :::
+
+4.  Sea $f:\mathbb{R}\to\mathbb{R}$ tal que $|f(x)|\leq x^2$ para todo $x$. Demuestre que $f$ es derivable en $0$. ¿Qué vale $f'(0)$?
+
+    ::: {.desplegable titulo="Solución"}
+    Con $x=0$ se obtiene $|f(0)|\leq0$, así que $f(0)=0$. Para $h\neq0$,
+    $$\left|\frac{f(h)-f(0)}{h}\right|=\frac{|f(h)|}{|h|}\leq\frac{h^2}{|h|}=|h|\longrightarrow0.$$
+    Por lo tanto, $f$ es derivable en $0$ y $f'(0)=0$.
+    :::
+
+## Más adelante
+
+Para demostrar las reglas de derivación, y sobre todo la regla de la cadena, resulta muy útil una descripción de la derivada que no usa cocientes: el teorema de Carathéodory.
+
+::: {.pasos}
+[Anterior: Derivadas laterales](3-3-derivadas-laterales.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: El teorema de Carathéodory](3-5-teorema-de-caratheodory.qmd){.siguiente}
+:::

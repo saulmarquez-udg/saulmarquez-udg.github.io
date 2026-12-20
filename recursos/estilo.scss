@@ -26,12 +26,68 @@ $border-radius: 0;
 $toc-color: $marino;
 
 /*-- scss:rules --*/
-/* Estructura */
-.navbar { border-bottom: 1px solid $regla; font-family: $sans; font-size: .8rem; }
-.navbar .navbar-title { font-family: $font-family-sans-serif; font-size: 1.15rem; }
-.navbar .nav-link.active { text-decoration: underline; text-underline-offset: .35em; text-decoration-thickness: 2px; }
-.sidebar nav[role="doc-toc"] { font-family: $sans; }
+/* Encabezado: nombre, lema, menú y franja */
+#quarto-header { position: static; background: #fff; }
+body.nav-fixed { padding-top: 0 !important; }
+#quarto-header .navbar { background: #fff; padding: 1.75rem 0 0; border: 0; }
+#quarto-header .navbar-container { max-width: 1120px; margin: 0 auto; padding: 0 1.25rem; display: flex; flex-wrap: wrap; align-items: center; }
+.navbar .navbar-brand-container { flex: 1 0 100%; margin: 0 0 1.1rem !important; justify-content: flex-start !important; }
+.navbar .navbar-brand { white-space: normal; padding: 0; margin: 0; display: block; }
+.navbar .navbar-title { font-family: $font-family-sans-serif; font-size: 2.1rem; line-height: 1.1; color: $marino; }
+.navbar .navbar-brand::after { content: "Notas de matemáticas universitarias, por Saúl René Márquez Sosa"; display: block; font-size: .95rem; font-style: italic; color: #4d5660; margin-top: .25rem; }
+.navbar .navbar-collapse { border-top: 1px solid $regla; padding: .35rem 0; flex: 1 1 auto; }
+.navbar #quarto-search { border-top: 1px solid $regla; align-self: stretch; display: flex; align-items: center; margin: 0; padding: 0; }
+.navbar .navbar-nav { font-family: $sans; font-size: .85rem; gap: 1.75rem; }
+.navbar .nav-link { padding: .5rem 0 !important; color: $marino; }
+.navbar .nav-link.active { font-weight: 650; }
+#quarto-header::after { content: ""; display: block; max-width: calc(1120px - 2.5rem); height: 88px; margin: 0 auto; background-size: cover; background-position: center; }
+body.portada #quarto-header::after { height: 220px; }
+/* Dos columnas: contenido y barra lateral */
+#quarto-content.page-columns { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 0 3.5rem; max-width: 1120px; margin: 0 auto; padding: 1.5rem 1.25rem 0; }
+#quarto-content main.content { grid-column: 1; grid-row: 1; display: block; margin: 0; padding: 0 0 3rem; max-width: 740px; }
+#quarto-content main .page-columns, #quarto-content main.page-columns > * { display: block; }
+#quarto-margin-sidebar { grid-column: 2; grid-row: 1; position: static !important; height: auto !important; max-height: none !important; padding: 0 !important; margin: .6rem 0 0 !important; overflow: visible; font-family: $sans; font-size: .8rem; }
+#quarto-margin-sidebar nav[role="doc-toc"] { border: 1px solid $regla; padding: 1rem 1.1rem; margin-bottom: 1.75rem; }
+#quarto-margin-sidebar #toc-title, #quarto-margin-sidebar h3 { font-family: $sans; font-size: .85rem; font-weight: 650; color: $marino; margin: 0 0 .5rem; }
+#quarto-margin-sidebar h3 { margin-top: 1.5rem; padding-top: 0; }
+#quarto-margin-sidebar ul { list-style: none; padding-left: 0; margin: 0; }
+#quarto-margin-sidebar ul ul { padding-left: .9rem; }
+#quarto-margin-sidebar li { margin-bottom: .45rem; line-height: 1.35; }
+#quarto-margin-sidebar .nav-link, #quarto-margin-sidebar .nav-link.active { border: 0 !important; padding: 0 !important; color: $marino !important; }
+#quarto-margin-sidebar .quarto-listing-category-title { font-family: $sans; font-size: .85rem; font-weight: 650; }
+@media (max-width: 991.98px) {
+  #quarto-content.page-columns { grid-template-columns: minmax(0, 1fr); }
+  #quarto-content main.content { max-width: none; padding-bottom: 1rem; }
+  #quarto-margin-sidebar { display: block !important; grid-column: 1; grid-row: 2; border-top: 1px solid $regla; padding-top: 1.25rem !important; }
+  #quarto-margin-sidebar nav[role="doc-toc"] { display: none; }
+  .navbar .navbar-title { font-size: 1.7rem; }
+  body.portada #quarto-header::after { height: 130px; }
+  #quarto-header::after { height: 56px; margin: 0 1.25rem; }
+}
+@media (max-width: 767.98px) {
+  #quarto-header .navbar { padding-top: 1.1rem; }
+  .navbar .navbar-brand-container { order: -2; flex: 1 1 100%; width: 100%; max-width: none !important; margin-bottom: .6rem !important; }
+  .navbar .navbar-toggler { order: -1; padding: .35rem 0; margin: 0; border: 0; }
+  .navbar #quarto-search { border-top: 0; margin-left: auto; }
+  .navbar .navbar-collapse { flex: 1 0 100%; }
+  .navbar .navbar-nav { gap: 0; }
+}
 .nav-footer { border-top: 1px solid $regla; font-family: $sans; font-size: .75rem; color: #5a626c; }
+.nav-footer .nav-footer-left { flex: 1 1 auto; }
+
+/* Desplegables: demostraciones y soluciones */
+details.desplegable { border-top: 1px solid $regla; border-bottom: 1px solid $regla; margin: 1rem 0 1.5rem; }
+details.desplegable > summary { font-family: $sans; font-size: .88rem; font-weight: 600; color: $marino; padding: .55rem 0; cursor: pointer; }
+details.desplegable[open] { padding-bottom: .5rem; }
+details.desplegable > summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.observacion, .example { margin: 1.25rem 0; }
+.figura { text-align: center; margin: 1.75rem 0; }
+.figura img { height: auto; vertical-align: middle; }
+.figura p:last-child { font-family: $sans; font-size: .82rem; color: #3b434c; text-align: left; margin-top: .5rem; }
+.pasos p { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; border-top: 1px solid $regla; padding-top: 1rem; margin-top: 2.5rem; font-family: $sans; font-size: .85rem; }
+.pasos .anterior { grid-column: 1; } .pasos .indice { grid-column: 2; } .pasos .siguiente { grid-column: 3; text-align: right; }
+@media (max-width: 600px) { .pasos p { grid-template-columns: 1fr; gap: .6rem; } .pasos a { grid-column: 1 !important; text-align: left !important; } }
+
 #title-block-header { margin-bottom: 1.75rem; }
 #title-block-header .title { line-height: 1.12; text-wrap: balance; }
 #title-block-header .subtitle { color: #4d5660; font-size: 1.05rem; font-style: italic; }
@@ -49,8 +105,8 @@ main table > :not(caption) > * > * { border-bottom-width: 0; padding: .35rem .75
 @media (max-width: 600px) { main table { display: block; overflow-x: auto; } }
 
 /* Definiciones y teoremas, como en el libro */
-.theorem { border-left: 4px solid $marino; padding: .1rem 0 .1rem 1.1rem; margin: 1.5rem 0; }
-.theorem > p:last-child { margin-bottom: 0; }
+.theorem, .definition, .proposition, .corollary, .lemma, .teorema { border-left: 4px solid $marino; padding: .1rem 0 .1rem 1.1rem; margin: 1.5rem 0; }
+.theorem > p:last-child, .definition > p:last-child { margin-bottom: 0; }
 .theorem-title { color: $marino; }
 div.callout.callout-style-default { border: 0; border-top: 1px solid $regla; border-bottom: 1px solid $regla; border-radius: 0; margin: 1.5rem 0; }
 div.callout.callout-style-default > .callout-header { background: none; color: $marino; opacity: 1; font-family: $sans; font-size: .85rem; font-weight: 600; padding-left: 0; }
@@ -99,6 +155,17 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 .cuestionario .resultado p { margin: 0; }
 
 /* Listas de entradas */
-.quarto-listing-default .quarto-post { border-bottom: 1px solid $regla; }
-.quarto-listing-default .listing-title { color: $marino; }
-.quarto-category, .listing-category { font-family: $sans; text-transform: none !important; }
+.quarto-listing-default .quarto-post { display: block; border-bottom: 1px solid $regla; padding: 0 0 1.1rem; margin: 0 0 1.1rem; }
+.quarto-listing-default .quarto-post .metadata, .quarto-listing-default .quarto-post .thumbnail { display: none; }
+.quarto-listing-default .quarto-post .body { display: block; }
+.quarto-listing-default .listing-title { font-family: $font-family-sans-serif; font-size: 1.15rem; line-height: 1.25; margin: 0 0 .15rem; }
+.quarto-listing-default .listing-title a { color: $marino !important; text-decoration: underline !important; text-underline-offset: .15em; text-decoration-thickness: 1px; }
+.quarto-listing-default .listing-description { margin: 0; } .quarto-listing-default .listing-description p { margin: 0; }
+.quarto-listing-default .listing-categories { float: none; margin: 0 0 .15rem; }
+.listing-category, .quarto-category { font-family: $sans; text-transform: none !important; }
+.listing-category { border: 0 !important; padding: 0 !important; font-size: .8rem !important; color: #4d5660 !important; }
+.quarto-listing { padding-bottom: 0; margin-bottom: 0; }
+/* Bloque de título: solo título, curso y fecha */
+#title-block-header .quarto-categories, #title-block-header .description, #title-block-header .quarto-title-meta-heading { display: none; }
+#title-block-header .quarto-title-meta-contents p { font-family: $sans; font-size: .8rem; color: #4d5660; margin: 0; }
+#title-block-header .quarto-title-meta { margin-top: .25rem; }

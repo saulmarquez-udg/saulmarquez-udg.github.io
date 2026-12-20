@@ -1,5 +1,9 @@
 ---
-title: "Interpretación geométrica del límite y su definición intuitiva"
+title: "2.1. Interpretación geométrica del límite y su definición intuitiva"
+subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
+description: "La idea intuitiva de límite a partir de mediciones de laboratorio."
+date: 2026-12-19
+categories: [Cálculo para QFB]
 aliases:
   - /recursos/nota-1-limites/index.html
 ---
@@ -65,3 +69,9 @@ Sus notas de laboratorio registran las siguientes aproximaciones:
 
 1. Intuitivamente, ¿cuál es el valor del $\lim_{\text{pH} \to 4} V(\text{pH})$?
 2. ¿Es estrictamente necesario conocer qué pasa al $\text{pH} = 4.00$ para asegurar la existencia de dicho límite?
+
+::: {.pasos}
+[Anterior: Transformaciones de funciones](transformaciones.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: La derivada como rapidez de cambio](leccion-derivada.qmd){.siguiente}
+:::

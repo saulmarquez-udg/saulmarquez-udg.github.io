@@ -1,0 +1,44 @@
+---
+title: "3.1. Rectas tangentes y razones de cambio"
+subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
+description: "Dos problemas, uno geométrico y otro físico, que conducen al mismo límite."
+orden: 0
+date: 2026-12-20
+categories: [Cálculo para Matemáticos]
+aliases:
+  - derivada.html
+---
+
+Con esta entrada comienza el cálculo diferencial. La derivada nace de dos problemas aparentemente distintos: el geométrico de trazar la recta tangente a una curva y el físico de definir la velocidad instantánea de un móvil. Veremos que ambos conducen al mismo límite.
+
+## El problema de la tangente
+
+Para una circunferencia, la recta tangente en un punto es la que toca a la curva sólo en ese punto. Esta descripción no sirve para curvas generales: la recta $x=0$ corta a la parábola $y=x^2$ en un solo punto y no es tangente, mientras que la recta $y=0$ es tangente a $y=x^3$ en el origen y, sin embargo, "atraviesa" la curva. Necesitamos una definición distinta.
+
+Sea $f$ una función y $P_0=(x_0,f(x_0))$ un punto de su gráfica. Para $x\neq x_0$, la recta que pasa por $P_0$ y por $P=(x,f(x))$ se llama *recta secante*, y su pendiente es $$\frac{f(x)-f(x_0)}{x-x_0}.$$ Cuando $x$ se acerca a $x_0$, el punto $P$ se desliza sobre la gráfica hacia $P_0$, y las rectas secantes parecen acercarse a una recta límite (Figura [1](#r-fig-secantes)). Es natural *definir* la recta tangente como la recta que pasa por $P_0$ con pendiente igual al límite de las pendientes de las secantes, si ese límite existe.
+
+::: {#r-fig-secantes .figura}
+![](figuras/semana07-fig1.svg){fig-alt="Rectas secantes a la gráfica de f por P_0 y por puntos P cada vez más cercanos a P_0 (en naranja), y la recta tangente en P_0, que es su posici" width="62%"}
+
+**Figura 1.** Rectas secantes a la gráfica de $f$ por $P_0$ y por puntos $P$ cada vez más cercanos a $P_0$ (en naranja), y la recta tangente en $P_0$ (en verde), que es su posición límite.
+:::
+
+### Explore la figura
+
+Acorte el intervalo $h = x - x_0$ y observe cómo la secante (naranja) se acerca a la tangente (verde) en la curva $y=\frac12x^2$, con $x_0=1$.
+
+::: {.grafica f="0.5*x^2" secante="1, h" animar="h: 2, 0.01, 7" controles="h: 0.01, 1.8, 2, 0.01" etiquetas="h: Distancia h = x − x₀" x="-1,3.6" y="-1,5" ejes="x, y"}
+:::
+
+## El problema de la velocidad
+
+Si $s(t)$ es la posición, en el instante $t$, de un objeto que se mueve sobre una recta, la *velocidad promedio* en el intervalo de tiempo entre $t_0$ y $t$ es $$\frac{s(t)-s(t_0)}{t-t_0}=\frac{\text{distancia recorrida}}{\text{tiempo transcurrido}}.$$ La *velocidad instantánea* en $t_0$ es lo que marca el velocímetro: el límite de las velocidades promedio en intervalos cada vez más cortos. Por ejemplo, si un objeto cae libremente desde el reposo, $s(t)=4.9\,t^2$ (en metros, con $t$ en segundos), y su velocidad promedio entre $t_0$ y $t_0+h$ es $$\frac{4.9(t_0+h)^2-4.9t_0^2}{h}=4.9\,(2t_0+h)\xrightarrow[h\to0]{}9.8\,t_0.$$ En general, si una cantidad $y=f(x)$ depende de otra, el cociente $\frac{f(x)-f(x_0)}{x-x_0}$ es la *razón de cambio promedio* de $y$ respecto a $x$, y su límite es la *razón de cambio instantánea*. En los dos problemas aparece el mismo límite.
+
+## Más adelante
+
+En la siguiente entrada ese límite recibe un nombre, la derivada, y lo calculamos para las funciones más sencillas directamente con la definición.
+
+::: {.pasos}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: Definición de derivada](3-2-definicion-de-derivada.qmd){.siguiente}
+:::

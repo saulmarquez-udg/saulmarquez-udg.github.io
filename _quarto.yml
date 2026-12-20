@@ -7,44 +7,55 @@ project:
     - pdf/
 
 website:
-  title: "Saúl Márquez"
+  title: "Matemático Anónimo"
   site-url: "https://saulmarquez-udg.github.io"
   navbar:
+    collapse-below: md
     left:
       - text: "Inicio"
         href: index.qmd
-      - text: "Cursos"
-        menu:
-          - text: "Cálculo para QFB"
-            href: cursos/calculo-qfb/index.qmd
-          - text: "Cálculo para Matemáticos"
-            href: cursos/calculo-matematicos/index.qmd
-          - text: "Geometría Analítica"
-            href: cursos/geometria-analitica/index.qmd
+      - text: "Docencia"
+        href: docencia.qmd
       - text: "Blog"
         href: blog.qmd
       - text: "Investigación"
         href: investigacion.qmd
-      - text: "CV"
-        href: cv.qmd
-      - text: "Enlaces"
-        href: enlaces.qmd
+      - text: "Acerca de"
+        href: acerca.qmd
   search: true
+  margin-footer: |
+    ### Cursos
+
+    - [Cálculo para Matemáticos](/cursos/calculo-matematicos/index.qmd)
+    - [Cálculo para QFB](/cursos/calculo-qfb/index.qmd)
+    - [Geometría Analítica](/cursos/geometria-analitica/index.qmd)
+
+    ### Para empezar
+
+    - [Definición de derivada](/cursos/calculo-matematicos/3-2-definicion-de-derivada.qmd)
+    - [La derivada como rapidez de cambio](/cursos/calculo-qfb/leccion-derivada.qmd)
+    - [¿Cada cuánto debe tomar el paciente su medicamento?](/cursos/calculo-qfb/problema-1-teofilina.qmd)
   page-footer:
-    left: "Saúl René Márquez Sosa, Universidad de Guadalajara"
+    left: "Matemático Anónimo. Notas de Saúl René Márquez Sosa, Universidad de Guadalajara"
     border: false
 
 lang: es
+
+filters:
+  - recursos/desplegable.lua
 
 format:
   html:
     theme: [default, recursos/estilo.scss]
     css: recursos/fuentes.css
     toc: true
+    toc-title: "Contenido"
+    smooth-scroll: false
     include-in-header: recursos/cabecera.html
     resources:
       - recursos/jsxgraphcore.js
       - recursos/jsxgraph.css
       - recursos/graficas.js
       - recursos/cuestionario.js
+      - recursos/franja.svg
       - recursos/fuentes/*

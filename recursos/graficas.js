@@ -160,6 +160,10 @@
       lectura = document.createElement('p'); lectura.className = 'lectura';
       actualizarLectura = function () {
         var m = ms(), d = der(A()), dif = Math.abs(d) > 1e-6 ? Math.abs((m - d) / d) * 100 : null;
+        if (!leer(div, 'unidades')) {
+          lectura.textContent = 'Pendiente de la secante: ' + numero(m) + '.  Pendiente de la tangente: ' + numero(d) + '.';
+          return;
+        }
         lectura.textContent = 'Promedio en [' + numero(A()) + ', ' + numero(B()) + '] (secante): ' + numero(m) + up +
           '.  Rapidez en ' + numero(A()) + ' (tangente): ' + numero(d) + up + '.' +
           (dif === null ? '' : '  Diferencia: ' + dif.toFixed(1) + ' %.');

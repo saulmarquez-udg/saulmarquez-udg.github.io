@@ -1,6 +1,0 @@
----
-title: "Enlaces"
----
-
-- [GeoGebra](https://www.geogebra.org): geometría y gráficas interactivas.
-- [Galería de JSXGraph](https://jsxgraph.uni-bayreuth.de/share/): ejemplos de matemáticas interactivas.

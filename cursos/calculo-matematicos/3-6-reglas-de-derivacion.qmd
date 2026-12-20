@@ -1,0 +1,140 @@
+---
+title: "3.6. Reglas de derivación"
+subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
+description: "Derivadas de sumas, productos, recíprocos y cocientes, con sus demostraciones."
+orden: 5
+date: 2026-12-20
+categories: [Cálculo para Matemáticos]
+---
+
+Calcular cada derivada con la definición es laborioso. En esta entrada demostramos las reglas que permiten derivar cualquier polinomio y cualquier función racional.
+
+::: {#r-teo-reglas .theorem}
+**Teorema 16 (Reglas de derivación).** *Sean $f,g:A\to\mathbb{R}$ derivables en el punto interior $x_0$ y sea $c\in\mathbb{R}$. Entonces:*
+
+1.  *(Suma) $f+g$ es derivable en $x_0$ y $(f+g)'(x_0)=f'(x_0)+g'(x_0)$.*
+
+2.  *(Múltiplo constante) $cf$ es derivable en $x_0$ y $(cf)'(x_0)=c\,f'(x_0)$.*
+
+3.  *(Producto) $fg$ es derivable en $x_0$ y $$(fg)'(x_0)=f'(x_0)\,g(x_0)+f(x_0)\,g'(x_0).$$*
+
+4.  *(Recíproco) Si $g(x_0)\neq0$, entonces $\frac1g$ es derivable en $x_0$ y $$\left(\frac1g\right)'(x_0)=-\frac{g'(x_0)}{g(x_0)^2}.$$*
+
+5.  *(Cociente) Si $g(x_0)\neq0$, entonces $\frac fg$ es derivable en $x_0$ y $$\left(\frac fg\right)'(x_0)=\frac{f'(x_0)\,g(x_0)-f(x_0)\,g'(x_0)}{g(x_0)^2}.$$*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Para $x\neq x_0$, $$\frac{(f+g)(x)-(f+g)(x_0)}{x-x_0}=\frac{f(x)-f(x_0)}{x-x_0}+\frac{g(x)-g(x_0)}{x-x_0}\longrightarrow f'(x_0)+g'(x_0).$$
+
+\(2\) Es análogo, o un caso particular de (3) con $g=c$.
+
+\(3\) Sumando y restando $f(x_0)g(x)$ en el numerador, $$\frac{f(x)g(x)-f(x_0)g(x_0)}{x-x_0}=\frac{f(x)-f(x_0)}{x-x_0}\,g(x)+f(x_0)\,\frac{g(x)-g(x_0)}{x-x_0}.$$ Cuando $x\to x_0$, el primer cociente tiende a $f'(x_0)$, $g(x)\to g(x_0)$ porque $g$ es continua en $x_0$ (Teorema [9](3-4-derivabilidad-y-continuidad.qmd#r-teo-derivable-continua)), y el último cociente tiende a $g'(x_0)$. El álgebra de límites da el resultado.
+
+\(4\) Como $g$ es continua en $x_0$ y $g(x_0)\neq0$, existe $\delta>0$ tal que $g(x)\neq0$ si $|x-x_0|<\delta$ (Teorema [A](3-3-derivadas-laterales.qmd#r-teo-A)(4)); así, $\frac1g$ está definida en un intervalo alrededor de $x_0$, y $x_0$ es punto interior de su dominio. Para esos $x$, con $x\neq x_0$, $$\frac{\frac{1}{g(x)}-\frac{1}{g(x_0)}}{x-x_0}=-\frac{g(x)-g(x_0)}{x-x_0}\cdot\frac{1}{g(x)\,g(x_0)}\longrightarrow-g'(x_0)\cdot\frac{1}{g(x_0)^2},$$ usando de nuevo la continuidad de $g$ en $x_0$.
+
+\(5\) Como $\frac fg=f\cdot\frac1g$, por (3) y (4), $$\left(\frac fg\right)'(x_0)=f'(x_0)\,\frac{1}{g(x_0)}+f(x_0)\left(-\frac{g'(x_0)}{g(x_0)^2}\right)=\frac{f'(x_0)g(x_0)-f(x_0)g'(x_0)}{g(x_0)^2}. \qedhere$$
+:::
+
+::: {.observacion}
+*Observación 17*.
+
+1.  La derivada de un producto *no* es el producto de las derivadas: si $f(x)=g(x)=x$, entonces $(fg)'(x)=(x^2)'=2x$, mientras que $f'(x)g'(x)=1$. Leibniz mismo cometió este error en sus primeros manuscritos.
+
+2.  El teorema da condiciones suficientes. La suma o el producto de funciones no derivables puede ser derivable: $|x|$ no es derivable en $0$, pero $|x|\cdot|x|=x^2$ sí lo es, y también $|x|+(-|x|)=0$. Más aún, $x\cdot|x|$ es derivable en $0$ aunque $|x|$ no lo sea ([entrada 3.4](3-4-derivabilidad-y-continuidad.qmd), ejercicio 1).
+
+3.  Por inducción, (1) y (3) se extienden a cualquier número finito de funciones: $(f_1+\dots+f_n)'=f_1'+\dots+f_n'$ y $$(f_1f_2\cdots f_n)'=f_1'f_2\cdots f_n+f_1f_2'\cdots f_n+\dots+f_1f_2\cdots f_n'.$$
+:::
+
+::: {#r-cor-polinomios .corollary}
+**Corolario 18.**
+
+1.  *Todo polinomio es derivable en $\mathbb{R}$, y $\left(\sum_{k=0}^na_kx^k\right)'=\sum_{k=1}^nk\,a_kx^{k-1}$.*
+
+2.  *Toda función racional es derivable en su dominio.*
+
+3.  *Para todo $n\in\mathbb{Z}$, $(x^n)'=n\,x^{n-1}$ (para $x\neq0$ si $n\leq0$).*
+:::
+
+::: {.desplegable titulo="Demostración"}
+(1) Se sigue de las reglas de la suma y del múltiplo constante, y de $(x^k)'=kx^{k-1}$ (Ejemplo [3](3-2-definicion-de-derivada.qmd#r-ej-derivadas-basicas)). (2) El dominio de $\frac pq$ es $\{x:q(x)\neq0\}$, que es un conjunto abierto, pues $q$ tiene a lo más un número finito de raíces; en cada uno de sus puntos se aplica la regla del cociente. (3) Para $n\geq1$ es el Ejemplo [3](3-2-definicion-de-derivada.qmd#r-ej-derivadas-basicas), y para $n=0$ es la derivada de una constante. Si $n=-m$ con $m\in\mathbb{N}$, por la regla del recíproco, $$(x^{-m})'=\left(\frac{1}{x^m}\right)'=-\frac{mx^{m-1}}{x^{2m}}=-m\,x^{-m-1}. \qedhere$$
+:::
+
+::: {.example}
+**Ejemplo 19.**
+
+1.  $$\left((x^2+1)(x^3-2x)\right)'=2x(x^3-2x)+(x^2+1)(3x^2-2)=5x^4-3x^2-2,$$ lo que se puede comprobar desarrollando el producto.
+
+2.  $$\left(\frac{x-1}{x^2+1}\right)'=\frac{1\cdot(x^2+1)-(x-1)\cdot2x}{(x^2+1)^2}=\frac{-x^2+2x+1}{(x^2+1)^2}.$$
+
+3.  $$\left(\frac{\sqrt x}{5x+30}\right)'=\frac{\frac{1}{2\sqrt x}(5x+30)-5\sqrt x}{(5x+30)^2}=\frac{5x+30-10x}{2\sqrt x\,(5x+30)^2}=\frac{6-x}{10\sqrt x\,(x+6)^2},$$ para $x>0$.
+
+4.  La función $f(x)=\frac{x}{1+x^2}$ tiene derivada $$f'(x)=\frac{(1+x^2)-x\cdot2x}{(1+x^2)^2}=\frac{1-x^2}{(1+x^2)^2},$$ que se anula en $x=\pm1$. En $x=1$ la tangente es horizontal: es el punto donde, en la Semana 5, encontramos a mano el máximo de $f$ en $[0,2]$. En la Semana 10 veremos que esto no es una coincidencia.
+:::
+
+::: {.example}
+**Ejemplo 20.** Encontremos $a$ y $b$ para que $f(x)=x^2$ si $x\leq1$ y $f(x)=ax+b$ si $x>1$ sea derivable en $\mathbb{R}$. En los puntos $x\neq1$, $f$ coincide con un polinomio en un intervalo abierto, así que es derivable. En $1$, primero se necesita continuidad: $\lim_{x\to1^+}f(x)=a+b$ debe ser $f(1)=1$. Con $b=1-a$, $$f'_-(1)=\lim_{x\to1^-}\frac{x^2-1}{x-1}=2, \qquad f'_+(1)=\lim_{x\to1^+}\frac{ax+1-a-1}{x-1}=a.$$ Así, $a=2$ y $b=-1$, como en el Ejemplo [7](3-3-derivadas-laterales.qmd#r-ej-trozos).
+:::
+
+## Ejercicios
+
+1.  Derive, indicando dónde existe la derivada:  (a) $3x^5-4x^2+\frac{1}{x}$,  (b) $(x^2-1)(x^4+x)$,  (c) $\dfrac{x^2-1}{x^2+x-6}$,  (d) $\dfrac{1}{\sqrt x}$,  (e) $\dfrac{x-1}{5-2x+x^2}$,  (f) $x\sqrt{x}$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) $15x^4-8x-\dfrac1{x^2}$, para $x\neq0$.
+    
+    (b) $2x(x^4+x)+(x^2-1)(4x^3+1)=6x^5-4x^3+3x^2-1$, en $\mathbb{R}$.
+    
+    (c) $\dfrac{2x(x^2+x-6)-(x^2-1)(2x+1)}{(x^2+x-6)^2}=\dfrac{x^2-10x+1}{(x^2+x-6)^2}$, para $x\neq2$ y $x\neq-3$.
+    
+    (d) $-\dfrac{\frac{1}{2\sqrt x}}{x}=-\dfrac{1}{2x\sqrt x}$, para $x>0$.
+    
+    (e) $\dfrac{(5-2x+x^2)-(x-1)(2x-2)}{(5-2x+x^2)^2}=\dfrac{3+2x-x^2}{(5-2x+x^2)^2}$, en $\mathbb{R}$, pues $5-2x+x^2=(x-1)^2+4>0$.
+    
+    (f) $\sqrt x+\dfrac{x}{2\sqrt x}=\dfrac32\sqrt x$, para $x>0$.
+    :::
+
+2.  Demuestre la regla del producto para tres funciones: $(fgh)'=f'gh+fg'h+fgh'$.
+
+    ::: {.desplegable titulo="Solución"}
+    Se aplica dos veces la regla del producto, en el punto donde las tres funciones son derivables:
+    $$(fgh)'=\big((fg)h\big)'=(fg)'h+(fg)h'=(f'g+fg')h+fgh'=f'gh+fg'h+fgh'.$$
+    :::
+
+3.  Sea $f$ derivable en $x_0$ y $g$ no derivable en $x_0$. Demuestre que $f+g$ no es derivable en $x_0$. ¿Puede ser derivable $fg$? (*Sugerencia:* considere $f(x_0)=0$.)
+
+    ::: {.desplegable titulo="Solución"}
+    Si $f+g$ fuera derivable en $x_0$, también lo sería $g=(f+g)-f$, por las reglas de la suma y del múltiplo constante. Esto contradice la hipótesis.
+    
+    El producto sí puede ser derivable: con $f(x)=x$ y $g(x)=|x|$, $fg=x|x|$ es derivable en $0$. Para ello es necesario que $f(x_0)=0$: si $f(x_0)\neq0$ y $fg$ fuera derivable en $x_0$, entonces $g=\frac{fg}{f}$ lo sería por la regla del cociente.
+    :::
+
+4.  Encuentre la ecuación de las rectas tangentes a $y=\frac{x}{x+1}$ que son paralelas a la recta $y=\frac14x$.
+
+    ::: {.desplegable titulo="Solución"}
+    La derivada es $\dfrac{(x+1)-x}{(x+1)^2}=\dfrac1{(x+1)^2}$. Es igual a $\frac14$ cuando $(x+1)^2=4$, es decir, en $x=1$ y en $x=-3$.
+    
+    En $\left(1,\frac12\right)$ la tangente es $y=\frac x4+\frac14$. En $\left(-3,\frac32\right)$ es $y=\frac x4+\frac94$.
+    :::
+
+5.  Encuentre $a$, $b$ y $c$ tales que la parábola $y=ax^2+bx+c$ pase por $(1,2)$ y sea tangente a la recta $y=x$ en el origen.
+
+    ::: {.desplegable titulo="Solución"}
+    La parábola pasa por el origen, así que $c=0$. Su derivada es $2ax+b$ y en $0$ debe ser $1$, la pendiente de $y=x$; entonces $b=1$. Como pasa por $(1,2)$, $a+b+c=2$ y $a=1$. La parábola es $y=x^2+x$.
+    :::
+
+6.  Sea $f(x)=\frac{1}{1+x}$. Calcule $f'(f(x))$ y $(f\circ f)(x)$. Muestre con este ejemplo que $f'(f(x))$ y $(f\circ f)'(x)$ son, en general, distintos. (La derivada de una composición es el tema de la Semana 8.)
+
+    ::: {.desplegable titulo="Solución"}
+    $f'(x)=-\dfrac1{(1+x)^2}$. Para $x\neq-1$ y $x\neq-2$,
+    $$f'(f(x))=-\frac{1}{\left(1+\frac1{1+x}\right)^2}=-\left(\frac{1+x}{2+x}\right)^2,\qquad (f\circ f)(x)=\frac{1}{1+\frac{1}{1+x}}=\frac{1+x}{2+x}.$$
+    Por la regla del cociente, $(f\circ f)'(x)=\dfrac{1}{(2+x)^2}$. No coinciden: en $x=0$, $f'(f(0))=-\frac14$ y $(f\circ f)'(0)=\frac14$.
+    :::
+
+## Más adelante
+
+Falta la composición de funciones. El último ejercicio muestra que su derivada no se obtiene de la manera más ingenua; la regla de la cadena es el tema de la Semana 8.
+
+::: {.pasos}
+[Anterior: El teorema de Carathéodory](3-5-teorema-de-caratheodory.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+:::

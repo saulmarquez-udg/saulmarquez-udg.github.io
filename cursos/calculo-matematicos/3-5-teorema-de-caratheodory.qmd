@@ -1,0 +1,55 @@
+---
+title: "3.5. El teorema de Carathéodory"
+subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
+description: "Una caracterización de la derivada sin cocientes, y la recta tangente como mejor aproximación."
+orden: 4
+date: 2026-12-20
+categories: [Cálculo para Matemáticos]
+---
+
+La derivada se puede caracterizar sin cocientes, lo que resulta muy útil en las demostraciones; en particular, la usaremos en la Semana 8 para probar la regla de la cadena.
+
+::: {#r-teo-caratheodory .theorem}
+**Teorema 13 (Carathéodory).** *Sean $f:A\to\mathbb{R}$ y $x_0$ un punto interior de $A$. Entonces $f$ es derivable en $x_0$ si y sólo si existe una función $\varphi:A\to\mathbb{R}$, continua en $x_0$, tal que $$f(x)-f(x_0)=\varphi(x)\,(x-x_0) \qquad\text{para todo } x\in A.$$ En tal caso, $\varphi(x_0)=f'(x_0)$.*
+:::
+
+::: {.desplegable titulo="Demostración"}
+($\Rightarrow$) Definimos $$\varphi(x)=\begin{cases}
+            \dfrac{f(x)-f(x_0)}{x-x_0} & \text{si } x\neq x_0,\\[8pt]
+            f'(x_0) & \text{si } x=x_0.
+        \end{cases}$$ La igualdad $f(x)-f(x_0)=\varphi(x)(x-x_0)$ es clara para $x\neq x_0$, y para $x=x_0$ ambos lados son $0$. Además, $\lim_{x\to x_0}\varphi(x)=f'(x_0)=\varphi(x_0)$, es decir, $\varphi$ es continua en $x_0$.
+
+($\Leftarrow$) Para $x\neq x_0$ se tiene $\frac{f(x)-f(x_0)}{x-x_0}=\varphi(x)$, y como $\varphi$ es continua en $x_0$, este cociente tiende a $\varphi(x_0)$. Así, $f$ es derivable en $x_0$ y $f'(x_0)=\varphi(x_0)$.
+:::
+
+La función $\varphi$ es simplemente la pendiente de la secante por $(x_0,f(x_0))$ y $(x,f(x))$, completada en $x_0$ con la pendiente de la tangente; el teorema dice que $f$ es derivable exactamente cuando esa "función pendiente" se puede completar de manera continua. Con esta caracterización, el Teorema [9](3-4-derivabilidad-y-continuidad.qmd#r-teo-derivable-continua) es inmediato: $f(x)=f(x_0)+\varphi(x)(x-x_0)$ es continua en $x_0$ por ser suma y producto de funciones continuas en $x_0$.
+
+::: {#r-obs-aproximacion .observacion}
+*Observación 14* (Aproximación lineal). Si $f$ es derivable en $x_0$ y escribimos $f(x)=f(x_0)+f'(x_0)(x-x_0)+r(x)$, entonces $$\frac{r(x)}{x-x_0}=\varphi(x)-f'(x_0)\longrightarrow0 \qquad\text{cuando } x\to x_0.$$ Es decir, cerca de $x_0$ la función se parece a su recta tangente, con un error $r(x)$ que es pequeño *incluso comparado con* $x-x_0$. Por ejemplo, para $f(x)=\sqrt x$ y $x_0=4$, la aproximación $\sqrt x\approx2+\frac14(x-4)$ da $\sqrt{4.1}\approx2.025$, mientras que $\sqrt{4.1}=2.02485\ldots$ Recíprocamente, se puede probar que la recta tangente es la *única* recta con esta propiedad (ejercicio). Esta idea se refinará con los polinomios de Taylor.
+:::
+
+## Ejercicios
+
+1.  Use el Teorema de Carathéodory para demostrar que si $f$ es derivable en $x_0$ y $f'(x_0)\neq0$, entonces existe $\delta>0$ tal que $f(x)\neq f(x_0)$ para $0<|x-x_0|<\delta$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por el teorema de Carathéodory, existe $\varphi:A\to\mathbb{R}$, continua en $x_0$, con $f(x)-f(x_0)=\varphi(x)(x-x_0)$ para todo $x\in A$ y $\varphi(x_0)=f'(x_0)\neq0$. Como $\varphi$ es continua en $x_0$ y no se anula ahí, existe $\delta>0$ tal que $\varphi(x)\neq0$ si $x\in A$ y $|x-x_0|<\delta$. Para esos $x$, con $x\neq x_0$, ambos factores son distintos de cero y, por lo tanto, $f(x)\neq f(x_0)$.
+    :::
+
+2.  Sea $f$ derivable en $x_0$ y sea $y=m(x-x_0)+f(x_0)$ una recta tal que $\lim_{x\to x_0}\frac{f(x)-f(x_0)-m(x-x_0)}{x-x_0}=0$. Demuestre que $m=f'(x_0)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $x\neq x_0$,
+    $$\frac{f(x)-f(x_0)-m(x-x_0)}{x-x_0}=\frac{f(x)-f(x_0)}{x-x_0}-m.$$
+    El lado izquierdo tiende a $0$, así que $\frac{f(x)-f(x_0)}{x-x_0}$ tiende a $m$. Es decir, $f'(x_0)=m$.
+    :::
+
+## Más adelante
+
+Con estas herramientas ya podemos demostrar las reglas que permiten derivar sumas, productos y cocientes sin volver a la definición cada vez.
+
+::: {.pasos}
+[Anterior: Derivabilidad y continuidad](3-4-derivabilidad-y-continuidad.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: Reglas de derivación](3-6-reglas-de-derivacion.qmd){.siguiente}
+:::

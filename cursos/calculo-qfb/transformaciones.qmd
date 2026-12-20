@@ -1,6 +1,10 @@
 ---
-title: "Transformaciones de funciones"
-subtitle: "Sección 1.4 de *Cálculo diferencial e integral para QFB*"
+title: "1.2. Transformaciones de funciones"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Desplazar, reflejar y estirar una gráfica, y qué significa en un modelo."
+orden: 8
+date: 2026-12-20
+categories: [Cálculo para QFB]
 ---
 
 Con un catálogo pequeño de gráficas básicas, como $x^2$, $x^3$, $\sqrt{x}$, $\frac1x$, $|x|$, $e^x$, $\ln x$ y $\sin x$, se puede bosquejar una gran variedad de funciones, porque muchas se obtienen de ellas desplazando, reflejando o estirando.
@@ -63,9 +67,14 @@ Bosqueje a partir de una gráfica básica:
 2. $y=\sqrt{x-2}+1$
 3. $y=-e^x+2$
 
-::: {.callout-tip collapse="true"}
-## Respuestas
+::: {.desplegable titulo="Respuestas"}
 1. $x^2$ desplazada 3 a la izquierda y 1 hacia abajo; vértice $(-3,-1)$.
 2. $\sqrt x$ desplazada 2 a la derecha y 1 hacia arriba; empieza en $(2,1)$.
 3. $e^x$ reflejada respecto al eje $x$ y subida 2 unidades; asíntota $y=2$.
+:::
+
+::: {.pasos}
+[Anterior: ¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: Interpretación geométrica del límite](nota-1-limites.qmd){.siguiente}
 :::

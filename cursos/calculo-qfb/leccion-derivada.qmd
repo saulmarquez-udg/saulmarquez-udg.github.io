@@ -1,6 +1,10 @@
 ---
-title: "La derivada como rapidez de cambio"
-subtitle: "Problema de inicio de la unidad 3: la actividad de una enzima"
+title: "3.1. La derivada como rapidez de cambio"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "De la secante a la tangente con la actividad de una enzima. Incluye animaciones y cuestionario."
+orden: 6
+date: 2026-12-20
+categories: [Cálculo para QFB]
 ---
 
 Al terminar esta lección, usted podrá distinguir una rapidez promedio de una instantánea, calcular una derivada con la definición e interpretarla con sus unidades.
@@ -26,8 +30,7 @@ Cada punto lleno representa NADH; al oxidarse a NAD⁺ se vacía. Reproduzca la 
 2. ¿Por qué la pendiente siempre es negativa?
 3. Al inicio, la pendiente es $-0.21$ por minuto. ¿En qué instante la rapidez se ha reducido a la mitad?
 
-::: {.callout-tip collapse="true"}
-## Respuestas
+::: {.desplegable titulo="Respuestas"}
 1. Al inicio, en $t=0$, cuando hay más sustrato. Ahí la tangente está más inclinada; después se vuelve casi horizontal.
 2. Porque el NADH se consume y la absorbancia disminuye. El signo indica la dirección del cambio; el tamaño, la rapidez.
 3. Cerca de $t = 4.6$ min, donde la pendiente vale $-0.105$ por minuto.
@@ -66,8 +69,7 @@ La recta naranja es la secante y la verde es la tangente. Reproduzca la animaci�
 2. ¿Qué tan corto debe ser el intervalo para que el promedio difiera de la rapidez inicial en menos de 5 %?
 3. Cambie $a$ a 10 min y use de nuevo $h=4$. ¿El error es mayor, igual o menor que en $a=0$?
 
-::: {.callout-tip collapse="true"}
-## Respuestas
+::: {.desplegable titulo="Respuestas"}
 1. Se acercan a $-0.21$ por minuto, que es $A'(0)$.
 2. Alrededor de 0.7 min o menos. Por eso los analizadores leen la absorbancia cada pocos segundos y usan solo el tramo inicial, casi recto.
 3. En porcentaje es igual, cerca de 24.8 %. En una exponencial que decae, el error relativo depende de $h$, pero no del instante en que se empieza a medir.
@@ -142,6 +144,11 @@ Elija una opción en cada pregunta. La explicación aparece de inmediato, y pued
 La pendiente de una secante es un promedio y la de una tangente es una rapidez instantánea. La derivada es el límite que lleva de una a la otra.
 :::
 
-[Volver al curso](index.qmd)
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sustituye los procedimientos validados de un laboratorio.*
+
+::: {.pasos}
+[Anterior: Interpretación geométrica del límite](nota-1-limites.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: Eliminación de un fármaco](farmaco.qmd){.siguiente}
+:::

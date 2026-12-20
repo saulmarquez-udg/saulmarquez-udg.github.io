@@ -1,37 +1,36 @@
 ---
-title: "Saúl René Márquez Sosa"
-subtitle: "Profesor de asignatura, Universidad de Guadalajara"
-pagetitle: "Saúl Márquez, Universidad de Guadalajara"
+title: "Matemáticas universitarias, paso a paso"
+pagetitle: "Matemático Anónimo"
 toc: false
+listing:
+  id: recientes
+  contents:
+    - "cursos/calculo-matematicos/3-*.qmd"
+    - "cursos/calculo-qfb/leccion-derivada.qmd"
+    - "cursos/calculo-qfb/problema-1-teofilina.qmd"
+    - "cursos/calculo-qfb/transformaciones.qmd"
+    - "blog/*.qmd"
+  sort: ["orden", "date desc"]
+  type: default
+  fields: [title, description, categories]
+  max-items: 8
+  page-size: 50
+  feed: false
+  sort-ui: false
+  filter-ui: false
 ---
 
-Este sitio reúne las lecciones, notas y gráficas interactivas de mis cursos, y la información de mi trabajo académico.
+Este sitio reúne notas de cursos universitarios de matemáticas: teoría, ejemplos, demostraciones y ejercicios, con gráficas que usted puede modificar. Puede recorrer el material por curso en [Docencia](docencia.qmd) o leer las entradas más recientes.
 
-::: {.grafica f="0.40+1.40*exp(-0.15*x)" secante="1, h" animar="h: 9, 0.05, 8" controles="h: 0.05, 9, 9, 0.05" etiquetas="h: Duración del intervalo, h" unidades="min" x="-1.5,14" y="-0.2,2" desde="0" ejes="t (min), Absorbancia"}
-Una recta secante se convierte en tangente cuando el intervalo se acorta. Así se mide la actividad de una enzima. [Ver la lección](cursos/calculo-qfb/leccion-derivada.qmd).
+## Entradas recientes
+
+::: {#recientes}
 :::
 
-## Cursos
-
-[Cálculo para QFB](cursos/calculo-qfb/index.qmd)
-:   Cálculo diferencial e integral con aplicaciones en farmacia, química y biología.
-
-[Cálculo para Matemáticos](cursos/calculo-matematicos/index.qmd)
-:   Teoría del Cálculo I: límites, derivadas, integrales y series, con demostraciones.
-
-[Geometría Analítica para Matemáticos](cursos/geometria-analitica/index.qmd)
-:   Notas sobre curvas y sus ecuaciones.
-
-## Actividad reciente
+## Actividad académica
 
 2 de diciembre de 2026
 :   [Formulación de dietas óptimas](investigacion.qmd). Ponencia en el SEMAS, CUCEI.
 
 8 de junio de 2026
 :   [Modelado bayesiano de medidas repetidas en diseños de experimentos con mezclas](investigacion.qmd). Coloquio Fibonacci de Matemáticas, CUCEI.
-
-## Contacto
-
-<saul.marquez@academicos.udg.mx>\
-ORCID [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)\
-Guadalajara, Jalisco, México

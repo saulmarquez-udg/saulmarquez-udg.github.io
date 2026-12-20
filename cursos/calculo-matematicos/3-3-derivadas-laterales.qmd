@@ -1,0 +1,107 @@
+---
+title: "3.3. Derivadas laterales"
+subtitle: "Cálculo para Matemáticos. Unidad 3: la derivada y sus aplicaciones"
+description: "Cómo estudiar la derivabilidad en los puntos donde una función cambia de fórmula."
+orden: 2
+date: 2026-12-20
+categories: [Cálculo para Matemáticos]
+---
+
+El límite que define a la derivada puede estudiarse por la izquierda y por la derecha. Las derivadas laterales permiten decidir si una función definida a trozos es derivable en el punto de unión.
+
+::: {.desplegable titulo="Recordatorio: límites y continuidad"}
+::: {#r-teo-A .teorema}
+**Teorema A (Límites y continuidad, Semanas 4 y 5).** *Sean $f,g:A\to\mathbb{R}$ y $x_0$ un punto de acumulación de $A$.*
+
+1.  *(Álgebra de límites) Si $f(x)\to L$ y $g(x)\to M$ cuando $x\to x_0$, entonces $f(x)\pm g(x)\to L\pm M$, $f(x)g(x)\to LM$ y, si $M\neq0$, $\frac{f(x)}{g(x)}\to\frac LM$.*
+
+2.  *(Límites laterales) Si $x_0$ es punto de acumulación de $A$ por ambos lados, $\lim_{x\to x_0}f(x)=L$ si y sólo si los dos límites laterales existen y valen $L$.*
+
+3.  *(Caracterización por sucesiones) $\lim_{x\to x_0}f(x)=L$ si y sólo si $f(x_n)\to L$ para toda sucesión $(x_n)$ en $A\setminus\{x_0\}$ con $x_n\to x_0$.*
+
+4.  *Si $x_0\in A$, $f$ es continua en $x_0$ si y sólo si $\lim_{x\to x_0}f(x)=f(x_0)$. Si $f$ es continua en $x_0$ y $f(x_0)\neq0$, existe $\delta>0$ tal que $f(x)\neq0$ para $x\in A$ con $|x-x_0|<\delta$.*
+:::
+:::
+
+::: {.definition}
+**Definición 5.** Sea $f:A\to\mathbb{R}$. Si $[x_0,x_0+\delta_0)\subseteq A$ para algún $\delta_0>0$, la *derivada por la derecha* de $f$ en $x_0$ es $$f'_+(x_0)=\lim_{x\to x_0^+}\frac{f(x)-f(x_0)}{x-x_0},$$ si el límite existe. Análogamente, si $(x_0-\delta_0,x_0]\subseteq A$, la *derivada por la izquierda* $f'_-(x_0)$ se define con el límite por la izquierda.
+:::
+
+Por el Teorema [A](#r-teo-A)(2), si $x_0$ es un punto interior de $A$, entonces $f$ es derivable en $x_0$ si y sólo si $f'_-(x_0)$ y $f'_+(x_0)$ existen y son iguales, y en tal caso $f'(x_0)=f'_-(x_0)=f'_+(x_0)$. Decimos que $f$ es *derivable en $[a,b]$* si es derivable en $(a,b)$ y existen $f'_+(a)$ y $f'_-(b)$.
+
+::: {#r-ej-laterales .example}
+**Ejemplo 6.**
+
+1.  Para $f(x)=|x|$ y $x_0=0$, el cociente es $\frac{|x|}{x}$, que vale $1$ si $x>0$ y $-1$ si $x<0$. Así, $f'_+(0)=1$ y $f'_-(0)=-1$, y $|x|$ no es derivable en $0$. En cambio, es derivable en todo $x_0\neq0$, pues cerca de $x_0$ coincide con $x$ o con $-x$: $|x|'=\operatorname{sgn}(x)$ para $x\neq0$.
+
+2.  Para $f(x)=\sqrt x$ en $x_0=0$, el cociente $\frac{\sqrt x}{x}=\frac{1}{\sqrt x}$ tiende a $\infty$ cuando $x\to0^+$, así que $f'_+(0)$ no existe. Geométricamente, la gráfica tiene en el origen una tangente vertical.
+:::
+
+Las derivadas laterales son la herramienta natural para estudiar funciones definidas a trozos en los puntos de unión.
+
+::: {#r-ej-trozos .example}
+**Ejemplo 7.**
+
+1.  Sea $f(x)=x^2$ si $x\leq1$ y $f(x)=2x-1$ si $x>1$. Entonces $f(1)=1$ y $$\begin{aligned}
+                f'_-(1)&=\lim_{x\to1^-}\frac{x^2-1}{x-1}=\lim_{x\to1^-}(x+1)=2,\\
+                f'_+(1)&=\lim_{x\to1^+}\frac{(2x-1)-1}{x-1}=2.
+    \end{aligned}$$ Así, $f$ es derivable en $1$ con $f'(1)=2$: la recta $y=2x-1$ es justamente la tangente a la parábola en $(1,1)$, y la gráfica "empalma" sin esquina (Figura [2](#r-fig-trozos)).
+
+2.  Sea $g(x)=x^2$ si $x\leq1$ y $g(x)=x$ si $x>1$. Ahora $g'_-(1)=2$ y $g'_+(1)=\lim_{x\to1^+}\frac{x-1}{x-1}=1$, así que $g$ es continua pero no derivable en $1$: su gráfica tiene una esquina.
+
+3.  Sea $h(x)=x^2$ si $x<1$ y $h(x)=x^2+1$ si $x\geq1$. A cada lado de $1$, $h$ coincide con un polinomio cuya derivada es $2x$, y "la derivada" parece valer $2$ por ambos lados. Pero $h(1)=2$ y $$h'_-(1)=\lim_{x\to1^-}\frac{x^2-2}{x-1}=\infty,$$ pues el numerador tiende a $-1$ y el denominador a $0$ con valores negativos. De hecho, $h$ ni siquiera es continua en $1$, así que no puede ser derivable (Teorema [9](3-4-derivabilidad-y-continuidad.qmd#r-teo-derivable-continua)). Las derivadas laterales se calculan con la definición, usando el valor $f(x_0)$; no basta con derivar cada fórmula. (En la Semana 9 veremos cuándo sí se puede hacer esto último.)
+:::
+
+::: {#r-fig-trozos .figura}
+![](figuras/semana07-fig2.svg){fig-alt="Las funciones f y g del Ejemplo 7" width="44%"} ![](figuras/semana07-fig3.svg){fig-alt="Las funciones f y g del Ejemplo 7" width="44%"}
+
+**Figura 2.** Las funciones $f$ y $g$ del Ejemplo [7](#r-ej-trozos). En ambas, la línea discontinua es la continuación de la parábola. En $f$, la recta que continúa a la parábola es tangente a ella; en $g$, no.
+:::
+
+### Explore el empalme
+
+La función es $x^2$ para $x\leq1$ y la recta $1+m(x-1)$ para $x>1$. Siempre es continua en $1$. Cambie $m$: la derivada por la derecha es $m$ y la derivada por la izquierda es $2$.
+
+::: {.grafica f="(x <= 1) ? x^2 : 1+m*(x-1)" tenue="2*x-1" controles="m: -2, 0.5, 5, 0.1" etiquetas="m: Pendiente de la recta, m" x="-1.6,3" y="-1.5,5" ejes="x, y"}
+En gris, la recta $y=2x-1$, tangente a la parábola en $(1,1)$. ¿Para qué valor de $m$ desaparece la esquina?
+:::
+
+## Ejercicios
+
+1.  Para cada función, estudie la derivabilidad en el punto indicado calculando las derivadas laterales:  (a) $|x-2|$ en $2$,  (b) $x|x|$ en $0$,  (c) $f(x)=x^2+1$ si $x\leq0$, $f(x)=x+1$ si $x>0$, en $0$,  (d) $\lfloor x\rfloor$ en $1$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) El cociente en $2$ es $\frac{|x-2|}{x-2}$: $f'_-(2)=-1$ y $f'_+(2)=1$. No es derivable.
+    
+    (b) El cociente en $0$ es $\frac{x|x|}{x}=|x|$, que tiende a $0$ por ambos lados. Es derivable y $f'(0)=0$.
+    
+    (c) Aquí $f(0)=1$. Por la izquierda, $\frac{(x^2+1)-1}{x}=x\to0$; por la derecha, $\frac{(x+1)-1}{x}=1$. No es derivable.
+    
+    (d) Por la derecha, $\lfloor x\rfloor=1$ cerca de $1$ y el cociente es $0$, así que la derivada por la derecha es $0$. Por la izquierda, $\lfloor x\rfloor=0$ y el cociente es $\frac{-1}{x-1}\to\infty$. La derivada por la izquierda no existe y la función no es derivable; de hecho, no es continua en $1$.
+    :::
+
+2.  Encuentre $a$ y $b$ tales que $f(x)=x^3$ si $x\leq2$, $f(x)=ax+b$ si $x>2$, sea derivable en $\mathbb{R}$.
+
+    ::: {.desplegable titulo="Solución"}
+    En los puntos $x\neq2$, $f$ coincide con un polinomio en un intervalo abierto y es derivable. Si $f$ es derivable en $2$, debe ser continua: $2a+b=8$. Con $b=8-2a$,
+    $$f'_-(2)=\lim_{x\to2^-}\frac{x^3-8}{x-2}=12,\qquad f'_+(2)=\lim_{x\to2^+}\frac{ax+8-2a-8}{x-2}=a.$$
+    Por lo tanto, $a=12$ y $b=-16$. Con esos valores las derivadas laterales coinciden y $f$ es derivable en $\mathbb{R}$.
+    :::
+
+3.  Demuestre que si $f$ es par y derivable en $0$, entonces $f'(0)=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Como $f$ es derivable en $0$, el límite del cociente no cambia al escribir $-h$ en lugar de $h$. Usando que $f(-h)=f(h)$,
+    $$f'(0)=\lim_{h\to0}\frac{f(-h)-f(0)}{-h}=-\lim_{h\to0}\frac{f(h)-f(0)}{h}=-f'(0).$$
+    Entonces $2f'(0)=0$, es decir, $f'(0)=0$.
+    :::
+
+## Más adelante
+
+El tercer ejemplo mostró que una función discontinua no puede ser derivable. En la siguiente entrada demostramos ese resultado y estudiamos por qué su recíproco es falso.
+
+::: {.pasos}
+[Anterior: Definición de derivada](3-2-definicion-de-derivada.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: Derivabilidad y continuidad](3-4-derivabilidad-y-continuidad.qmd){.siguiente}
+:::
