@@ -5,18 +5,22 @@ toc: false
 listing:
   id: recientes
   contents:
+    - "blog/nudos.qmd"
+    - "blog/limite-integral.qmd"
     - "cursos/calculo-matematicos/4-14-*.qmd"
     - "cursos/calculo-matematicos/4-6-*.qmd"
     - "cursos/calculo-matematicos/3-16-*.qmd"
     - "cursos/calculo-matematicos/2-9-*.qmd"
     - "cursos/calculo-matematicos/1-5-*.qmd"
+    - "blog/sylow.qmd"
+    - "blog/mezclas.qmd"
     - "cursos/calculo-qfb/problema-5-arritmia.qmd"
     - "cursos/calculo-qfb/problema-4-bioequivalencia.qmd"
     - "cursos/calculo-qfb/problema-2-lidocaina.qmd"
   sort: false
   type: default
   fields: [title, description, categories]
-  max-items: 8
+  max-items: 12
   page-size: 50
   feed: false
   sort-ui: false
@@ -32,8 +36,14 @@ Este sitio reúne notas de mis cursos de matemáticas: teoría, ejemplos, demost
 
 ## Actividad reciente
 
+20 de diciembre de 2026
+:   Nuevas entradas en el [Blog](blog.qmd) y soluciones de los ejercicios de [Teoría del Cálculo I](cursos/calculo-matematicos/index.qmd).
+
 2 de diciembre de 2026
 :   [Formulación de dietas óptimas](actividad.qmd). Ponencia en el SEMAS, CUCEI.
+
+24 de julio de 2026
+:   [Convergence theorems in the space of Bochner integrable functions valued in a Banach space](https://doi.org/10.1007/s40590-026-00926-w). Artículo con Celia Avalos Ramos en el *Boletín de la Sociedad Matemática Mexicana*.
 
 8 de junio de 2026
 :   [Modelado bayesiano de medidas repetidas en diseños de experimentos con mezclas](actividad.qmd). Coloquio Fibonacci de Matemáticas, CUCEI.

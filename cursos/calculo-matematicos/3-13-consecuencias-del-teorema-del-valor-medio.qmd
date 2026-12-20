@@ -125,17 +125,65 @@ Así, aunque una derivada no tiene por qué ser continua, siempre tiene la propi
 
 1.  Determine los intervalos donde cada función es creciente o decreciente:  (a) $x^4-2x^2$,  (b) $xe^{-x}$,  (c) $\frac{x}{x^2+1}$,  (d) $x-\ln x$,  (e) $x+\operatorname{sen}x$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $f'=4x(x^2-1)$: decreciente en $(-\infty,-1]$ y en $[0,1]$; creciente en $[-1,0]$ y en $[1,\infty)$.
+
+    (b) $f'=(1-x)e^{-x}$: creciente en $(-\infty,1]$, decreciente en $[1,\infty)$.
+
+    (c) $f'=\frac{1-x^2}{(1+x^2)^2}$: creciente en $[-1,1]$, decreciente en $(-\infty,-1]$ y en $[1,\infty)$.
+
+    (d) $f'=1-\frac1x$ en $(0,\infty)$: decreciente en $(0,1]$, creciente en $[1,\infty)$.
+
+    (e) $f'=1+\cos x\geq0$, y se anula sólo en los puntos aislados $(2k+1)\pi$: es creciente en $\mathbb{R}$.
+    :::
+
 2.  Demuestre las desigualdades:  (a) $|\arctan a-\arctan b|\leq|a-b|$,  (b) $\ln x\leq x-1$ para $x>0$,  (c) $x-\frac{x^3}{6}<\operatorname{sen}x<x$ para $x>0$,  (d) $(1+x)^r\geq1+rx$ para $x>-1$ y $r\geq1$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) Por el Teorema del valor medio, $\arctan a-\arctan b=\frac1{1+c^2}(a-b)$ para algún $c$, y $\frac1{1+c^2}\leq1$.
+
+    (b) $g(x)=x-1-\ln x$ cumple $g'(x)=1-\frac1x$, negativa en $(0,1)$ y positiva en $(1,\infty)$. Así $g$ tiene mínimo en $1$, donde vale $0$: $g\geq0$.
+
+    (c) $h(x)=x-\operatorname{sen}x$ cumple $h(0)=0$ y $h'=1-\cos x\geq0$, con ceros aislados: $h$ es creciente y $h(x)>0$ para $x>0$. Sea $k(x)=\operatorname{sen}x-x+\frac{x^3}6$; $k(0)=0$ y $k'(x)=\cos x-1+\frac{x^2}2$, con $k'(0)=0$ y $k''(x)=x-\operatorname{sen}x>0$ para $x>0$. Así $k'$ es creciente en $[0,\infty)$ y $k'(x)>0$ para $x>0$, de modo que $k$ es creciente y $k(x)>0$ para $x>0$.
+
+    (d) $\varphi(x)=(1+x)^r-1-rx$ cumple $\varphi(0)=0$ y $\varphi'(x)=r\left((1+x)^{r-1}-1\right)$. Como $r-1\geq0$, $\varphi'\leq0$ en $(-1,0]$ y $\varphi'\geq0$ en $[0,\infty)$. Así $\varphi$ tiene mínimo en $0$: $\varphi\geq0$.
+    :::
 
 3.  Demuestre que la ecuación tiene exactamente una solución:  (a) $x^3+3x+1=0$,  (b) $e^x=2-x$,  (c) $2x-1=\operatorname{sen}x$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $f(x)=x^3+3x+1$: $f(-1)=-3<0<1=f(0)$, así que hay al menos una solución; $f'=3x^2+3>0$, así que $f$ es creciente y hay a lo más una.
+
+    (b) $g(x)=e^x+x-2$: $g(0)=-1<0<e-1=g(1)$, y $g'=e^x+1>0$.
+
+    (c) $h(x)=2x-1-\operatorname{sen}x$: $h(0)=-1<0$ y $h(\pi)=2\pi-1>0$; $h'=2-\cos x\geq1>0$.
+    :::
+
 4.  Demuestre que $$2\arctan x+\operatorname{arcsen}\dfrac{2x}{1+x^2}=\pi$$ para $x\geq1$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $F(x)=2\arctan x+\operatorname{arcsen}\frac{2x}{1+x^2}$. Para $x>1$, $u=\frac{2x}{1+x^2}\in(0,1)$, con $u'=\frac{2(1-x^2)}{(1+x^2)^2}$ y $\sqrt{1-u^2}=\frac{x^2-1}{1+x^2}$ (positivo porque $x>1$). Así
+    $$F'(x)=\frac2{1+x^2}+\frac{2(1-x^2)}{(1+x^2)^2}\cdot\frac{1+x^2}{x^2-1}=\frac2{1+x^2}-\frac2{1+x^2}=0.$$
+    $F$ es constante en $[1,\infty)$ (es continua en $1$), y $F(1)=2\cdot\frac\pi4+\operatorname{arcsen}1=\frac\pi2+\frac\pi2=\pi$.
+    :::
 
 5.  Sea $f$ derivable en $\mathbb{R}$ con $f'(x)=kf(x)$ para todo $x$. Demuestre que $f(x)=f(0)e^{kx}$.
 
+    ::: {.desplegable titulo="Solución"}
+    Sea $g(x)=f(x)e^{-kx}$. Entonces $g'(x)=f'(x)e^{-kx}-kf(x)e^{-kx}=0$, así que $g$ es constante, igual a $g(0)=f(0)$. Por lo tanto $f(x)=f(0)e^{kx}$.
+    :::
+
 6.  Sea $f(x)=x+2x^2\operatorname{sen}\frac1x$ para $x\neq0$ y $f(0)=0$. Demuestre que $f'(0)=1>0$ pero que $f$ no es creciente en ningún intervalo que contenga a $0$. *Sugerencia:* calcule $f'$ en los puntos $\frac{1}{2k\pi}$.
 
+    ::: {.desplegable titulo="Solución"}
+    $f'(0)=\lim_{h\to0}\left(1+2h\operatorname{sen}\frac1h\right)=1$. Para $x\neq0$, $f'(x)=1+4x\operatorname{sen}\frac1x-2\cos\frac1x$. En $x_k=\frac1{2k\pi}$, $f'(x_k)=1+0-2=-1<0$. Como $f'$ es continua en $x_k$, es negativa en un intervalo alrededor de $x_k$, donde $f$ es decreciente. Todo intervalo que contenga a $0$ contiene algún $x_k$ (con $k$ grande) y por lo tanto uno de esos intervalos: $f$ no es creciente ahí.
+    :::
+
 7.  Use la Proposición [16](#r-prop-limite-derivada) para estudiar la derivabilidad en $0$ de $f(x)=x^2+x$ si $x\leq0$ y $f(x)=\operatorname{sen}x$ si $x>0$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f$ es continua en $0$: ambos lados tienden a $0=f(0)$. Para $x<0$, $f'(x)=2x+1\to1$; para $x>0$, $f'(x)=\cos x\to1$. Por la Proposición 16, $f$ es derivable en $0$ con $f'(0)=1$.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.12. Los teoremas de Rolle y del valor medio](3-12-los-teoremas-de-rolle-y-del-valor-medio.qmd){.anterior}

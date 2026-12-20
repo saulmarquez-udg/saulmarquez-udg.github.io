@@ -57,15 +57,41 @@ El primer examen cubre las Semanas 1 a 5. La siguiente lista resume lo que con
 
 1.  Sea $A=\left\{\frac{n}{n+1}: n\in\mathbb{N}\right\}$. Encuentre $\sup A$ e $\inf A$, demuestre que lo son y decida si son máximo o mínimo.
 
+    ::: {.desplegable titulo="Solución"}
+    $\frac n{n+1}=1-\frac1{n+1}$ crece con $n$, así que $\min A=\frac12$ (en $n=1$), que es también el ínfimo. Todos los elementos son menores que $1$, y dado $\varepsilon>0$, si $n+1>\frac1\varepsilon$ entonces $\frac n{n+1}>1-\varepsilon$. Así $\sup A=1$, que no es máximo porque $1\notin A$.
+    :::
+
 2.  Sea $$f:\mathbb{R}\setminus\{-1\}\to\mathbb{R}\setminus\{2\},$$ $f(x)=\frac{2x-3}{x+1}$. Demuestre que $f$ es biyectiva y encuentre $f^{-1}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Inyectiva: si $\frac{2x_1-3}{x_1+1}=\frac{2x_2-3}{x_2+1}$, al multiplicar en cruz queda $5x_1=5x_2$. Sobreyectiva: dado $y\neq2$, $y(x+1)=2x-3$ equivale a $x=\frac{y+3}{2-y}$, que es distinto de $-1$ (si no, $y+3=y-2$). Así $f^{-1}(y)=\frac{y+3}{2-y}$.
+    :::
 
 3.  Demuestre con la definición que $\dfrac{3n-1}{n+4}\to3$.
 
+    ::: {.desplegable titulo="Solución"}
+    $\left|\frac{3n-1}{n+4}-3\right|=\frac{13}{n+4}<\frac{13}n$. Dado $\varepsilon>0$, si $N>\frac{13}\varepsilon$, para $n\geq N$ el error es menor que $\varepsilon$.
+    :::
+
 4.  Sea $a_1=1$ y $a_{n+1}=\sqrt{3a_n}$. Demuestre que $(a_n)$ converge y calcule su límite.
+
+    ::: {.desplegable titulo="Solución"}
+    Por inducción, $1\leq a_n<3$: si $a_n<3$, entonces $a_{n+1}=\sqrt{3a_n}<\sqrt9=3$. Además $a_{n+1}>a_n$ equivale a $3a_n>a_n^2$, es decir, a $a_n<3$: la sucesión es creciente. Por el teorema de convergencia monótona converge a un $L\geq1$, y $L=\sqrt{3L}$ da $L=3$.
+    :::
 
 5.  Demuestre con la definición $\varepsilon$-$\delta$ que $\displaystyle\lim_{x\to2}(x^2-3x)=-2$.
 
+    ::: {.desplegable titulo="Solución"}
+    $|x^2-3x+2|=|x-1||x-2|$. Si $|x-2|<1$, entonces $|x-1|<2$. Con $\delta=\min\left\{1,\frac\varepsilon2\right\}$, si $0<|x-2|<\delta$, entonces $|x^2-3x-(-2)|<2\delta\leq\varepsilon$.
+    :::
+
 6.  Demuestre que $\displaystyle\lim_{x\to0}\cos\frac1x$ no existe y que $\displaystyle\lim_{x\to0}x^2\cos\frac1x=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $x_n=\frac1{2n\pi}$ y $y_n=\frac1{(2n+1)\pi}$, ambas tienden a $0$, y $\cos\frac1{x_n}=1$, $\cos\frac1{y_n}=-1$: el límite no existe.
+
+    Como $\left|x^2\cos\frac1x\right|\leq x^2\to0$, por el teorema del sándwich el segundo límite es $0$.
+    :::
 
 7.  Calcule, justificando cada paso:
 
@@ -77,15 +103,50 @@ El primer examen cubre las Semanas 1 a 5. La siguiente lista resume lo que con
 
     4.  $$\lim_{x\to\infty}\left(\sqrt{x^2+4x}-x\right)$$
 
+    ::: {.desplegable titulo="Solución"}
+    1. Racionalizando, $\frac{(x-3)(x+3)(\sqrt{x+1}+2)}{x+1-4}=(x+3)(\sqrt{x+1}+2)\to6\cdot4=24$.
+
+    2. Como $1-\cos4x=2\operatorname{sen}^22x$,
+    $$\frac{2\operatorname{sen}^22x}{x\operatorname{sen}x}=8\left(\frac{\operatorname{sen}2x}{2x}\right)^2\frac x{\operatorname{sen}x}\to8.$$
+
+    3. Para $x<0$, $\sqrt{x^2+5}=-x\sqrt{1+\frac5{x^2}}$, y el cociente es $\frac{-\sqrt{1+5/x^2}}{2-1/x}\to-\frac12$.
+
+    4. $\frac{4x}{\sqrt{x^2+4x}+x}=\frac4{\sqrt{1+4/x}+1}\to2$.
+    :::
+
 8.  Encuentre todas las asíntotas de $f(x)=\dfrac{2x^2+1}{x-3}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{2x^2+1}{x-3}=2x+6+\frac{19}{x-3}$. Asíntota vertical $x=3$ (el numerador vale $19\neq0$ ahí) y asíntota oblicua $y=2x+6$ en $\pm\infty$. No hay horizontales.
+    :::
 
 9.  Encuentre $a$ y $b$ tales que la función $f(x)=ax+1$ si $x<1$, $f(1)=b$, $f(x)=x^2-a$ si $x>1$, sea continua en $\mathbb{R}$.
 
+    ::: {.desplegable titulo="Solución"}
+    Fuera de $1$, $f$ es continua. En $1$: el límite por la izquierda es $a+1$, por la derecha $1-a$, y el valor es $b$. Se necesita $a+1=1-a=b$: $a=0$ y $b=1$.
+    :::
+
 10. Demuestre que la ecuación $x^3=2^{-x}$ tiene una solución en $[0,1]$.
+
+    ::: {.desplegable titulo="Solución"}
+    $g(x)=x^3-2^{-x}$ es continua, $g(0)=-1<0$ y $g(1)=\frac12>0$. Por el Teorema de Bolzano, $g$ se anula en algún punto de $(0,1)$.
+    :::
 
 11. Sea $f:[0,2]\to\mathbb{R}$ continua con $f(0)=f(2)$. Demuestre que existe $c\in[0,1]$ con $f(c)=f(c+1)$.
 
+    ::: {.desplegable titulo="Solución"}
+    $g(x)=f(x)-f(x+1)$ es continua en $[0,1]$ y $g(0)+g(1)=f(0)-f(2)=0$. Si $g(0)=0$, sirve $c=0$; si no, $g(0)$ y $g(1)$ tienen signos opuestos y por el Teorema de Bolzano existe $c\in(0,1)$ con $g(c)=0$.
+    :::
+
 12. Para cada una de las hipótesis del Teorema de los valores extremos, dé una función que cumpla las demás y no alcance su máximo.
+
+    ::: {.desplegable titulo="Solución"}
+    Intervalo no cerrado: $f(x)=x$ en $[0,1)$; el supremo $1$ no se alcanza.
+
+    Intervalo no acotado: $f(x)=-\frac1{1+x}$ en $[0,\infty)$; el supremo $0$ no se alcanza (también sirve $f(x)=x$, que no es acotada).
+
+    Función no continua: en $[0,1]$, $f(x)=x$ si $x<1$ y $f(1)=0$; el supremo $1$ no se alcanza.
+    :::
 
 ::: {.pasos}
 [Anterior: 2.11. Continuidad uniforme](2-11-continuidad-uniforme.qmd){.anterior}

@@ -35,11 +35,37 @@ Muchas curvas se describen con una ecuación en $x$ y $y$, como la circunferenci
 
 1.  Encuentre $y'$ por derivación implícita:  (a) $x^2-xy+y^2=3$,  (b) $\operatorname{sen}(xy)=x+y$,  (c) $e^{y}=x^2+y$,  (d) $\sqrt x+\sqrt y=1$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $2x-y-xy'+2yy'=0$, así que $y'=\dfrac{y-2x}{2y-x}$, donde $2y\neq x$.
+
+    (b) $\cos(xy)(y+xy')=1+y'$, así que $y'=\dfrac{1-y\cos(xy)}{x\cos(xy)-1}$, donde $x\cos(xy)\neq1$.
+
+    (c) $e^yy'=2x+y'$, así que $y'=\dfrac{2x}{e^y-1}$, donde $y\neq0$.
+
+    (d) $\dfrac1{2\sqrt x}+\dfrac{y'}{2\sqrt y}=0$, así que $y'=-\sqrt{\dfrac yx}$, para $x,y>0$.
+    :::
+
 2.  Encuentre la recta tangente a la elipse $\frac{x^2}{4}+\frac{y^2}{9}=1$ en el punto $\left(1,\frac{3\sqrt3}{2}\right)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac x2+\frac{2yy'}9=0$, así que $y'=-\frac{9x}{4y}$. En $\left(1,\frac{3\sqrt3}2\right)$, $y'=-\frac{9}{6\sqrt3}=-\frac{\sqrt3}2$. La tangente es
+    $$y=\frac{3\sqrt3}2-\frac{\sqrt3}2(x-1).$$
+    Equivalentemente, $\frac{x\cdot1}4+\frac{y\cdot\frac{3\sqrt3}2}9=1$, es decir, $\frac x4+\frac{\sqrt3y}6=1$.
+    :::
 
 3.  ¿En qué puntos del folio de Descartes la tangente es horizontal?
 
+    ::: {.desplegable titulo="Solución"}
+    Con $y'=\frac{2y-x^2}{y^2-2x}$, la tangente es horizontal donde $2y=x^2$ y $y^2\neq2x$. Sustituyendo $y=\frac{x^2}2$ en $x^3+y^3=6xy$: $x^3+\frac{x^6}8=3x^3$, es decir, $x^3\left(\frac{x^3}8-2\right)=0$. Si $x=0$, entonces $y=0$, el punto donde la curva se cruza consigo misma y la fórmula no aplica. Si $x^3=16$, $x=2\sqrt[3]2$ y $y=\frac{x^2}2=2\sqrt[3]4$. Ahí $y^2-2x=16\sqrt[3]2-4\sqrt[3]2\neq0$. La tangente es horizontal en $\left(2\sqrt[3]2,2\sqrt[3]4\right)$.
+    :::
+
 4.  Calcule $y''$ en la circunferencia $x^2+y^2=25$ y exprésela en términos de $y$.
+
+    ::: {.desplegable titulo="Solución"}
+    $2x+2yy'=0$ da $y'=-\frac xy$. Derivando otra vez,
+    $$y''=-\frac{y-xy'}{y^2}=-\frac{y+\frac{x^2}y}{y^2}=-\frac{x^2+y^2}{y^3}=-\frac{25}{y^3},$$
+    donde $y\neq0$.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.9. Derivadas de orden superior](3-9-derivadas-de-orden-superior.qmd){.anterior}

@@ -11,27 +11,94 @@ Los siguientes problemas combinan temas de varias de las cuatro unidades del cur
 
 1.  Sea $A=\left\{\int_0^1x^n\,dx: n\in\mathbb{N}\right\}$. Encuentre $\sup A$ e $\inf A$ y decida si son máximo o mínimo.
 
+    ::: {.desplegable titulo="Solución"}
+    $\int_0^1x^n\,dx=\frac1{n+1}$, así que $A=\left\{\frac12,\frac13,\frac14,\dots\right\}$. $\sup A=\max A=\frac12$. $\inf A=0$, porque $0$ es cota inferior y $\frac1{n+1}<\varepsilon$ para $n$ grande; no es mínimo, porque $0\notin A$.
+    :::
+
 2.  Sea $a_n=\sum_{k=1}^n\frac{1}{n+k}$. Interprete $a_n$ como una suma de Riemann de $\frac1x$ en $[1,2]$ y demuestre que $a_n\to\ln2$.
+
+    ::: {.desplegable titulo="Solución"}
+    $a_n=\sum_{k=1}^n\frac1n\cdot\frac1{1+k/n}$ es la suma de Riemann de $\frac1x$ en $[1,2]$ con la partición homogénea en $n$ partes y los extremos derechos $1+\frac kn$. Como $\frac1x$ es continua, $a_n\to\int_1^2\frac{dx}x=\ln2$.
+    :::
 
 3.  (La constante de Euler.) Sea $\gamma_n=\sum_{k=1}^n\frac1k-\ln n$. Demuestre que $(\gamma_n)$ es decreciente y que $\gamma_n\geq0$, comparando $\frac1k$ con $\int_k^{k+1}\frac{dx}{x}$. Concluya que $(\gamma_n)$ converge. (Su límite, $\gamma\approx0.5772$, es la constante de Euler.)
 
+    ::: {.desplegable titulo="Solución"}
+    $\gamma_n-\gamma_{n+1}=\ln(n+1)-\ln n-\frac1{n+1}=\int_n^{n+1}\left(\frac1x-\frac1{n+1}\right)dx\geq0$, porque $\frac1x\geq\frac1{n+1}$ en $[n,n+1]$. Así $(\gamma_n)$ es decreciente.
+
+    Como $\frac1k\geq\int_k^{k+1}\frac{dx}x$, sumando, $\sum_{k=1}^n\frac1k\geq\ln(n+1)>\ln n$, de modo que $\gamma_n>0$. Decreciente y acotada inferiormente, converge.
+    :::
+
 4.  Sea $F(x)=\int_0^xe^{-t^2}\,dt$. Demuestre que $F$ es impar, creciente, cóncava en $[0,\infty)$ y acotada, y que $\lim_{x\to\infty}F(x)$ existe. Esboce su gráfica, con sus asíntotas.
+
+    ::: {.desplegable titulo="Solución"}
+    Impar: con $t=-u$, $F(-x)=\int_0^{-x}e^{-t^2}dt=-\int_0^xe^{-u^2}du=-F(x)$.
+
+    Creciente: $F'(x)=e^{-x^2}>0$. Cóncava en $[0,\infty)$: $F''(x)=-2xe^{-x^2}\leq0$ para $x\geq0$.
+
+    Acotada: para $t\geq1$, $e^{-t^2}\leq e^{-t}$, así que si $x\geq1$, $F(x)\leq\int_0^11\,dt+\int_1^\infty e^{-t}dt=1+\frac1e$; por imparidad, $|F|\leq1+\frac1e$. Creciente y acotada, $F$ tiene límite $L$ cuando $x\to\infty$, y $-L$ cuando $x\to-\infty$. Las rectas $y=\pm L$ son asíntotas horizontales. (Se puede demostrar que $L=\frac{\sqrt\pi}2$.)
+
+    ::: {.grafica f="exp(-x^2)" integral="0, b" acumulada="si" tenue="0.8862" controles="b: -4, 1.5, 4, 0.05" etiquetas="b: Extremo superior, b" x="-4,4" y="-1.3,1.3" ejes="x, y"}
+    :::
+    :::
 
 5.  Calcule $$\lim_{x\to0}\frac{\int_0^x\operatorname{sen}(t^2)\,dt}{x-\operatorname{sen}x}.$$
 
+    ::: {.desplegable titulo="Solución"}
+    Es una forma $\frac00$. Por L'Hôpital y el Primer Teorema Fundamental, el límite es el de $\frac{\operatorname{sen}x^2}{1-\cos x}$. Como $\operatorname{sen}x^2\sim x^2$ y $1-\cos x\sim\frac{x^2}2$, el límite es $2$.
+    :::
+
 6.  Sea $f:[0,1]\to[0,1]$ continua con $\int_0^1f=\frac12$. Demuestre que existe $c\in[0,1]$ con $f(c)=c$. (*Sugerencia:* $\int_0^1(f(x)-x)\,dx=0$.)
+
+    ::: {.desplegable titulo="Solución"}
+    $g(x)=f(x)-x$ es continua y $\int_0^1g=\frac12-\frac12=0$. Por el ejercicio 3 de la guía del tercer parcial, existe $c\in[0,1]$ con $g(c)=0$, es decir, $f(c)=c$.
+    :::
 
 7.  Encuentre el valor de $a$ que maximiza $\int_a^{a+1}e^{-x^2}\,dx$, y justifique que el máximo es global.
 
+    ::: {.desplegable titulo="Solución"}
+    $\varphi(a)=\int_a^{a+1}e^{-x^2}dx$ tiene $\varphi'(a)=e^{-(a+1)^2}-e^{-a^2}$. Es positiva si $(a+1)^2<a^2$, es decir, si $a<-\frac12$, y negativa si $a>-\frac12$. Así $\varphi$ crece hasta $-\frac12$ y decrece después: el máximo global está en $a=-\frac12$, cuando el intervalo $\left[-\frac12,\frac12\right]$ queda centrado en el máximo de $e^{-x^2}$.
+    :::
+
 8.  Sea $F(x)=\int_1^x\frac{\ln t}{1+t^2}\,dt$ para $x>0$. Demuestre que $F\left(\frac1x\right)=F(x)$. *Sugerencia:* sustitución $t=\frac1u$, o derive $F(1/x)-F(x)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $H(x)=F\left(\frac1x\right)-F(x)$ para $x>0$. Por la regla de la cadena,
+    $$H'(x)=\frac{\ln(1/x)}{1+1/x^2}\cdot\left(-\frac1{x^2}\right)-\frac{\ln x}{1+x^2}=\frac{\ln x}{x^2+1}-\frac{\ln x}{1+x^2}=0.$$
+    Así $H$ es constante en $(0,\infty)$, y $H(1)=0$.
+    :::
 
 9.  Sea $f(x)=xe^{-x}$. Encuentre su máximo global en $[0,\infty)$, sus puntos de inflexión, y el área de la región no acotada entre su gráfica y el eje $x$ para $x\geq0$.
 
+    ::: {.desplegable titulo="Solución"}
+    $f'=(1-x)e^{-x}$: máximo global en $[0,\infty)$ en $x=1$, de valor $\frac1e$ (crece antes y decrece después). $f''=(x-2)e^{-x}$: inflexión en $\left(2,\frac2{e^2}\right)$. El área es $\int_0^\infty xe^{-x}dx=1$ (por partes, como en el ejercicio 4 de la sección 4.13 con $n=1$).
+    :::
+
 10. Sea $f:\mathbb{R}\to\mathbb{R}$ continua tal que $f(x)=1+\int_0^xf(t)\,dt$ para todo $x$. Demuestre que $f$ es derivable, que $f'=f$ y que $f(x)=e^x$.
+
+    ::: {.desplegable titulo="Solución"}
+    Como $f$ es continua, $x\mapsto\int_0^xf$ es derivable con derivada $f$ (Primer Teorema Fundamental). Entonces $f=1+\int_0^xf$ es derivable y $f'=f$. Además $f(0)=1$. Por el ejercicio 5 de la sección 3.13, $f(x)=f(0)e^x=e^x$.
+    :::
 
 11. Demuestre que $\sqrt x$ es uniformemente continua en $[0,\infty)$, que no es de Lipschitz en $[0,1]$, y calcule $\int_0^4\sqrt x\,dx$ de dos maneras: con la regla de Barrow y con el área de una región respecto a $y$.
 
+    ::: {.desplegable titulo="Solución"}
+    Para $x,y\geq0$, $|\sqrt x-\sqrt y|\leq\sqrt{|x-y|}$ (si $x\geq y$, elevando al cuadrado, $x-2\sqrt{xy}+y\leq x-y$ equivale a $y\leq\sqrt{xy}$). Dado $\varepsilon$, $\delta=\varepsilon^2$ sirve en todo $[0,\infty)$.
+
+    No es de Lipschitz en $[0,1]$: $\frac{|\sqrt x-\sqrt0|}{|x-0|}=\frac1{\sqrt x}$ no está acotado.
+
+    Con la regla de Barrow, $\int_0^4\sqrt x\,dx=\frac23x^{3/2}\Big|_0^4=\frac{16}3$. Respecto a $y$, la región es $\{0\leq y\leq2,\ y^2\leq x\leq4\}$, y su área es $\int_0^2(4-y^2)\,dy=8-\frac83=\frac{16}3$.
+    :::
+
 12. Sea $I_n=\int_0^1\frac{x^n}{1+x}\,dx$. Demuestre que $0\leq I_n\leq\frac{1}{n+1}$ y que $I_n+I_{n-1}=\frac1n$. Deduzca que $$1-\frac12+\frac13-\cdots+\frac{(-1)^{n+1}}{n}\to\ln2.$$
+
+    ::: {.desplegable titulo="Solución"}
+    En $[0,1]$, $0\leq\frac{x^n}{1+x}\leq x^n$, así que $0\leq I_n\leq\frac1{n+1}$. Además
+    $$I_n+I_{n-1}=\int_0^1\frac{x^{n-1}(x+1)}{1+x}dx=\int_0^1x^{n-1}dx=\frac1n.$$
+    Con $I_0=\ln2$, de $I_k=\frac1k-I_{k-1}$ se obtiene por inducción
+    $$(-1)^nI_n=\ln2-\left(1-\frac12+\frac13-\cdots+\frac{(-1)^{n+1}}n\right).$$
+    Como $I_n\to0$, la suma alternada tiende a $\ln2$.
+    :::
 
 ::: {.pasos}
 [Anterior: 4.15. Guía de repaso para el tercer examen parcial](4-15-guia-de-repaso-para-el-tercer-examen-parcial.qmd){.anterior}

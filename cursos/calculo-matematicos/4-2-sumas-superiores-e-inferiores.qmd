@@ -64,13 +64,47 @@ Para $f(x)=x^2$ en $[0,2]$, la suma inferior (verde) y la superior (ocre) encier
 
 1.  Para $f(x)=x^2$ en $[0,2]$ y la partición $P=\left\{0,\frac12,1,\frac32,2\right\}$, calcule $L(f,P)$, $U(f,P)$ y la suma de Riemann con los puntos medios.
 
+    ::: {.desplegable titulo="Solución"}
+    Cada subintervalo mide $\frac12$ y $x^2$ es creciente en $[0,2]$, así que el ínfimo está en el extremo izquierdo y el supremo en el derecho:
+    $$L(f,P)=\frac12\left(0+\frac14+1+\frac94\right)=\frac74,\qquad U(f,P)=\frac12\left(\frac14+1+\frac94+4\right)=\frac{15}4.$$
+    Con los puntos medios $\frac14,\frac34,\frac54,\frac74$:
+    $$\frac12\left(\frac1{16}+\frac9{16}+\frac{25}{16}+\frac{49}{16}\right)=\frac{21}8.$$
+    (El valor exacto es $\frac83$.)
+    :::
+
 2.  Para $f(x)=1-x^2$ en $[-1,1]$ y la partición homogénea en $4$ partes, calcule $L(f,P)$ y $U(f,P)$. (Cuidado: $f$ no es monótona.)
+
+    ::: {.desplegable titulo="Solución"}
+    $P=\left\{-1,-\frac12,0,\frac12,1\right\}$. En $\left[-\frac12,0\right]$ y $\left[0,\frac12\right]$, el supremo es $f(0)=1$ y el ínfimo $\frac34$. En $\left[-1,-\frac12\right]$ y $\left[\frac12,1\right]$, el supremo es $\frac34$ y el ínfimo $0$. Así
+    $$L(f,P)=\frac12\left(0+\frac34+\frac34+0\right)=\frac34,\qquad U(f,P)=\frac12\left(\frac34+1+1+\frac34\right)=\frac74.$$
+    (El valor exacto es $\frac43$.)
+    :::
 
 3.  Sea $f$ acotada en $[a,b]$ y $P$ una partición. Demuestre que $U(-f,P)=-L(f,P)$.
 
+    ::: {.desplegable titulo="Solución"}
+    En cada subintervalo, $\sup(-f)=-\inf f$ (ejercicio 15 de la sección 1.8). Multiplicando por $\Delta x_i$ y sumando, $U(-f,P)=-L(f,P)$.
+    :::
+
 4.  Demuestre la segunda desigualdad del Lema [3](#r-lema-refinamiento): $U(f,Q)\leq U(f,P)$ si $Q\supseteq P$.
 
+    ::: {.desplegable titulo="Solución"}
+    Basta el caso en que $Q$ tiene un punto más que $P$; el caso general se obtiene agregando los puntos uno por uno. Si $Q=P\cup\{y\}$ con $x_{i-1}<y<x_i$, sean $M_i$ el supremo de $f$ en $[x_{i-1},x_i]$ y $M'$, $M''$ los supremos en $[x_{i-1},y]$ y $[y,x_i]$. Como esos intervalos están contenidos en $[x_{i-1},x_i]$, $M'\leq M_i$ y $M''\leq M_i$. Entonces
+    $$M'(y-x_{i-1})+M''(x_i-y)\leq M_i(x_i-x_{i-1}),$$
+    y los demás términos de $U(f,Q)$ y $U(f,P)$ coinciden. Así $U(f,Q)\leq U(f,P)$.
+
+    (También se obtiene de la primera desigualdad aplicada a $-f$, usando el ejercicio 3.)
+    :::
+
 5.  Muestre con un ejemplo que $\|Q\|\leq\|P\|$ no implica que $Q$ sea un refinamiento de $P$, ni que $U(f,Q)\leq U(f,P)$.
+
+    ::: {.desplegable titulo="Solución"}
+    En $[0,1]$, sean $P=\left\{0,\frac12,1\right\}$ y $Q=\{0,\ 0.4,\ 0.8,\ 1\}$. Entonces $\|Q\|=0.4<0.5=\|P\|$, pero $\frac12\notin Q$, así que $Q$ no refina a $P$.
+
+    Sea $f$ igual a $0$ en $\left[0,\frac12\right]$ y a $1$ en $\left(\frac12,1\right]$. Entonces
+    $$U(f,P)=0\cdot\tfrac12+1\cdot\tfrac12=0.5,\qquad U(f,Q)=0\cdot0.4+1\cdot0.4+1\cdot0.2=0.6.$$
+    El subintervalo $[0.4,0.8]$ de $Q$ no está contenido en ningún subintervalo de $P$, y sobre él el supremo de $f$ es $1$. Así $U(f,Q)>U(f,P)$ aunque $Q$ tiene norma menor.
+    :::
 
 ::: {.pasos}
 [Anterior: 4.1. El problema del área](4-1-el-problema-del-area.qmd){.anterior}

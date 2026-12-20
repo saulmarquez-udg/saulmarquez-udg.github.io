@@ -117,18 +117,54 @@ Supongamos que $r\in\mathbb{Q}$ es una cota superior de $S_{\mathbb{Q}}$ menor o
 
 1.  Demuestre que si $a<b$, entonces $\sup(a,b)=b$ e $\inf(a,b)=a$.
 
+    ::: {.desplegable titulo="Solución"}
+    $b$ es cota superior de $(a,b)$. Si $c<b$, sea $c'=\max\{c,a\}<b$; el punto medio $\frac{c'+b}2$ está en $(a,b)$ y es mayor que $c$, así que $c$ no es cota superior. Por lo tanto $\sup(a,b)=b$. De manera análoga, $a$ es cota inferior y ningún $c>a$ lo es, pues si $c''=\min\{c,b\}$, el punto $\frac{a+c''}2$ está en $(a,b)$ y es menor que $c$. Así $\inf(a,b)=a$.
+    :::
+
 2.  Encuentre, si existen, el supremo, el ínfimo, el máximo y el mínimo de los siguientes conjuntos, y justifique sus respuestas: $$\begin{aligned}
                 &\text{(a) } \left\{\frac{n}{n+1}: n\in\mathbb{N}\right\}, &&\text{(b) } \left\{\frac{(-1)^n}{n}: n\in\mathbb{N}\right\},\\
                 &\text{(c) } \{x\in\mathbb{R}: x^2+x-1<0\}, &&\text{(d) } \{x\in\mathbb{Q}: x^2<3\}.
     \end{aligned}$$
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $\frac n{n+1}=1-\frac1{n+1}$ crece con $n$. El mínimo es $\frac12$ (en $n=1$), que es también el ínfimo. Todos los elementos son menores que $1$, y para $\varepsilon>0$ hay $n$ con $\frac1{n+1}<\varepsilon$ (propiedad arquimediana), de modo que $1-\varepsilon<\frac n{n+1}$. Así $\sup=1$, y no hay máximo.
+
+    (b) Los términos impares $-1,-\frac13,-\frac15,\dots$ son negativos y los pares $\frac12,\frac14,\dots$ positivos. Todos están en $[-1,\frac12]$, y $-1$ (con $n=1$) y $\frac12$ (con $n=2$) pertenecen al conjunto. Así: mínimo e ínfimo $-1$, máximo y supremo $\frac12$.
+
+    (c) $x^2+x-1<0$ si y sólo si $x$ está entre las raíces $\frac{-1\pm\sqrt5}2$. El conjunto es el intervalo abierto $\left(\frac{-1-\sqrt5}2,\frac{-1+\sqrt5}2\right)$; por el ejercicio 1, su ínfimo y su supremo son esos extremos, y no tiene máximo ni mínimo.
+
+    (d) El conjunto es $(-\sqrt3,\sqrt3)\cap\mathbb{Q}$. $\sqrt3$ es cota superior, y por la densidad de los racionales, entre cualquier $c<\sqrt3$ y $\sqrt3$ hay un racional del conjunto; así $\sup=\sqrt3$ y, por simetría, $\inf=-\sqrt3$. No hay máximo ni mínimo, porque $\pm\sqrt3$ son irracionales (ejercicio 5).
+    :::
+
 3.  Sean $A\subseteq\mathbb{R}$ no vacío y acotado superiormente, y $\lambda>0$. Demuestre que $\sup(\lambda A)=\lambda\sup A$, donde $\lambda A=\{\lambda a: a\in A\}$. ¿Qué ocurre si $\lambda<0$?
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $s=\sup A$. Para $a\in A$, $a\leq s$ y, como $\lambda>0$, $\lambda a\leq\lambda s$; así $\lambda s$ es cota superior de $\lambda A$. Si $c$ es cota superior de $\lambda A$, entonces $\lambda a\leq c$ para todo $a$, es decir, $a\leq\frac c\lambda$, y $\frac c\lambda$ es cota superior de $A$; luego $s\leq\frac c\lambda$ y $\lambda s\leq c$. Por lo tanto $\sup(\lambda A)=\lambda\sup A$.
+
+    Si $\lambda<0$, multiplicar invierte las desigualdades, y el mismo argumento da $\inf(\lambda A)=\lambda\sup A$. Si además $A$ es acotado inferiormente, $\sup(\lambda A)=\lambda\inf A$.
+    :::
 
 4.  Sean $A,B\subseteq\mathbb{R}$ no vacíos y acotados superiormente, y $A+B=\{a+b: a\in A,\ b\in B\}$. Demuestre que $\sup(A+B)=\sup A+\sup B$.
 
+    ::: {.desplegable titulo="Solución"}
+    Sean $s=\sup A$ y $t=\sup B$. Para $a\in A$, $b\in B$, $a+b\leq s+t$; así $s+t$ es cota superior de $A+B$, y $\sup(A+B)\leq s+t$.
+
+    Dado $\varepsilon>0$, existen $a\in A$ con $a>s-\frac\varepsilon2$ y $b\in B$ con $b>t-\frac\varepsilon2$. Entonces $a+b>s+t-\varepsilon$, de modo que $\sup(A+B)>s+t-\varepsilon$ para todo $\varepsilon>0$. Por lo tanto $\sup(A+B)\geq s+t$, y se da la igualdad.
+    :::
+
 5.  Demuestre que $\sqrt3$ es irracional y que existe $\alpha>0$ con $\alpha^2=3$, adaptando las demostraciones de esta sección.
 
+    ::: {.desplegable titulo="Solución"}
+    Irracionalidad: supongamos $\sqrt3=\frac pq$ con $p,q$ enteros positivos sin factores comunes. Entonces $p^2=3q^2$, así que $3\mid p^2$ y, como $3$ es primo, $3\mid p$. Escribiendo $p=3k$ obtenemos $9k^2=3q^2$, es decir, $q^2=3k^2$, y por el mismo argumento $3\mid q$. Esto contradice que $p$ y $q$ no tengan factores comunes.
+
+    Existencia: sea $S=\{x>0: x^2<3\}$, que es no vacío ($1\in S$) y acotado por $2$. Sea $\alpha=\sup S$. Si $\alpha^2<3$, para $0<h<1$ se tiene $(\alpha+h)^2\leq\alpha^2+h(2\alpha+1)$, que es menor que $3$ si $h<\frac{3-\alpha^2}{2\alpha+1}$; entonces $\alpha+h\in S$, contradicción. Si $\alpha^2>3$, para $0<h<\alpha$ se tiene $(\alpha-h)^2>\alpha^2-2\alpha h>3$ si $h<\frac{\alpha^2-3}{2\alpha}$; entonces $\alpha-h$ sería una cota superior menor que $\alpha$, contradicción. Así $\alpha^2=3$.
+    :::
+
 6.  Demuestre que si $x\geq 0$ y $x<\varepsilon$ para todo $\varepsilon>0$, entonces $x=0$. *(Este argumento, aparentemente trivial, aparecerá muchas veces en el curso.)*
+
+    ::: {.desplegable titulo="Solución"}
+    Si fuera $x>0$, tomando $\varepsilon=x$ tendríamos $x<x$, lo cual es imposible. Como $x\geq0$, debe ser $x=0$.
+    :::
 
 ::: {.pasos}
 [Anterior: 1.4. Cotas, supremo e ínfimo](1-4-cotas-supremo-e-infimo.qmd){.anterior}

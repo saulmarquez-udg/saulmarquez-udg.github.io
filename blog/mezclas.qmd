@@ -1,0 +1,53 @@
+---
+title: "Recetas en un triángulo"
+description: "Cuando lo que importa son las proporciones de una mezcla y no las cantidades, los experimentos viven en un triángulo. Una introducción a los diseños de mezclas y a los polinomios de Scheffé."
+date: 2026-12-20
+categories: [Estadística, Investigación]
+---
+
+Una panadera que cambia la proporción de harina, agua y levadura, una farmacéutica que ajusta los excipientes de una tableta o un biólogo que prepara dietas con distintas proporciones de proteína, carbohidrato y lípido enfrentan el mismo tipo de problema: la respuesta depende de **cómo se reparte** un total, no de cuánto se pone de cada cosa por separado.
+
+## El triángulo de las mezclas
+
+Si $x_1$, $x_2$ y $x_3$ son las proporciones de tres componentes, entonces
+$$x_1+x_2+x_3=1,\qquad x_1,x_2,x_3\geq0.$$
+Estas condiciones describen un triángulo equilátero, el **símplex**: cada vértice es un componente puro, cada lado es una mezcla de sólo dos componentes y los puntos interiores usan los tres. Las líneas de la rejilla marcan proporciones constantes de cada componente, de diez en diez por ciento.
+
+![Un diseño *simplex-lattice* de grado 2 (puntos mostaza) con el centroide (punto verde).](figuras/simplex.svg){fig-alt="Triángulo con vértices Proteína, Carbohidrato y Lípido; puntos en los vértices, en los puntos medios de los lados y en el centro."}
+
+Como las proporciones están atadas por la suma, no se pueden mover de una en una. Aumentar la proteína obliga a disminuir algo más. Por eso los modelos habituales de regresión, con un término independiente y un coeficiente por variable, no sirven tal cual: los coeficientes no se pueden estimar por separado.
+
+## Los polinomios de Scheffé
+
+Henry Scheffé propuso en 1958 modelos que incorporan la restricción. El de segundo grado para tres componentes es
+$$y=\beta_1x_1+\beta_2x_2+\beta_3x_3+\beta_{12}x_1x_2+\beta_{13}x_1x_3+\beta_{23}x_2x_3.$$
+Sus coeficientes tienen una lectura directa:
+
+- $\beta_i$ es la respuesta esperada con el componente $i$ puro (en el vértice, $x_i=1$ y los demás valen $0$).
+- $\beta_{ij}$ mide la **interacción** entre dos componentes: si es positivo, la mezcla rinde más que el promedio de los puros (**sinergia**); si es negativo, rinde menos (**antagonismo**).
+
+En el lado que une los componentes $1$ y $2$, con $x_1=1-t$ y $x_2=t$, el modelo se reduce a
+$$y(t)=\beta_1(1-t)+\beta_2t+\beta_{12}\,t(1-t).$$
+Con $\beta_1=10$ y $\beta_2=6$ (valores hipotéticos), mueva $\beta_{12}$ y observe cómo la curva se separa de la recta que une a los puros.
+
+::: {.grafica f="10*(1-x)+6*x+b*x*(1-x)" tenue="10*(1-x)+6*x" controles="b: -16, 6, 16, 0.5" etiquetas="b: Interacción, β₁₂" desde="0" hasta="1" x="-0.05,1.05" y="0,16" ejes="t (proporción del componente 2), y"}
+:::
+
+En el punto medio $t=\frac12$, la respuesta es $\frac{\beta_1+\beta_2}2+\frac{\beta_{12}}4$. Por eso el diseño de la figura, con los tres vértices y los tres puntos medios, tiene exactamente los seis puntos necesarios para estimar los seis coeficientes; el centroide sirve para comprobar si el modelo es adecuado.
+
+::: {.desplegable titulo="Un cálculo: de las mediciones a la interacción"}
+Si la mezcla mitad y mitad de los componentes $1$ y $2$ da $y=9.5$, con $\beta_1=10$ y $\beta_2=6$, entonces
+$$\beta_{12}=4\left(9.5-\frac{10+6}2\right)=6>0:$$
+la mezcla rinde $1.5$ unidades más que el promedio de los componentes puros, una sinergia.
+:::
+
+## Cuando la respuesta se mide en el tiempo
+
+En muchos experimentos la respuesta no es un solo número. En un estudio con larvas de *Tenebrio molitor* alimentadas con $19$ dietas distintas, cada recipiente se pesó varias veces a lo largo del experimento. Lo usual es resumir cada curva de crecimiento en un parámetro y ajustar después un polinomio de Scheffé a esos resúmenes. Ese enfoque en dos etapas descarta la incertidumbre de la primera etapa.
+
+En las ponencias del Coloquio Fibonacci y del SEMAS (2026) propuse un solo modelo bayesiano jerárquico. En él, los parámetros de la curva de crecimiento de cada recipiente dependen de la dieta mediante polinomios de Scheffé, y la incertidumbre se propaga de un nivel a otro. Los resúmenes y las diapositivas están en [Actividad académica](../actividad.qmd).
+
+## Para leer más
+
+- J. A. Cornell, *Experiments with Mixtures: Designs, Models, and the Analysis of Mixture Data*, 3.ª ed. Wiley, 2002.
+- H. Scheffé, Experiments with mixtures. *Journal of the Royal Statistical Society, Series B* 20 (1958), 344–360.

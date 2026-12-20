@@ -39,11 +39,41 @@ Geométricamente, en algún punto intermedio la recta tangente es paralela a la 
 
 1.  Verifique las hipótesis del Teorema del valor medio y encuentre todos los $c$ que cumplen la conclusión:  (a) $x^2$ en $[1,3]$,  (b) $x^3$ en $[-1,2]$,  (c) $\frac1x$ en $[1,4]$,  (d) $\sqrt x$ en $[0,4]$.
 
+    ::: {.desplegable titulo="Solución"}
+    En los cuatro casos la función es continua en el intervalo cerrado y derivable en el abierto.
+
+    (a) $\frac{9-1}2=4=2c$: $c=2$.
+
+    (b) $\frac{8-(-1)}3=3=3c^2$ da $c=\pm1$. Como $-1$ es un extremo del intervalo, el único valor en $(-1,2)$ es $c=1$.
+
+    (c) $\frac{\frac14-1}3=-\frac14=-\frac1{c^2}$: $c=2$.
+
+    (d) $\frac{2-0}4=\frac12=\frac1{2\sqrt c}$: $c=1$. (Aquí $\sqrt x$ no es derivable en $0$, pero sólo se requiere derivabilidad en $(0,4)$.)
+    :::
+
 2.  ¿Se puede aplicar el Teorema del valor medio a $\frac1x$ en $[-1,1]$? ¿A $x^{2/3}$ en $[-1,8]$? ¿Existe $c$ en cada caso?
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac1x$ no es continua en $[-1,1]$ (no está definida en $0$), así que no se puede aplicar. De hecho no hay $c$: la pendiente de la secante es $\frac{1-(-1)}2=1$, y $-\frac1{c^2}<0$.
+
+    $x^{2/3}$ es continua en $[-1,8]$ pero no es derivable en $0\in(-1,8)$, así que tampoco se cumplen las hipótesis. La pendiente de la secante es $\frac{4-1}9=\frac13$. Para $c>0$, $\frac23c^{-1/3}=\frac13$ sólo si $c=8$, que es un extremo; para $c<0$ la derivada es negativa. Así que tampoco existe $c$ en este caso.
+    :::
 
 3.  Sea $p$ un polinomio. Demuestre que entre dos raíces de $p$ hay una raíz de $p'$. Deduzca que si $p'$ tiene $k$ raíces reales, entonces $p$ tiene a lo más $k+1$.
 
+    ::: {.desplegable titulo="Solución"}
+    Si $p(a)=p(b)=0$ con $a<b$, por el Teorema de Rolle existe $c\in(a,b)$ con $p'(c)=0$.
+
+    Si $p$ tuviera $k+2$ raíces distintas $r_1<\dots<r_{k+2}$, entre cada par consecutivo habría una raíz de $p'$, y estas serían $k+1$ raíces distintas de $p'$. Así, si $p'$ tiene $k$ raíces, $p$ tiene a lo más $k+1$.
+    :::
+
 4.  Sea $f$ dos veces derivable en $[a,b]$ con $f(a)=f(b)=0$ y $f(c)>0$ para algún $c\in(a,b)$. Demuestre que existe $\xi\in(a,b)$ con $f''(\xi)<0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por el Teorema del valor medio en $[a,c]$ y en $[c,b]$, existen $\xi_1\in(a,c)$ y $\xi_2\in(c,b)$ con
+    $$f'(\xi_1)=\frac{f(c)-0}{c-a}>0,\qquad f'(\xi_2)=\frac{0-f(c)}{b-c}<0.$$
+    Aplicando el Teorema del valor medio a $f'$ en $[\xi_1,\xi_2]$, existe $\xi\in(\xi_1,\xi_2)$ con $f''(\xi)=\frac{f'(\xi_2)-f'(\xi_1)}{\xi_2-\xi_1}<0$.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.11. Extremos locales y el Teorema de Fermat](3-11-extremos-locales-y-el-teorema-de-fermat.qmd){.anterior}

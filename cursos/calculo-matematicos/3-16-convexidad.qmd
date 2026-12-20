@@ -130,13 +130,56 @@ Mueva el punto de tangencia sobre $f(x)=x^3-3x$. Donde la función es convexa ($
 
 1.  Determine los intervalos de convexidad y concavidad y los puntos de inflexión:  (a) $x^4-6x^2$,  (b) $xe^{-x}$,  (c) $e^{-x^2}$,  (d) $\frac{1}{1+x^2}$,  (e) $x^{5/3}$,  (f) $\ln(1+x^2)$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $f''=12(x^2-1)$: convexa en $(-\infty,-1]$ y en $[1,\infty)$, cóncava en $[-1,1]$. Puntos de inflexión $(\pm1,-5)$.
+
+    (b) $f''=(x-2)e^{-x}$: cóncava en $(-\infty,2]$, convexa en $[2,\infty)$. Inflexión en $\left(2,\frac2{e^2}\right)$.
+
+    (c) $f''=(4x^2-2)e^{-x^2}$: convexa si $|x|\geq\frac1{\sqrt2}$, cóncava en $\left[-\frac1{\sqrt2},\frac1{\sqrt2}\right]$. Inflexiones en $\left(\pm\frac1{\sqrt2},e^{-1/2}\right)$.
+
+    (d) $f''=\frac{2(3x^2-1)}{(1+x^2)^3}$: convexa si $|x|\geq\frac1{\sqrt3}$, cóncava en $\left[-\frac1{\sqrt3},\frac1{\sqrt3}\right]$. Inflexiones en $\left(\pm\frac1{\sqrt3},\frac34\right)$.
+
+    (e) $f''=\frac{10}9x^{-1/3}$ para $x\neq0$: cóncava en $(-\infty,0]$, convexa en $[0,\infty)$. Hay inflexión en $(0,0)$, aunque $f''(0)$ no existe (la tangente ahí es horizontal, porque $f'(0)=0$).
+
+    (f) $f''=\frac{2(1-x^2)}{(1+x^2)^2}$: convexa en $[-1,1]$, cóncava en $(-\infty,-1]$ y en $[1,\infty)$. Inflexiones en $(\pm1,\ln2)$.
+    :::
+
 2.  Demuestre con la definición que si $f$ y $g$ son convexas en $I$ y $c\geq0$, entonces $f+g$ y $cf$ son convexas. ¿Es convexo el producto de dos funciones convexas?
+
+    ::: {.desplegable titulo="Solución"}
+    Sean $x,y\in I$ y $t\in[0,1]$, y $z=(1-t)x+ty$. Sumando las desigualdades de convexidad de $f$ y $g$,
+    $$(f+g)(z)\leq(1-t)(f+g)(x)+t(f+g)(y).$$
+    Multiplicando la de $f$ por $c\geq0$ se obtiene la de $cf$.
+
+    El producto no es convexo en general: $f(x)=x$ y $g(x)=x^2$ son convexas en $\mathbb{R}$, pero $x^3$ no lo es (es cóncava en $(-\infty,0]$).
+    :::
 
 3.  Demuestre que si $f$ es convexa y no decreciente y $g$ es convexa, entonces $f\circ g$ es convexa (cuando la composición está definida). Deduzca que $e^{x^2}$ es convexa.
 
+    ::: {.desplegable titulo="Solución"}
+    Sean $x,y$, $t\in[0,1]$. Como $g$ es convexa, $g((1-t)x+ty)\leq(1-t)g(x)+tg(y)$; como $f$ es no decreciente,
+    $$f\big(g((1-t)x+ty)\big)\leq f\big((1-t)g(x)+tg(y)\big)\leq(1-t)f(g(x))+tf(g(y)),$$
+    donde la última desigualdad es la convexidad de $f$.
+
+    $e^u$ es convexa y creciente, y $x^2$ es convexa: $e^{x^2}$ es convexa.
+    :::
+
 4.  (Desigualdad de Jensen.) Sea $f$ convexa en $I$. Demuestre por inducción que $$f\left(\sum_{i=1}^nt_ix_i\right)\leq\sum_{i=1}^nt_if(x_i)$$ si $x_i\in I$, $t_i\geq0$ y $\sum t_i=1$. Aplíquelo a $-\ln x$ para probar la desigualdad entre las medias aritmética y geométrica: $\sqrt[n]{x_1\cdots x_n}\leq\frac{x_1+\dots+x_n}{n}$ para $x_i>0$.
 
+    ::: {.desplegable titulo="Solución"}
+    Para $n=1$ es una igualdad, y para $n=2$ es la definición. Supongamos el resultado para $n$ y sean $t_1,\dots,t_{n+1}$ con suma $1$. Si $t_{n+1}=1$, no hay nada que probar. Si no, sea $s=1-t_{n+1}>0$ y $y=\sum_{i=1}^n\frac{t_i}sx_i\in I$ (es un promedio de puntos de $I$). Por la convexidad y la hipótesis de inducción,
+    $$f\left(sy+t_{n+1}x_{n+1}\right)\leq sf(y)+t_{n+1}f(x_{n+1})\leq s\sum_{i=1}^n\frac{t_i}sf(x_i)+t_{n+1}f(x_{n+1}).$$
+
+    $-\ln$ es convexa en $(0,\infty)$, pues su segunda derivada es $\frac1{x^2}>0$. Con $t_i=\frac1n$:
+    $$-\ln\left(\frac{x_1+\dots+x_n}n\right)\leq-\frac1n\sum\ln x_i=-\ln\sqrt[n]{x_1\cdots x_n}.$$
+    Como $\ln$ es creciente, $\sqrt[n]{x_1\cdots x_n}\leq\frac{x_1+\dots+x_n}n$.
+    :::
+
 5.  Demuestre que $\operatorname{sen}x\geq\frac{2}{\pi}x$ para $x\in\left[0,\frac\pi2\right]$. *Sugerencia:* el seno es cóncavo en ese intervalo; compárelo con su cuerda.
+
+    ::: {.desplegable titulo="Solución"}
+    $(\operatorname{sen}x)''=-\operatorname{sen}x\leq0$ en $\left[0,\frac\pi2\right]$, así que el seno es cóncavo ahí. Una función cóncava queda por encima de sus cuerdas. La cuerda entre $(0,0)$ y $\left(\frac\pi2,1\right)$ es $y=\frac2\pi x$. Por lo tanto $\operatorname{sen}x\geq\frac2\pi x$ en $\left[0,\frac\pi2\right]$.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.15. Extremos de funciones](3-15-extremos-de-funciones.qmd){.anterior}

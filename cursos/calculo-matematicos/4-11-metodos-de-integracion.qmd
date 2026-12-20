@@ -66,26 +66,124 @@ Con la notación $u=f(x)$, $dv=g'(x)\,dx$, la fórmula se escribe $\int u\,dv=uv
 
 1.  Calcule usando el Segundo Teorema Fundamental:  (a) $\int_1^4\left(\sqrt x-\frac{1}{x^2}\right)dx$,  (b) $\int_0^{\pi/4}\sec^2x\,dx$,  (c) $\int_{-1}^2|x|\,dx$,  (d) $\int_0^{1/2}\frac{dx}{\sqrt{1-x^2}}$,  (e) $\int_1^e\frac{dx}{x}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Una antiderivada es $\frac23x^{3/2}+\frac1x$: $\left(\frac{16}3+\frac14\right)-\left(\frac23+1\right)=\frac{47}{12}$.
+
+    (b) $\tan x\Big|_0^{\pi/4}=1$.
+
+    (c) $\int_{-1}^0(-x)\,dx+\int_0^2x\,dx=\frac12+2=\frac52$.
+
+    (d) $\operatorname{arcsen}x\Big|_0^{1/2}=\frac\pi6$.
+
+    (e) $\ln x\Big|_1^e=1$.
+    :::
+
 2.  Encuentre el área de la región limitada por:  (a) $y=x^2$ y $y=2x$,  (b) $y=\operatorname{sen}x$ y $y=\cos x$ entre $0$ y $\frac\pi4$,  (c) $y=x^3-x$ y el eje $x$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) Se cortan en $x=0$ y $x=2$, con $2x\geq x^2$ entre ellos: $\int_0^2(2x-x^2)\,dx=4-\frac83=\frac43$.
+
+    (b) En $\left[0,\frac\pi4\right]$, $\cos x\geq\operatorname{sen}x$: $\int_0^{\pi/4}(\cos x-\operatorname{sen}x)\,dx=(\operatorname{sen}x+\cos x)\Big|_0^{\pi/4}=\sqrt2-1$.
+
+    (c) $x^3-x=x(x-1)(x+1)$ es positiva en $(-1,0)$ y negativa en $(0,1)$. Por imparidad, el área es $2\int_{-1}^0(x^3-x)\,dx=2\cdot\frac14=\frac12$.
+    :::
 
 3.  Calcule:  (a) $$\frac{d}{dx}\int_1^{\sqrt x}\frac{\operatorname{sen}t}{t}\,dt,$$  (b) $$\frac{d}{dx}\int_{\cos x}^{\operatorname{sen}x}\frac{dt}{1+t^2},$$  (c) $\lim_{x\to0}\frac{1}{x}\int_0^x\cos(t^2)\,dt$,  (d) $$\lim_{x\to\infty}\frac{1}{x^2}\int_0^x\sqrt{1+t^2}\,dt.$$
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Con $F(u)=\int_1^u\frac{\operatorname{sen}t}t\,dt$, $F'(u)=\frac{\operatorname{sen}u}u$, y por la regla de la cadena la derivada es $\frac{\operatorname{sen}\sqrt x}{\sqrt x}\cdot\frac1{2\sqrt x}=\frac{\operatorname{sen}\sqrt x}{2x}$, para $x>0$.
+
+    (b) $\frac{\cos x}{1+\operatorname{sen}^2x}+\frac{\operatorname{sen}x}{1+\cos^2x}$.
+
+    (c) Es $\frac{F(x)-F(0)}x$ con $F(x)=\int_0^x\cos t^2\,dt$, que tiende a $F'(0)=\cos0=1$.
+
+    (d) Forma $\frac\infty\infty$; por L'Hôpital y el Primer Teorema Fundamental, el límite es el de $\frac{\sqrt{1+x^2}}{2x}$, que es $\frac12$.
+    :::
+
 4.  Sea $g(x)=\int_0^xf$, donde $f$ es la función cuya gráfica es la poligonal que une los puntos $(0,0)$, $(1,2)$, $(3,-2)$ y $(4,0)$. Encuentre los intervalos de monotonía, los extremos y los puntos de inflexión de $g$, y calcule $g(1)$, $g(2)$, $g(3)$ y $g(4)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f$ es positiva en $(0,2)$, se anula en $2$ y es negativa en $(2,4)$. Como $g'=f$, $g$ crece en $[0,2]$ y decrece en $[2,4]$. Máximo en $x=2$; mínimos en $x=0$ y $x=4$.
+
+    Los valores son áreas de triángulos con signo: $g(1)=1$, $g(2)=1+1=2$, $g(3)=2-1=1$, $g(4)=1-1=0$.
+
+    $g''=f'$ (salvo en los vértices) es positiva en $(0,1)$, negativa en $(1,3)$ y positiva en $(3,4)$: $g$ es convexa en $[0,1]$, cóncava en $[1,3]$ y convexa en $[3,4]$, con puntos de inflexión en $x=1$ y $x=3$.
+    :::
 
 5.  Encuentre una función continua $f$ y una constante $a$ tales que $\int_a^xf(t)\,dt=x^2-1$ para todo $x$.
 
+    ::: {.desplegable titulo="Solución"}
+    Derivando ambos lados (Primer Teorema Fundamental), $f(x)=2x$. Con $x=a$ el lado izquierdo es $0$, así que $a^2-1=0$: $a=1$ o $a=-1$. Ambos funcionan: $\int_{\pm1}^x2t\,dt=x^2-1$.
+    :::
+
 6.  Use el Teorema del valor medio para integrales para probar que $$\frac{1}{\sqrt2}\leq\int_0^1\frac{dx}{\sqrt{1+x^2}}\leq1,$$ y calcule el valor promedio de $\operatorname{sen}$ en $[0,\pi]$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por el Teorema del valor medio para integrales, $\int_0^1\frac{dx}{\sqrt{1+x^2}}=\frac1{\sqrt{1+c^2}}$ para algún $c\in[0,1]$, y $\frac1{\sqrt2}\leq\frac1{\sqrt{1+c^2}}\leq1$.
+
+    El valor promedio de $\operatorname{sen}$ en $[0,\pi]$ es $\frac1\pi\int_0^\pi\operatorname{sen}x\,dx=\frac1\pi(-\cos x)\Big|_0^\pi=\frac2\pi$.
+    :::
 
 7.  Demuestre a partir de los Teoremas [17](4-10-el-logaritmo-y-la-exponencial.qmd#r-teo-ln) y [20](4-10-el-logaritmo-y-la-exponencial.qmd#r-teo-exp) que, para $a>0$:  (a) $a^{x+y}=a^xa^y$ y $(a^x)^y=a^{xy}$;  (b) $a^x$ es creciente si $a>1$ y decreciente si $0<a<1$;  (c) si $a\neq1$, la imagen de $a^x$ es $(0,\infty)$.
 
+    ::: {.desplegable titulo="Solución"}
+    Recordemos que $a^x=e^{x\ln a}=\exp(x\ln a)$, y que $\ln(\exp u)=u$.
+
+    (a) $a^{x+y}=\exp(x\ln a+y\ln a)=\exp(x\ln a)\exp(y\ln a)=a^xa^y$, por el Teorema 20 (2). Además $\ln(a^x)=x\ln a$, así que $(a^x)^y=\exp\big(y\ln(a^x)\big)=\exp(xy\ln a)=a^{xy}$.
+
+    (b) $\exp$ es creciente (es la inversa de una función creciente). Si $a>1$, $\ln a>0$ y $x\mapsto x\ln a$ es creciente, así que $a^x$ es creciente. Si $0<a<1$, $\ln a<0$, $x\mapsto x\ln a$ es decreciente, y $a^x$ es decreciente (ejercicio 10 de la sección 1.8).
+
+    (c) Si $a\neq1$, $\ln a\neq0$ y $x\mapsto x\ln a$ es biyectiva de $\mathbb{R}$ en $\mathbb{R}$. Como $\exp:\mathbb{R}\to(0,\infty)$ es biyectiva, la imagen de $a^x$ es $(0,\infty)$.
+    :::
+
 8.  Demuestre que $\ln x\leq x-1$ para $x>0$ usando la definición de $\ln$ como integral, y que $\lim_{x\to0}\frac{\ln(1+x)}{x}=1$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $x\geq1$: si $1\leq t\leq x$, $\frac1t\leq1$, así que $\ln x=\int_1^x\frac{dt}t\leq\int_1^x1\,dt=x-1$. Para $0<x<1$: si $x\leq t\leq1$, $\frac1t\geq1$, así que $\int_x^1\frac{dt}t\geq1-x$, es decir, $\ln x=-\int_x^1\frac{dt}t\leq x-1$.
+
+    $\frac{\ln(1+x)}x=\frac{\ln(1+x)-\ln1}x\to\ln'(1)=1$, por la definición de derivada.
+    :::
 
 9.  Calcule por sustitución:\
     (a) $\int\frac{x}{x^2+4}\,dx$,  (b) $\int\operatorname{sen}^3x\cos x\,dx$,  (c) $$\int_0^{\pi/2}\frac{\cos x}{1+\operatorname{sen}^2x}\,dx,$$  (d) $\int\frac{e^{\sqrt x}}{\sqrt x}\,dx$,  (e) $\int_1^2\frac{(\ln x)^2}{x}\,dx$.
 
-10.  Calcule por partes:  (a) $\int x\cos3x\,dx$,  (b) $\int x^2e^{-x}\,dx$,  (c) $\int_1^ex^2\ln x\,dx$,  (d) $\int\operatorname{arcsen}x\,dx$,  (e) $\int e^{2x}\cos x\,dx$.
+    ::: {.desplegable titulo="Solución"}
+    (a) $u=x^2+4$: $\frac12\ln(x^2+4)+C$.
 
-11.  Sea $I_n=\int_0^{\pi/2}\operatorname{sen}^nx\,dx$. Demuestre que $I_n=\frac{n-1}{n}I_{n-2}$ para $n\geq2$, y calcule $I_2$, $I_3$ e $I_4$.
+    (b) $u=\operatorname{sen}x$: $\frac{\operatorname{sen}^4x}4+C$.
+
+    (c) $u=\operatorname{sen}x$, de $0$ a $1$: $\int_0^1\frac{du}{1+u^2}=\frac\pi4$.
+
+    (d) $u=\sqrt x$, $du=\frac{dx}{2\sqrt x}$: $2e^{\sqrt x}+C$.
+
+    (e) $u=\ln x$, de $0$ a $\ln2$: $\int_0^{\ln2}u^2\,du=\frac{(\ln2)^3}3$.
+    :::
+
+10. Calcule por partes:  (a) $\int x\cos3x\,dx$,  (b) $\int x^2e^{-x}\,dx$,  (c) $\int_1^ex^2\ln x\,dx$,  (d) $\int\operatorname{arcsen}x\,dx$,  (e) $\int e^{2x}\cos x\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) $u=x$, $dv=\cos3x\,dx$: $\frac{x\operatorname{sen}3x}3+\frac{\cos3x}9+C$.
+
+    (b) Dos veces por partes: $-(x^2+2x+2)e^{-x}+C$.
+
+    (c) $u=\ln x$, $dv=x^2dx$: $\frac{x^3\ln x}3\Big|_1^e-\int_1^e\frac{x^2}3\,dx=\frac{e^3}3-\frac{e^3-1}9=\frac{2e^3+1}9$.
+
+    (d) $u=\operatorname{arcsen}x$, $dv=dx$: $x\operatorname{arcsen}x-\int\frac{x\,dx}{\sqrt{1-x^2}}=x\operatorname{arcsen}x+\sqrt{1-x^2}+C$.
+
+    (e) Sea $J=\int e^{2x}\cos x\,dx$. Integrando por partes dos veces (derivando la exponencial),
+    $$J=e^{2x}\operatorname{sen}x-2\int e^{2x}\operatorname{sen}x\,dx=e^{2x}\operatorname{sen}x+2e^{2x}\cos x-4J.$$
+    Así $J=\frac{e^{2x}(\operatorname{sen}x+2\cos x)}5+C$.
+    :::
+
+11. Sea $I_n=\int_0^{\pi/2}\operatorname{sen}^nx\,dx$. Demuestre que $I_n=\frac{n-1}{n}I_{n-2}$ para $n\geq2$, y calcule $I_2$, $I_3$ e $I_4$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=\operatorname{sen}^{n-1}x$ y $dv=\operatorname{sen}x\,dx$:
+    $$I_n=\Big[-\operatorname{sen}^{n-1}x\cos x\Big]_0^{\pi/2}+(n-1)\int_0^{\pi/2}\operatorname{sen}^{n-2}x\cos^2x\,dx.$$
+    El primer término es $0$. Escribiendo $\cos^2x=1-\operatorname{sen}^2x$, se obtiene $I_n=(n-1)(I_{n-2}-I_n)$, es decir, $I_n=\frac{n-1}nI_{n-2}$.
+
+    Con $I_0=\frac\pi2$ e $I_1=1$: $I_2=\frac\pi4$, $I_3=\frac23$, $I_4=\frac34\cdot\frac\pi4=\frac{3\pi}{16}$.
+    :::
 
 ::: {.pasos}
 [Anterior: 4.10. El logaritmo y la exponencial](4-10-el-logaritmo-y-la-exponencial.qmd){.anterior}

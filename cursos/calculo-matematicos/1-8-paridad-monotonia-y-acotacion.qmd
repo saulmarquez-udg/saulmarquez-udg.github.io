@@ -265,37 +265,135 @@ Sean $\alpha=\sup_A f$ y $\beta=\sup_A g$. Para todo $x\in A$ se tiene $f(x)\leq
 
 1.  Determine si cada función es par, impar o ninguna de las dos:  (a) $x^3-x$,  (b) $x|x|$,  (c) $\sqrt{1-x^2}$,  (d) $\dfrac{x}{x^2+1}+1$,  (e) $\dfrac{1}{x-1}$ en su dominio natural.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Impar: $(-x)^3-(-x)=-(x^3-x)$.
+
+    (b) Impar: $(-x)|-x|=-x|x|$.
+
+    (c) Par: $\sqrt{1-(-x)^2}=\sqrt{1-x^2}$.
+
+    (d) Ninguna: vale $1$ en $0$, así que no es impar, y vale $\frac32$ en $1$ y $\frac12$ en $-1$, así que no es par.
+
+    (e) Ninguna: el dominio $\mathbb{R}\setminus\{1\}$ no es simétrico ($-1$ está y $1$ no).
+    :::
+
 2.  Escriba $f(x)=\dfrac{1}{1+x}$, definida en $(-1,1)$, como suma de una función par y una impar.
+
+    ::: {.desplegable titulo="Solución"}
+    Se toma la parte par $p(x)=\frac{f(x)+f(-x)}2$ y la parte impar $q(x)=\frac{f(x)-f(-x)}2$:
+    $$p(x)=\frac12\left(\frac1{1+x}+\frac1{1-x}\right)=\frac1{1-x^2},\qquad q(x)=\frac12\left(\frac1{1+x}-\frac1{1-x}\right)=\frac{-x}{1-x^2}.$$
+    $p$ es par, $q$ es impar y $p+q=\frac{1-x}{1-x^2}=\frac1{1+x}$.
+    :::
 
 3.  Demuestre el inciso (1) de la proposición sobre sumas y productos, y el inciso (3) de la proposición sobre composiciones.
 
+    ::: {.desplegable titulo="Solución"}
+    Proposición 37 (1): si $f,g$ son pares, $(f+g)(-x)=f(-x)+g(-x)=f(x)+g(x)=(f+g)(x)$ y $(fg)(-x)=f(-x)g(-x)=f(x)g(x)$.
+
+    Proposición 39 (3): si $g$ y $f$ son impares, $(f\circ g)(-x)=f(g(-x))=f(-g(x))=-f(g(x))=-(f\circ g)(x)$.
+    :::
+
 4.  Sea $f:A\to\mathbb{R}$ impar con $0\in A$. Demuestre que $f(0)=0$. ¿Qué se puede decir si $f$ es par?
+
+    ::: {.desplegable titulo="Solución"}
+    De $f(-0)=-f(0)$ se obtiene $f(0)=-f(0)$, es decir, $2f(0)=0$ y $f(0)=0$.
+
+    Si $f$ es par, $f(0)$ puede ser cualquier número: la condición $f(-0)=f(0)$ no dice nada.
+    :::
 
 5.  Sea $f:A\to B$ biyectiva, con $A$ y $B$ simétricos. Demuestre que si $f$ es impar, entonces $f^{-1}$ es impar. ¿Puede ser biyectiva una función par?
 
+    ::: {.desplegable titulo="Solución"}
+    Sea $y\in B$ y $x=f^{-1}(y)$. Como $f$ es impar, $f(-x)=-f(x)=-y$, así que $f^{-1}(-y)=-x=-f^{-1}(y)$.
+
+    Una función par no puede ser inyectiva si su dominio tiene algún $x\neq0$, porque $f(x)=f(-x)$ con $x\neq-x$. La única posibilidad es $A=\{0\}$.
+    :::
+
 6.  Demuestre que $f(x)=x^3$ es creciente en $\mathbb{R}$. *Sugerencia:* $x_2^3-x_1^3=(x_2-x_1)(x_2^2+x_1x_2+x_1^2)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $x_1<x_2$, entonces $x_2^3-x_1^3=(x_2-x_1)(x_2^2+x_1x_2+x_1^2)$. El primer factor es positivo. El segundo es $\left(x_1+\frac{x_2}2\right)^2+\frac34x_2^2\geq0$, y es cero sólo si $x_2=0$ y $x_1=0$, imposible porque $x_1<x_2$. Así $x_1^3<x_2^3$.
+    :::
 
 7.  Sean $A$ simétrico con $0\in A$ y $f:A\to\mathbb{R}$ impar y creciente en $A^+$. Demuestre que $f$ es creciente en $A$.
 
+    ::: {.desplegable titulo="Solución"}
+    Sean $x_1<x_2$ en $A$. Si ambos son $\geq0$, se usa la hipótesis. Si ambos son $\leq0$, entonces $0\leq-x_2<-x_1$, y $f(-x_2)<f(-x_1)$; por imparidad, $-f(x_2)<-f(x_1)$, es decir, $f(x_1)<f(x_2)$. Si $x_1<0<x_2$, por los dos casos anteriores, $f(x_1)<f(0)<f(x_2)$, donde $f(0)=0$ por el ejercicio 4.
+    :::
+
 8.  Muestre con un ejemplo que la hipótesis de positividad es necesaria en la proposición sobre el producto de funciones crecientes.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=g(x)=x$ son crecientes en $\mathbb{R}$, pero $fg(x)=x^2$ no es creciente: $(-1)^2>0^2$.
+    :::
 
 9.  Sea $f:A\to\mathbb{R}$ con $f(x)>0$ para todo $x\in A$. Demuestre que si $f$ es creciente, entonces $\frac1f$ es decreciente, y que si $f$ es decreciente, entonces $\frac1f$ es creciente.
 
-10.  Sean $f:A\to\mathbb{R}$ y $g:B\to\mathbb{R}$ con $f(A)\subseteq B$. Demuestre que si $f$ y $g$ son crecientes, o ambas decrecientes, entonces $g\circ f$ es creciente; y que si una es creciente y la otra decreciente, entonces $g\circ f$ es decreciente.
+    ::: {.desplegable titulo="Solución"}
+    Si $f$ es creciente y $x_1<x_2$, entonces $0<f(x_1)<f(x_2)$ y, por la Proposición 9 (6), $\frac1{f(x_2)}<\frac1{f(x_1)}$; así $\frac1f$ es decreciente. El otro caso es igual, con las desigualdades al revés.
+    :::
 
-11.  Demuestre que $f(x)=\sqrt{x}$ es creciente en $[0,\infty)$ de dos maneras: directamente, usando $$\sqrt{x_2}-\sqrt{x_1}=\dfrac{x_2-x_1}{\sqrt{x_2}+\sqrt{x_1}},$$ y usando la Proposición [44](#r-prop-monotona-inyectiva).
+10. Sean $f:A\to\mathbb{R}$ y $g:B\to\mathbb{R}$ con $f(A)\subseteq B$. Demuestre que si $f$ y $g$ son crecientes, o ambas decrecientes, entonces $g\circ f$ es creciente; y que si una es creciente y la otra decreciente, entonces $g\circ f$ es decreciente.
 
-12.  Demuestre que $h:(0,1)\to\mathbb{R}$, $h(x)=1/x^3$, no es acotada.
+    ::: {.desplegable titulo="Solución"}
+    Si $f$ y $g$ son crecientes y $x_1<x_2$, entonces $f(x_1)<f(x_2)$ y $g(f(x_1))<g(f(x_2))$. Si ambas son decrecientes, $f(x_1)>f(x_2)$ y, como $g$ invierte el orden, $g(f(x_1))<g(f(x_2))$.
 
-13.  Demuestre que si $f,g:A\to\mathbb{R}$ son acotadas, entonces $f+g$ y $fg$ son acotadas. ¿Es cierto el recíproco?
+    Si $f$ es creciente y $g$ decreciente, $f(x_1)<f(x_2)$ da $g(f(x_1))>g(f(x_2))$. Si $f$ es decreciente y $g$ creciente, $f(x_1)>f(x_2)$ da $g(f(x_1))>g(f(x_2))$. En ambos casos $g\circ f$ es decreciente.
+    :::
 
-14.  Encuentre, si existen, el supremo, el ínfimo, el máximo y el mínimo de cada función, y justifique:  (a) $x^2$ en $(-1,2]$,  (b) $\dfrac{x}{1+|x|}$ en $\mathbb{R}$,  (c) $\chi_{\mathbb{Q}}$ en $[0,1]$,  (d) $1-\dfrac1x$ en $[1,\infty)$.
+11. Demuestre que $f(x)=\sqrt{x}$ es creciente en $[0,\infty)$ de dos maneras: directamente, usando $$\sqrt{x_2}-\sqrt{x_1}=\dfrac{x_2-x_1}{\sqrt{x_2}+\sqrt{x_1}},$$ y usando la Proposición [44](#r-prop-monotona-inyectiva).
 
-15.  Sea $f:A\to\mathbb{R}$ acotada, con $A\neq\varnothing$. Demuestre que $\sup_A(-f)=-\inf_A f$ y que $\sup_A(cf)=c\sup_A f$ si $c>0$. ¿Qué pasa si $c<0$?
+    ::: {.desplegable titulo="Solución"}
+    Directamente: si $0\leq x_1<x_2$, entonces $\sqrt{x_2}>0$ y $\sqrt{x_2}-\sqrt{x_1}=\frac{x_2-x_1}{\sqrt{x_2}+\sqrt{x_1}}>0$.
 
-16.  Enuncie y demuestre el análogo de la Proposición [54](#r-prop-sup-suma) para el ínfimo.
+    Con la Proposición 44: $x\mapsto x^2$ es creciente en $[0,\infty)$ (ejercicio 3 de la sección 1.2) y $[0,\infty)$ es su imagen. Su inversa es $\sqrt{\ }$, que por la proposición es creciente.
+    :::
 
-17.  Sea $f:[a,b]\to\mathbb{R}$ no decreciente. Demuestre que $f$ es acotada, que alcanza su mínimo en $a$ y su máximo en $b$.
+12. Demuestre que $h:(0,1)\to\mathbb{R}$, $h(x)=1/x^3$, no es acotada.
+
+    ::: {.desplegable titulo="Solución"}
+    Dado $M>0$, sea $x=\min\left\{\frac12,M^{-1/3}/2\right\}$, de modo que $x\in(0,1)$ y $x^3\leq\frac1{8M}$. Entonces $h(x)=\frac1{x^3}\geq8M>M$. Así ningún $M$ acota a $h$.
+    :::
+
+13. Demuestre que si $f,g:A\to\mathbb{R}$ son acotadas, entonces $f+g$ y $fg$ son acotadas. ¿Es cierto el recíproco?
+
+    ::: {.desplegable titulo="Solución"}
+    Si $|f(x)|\leq M$ y $|g(x)|\leq N$ para todo $x$, entonces $|f(x)+g(x)|\leq M+N$ y $|f(x)g(x)|\leq MN$.
+
+    El recíproco es falso: $f(x)=\frac1x$ y $g(x)=-\frac1x$ en $(0,1)$ no son acotadas, pero $f+g=0$ sí. Para el producto, $f(x)=x$ y $g(x)=\frac1x$ en $(0,1)$: $fg=1$ es acotada y $g$ no lo es.
+    :::
+
+14. Encuentre, si existen, el supremo, el ínfimo, el máximo y el mínimo de cada función, y justifique:  (a) $x^2$ en $(-1,2]$,  (b) $\dfrac{x}{1+|x|}$ en $\mathbb{R}$,  (c) $\chi_{\mathbb{Q}}$ en $[0,1]$,  (d) $1-\dfrac1x$ en $[1,\infty)$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) En $(-1,2]$, $x^2$ toma todos los valores de $[0,4]$: mínimo $0$ (en $x=0$) y máximo $4$ (en $x=2$).
+
+    (b) $\left|\frac x{1+|x|}\right|<1$, y para $x>0$ el cociente $1-\frac1{1+x}$ se acerca a $1$ tanto como se quiera. Así $\sup=1$, $\inf=-1$ (por imparidad) y no hay máximo ni mínimo.
+
+    (c) $\chi_{\mathbb{Q}}$ sólo toma los valores $0$ y $1$, y ambos en $[0,1]$: máximo $1$ (en los racionales) y mínimo $0$ (en los irracionales).
+
+    (d) $1-\frac1x$ es creciente en $[1,\infty)$: mínimo $0$ en $x=1$; $\sup=1$ y no hay máximo, porque $\frac1x>0$ pero puede hacerse menor que cualquier $\varepsilon>0$.
+    :::
+
+15. Sea $f:A\to\mathbb{R}$ acotada, con $A\neq\varnothing$. Demuestre que $\sup_A(-f)=-\inf_A f$ y que $\sup_A(cf)=c\sup_A f$ si $c>0$. ¿Qué pasa si $c<0$?
+
+    ::: {.desplegable titulo="Solución"}
+    $\sup_A(-f)$ es el supremo de $-f(A)$, que por el ejercicio 3 de la sección 1.4 es $-\inf f(A)=-\inf_Af$. Por el ejercicio 3 de la sección 1.5, $\sup(cf(A))=c\sup f(A)$ si $c>0$. Si $c<0$, $\sup_A(cf)=c\inf_Af$.
+    :::
+
+16. Enuncie y demuestre el análogo de la Proposición [54](#r-prop-sup-suma) para el ínfimo.
+
+    ::: {.desplegable titulo="Solución"}
+    **Enunciado.** Si $A\neq\varnothing$ y $f,g:A\to\mathbb{R}$ son acotadas inferiormente, entonces $f+g$ es acotada inferiormente y $\inf_A(f+g)\geq\inf_Af+\inf_Ag$.
+
+    **Demostración.** Para todo $x\in A$, $f(x)\geq\inf_Af$ y $g(x)\geq\inf_Ag$; sumando, $\inf_Af+\inf_Ag$ es cota inferior de $f+g$, y por lo tanto es menor o igual que la mayor de ellas, $\inf_A(f+g)$. También se puede aplicar la Proposición 54 a $-f$ y $-g$ y usar el ejercicio 15.
+    :::
+
+17. Sea $f:[a,b]\to\mathbb{R}$ no decreciente. Demuestre que $f$ es acotada, que alcanza su mínimo en $a$ y su máximo en $b$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para todo $x\in[a,b]$, $a\leq x\leq b$ y, como $f$ es no decreciente, $f(a)\leq f(x)\leq f(b)$. Así $f$ es acotada, $f(a)$ es su mínimo y $f(b)$ su máximo, porque ambos valores se alcanzan.
+    :::
 
 ::: {.pasos}
 [Anterior: 1.7. Funciones inyectivas, sobreyectivas y biyectivas](1-7-funciones-inyectivas-sobreyectivas-y-biyectivas.qmd){.anterior}

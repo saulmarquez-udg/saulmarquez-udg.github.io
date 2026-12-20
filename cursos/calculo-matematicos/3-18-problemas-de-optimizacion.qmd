@@ -119,23 +119,75 @@ Sea $x\in[0,d]$ la distancia horizontal recorrida en la arena (Figura [2](#r-fi
 
 1.  Encuentre dos números positivos cuya suma sea $20$ y cuyo producto sea máximo. ¿Y si se pide que la suma de sus cuadrados sea mínima?
 
+    ::: {.desplegable titulo="Solución"}
+    Si los números son $x$ y $20-x$ con $0<x<20$, el producto $P(x)=x(20-x)$ tiene $P'=20-2x=0$ en $x=10$, con $P''<0$: el máximo es $10\cdot10=100$.
+
+    La suma de cuadrados $S(x)=x^2+(20-x)^2$ tiene $S'=4x-40=0$ en $x=10$ y $S''=4>0$: el mínimo también ocurre en $x=10$, con $S=200$.
+    :::
+
 2.  Un granjero tiene $1200$ m de cerca para cercar un terreno rectangular junto a un río recto; no necesita cercar el lado del río. ¿Qué dimensiones maximizan el área?
+
+    ::: {.desplegable titulo="Solución"}
+    Si $x$ es el largo de los dos lados perpendiculares al río y $y$ el del lado paralelo, $2x+y=1200$ y el área es $A(x)=x(1200-2x)$, $0<x<600$. $A'=1200-4x=0$ en $x=300$, y $A''<0$. Dimensiones: $300$ m por $600$ m (el lado largo, paralelo al río); área $180\,000$ m$^2$.
+    :::
 
 3.  Encuentre las dimensiones del rectángulo de mayor área que puede inscribirse bajo la parábola $y=12-x^2$, con su base sobre el eje $x$.
 
+    ::: {.desplegable titulo="Solución"}
+    Por simetría, el rectángulo tiene vértices $(\pm x,0)$ y $(\pm x,12-x^2)$ con $0<x<\sqrt{12}$. Su área es $A(x)=2x(12-x^2)=24x-2x^3$, con $A'=24-6x^2=0$ en $x=2$. Como $A$ vale $0$ en los extremos, el máximo es $A(2)=32$: base $4$ y altura $8$.
+    :::
+
 4.  Encuentre el punto de la curva $y=\sqrt x$ más cercano al punto $(4,0)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Se minimiza el cuadrado de la distancia: $D(x)=(x-4)^2+(\sqrt x)^2=x^2-7x+16$ para $x\geq0$. $D'=2x-7=0$ en $x=\frac72$, que es mínimo porque $D''=2$. El punto es $\left(\frac72,\sqrt{\frac72}\right)$, a distancia $\frac{\sqrt{15}}2$.
+    :::
 
 5.  Se quiere construir una caja de base cuadrada, sin tapa, con un volumen de $32\,000$ cm$^3$. Encuentre las dimensiones que minimizan el material.
 
+    ::: {.desplegable titulo="Solución"}
+    Si la base es de $x\times x$ y la altura $h$, entonces $x^2h=32000$ y el área es $A=x^2+4xh=x^2+\frac{128000}x$, $x>0$. $A'=2x-\frac{128000}{x^2}=0$ en $x^3=64000$, es decir, $x=40$. Como $A\to\infty$ en $0$ y en $\infty$, es el mínimo. Dimensiones: base de $40\times40$ cm y altura $20$ cm.
+    :::
+
 6.  Una ventana tiene forma de rectángulo coronado por un semicírculo. Si el perímetro total es $P$, ¿qué dimensiones dejan pasar la mayor cantidad de luz?
+
+    ::: {.desplegable titulo="Solución"}
+    Si el ancho es $2r$ (el diámetro del semicírculo) y la altura del rectángulo $h$, entonces $P=2r+2h+\pi r$, así que $h=\frac{P-(2+\pi)r}2$. El área es
+    $$A(r)=2rh+\frac{\pi r^2}2=Pr-\left(2+\frac\pi2\right)r^2.$$
+    $A'=P-(4+\pi)r=0$ en $r=\frac P{4+\pi}$, con $A''<0$. Entonces $h=\frac P{4+\pi}=r$: la altura del rectángulo es igual al radio, es decir, a la mitad del ancho.
+    :::
 
 7.  Encuentre el cono circular recto de mayor volumen que puede inscribirse en una esfera de radio $R$.
 
+    ::: {.desplegable titulo="Solución"}
+    Si la altura del cono es $h$ y el radio de su base $r$, con el vértice en un polo de la esfera, $r^2=h(2R-h)$, para $0<h<2R$. El volumen es $V(h)=\frac\pi3h^2(2R-h)$. $V'=\frac\pi3(4Rh-3h^2)=0$ en $h=\frac{4R}3$, que es el máximo. Entonces $r^2=\frac{8R^2}9$ y $V=\frac{32\pi R^3}{81}$.
+    :::
+
 8.  Un hombre está en un bote a $3$ km de la costa, frente a un punto $A$, y quiere llegar a un punto $B$ de la costa a $8$ km de $A$. Rema a $4$ km/h y camina a $5$ km/h. ¿Dónde debe desembarcar para llegar lo antes posible? ¿Y si camina a $3$ km/h?
+
+    ::: {.desplegable titulo="Solución"}
+    Si desembarca a $x$ km de $A$ (hacia $B$), $0\leq x\leq8$, el tiempo es
+    $$T(x)=\frac{\sqrt{9+x^2}}4+\frac{8-x}5.$$
+    $T'=\frac x{4\sqrt{9+x^2}}-\frac15=0$ si $5x=4\sqrt{9+x^2}$, es decir, $9x^2=144$, $x=4$. Comparando, $T(0)=2.35$, $T(4)=2.05$ y $T(8)\approx2.14$: debe desembarcar a $4$ km de $A$.
+
+    Si camina a $3$ km/h, $T(x)=\frac{\sqrt{9+x^2}}4+\frac{8-x}3$ y $T'=0$ da $3x=4\sqrt{9+x^2}$, sin solución ($3x<4x\leq4\sqrt{9+x^2}$). Así $T'<0$ y el mínimo está en $x=8$: debe remar directamente hasta $B$.
+    :::
 
 9.  Dos postes de alturas $6$ m y $15$ m están a $25$ m de distancia. Se quiere tender un cable desde la punta de uno a un punto del suelo entre ellos y de ahí a la punta del otro. ¿Dónde debe estar ese punto para que el cable sea lo más corto posible? (*Sugerencia:* la respuesta tiene una interpretación con ángulos, como en el Ejemplo [7](#r-ej-snell).)
 
-10.  Sean $a_1,\dots,a_n$ números reales. Encuentre el valor de $x$ que minimiza $\sum_{i=1}^n(x-a_i)^2$. ¿Qué pasa si se minimiza $\sum_{i=1}^n|x-a_i|$?
+    ::: {.desplegable titulo="Solución"}
+    Pongamos el poste de $6$ m en $x=0$ y el de $15$ m en $x=25$. Si el punto del suelo está en $x$, la longitud es
+    $$L(x)=\sqrt{36+x^2}+\sqrt{225+(25-x)^2}.$$
+    $L'=\frac x{\sqrt{36+x^2}}-\frac{25-x}{\sqrt{225+(25-x)^2}}=0$ significa que los cosenos de los ángulos que forma cada tramo con el suelo son iguales: los ángulos son iguales, como en la reflexión de la luz. Equivalentemente, $\frac x6=\frac{25-x}{15}$ (triángulos semejantes), de donde $x=\frac{50}7\approx7.14$ m desde el poste de $6$ m. La longitud mínima es $\sqrt{25^2+21^2}=\sqrt{1066}\approx32.6$ m (la distancia de una punta al reflejo de la otra).
+    :::
+
+10. Sean $a_1,\dots,a_n$ números reales. Encuentre el valor de $x$ que minimiza $\sum_{i=1}^n(x-a_i)^2$. ¿Qué pasa si se minimiza $\sum_{i=1}^n|x-a_i|$?
+
+    ::: {.desplegable titulo="Solución"}
+    $F(x)=\sum(x-a_i)^2$ cumple $F'(x)=2\sum(x-a_i)=0$ si y sólo si $x=\frac1n\sum a_i$, y $F''=2n>0$: el mínimo está en la media $\bar a$.
+
+    $G(x)=\sum|x-a_i|$ es continua y lineal por partes. Fuera de los $a_i$, $G'(x)$ es (número de $a_i$ menores que $x$) menos (número de $a_i$ mayores que $x$). Esta cantidad es negativa mientras menos de la mitad de los datos esté a la izquierda y positiva cuando más de la mitad lo está. El mínimo se alcanza en la mediana: si $n$ es impar, en el dato central; si $n$ es par, en cualquier punto entre los dos datos centrales.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.17. Trazado de gráficas](3-17-trazado-de-graficas.qmd){.anterior}

@@ -82,17 +82,63 @@ Si $f\geq0$, la integral $\int_a^bf$ es el área de la región bajo la gráfica.
 1.  Sin calcular las integrales, demuestre que\
     $$\frac23\leq\int_0^1\frac{dx}{1+x^2}\leq1,$$  $\displaystyle\int_0^1x^3\,dx\leq\int_0^1x^2\,dx$  y  $\displaystyle\int_1^2\frac{dx}{x}\leq\frac34$. (*Sugerencia para la última:* divida en $\left[1,\frac32\right]$ y $\left[\frac32,2\right]$.)
 
+    ::: {.desplegable titulo="Solución"}
+    La cota $\frac12\leq\frac1{1+x^2}$ sólo daría $\frac12$ como cota inferior. Para obtener $\frac23$ se usa que $\frac1{1+u}\geq1-u$ para $u\geq0$ (pues $(1+u)(1-u)=1-u^2\leq1$). Con $u=x^2$: $\frac1{1+x^2}\geq1-x^2$, y por la monotonía de la integral,
+    $$\int_0^1\frac{dx}{1+x^2}\geq\int_0^1(1-x^2)\,dx=\frac23.$$
+    La cota superior sale de $\frac1{1+x^2}\leq1$.
+
+    En $[0,1]$, $x^3\leq x^2$, así que $\int_0^1x^3\leq\int_0^1x^2$.
+
+    Para la última: $\frac1x$ es convexa en $[1,2]$, así que queda debajo de sus cuerdas. En $\left[1,\frac32\right]$ la cuerda tiene integral $\frac12\cdot\frac{1+\frac23}2=\frac5{12}$; en $\left[\frac32,2\right]$, $\frac12\cdot\frac{\frac23+\frac12}2=\frac7{24}$. Así $\int_1^2\frac{dx}x\leq\frac5{12}+\frac7{24}=\frac{17}{24}<\frac34$. (Con sumas superiores en esos dos subintervalos sólo se obtiene $\frac12+\frac13=\frac56$, que no basta.)
+    :::
+
 2.  Use los ejemplos de esta semana y las propiedades para calcular $\int_{-2}^3(2x^2-5x+1)\,dx$. Interprete el resultado como área con signo.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $\int_a^bx^2\,dx=\frac{b^3-a^3}3$, $\int_a^bx\,dx=\frac{b^2-a^2}2$ y $\int_a^b1\,dx=b-a$, y la linealidad,
+    $$\int_{-2}^3(2x^2-5x+1)\,dx=2\cdot\frac{27+8}3-5\cdot\frac{9-4}2+5=\frac{70}3-\frac{25}2+5=\frac{95}6.$$
+    Es el área de la región bajo la parábola y sobre el eje $x$, menos el área de la región entre las raíces $\frac{5\pm\sqrt{17}}4$, donde la parábola queda bajo el eje.
+    :::
 
 3.  Use la geometría para calcular $\int_{-r}^r\sqrt{r^2-x^2}\,dx$ y $\int_0^3|x-1|\,dx$.
 
+    ::: {.desplegable titulo="Solución"}
+    $y=\sqrt{r^2-x^2}$ es la semicircunferencia superior de radio $r$, así que la integral es el área de un semicírculo: $\frac{\pi r^2}2$.
+
+    $|x-1|$ en $[0,3]$ forma dos triángulos: uno de base $1$ y altura $1$, y otro de base $2$ y altura $2$. La integral es $\frac12+2=\frac52$.
+    :::
+
 4.  Demuestre que si $f$ es integrable e impar en $[-a,a]$, entonces $\int_{-a}^af=0$; y que si es par, $\int_{-a}^af=2\int_0^af$. (*Sugerencia:* relacione las sumas de $f$ en particiones simétricas.)
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $P$ una partición de $[0,a]$ y $-P$ su reflejo en $[-a,0]$. Si $f$ es impar, en $[-x_i,-x_{i-1}]$ el supremo de $f$ es menos el ínfimo en $[x_{i-1},x_i]$. Así, para la partición simétrica $\tilde P=(-P)\cup P$,
+    $$U(f,\tilde P)=U(f,P)-L(f,P),\qquad L(f,\tilde P)=L(f,P)-U(f,P).$$
+    Como $f$ es integrable, con particiones finas $U(f,P)-L(f,P)\to0$, y ambas sumas tienden a $0$: $\int_{-a}^af=0$.
+
+    Si $f$ es par, los supremos e ínfimos en $[-x_i,-x_{i-1}]$ y en $[x_{i-1},x_i]$ coinciden, así que $U(f,\tilde P)=2U(f,P)$ y $L(f,\tilde P)=2L(f,P)$, y en el límite $\int_{-a}^af=2\int_0^af$.
+
+    (Alternativamente: $\int_{-a}^af=\int_{-a}^0f+\int_0^af$ y $\int_{-a}^0f(x)\,dx=\int_0^af(-x)\,dx$, por el cambio de variable que se verá más adelante.)
+    :::
 
 5.  Demuestre que si $f$ y $g$ son integrables, también lo es $\max\{f,g\}$. *Sugerencia:* $\max\{f,g\}=\frac{f+g+|f-g|}{2}$.
 
+    ::: {.desplegable titulo="Solución"}
+    $f+g$ y $f-g$ son integrables, y el valor absoluto de una función integrable es integrable. Así $|f-g|$ es integrable, y la combinación lineal $\frac{f+g+|f-g|}2=\max\{f,g\}$ también. La identidad se comprueba en cada punto: si $f(x)\geq g(x)$, el lado derecho es $\frac{f+g+f-g}2=f$; si no, es $g$.
+    :::
+
 6.  Sean $f$ integrable en $[a,b]$ y $g$ una función que difiere de $f$ sólo en un número finito de puntos. Demuestre que $g$ es integrable y $\int_a^bg=\int_a^bf$.
 
+    ::: {.desplegable titulo="Solución"}
+    $h=g-f$ vale $0$ salvo en un número finito de puntos $c_1,\dots,c_k$. Basta ver que $h$ es integrable con integral $0$; entonces $g=f+h$ lo es y $\int g=\int f$. Sea $K=\max|h(c_j)|$ y $\varepsilon>0$. Elegimos una partición en la que cada $c_j$ esté en subintervalos de longitud total menor que $\frac\varepsilon{2K}$ (cada punto toca a lo más dos subintervalos). En los demás subintervalos $h=0$. Entonces $U(h,P)\leq K\cdot\frac\varepsilon{2K}\cdot2=\varepsilon$ y $L(h,P)\geq-\varepsilon$. Como $L(h,P)\leq0\leq U(h,P)$ y $\varepsilon$ es arbitrario, $h$ es integrable con $\int h=0$.
+    :::
+
 7.  Demuestre la fórmula $\int_a^bf=\int_a^cf+\int_c^bf$ para cualquier orden de $a,b,c$, usando las convenciones.
+
+    ::: {.desplegable titulo="Solución"}
+    Las convenciones son $\int_a^af=0$ y $\int_b^af=-\int_a^bf$. La fórmula está probada para $a<c<b$. Los demás casos se reducen a éste. Por ejemplo, si $c<a<b$, la fórmula probada da $\int_c^bf=\int_c^af+\int_a^bf$, es decir,
+    $$\int_a^bf=\int_c^bf-\int_c^af=\int_c^bf+\int_a^cf.$$
+    Si $a<b<c$: $\int_a^cf=\int_a^bf+\int_b^cf$, así que $\int_a^bf=\int_a^cf-\int_b^cf=\int_a^cf+\int_c^bf$. Los casos con $b<a$ se obtienen de éstos cambiando el signo de ambos lados, y los casos en que dos de los puntos coinciden son inmediatos con $\int_a^af=0$.
+    :::
 
 ::: {.pasos}
 [Anterior: 4.4. Funciones integrables](4-4-funciones-integrables.qmd){.anterior}

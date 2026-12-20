@@ -85,11 +85,37 @@ Sea $0<x<\frac\pi2$ y consideremos, en la circunferencia unitaria, los puntos $O
     
     5.  $$\lim_{x\to\pi}\frac{\operatorname{sen} x}{x-\pi}$$
 
+    ::: {.desplegable titulo="Solución"}
+    1. $\frac{\operatorname{sen}^23x}{x^2}=9\left(\frac{\operatorname{sen}3x}{3x}\right)^2\to9$.
+
+    2. $\frac{\tan2x}{\operatorname{sen}5x}=\frac{\operatorname{sen}2x}{2x}\cdot\frac{5x}{\operatorname{sen}5x}\cdot\frac1{\cos2x}\cdot\frac25\to\frac25$.
+
+    3. $\frac{x\operatorname{sen}x}{1-\cos x}=\frac{x\operatorname{sen}x(1+\cos x)}{\operatorname{sen}^2x}=\frac x{\operatorname{sen}x}(1+\cos x)\to2$.
+
+    4. Dividiendo entre $x$: $\frac{\tan^2x/x+2}{1+x}$. Como $\frac{\tan^2x}x=\frac{\tan x}x\tan x\to1\cdot0=0$, el límite es $2$.
+
+    5. Con $h=x-\pi$, $\operatorname{sen}x=\operatorname{sen}(h+\pi)=-\operatorname{sen}h$, así que el cociente es $-\frac{\operatorname{sen}h}h\to-1$.
+    :::
+
 2.  Demuestre que $\displaystyle\lim_{x\to0}\frac{\sec x-1}{x}=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{\sec x-1}x=\frac{1-\cos x}{x\cos x}=\frac{1-\cos x}x\cdot\frac1{\cos x}\to0\cdot1=0$.
+    :::
 
 3.  Demuestre que $\displaystyle\lim_{x\to0}\frac{\arctan x}{x}=1$. *Sugerencia:* cambio de variable $y=\arctan x$; admita que $\lim_{x\to0}\arctan x=0$ (Semana 5).
 
+    ::: {.desplegable titulo="Solución"}
+    Sea $y=\arctan x$, de modo que $x=\tan y$ y $y\to0$ cuando $x\to0$ (con $y\neq0$ si $x\neq0$). Entonces
+    $$\frac{\arctan x}x=\frac y{\tan y}=\frac{y}{\operatorname{sen}y}\cos y\to1.$$
+    :::
+
 4.  Calcule $$\lim_{x\to0}\frac{x^2(3+\operatorname{sen} x)}{(x+\operatorname{sen} x)^2}.$$
+
+    ::: {.desplegable titulo="Solución"}
+    Dividiendo numerador y denominador entre $x^2$:
+    $$\frac{3+\operatorname{sen}x}{\left(1+\frac{\operatorname{sen}x}x\right)^2}\to\frac{3}{(1+1)^2}=\frac34.$$
+    :::
 
 ::: {.pasos}
 [Anterior: 2.4. Álgebra de límites y teorema del sándwich](2-4-algebra-de-limites-y-teorema-del-sandwich.qmd){.anterior}

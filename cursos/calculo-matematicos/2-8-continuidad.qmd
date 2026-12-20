@@ -201,26 +201,96 @@ Que $F$ sea continua en $x_0$ es inmediato de la Proposición [2](#r-prop-conti
 
 1.  Demuestre con la definición $\varepsilon$-$\delta$ que $f(x)=x^2$ es continua en todo $x_0\in\mathbb{R}$ y que $g(x)=\frac1x$ es continua en todo $x_0\neq0$.
 
+    ::: {.desplegable titulo="Solución"}
+    $|x^2-x_0^2|=|x-x_0||x+x_0|$. Si $|x-x_0|<1$, entonces $|x+x_0|<2|x_0|+1$. Se toma $\delta=\min\left\{1,\frac\varepsilon{2|x_0|+1}\right\}$.
+
+    $\left|\frac1x-\frac1{x_0}\right|=\frac{|x-x_0|}{|x||x_0|}$. Si $|x-x_0|<\frac{|x_0|}2$, entonces $|x|>\frac{|x_0|}2$ y la expresión es $<\frac{2|x-x_0|}{x_0^2}$. Se toma $\delta=\min\left\{\frac{|x_0|}2,\frac{\varepsilon x_0^2}2\right\}$.
+    :::
+
 2.  Demuestre que si $f$ es continua en $x_0$, entonces $|f|$ es continua en $x_0$. ¿Es cierto el recíproco?
+
+    ::: {.desplegable titulo="Solución"}
+    $\big||f(x)|-|f(x_0)|\big|\leq|f(x)-f(x_0)|$, así que el mismo $\delta$ sirve.
+
+    El recíproco es falso: $f(x)=1$ si $x\geq0$ y $f(x)=-1$ si $x<0$ es discontinua en $0$, pero $|f|=1$ es continua.
+    :::
 
 3.  Dé ejemplos de funciones $f$ y $g$, ambas discontinuas en $x_0$, tales que $f+g$ sea continua en $x_0$; y otras tales que $fg$ sea continua en $x_0$.
 
+    ::: {.desplegable titulo="Solución"}
+    Suma: $f=\operatorname{sgn}$ y $g=-\operatorname{sgn}$ son discontinuas en $0$ y $f+g=0$ es continua.
+
+    Producto: $f=g=$ la función del ejercicio anterior ($1$ en $[0,\infty)$, $-1$ en $(-\infty,0)$); $fg=1$ es continua.
+    :::
+
 4.  Determine en qué puntos es continua:  (a) $\lfloor x\rfloor+\lfloor-x\rfloor$,  (b) $x\lfloor x\rfloor$,  (c) $x^2\chi_{\mathbb{Q}}(x)$,  (d) $(x-1)(x-2)\chi_{\mathbb{Q}}(x)$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) Vale $0$ en los enteros y $-1$ fuera de ellos: es continua exactamente en $\mathbb{R}\setminus\mathbb{Z}$.
+
+    (b) En cada entero $n$, los laterales son $n(n-1)$ por la izquierda y $n\cdot n$ por la derecha; coinciden sólo si $n=0$. Es continua en $(\mathbb{R}\setminus\mathbb{Z})\cup\{0\}$.
+
+    (c) En $x_0$, los valores cerca de $x_0$ son $x^2$ (racionales) o $0$ (irracionales). Hay continuidad sólo si $x_0^2=0$: es continua sólo en $0$, porque $|x^2\chi_{\mathbb{Q}}(x)|\leq x^2$.
+
+    (d) Por el mismo argumento, es continua exactamente donde $(x-1)(x-2)=0$: en $1$ y en $2$.
+    :::
 
 5.  Sea $f:\mathbb{R}\to\mathbb{R}$ tal que $f(x+y)=f(x)+f(y)$ para todos $x,y$. Demuestre que si $f$ es continua en $0$, entonces es continua en todo $\mathbb{R}$.
 
+    ::: {.desplegable titulo="Solución"}
+    $f(0)=f(0+0)=2f(0)$, así que $f(0)=0$. Para $x_0\in\mathbb{R}$, $f(x_0+h)-f(x_0)=f(h)\to f(0)=0$ cuando $h\to0$, por la continuidad en $0$. Así $f$ es continua en $x_0$.
+    :::
+
 6.  Sean $f,g:\mathbb{R}\to\mathbb{R}$ continuas tales que $f(q)=g(q)$ para todo $q\in\mathbb{Q}$. Demuestre que $f=g$.
 
+    ::: {.desplegable titulo="Solución"}
+    Sea $x\in\mathbb{R}$ y sea $(q_n)$ una sucesión de racionales con $q_n\to x$. Por la continuidad, $f(x)=\lim f(q_n)=\lim g(q_n)=g(x)$.
+    :::
+
 7.  (Función de Thomae.) Sea $T:\mathbb{R}\to\mathbb{R}$ dada por $T(x)=\frac1q$ si $x=\frac pq$ con $p\in\mathbb{Z}$, $q\in\mathbb{N}$ y $\frac pq$ en su mínima expresión, y $T(x)=0$ si $x$ es irracional. Demuestre que $T$ es discontinua en cada racional. (Se puede probar que es continua en cada irracional: en cualquier intervalo acotado hay sólo un número finito de racionales con denominador $q\leq N$.)
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $x_0=\frac pq$ racional, de modo que $T(x_0)=\frac1q>0$. Hay irracionales $r_n\to x_0$, y $T(r_n)=0\not\to\frac1q$. Por la caracterización por sucesiones, $T$ no es continua en $x_0$.
+    :::
 
 8.  Clasifique las discontinuidades de:\
     (a) $\operatorname{sgn}(x)$,  (b) $x\operatorname{sgn}(x)$,  (c) $\lfloor x\rfloor+\lfloor-x\rfloor$,  (d) $f(x)=\frac{x^2-4}{x-2}$ si $x\neq2$ y $f(2)=1$,  (e) $f(x)=\frac{1}{x}$ si $x\neq0$ y $f(0)=0$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $\operatorname{sgn}$: en $0$, salto (laterales $-1$ y $1$).
+
+    (b) $x\operatorname{sgn}x=|x|$ es continua: no hay discontinuidades.
+
+    (c) $\lfloor x\rfloor+\lfloor-x\rfloor$: en cada entero, discontinuidad evitable (el límite es $-1$ y el valor es $0$).
+
+    (d) En $2$, discontinuidad evitable: el límite es $4$ y $f(2)=1$.
+
+    (e) En $0$, discontinuidad esencial (de segunda especie): los laterales son $\pm\infty$.
+    :::
+
 9.  Decida si cada función admite extensión continua al punto indicado y, en su caso, encuéntrela:  (a) $\frac{1-\cos x}{x^2}$ en $0$,  (b) $\frac{\sqrt{x}-2}{x-4}$ en $4$,  (c) $\frac{|x|}{x}$ en $0$,  (d) $x^2\operatorname{sen}\frac{1}{x}$ en $0$.
 
-10.  Encuentre $a$ y $b$ tales que $f$ sea continua en $\mathbb{R}$, donde $f(x)=\frac{\operatorname{sen}ax}{x}$ si $x<0$, $f(x)=b$ si $x=0$ y $f(x)=x^2+3$ si $x>0$.
+    ::: {.desplegable titulo="Solución"}
+    (a) Sí: $\frac{1-\cos x}{x^2}=\frac{\operatorname{sen}^2x}{x^2(1+\cos x)}\to\frac12$. Se define $f(0)=\frac12$.
 
-11.  Demuestre que una función monótona en un intervalo abierto sólo puede tener discontinuidades de salto. *Sugerencia:* si $f$ es no decreciente, pruebe que $\lim_{x\to x_0^-}f(x)=\sup\{f(x):x<x_0\}$.
+    (b) Sí: $\frac{\sqrt x-2}{x-4}=\frac1{\sqrt x+2}\to\frac14$. Se define $f(4)=\frac14$.
+
+    (c) No: los laterales son $1$ y $-1$.
+
+    (d) Sí: $|x^2\operatorname{sen}\frac1x|\leq x^2\to0$. Se define $f(0)=0$.
+    :::
+
+10. Encuentre $a$ y $b$ tales que $f$ sea continua en $\mathbb{R}$, donde $f(x)=\frac{\operatorname{sen}ax}{x}$ si $x<0$, $f(x)=b$ si $x=0$ y $f(x)=x^2+3$ si $x>0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por la derecha, $f\to3$. Por la izquierda, $\frac{\operatorname{sen}ax}x\to a$ (si $a\neq0$, escribiendo $a\frac{\operatorname{sen}ax}{ax}$; si $a=0$, el cociente es $0$). La continuidad en $0$ exige $a=3$ y $b=3$. En los demás puntos $f$ es continua por ser cociente o polinomio.
+    :::
+
+11. Demuestre que una función monótona en un intervalo abierto sólo puede tener discontinuidades de salto. *Sugerencia:* si $f$ es no decreciente, pruebe que $\lim_{x\to x_0^-}f(x)=\sup\{f(x):x<x_0\}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $f$ no decreciente en $(a,b)$ y $x_0\in(a,b)$. El conjunto $\{f(x): a<x<x_0\}$ está acotado por $f(x_0)$; sea $s$ su supremo. Dado $\varepsilon>0$, existe $x_1<x_0$ con $f(x_1)>s-\varepsilon$, y para $x_1<x<x_0$, $s-\varepsilon<f(x_1)\leq f(x)\leq s$. Así $\lim_{x\to x_0^-}f(x)=s$. De la misma forma, $\lim_{x\to x_0^+}f(x)=\inf\{f(x):x>x_0\}$. Ambos laterales existen y son finitos, así que una discontinuidad sólo puede ser evitable o de salto; y como $s\leq f(x_0)\leq\inf\{f(x):x>x_0\}$, si los laterales coinciden su valor común es $f(x_0)$. Por lo tanto, las discontinuidades son de salto.
+    :::
 
 ::: {.pasos}
 [Anterior: 2.7. Formas indeterminadas y técnicas algebraicas](2-7-formas-indeterminadas-y-tecnicas-algebraicas.qmd){.anterior}

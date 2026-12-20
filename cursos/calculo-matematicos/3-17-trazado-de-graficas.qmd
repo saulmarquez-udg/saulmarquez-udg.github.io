@@ -59,23 +59,93 @@ La gráfica está en la Figura [3](#r-fig-graficas).
 
 1.  $x^3-3x^2-9x+5$
 
+    ::: {.desplegable titulo="Solución"}
+    Polinomio, sin asíntotas. $f'=3(x+1)(x-3)$: crece en $(-\infty,-1]$, decrece en $[-1,3]$, crece en $[3,\infty)$; máximo local $f(-1)=10$, mínimo local $f(3)=-22$. $f''=6(x-1)$: cóncava en $(-\infty,1]$, convexa en $[1,\infty)$, inflexión en $(1,-6)$. Corta al eje $y$ en $5$.
+
+    ::: {.grafica f="x^3-3*x^2-9*x+5" x="-4,6" y="-30,20" ejes="x, y"}
+    :::
+    :::
+
 2.  $\dfrac{x}{x^2+1}$
+
+    ::: {.desplegable titulo="Solución"}
+    Dominio $\mathbb{R}$, impar, $f(0)=0$; asíntota horizontal $y=0$. $f'=\frac{1-x^2}{(1+x^2)^2}$: decrece en $(-\infty,-1]$, crece en $[-1,1]$, decrece en $[1,\infty)$; mínimo $f(-1)=-\frac12$ y máximo $f(1)=\frac12$, ambos globales. $f''=\frac{2x(x^2-3)}{(1+x^2)^3}$: inflexiones en $0$ y en $\pm\sqrt3$, con valores $0$ y $\pm\frac{\sqrt3}4$.
+
+    ::: {.grafica f="x/(x^2+1)" x="-6,6" y="-1,1" ejes="x, y"}
+    :::
+    :::
 
 3.  $\dfrac{x^2-4}{x^2-1}$
 
+    ::: {.desplegable titulo="Solución"}
+    Dominio $\mathbb{R}\setminus\{\pm1\}$, par. Cortes: $(\pm2,0)$ y $(0,4)$. Asíntotas verticales $x=\pm1$ y horizontal $y=1$. $f'=\frac{6x}{(x^2-1)^2}$: decrece para $x<0$ y crece para $x>0$ (fuera de $\pm1$); mínimo local $f(0)=4$. $f''=-\frac{6(3x^2+1)}{(x^2-1)^3}$: convexa en $(-1,1)$, cóncava si $|x|>1$; no hay inflexiones (el cambio ocurre en las asíntotas).
+
+    ::: {.grafica f="(x^2-4)/(x^2-1)" x="-5,5" y="-6,8" ejes="x, y"}
+    :::
+    :::
+
 4.  $e^{-x^2}$
+
+    ::: {.desplegable titulo="Solución"}
+    Dominio $\mathbb{R}$, par, positiva; asíntota $y=0$. Máximo global $f(0)=1$; crece en $(-\infty,0]$ y decrece en $[0,\infty)$. Inflexiones en $\pm\frac1{\sqrt2}$, con valor $e^{-1/2}\approx0.61$; cóncava entre ellas y convexa fuera.
+
+    ::: {.grafica f="exp(-x^2)" x="-3,3" y="-0.3,1.3" ejes="x, y"}
+    :::
+    :::
 
 5.  $x^2\ln x$
 
+    ::: {.desplegable titulo="Solución"}
+    Dominio $(0,\infty)$. $f\to0$ cuando $x\to0^+$ (L'Hôpital) y $f\to\infty$ cuando $x\to\infty$. Se anula en $x=1$. $f'=x(2\ln x+1)$: decrece en $\left(0,e^{-1/2}\right]$ y crece después; mínimo $f(e^{-1/2})=-\frac1{2e}\approx-0.18$. $f''=2\ln x+3$: inflexión en $x=e^{-3/2}$, con valor $-\frac3{2e^3}\approx-0.075$.
+
+    ::: {.grafica f="x^2*log(x)" desde="0.001" x="-0.2,2" y="-0.4,1.5" ejes="x, y"}
+    :::
+    :::
+
 6.  $x-2\operatorname{sen}x$ en $[0,2\pi]$
+
+    ::: {.desplegable titulo="Solución"}
+    $f'=1-2\cos x$: decrece en $\left[0,\frac\pi3\right]$, crece en $\left[\frac\pi3,\frac{5\pi}3\right]$, decrece en $\left[\frac{5\pi}3,2\pi\right]$. Mínimo $\frac\pi3-\sqrt3\approx-0.69$, máximo $\frac{5\pi}3+\sqrt3\approx6.97$. $f''=2\operatorname{sen}x$: convexa en $[0,\pi]$, cóncava en $[\pi,2\pi]$, inflexión en $(\pi,\pi)$.
+
+    ::: {.grafica f="x-2*sin(x)" desde="0" hasta="6.2832" x="-0.5,6.8" y="-1.5,7.5" ejes="x, y"}
+    :::
+    :::
 
 7.  $\dfrac{x^3}{x^2-4}$
 
+    ::: {.desplegable titulo="Solución"}
+    Dominio $\mathbb{R}\setminus\{\pm2\}$, impar. Asíntotas verticales $x=\pm2$; como $\frac{x^3}{x^2-4}=x+\frac{4x}{x^2-4}$, asíntota oblicua $y=x$. $f'=\frac{x^2(x^2-12)}{(x^2-4)^2}$: crece si $|x|\geq2\sqrt3$, decrece en $(-2\sqrt3,-2)$, $(-2,2)$ y $(2,2\sqrt3)$. Máximo local $f(-2\sqrt3)=-3\sqrt3$, mínimo local $f(2\sqrt3)=3\sqrt3$. En $0$ la tangente es horizontal pero no hay extremo. $f''=\frac{8x(x^2+12)}{(x^2-4)^3}$: inflexión en $(0,0)$.
+
+    ::: {.grafica f="x^3/(x^2-4)" x="-8,8" y="-12,12" ejes="x, y"}
+    :::
+    :::
+
 8.  $x^{2/3}(x-5)$
+
+    ::: {.desplegable titulo="Solución"}
+    Dominio $\mathbb{R}$. Cortes en $0$ y $5$. $f'=\frac{5(x-2)}{3\sqrt[3]x}$: crece en $(-\infty,0]$, decrece en $[0,2]$, crece en $[2,\infty)$. Máximo local $f(0)=0$ (un pico: $f'$ no existe), mínimo local $f(2)=-3\sqrt[3]4\approx-4.76$. $f''=\frac{10(x+1)}{9x\sqrt[3]x}$: cóncava en $(-\infty,-1]$, convexa en $[-1,0)$ y en $(0,\infty)$; inflexión en $(-1,-6)$.
+
+    ::: {.grafica f="abs(x)^(2/3)*(x-5)" x="-3,7" y="-10,6" ejes="x, y"}
+    :::
+    :::
 
 9.  $\sqrt{x^2+1}-x$
 
-10.  $\arctan x-\dfrac{x}{2}$
+    ::: {.desplegable titulo="Solución"}
+    Dominio $\mathbb{R}$. $f(x)=\frac1{\sqrt{x^2+1}+x}>0$. Asíntota horizontal $y=0$ en $\infty$ y oblicua $y=-2x$ en $-\infty$ (pues $\sqrt{x^2+1}+x\to0$ cuando $x\to-\infty$). $f'=\frac{x-\sqrt{x^2+1}}{\sqrt{x^2+1}}<0$: decreciente. $f''=(x^2+1)^{-3/2}>0$: convexa. Sin extremos ni inflexiones.
+
+    ::: {.grafica f="sqrt(x^2+1)-x" g="-2*x" x="-4,4" y="-1,8" ejes="x, y"}
+    :::
+    :::
+
+10. $\arctan x-\dfrac{x}{2}$
+
+    ::: {.desplegable titulo="Solución"}
+    Dominio $\mathbb{R}$, impar. Asíntotas oblicuas $y=-\frac x2+\frac\pi2$ en $\infty$ y $y=-\frac x2-\frac\pi2$ en $-\infty$. $f'=\frac{1-x^2}{2(1+x^2)}$: decrece si $|x|\geq1$, crece en $[-1,1]$. Mínimo local $f(-1)=-\frac\pi4+\frac12\approx-0.29$ y máximo local $f(1)=\frac\pi4-\frac12\approx0.29$. $f''=-\frac{2x}{(1+x^2)^2}$: convexa para $x\leq0$, cóncava para $x\geq0$; inflexión en $(0,0)$.
+
+    ::: {.grafica f="atan(x)-x/2" x="-6,6" y="-2,2" ejes="x, y"}
+    :::
+    :::
 
 ::: {.pasos}
 [Anterior: 3.16. Convexidad](3-16-convexidad.qmd){.anterior}

@@ -181,13 +181,51 @@ Probamos (4); los demás incisos son análogos y se dejan como ejercicio. Para $
 1.  Determine el dominio natural de:\
     (a) $\sqrt{4-x^2}$,  (b) $\dfrac{1}{x^2-5x+6}$,  (c) $\sqrt{\dfrac{x+1}{x-2}}$,  (d) $\sqrt{x}+\sqrt{-x}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Se necesita $4-x^2\geq0$, es decir, $x\in[-2,2]$.
+
+    (b) Se necesita $x^2-5x+6=(x-2)(x-3)\neq0$: el dominio es $\mathbb{R}\setminus\{2,3\}$.
+
+    (c) Se necesita $x\neq2$ y $\frac{x+1}{x-2}\geq0$: el dominio es $(-\infty,-1]\cup(2,\infty)$.
+
+    (d) Se necesita $x\geq0$ y $-x\geq0$: el dominio es $\{0\}$.
+    :::
+
 2.  Sea $f(x)=x^2$. Calcule $f\big((-3,1]\big)$, $f^{-1}\big([4,9)\big)$ y $f^{-1}\big([-1,1]\big)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f\big((-3,1]\big)=[0,9)$: si $-3<x\leq1$, entonces $0\leq x^2<9$, y todo $y\in[0,9)$ es $f(x)$ con $x=-\sqrt y\in(-3,0]$.
+
+    $f^{-1}\big([4,9)\big)=\{x: 4\leq x^2<9\}=(-3,-2]\cup[2,3)$.
+
+    $f^{-1}\big([-1,1]\big)=\{x: x^2\leq1\}=[-1,1]$, porque $x^2\geq0>-1$ siempre.
+    :::
 
 3.  Sean $f:A\to B$, $C_1,C_2\subseteq A$ y $D_1,D_2\subseteq B$. Demuestre que $f^{-1}(D_1\cup D_2)=f^{-1}(D_1)\cup f^{-1}(D_2)$, $f^{-1}(D_1\cap D_2)=f^{-1}(D_1)\cap f^{-1}(D_2)$ y $f(C_1\cup C_2)=f(C_1)\cup f(C_2)$. Muestre con un ejemplo que $f(C_1\cap C_2)$ puede ser distinto de $f(C_1)\cap f(C_2)$.
 
+    ::: {.desplegable titulo="Solución"}
+    $x\in f^{-1}(D_1\cup D_2)$ si y sólo si $f(x)\in D_1$ o $f(x)\in D_2$, si y sólo si $x\in f^{-1}(D_1)\cup f^{-1}(D_2)$. Lo mismo con "y" en lugar de "o" da la igualdad para la intersección.
+
+    $y\in f(C_1\cup C_2)$ si y sólo si existe $x\in C_1\cup C_2$ con $f(x)=y$, si y sólo si existe tal $x$ en $C_1$ o en $C_2$, si y sólo si $y\in f(C_1)\cup f(C_2)$.
+
+    Ejemplo: $f(x)=x^2$, $C_1=\{-1\}$, $C_2=\{1\}$. Entonces $f(C_1\cap C_2)=f(\varnothing)=\varnothing$, mientras que $f(C_1)\cap f(C_2)=\{1\}$. En general sólo se tiene $f(C_1\cap C_2)\subseteq f(C_1)\cap f(C_2)$.
+    :::
+
 4.  Para $f(x)=\frac{1}{x}$ y $g(x)=x^2-1$, encuentre $f\circ g$ y $g\circ f$ con sus dominios.
 
+    ::: {.desplegable titulo="Solución"}
+    $(f\circ g)(x)=\frac1{x^2-1}$, definida cuando $x^2-1\neq0$: dominio $\mathbb{R}\setminus\{-1,1\}$.
+
+    $(g\circ f)(x)=\frac1{x^2}-1$, definida cuando $x\neq0$ (para que exista $f(x)$): dominio $\mathbb{R}\setminus\{0\}$.
+    :::
+
 5.  Describa geométricamente la relación entre la gráfica de $f$ y las de $cf$ y $x\mapsto f(cx)$, con $c>0$, y demuéstrelo como en la Proposición [14](#r-prop-transformaciones).
+
+    ::: {.desplegable titulo="Solución"}
+    La gráfica de $cf$ se obtiene estirando (si $c>1$) o comprimiendo (si $0<c<1$) verticalmente la de $f$ por el factor $c$: $\operatorname{graf}(cf)=\{(x,cy): (x,y)\in\operatorname{graf}(f)\}$, pues $(x,y)\in\operatorname{graf}(f)$ si y sólo si $(x,cy)\in\operatorname{graf}(cf)$.
+
+    La gráfica de $g(x)=f(cx)$, definida en $\frac1cA$, se obtiene comprimiendo (si $c>1$) o estirando (si $0<c<1$) horizontalmente por el factor $\frac1c$: $\operatorname{graf}(g)=\left\{\left(\frac xc,y\right): (x,y)\in\operatorname{graf}(f)\right\}$. En efecto, $(u,v)\in\operatorname{graf}(g)$ si y sólo si $v=f(cu)$, si y sólo si $(cu,v)\in\operatorname{graf}(f)$; basta escribir $x=cu$.
+    :::
 
 ::: {.pasos}
 [Anterior: 1.5. El axioma del supremo](1-5-el-axioma-del-supremo.qmd){.anterior}

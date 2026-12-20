@@ -150,18 +150,66 @@ Negando la definición, $f(x)$ *no* tiende a $L$ cuando $x\to x_0$ si y sólo si
 
 1.  Encuentre el conjunto de puntos de acumulación de:  (a) $(0,1)\cup\{3\}$,  (b) $\mathbb{N}$,  (c) $\left\{\frac1n:n\in\mathbb{N}\right\}$,  (d) $\mathbb{R}\setminus\mathbb{Q}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $[0,1]$: todo punto de $[0,1]$ tiene puntos de $(0,1)$ distintos de él tan cerca como se quiera; $3$ es aislado y cualquier otro punto está a distancia positiva del conjunto.
+
+    (b) $\varnothing$: cada intervalo $(x-\frac12,x+\frac12)$ contiene a lo más un natural.
+
+    (c) $\{0\}$: $\frac1n\to0$ con $\frac1n\neq0$; cada $\frac1n$ es aislado, y cualquier otro punto distinto de $0$ está a distancia positiva del conjunto.
+
+    (d) $\mathbb{R}$: todo intervalo abierto contiene irracionales distintos de cualquier punto dado.
+    :::
+
 2.  Demuestre con la definición $\varepsilon$-$\delta$:\
     (a) $\lim_{x\to -2}(5-2x)=9$,  (b) $\lim_{x\to -1}\dfrac{x^2-5x-6}{x+1}=-7$,  (c) $\lim_{x\to 2}(x^2+x)=6$,  (d) $\lim_{x\to 1}\dfrac{1}{x}=1$,  (e) $\lim_{x\to 0}\dfrac{x^2}{|x|}=0$,  (f) $\lim_{x\to 9}\sqrt x=3$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $|5-2x-9|=2|x+2|$. Se toma $\delta=\frac\varepsilon2$.
+
+    (b) Para $x\neq-1$, $\frac{x^2-5x-6}{x+1}=\frac{(x-6)(x+1)}{x+1}=x-6$, y $|x-6-(-7)|=|x+1|$. Se toma $\delta=\varepsilon$.
+
+    (c) $|x^2+x-6|=|x-2||x+3|$. Si $|x-2|<1$, entonces $|x+3|<6$. Se toma $\delta=\min\left\{1,\frac\varepsilon6\right\}$.
+
+    (d) $\left|\frac1x-1\right|=\frac{|x-1|}{|x|}$. Si $|x-1|<\frac12$, entonces $|x|>\frac12$ y el cociente es $<2|x-1|$. Se toma $\delta=\min\left\{\frac12,\frac\varepsilon2\right\}$.
+
+    (e) Para $x\neq0$, $\frac{x^2}{|x|}=|x|$. Se toma $\delta=\varepsilon$.
+
+    (f) $|\sqrt x-3|=\frac{|x-9|}{\sqrt x+3}\leq\frac{|x-9|}3$ para $x\geq0$. Se toma $\delta=\min\{9,3\varepsilon\}$, que además garantiza $x>0$.
+    :::
+
 3.  Demuestre que $\lim_{x\to 2}x^3=8$. *Sugerencia:* $x^3-8=(x-2)(x^2+2x+4)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $|x^3-8|=|x-2|\,|x^2+2x+4|$. Si $|x-2|<1$, entonces $1<x<3$ y $x^2+2x+4<9+6+4=19$. Se toma $\delta=\min\left\{1,\frac\varepsilon{19}\right\}$.
+    :::
 
 4.  Para $\varepsilon=0.01$, encuentre un $\delta$ que funcione en la definición de $\lim_{x\to 3}x^2=9$. ¿Funciona $\delta=0.01$? ¿Y $\delta=0.002$?
 
+    ::: {.desplegable titulo="Solución"}
+    $|x^2-9|=|x-3||x+3|$, y si $|x-3|<1$, entonces $|x+3|<7$; así sirve $\delta=\min\{1,\frac{0.01}7\}=\frac1{700}\approx0.00143$.
+
+    Ninguno de los dos valores propuestos funciona. Con $\delta=0.01$, el punto $x=3.009$ cumple $|x-3|<0.01$, pero $x^2-9=0.054081>0.01$. Con $\delta=0.002$, el punto $x=3.0019$ cumple $|x-3|<0.002$, pero $x^2-9=0.01140361>0.01$. El mayor $\delta$ que funciona es $\sqrt{9.01}-3\approx0.001666$.
+    :::
+
 5.  Demuestre que $\lim_{x\to 0}\operatorname{sgn}(x)$ no existe, y que la función $x\,\chi_{\mathbb{Q}}(x)$ no tiene límite en ningún $x_0\neq 0$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\operatorname{sgn}x$ vale $1$ en $\left(0,\delta\right)$ y $-1$ en $(-\delta,0)$ para todo $\delta$. Si el límite fuera $L$, con $\varepsilon=1$ habría un $\delta$ con $|1-L|<1$ y $|-1-L|<1$, de donde $2=|1-(-1)|\leq|1-L|+|L+1|<2$, una contradicción.
+
+    Sea $x_0\neq0$ y $f(x)=x\chi_{\mathbb{Q}}(x)$. Cerca de $x_0$ hay racionales, donde $f(x)=x\approx x_0$, e irracionales, donde $f(x)=0$. Si el límite fuera $L$, con $\varepsilon=\frac{|x_0|}4$ y $\delta<\frac{|x_0|}2$ tendríamos racionales $x$ con $|x-L|<\varepsilon$ y $|x|>\frac{|x_0|}2$, e irracionales con $|0-L|<\varepsilon$; entonces $|x|\leq|x-L|+|L|<\frac{|x_0|}2$, una contradicción.
+    :::
 
 6.  (Conservación del signo.) Sea $\lim_{x\to x_0}f(x)=L>0$. Demuestre que existe $\delta>0$ tal que $f(x)>\frac L2$ para todo $x\in A$ con $0<|x-x_0|<\delta$.
 
+    ::: {.desplegable titulo="Solución"}
+    Con $\varepsilon=\frac L2$ en la definición de límite, existe $\delta>0$ tal que $|f(x)-L|<\frac L2$ si $x\in A$, $0<|x-x_0|<\delta$. Entonces $f(x)>L-\frac L2=\frac L2$.
+    :::
+
 7.  Sea $f:A\to\mathbb{R}$ y sea $x_0$ punto de acumulación de $A$. Demuestre que $\lim_{x\to x_0}f(x)=L$ si y sólo si $\lim_{h\to 0}f(x_0+h)=L$, donde la segunda función está definida en $\{h: x_0+h\in A\}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $g(h)=f(x_0+h)$. Para $x=x_0+h$, la condición $0<|x-x_0|<\delta$ es lo mismo que $0<|h|<\delta$, y $|f(x)-L|=|g(h)-L|$. Así, el mismo $\delta$ sirve para ambas definiciones, y cada límite existe si y sólo si existe el otro, con el mismo valor. (Que $x_0$ sea punto de acumulación de $A$ equivale a que $0$ lo sea del dominio de $g$.)
+    :::
 
 ::: {.pasos}
 [Anterior: 2.1. Sucesiones](2-1-sucesiones.qmd){.anterior}

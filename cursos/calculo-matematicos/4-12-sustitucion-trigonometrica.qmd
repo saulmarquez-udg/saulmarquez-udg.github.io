@@ -95,15 +95,60 @@ Cuando bajo la raíz aparece un polinomio de grado dos con término lineal, se c
 
 1.  Calcule:  (a) $\int\frac{x^2}{\sqrt{4-x^2}}\,dx$,  (b) $\int\frac{dx}{x^2\sqrt{x^2+1}}$,  (c) $\int\frac{dx}{(x^2+9)^{3/2}}$,  (d) $\int\frac{dx}{x\sqrt{x^2-4}}$ para $x>2$,  (e) $\int_0^{3/2}\frac{dx}{\sqrt{9-x^2}}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $x=2\operatorname{sen}\theta$: $\int4\operatorname{sen}^2\theta\,d\theta=2\theta-\operatorname{sen}2\theta+C=2\operatorname{arcsen}\frac x2-\frac{x\sqrt{4-x^2}}2+C$.
+
+    (b) $x=\tan\theta$: $\int\frac{\sec^2\theta}{\tan^2\theta\sec\theta}\,d\theta=\int\frac{\cos\theta}{\operatorname{sen}^2\theta}\,d\theta=-\frac1{\operatorname{sen}\theta}+C=-\frac{\sqrt{x^2+1}}x+C$.
+
+    (c) $x=3\tan\theta$: $\int\frac{3\sec^2\theta}{27\sec^3\theta}\,d\theta=\frac19\operatorname{sen}\theta+C=\frac x{9\sqrt{x^2+9}}+C$.
+
+    (d) $x=2\sec\theta$, $\theta\in\left(0,\frac\pi2\right)$: $\int\frac{2\sec\theta\tan\theta}{2\sec\theta\cdot2\tan\theta}\,d\theta=\frac\theta2+C=\frac12\operatorname{arcsec}\frac x2+C$.
+
+    (e) $\operatorname{arcsen}\frac x3\Big|_0^{3/2}=\frac\pi6$.
+    :::
+
 2.  Demuestre por partes que $$\int\sec^3t\,dt=\frac12\left(\sec t\tan t+\ln|\sec t+\tan t|\right)+C,$$ y úselo para calcular $\int\sqrt{1+x^2}\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=\sec t$ y $dv=\sec^2t\,dt$:
+    $$\int\sec^3t\,dt=\sec t\tan t-\int\sec t\tan^2t\,dt=\sec t\tan t-\int\sec^3t\,dt+\int\sec t\,dt.$$
+    Como $\int\sec t\,dt=\ln|\sec t+\tan t|+C$, despejando se obtiene la fórmula.
+
+    Con $x=\tan t$, $\int\sqrt{1+x^2}\,dx=\int\sec^3t\,dt=\frac12\left(x\sqrt{1+x^2}+\ln\left(x+\sqrt{1+x^2}\right)\right)+C$.
+    :::
 
 3.  Calcule:  (a) $\int\frac{dx}{\sqrt{x^2+6x+13}}$,  (b) $\int\sqrt{2x-x^2}\,dx$,  (c) $\int_1^3\frac{dx}{x^2-2x+5}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $x^2+6x+13=(x+3)^2+4$. Con $x+3=2\tan\theta$: $\int\sec\theta\,d\theta=\ln\left(x+3+\sqrt{x^2+6x+13}\right)+C$.
+
+    (b) $2x-x^2=1-(x-1)^2$. Con $x-1=\operatorname{sen}\theta$: $\int\cos^2\theta\,d\theta=\frac12\left(\operatorname{arcsen}(x-1)+(x-1)\sqrt{2x-x^2}\right)+C$.
+
+    (c) $x^2-2x+5=(x-1)^2+4$: $\frac12\arctan\frac{x-1}2\Big|_1^3=\frac12\cdot\frac\pi4=\frac\pi8$.
+    :::
+
 4.  Calcule el área de la región limitada por la hipérbola $x^2-y^2=1$ y la recta $x=2$.
+
+    ::: {.desplegable titulo="Solución"}
+    La región es $\{(x,y): 1\leq x\leq2,\ |y|\leq\sqrt{x^2-1}\}$. Su área es $2\int_1^2\sqrt{x^2-1}\,dx$. Con $x=\sec\theta$, $\int\sqrt{x^2-1}\,dx=\frac12\left(x\sqrt{x^2-1}-\ln\left(x+\sqrt{x^2-1}\right)\right)+C$. Así el área es
+    $$2\sqrt3-\ln\left(2+\sqrt3\right)\approx2.147.$$
+    :::
 
 5.  Calcule el área del segmento circular que la recta $y=\frac a2$ corta del círculo $x^2+y^2\leq a^2$ (la parte con $y\geq\frac a2$).
 
+    ::: {.desplegable titulo="Solución"}
+    La recta corta al círculo en $x=\pm\frac{\sqrt3}2a$. El área es
+    $$\int_{-\sqrt3a/2}^{\sqrt3a/2}\left(\sqrt{a^2-x^2}-\frac a2\right)dx=a^2\left(\frac\pi3-\frac{\sqrt3}4\right).$$
+    (Coincide con el área del sector de ángulo $\frac{2\pi}3$, que es $\frac{\pi a^2}3$, menos la del triángulo, $\frac{\sqrt3}4a^2$.)
+    :::
+
 6.  Use la sustitución trigonométrica para deducir la fórmula del área de un sector circular de radio $a$ y ángulo $\theta\in\left(0,\frac\pi2\right)$. *Sugerencia:* descomponga el sector en un triángulo y una región bajo la gráfica de $\sqrt{a^2-x^2}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Pongamos el sector con un lado sobre el eje $x$ y el otro en la dirección del ángulo $\theta$. Sea $c=a\cos\theta$. El sector se descompone en el triángulo de vértices $(0,0)$, $(c,0)$ y $(c,a\operatorname{sen}\theta)$, de área $\frac12a^2\operatorname{sen}\theta\cos\theta$, y la región bajo $\sqrt{a^2-x^2}$ entre $c$ y $a$. Con $x=a\cos t$,
+    $$\int_c^a\sqrt{a^2-x^2}\,dx=a^2\int_0^\theta\operatorname{sen}^2t\,dt=\frac{a^2}2\left(\theta-\operatorname{sen}\theta\cos\theta\right).$$
+    Sumando, el área del sector es $\frac{a^2\theta}2$.
+    :::
 
 ::: {.pasos}
 [Anterior: 4.11. Métodos de integración](4-11-metodos-de-integracion.qmd){.anterior}

@@ -121,13 +121,54 @@ Observe que las derivadas de $\operatorname{arcsen}$ y $\arctan$ son funciones a
 
 1.  Derive, indicando dónde existe la derivada:  (a) $\tan^3(2x)$,  (b) $\operatorname{sen}\sqrt{x}$,  (c) $e^{x}\cos x$,  (d) $\ln(\ln x)$,  (e) $\operatorname{arcsen}(2x-1)$,  (f) $\arctan\frac{1+x}{1-x}$,  (g) $x^{\operatorname{sen}x}$,  (h) $\log_2(x^2+3)$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $3\tan^2(2x)\sec^2(2x)\cdot2=6\tan^2(2x)\sec^2(2x)$, donde $\cos2x\neq0$.
+
+    (b) $\dfrac{\cos\sqrt x}{2\sqrt x}$, para $x>0$.
+
+    (c) $e^x(\cos x-\operatorname{sen}x)$, en $\mathbb{R}$.
+
+    (d) $\dfrac1{x\ln x}$, para $x>1$.
+
+    (e) $\dfrac{2}{\sqrt{1-(2x-1)^2}}=\dfrac{1}{\sqrt{x-x^2}}$, para $0<x<1$.
+
+    (f) Con $u=\frac{1+x}{1-x}$, $u'=\frac2{(1-x)^2}$ y $1+u^2=\frac{2(1+x^2)}{(1-x)^2}$; la derivada es $\dfrac{u'}{1+u^2}=\dfrac1{1+x^2}$, para $x\neq1$.
+
+    (g) $x^{\operatorname{sen}x}=e^{\operatorname{sen}x\ln x}$; la derivada es $x^{\operatorname{sen}x}\left(\cos x\ln x+\dfrac{\operatorname{sen}x}x\right)$, para $x>0$.
+
+    (h) $\dfrac{2x}{(x^2+3)\ln2}$, en $\mathbb{R}$.
+    :::
+
 2.  Demuestre que $(\sec x)'=\sec x\tan x$ y que $(\arccos x)'=-\frac{1}{\sqrt{1-x^2}}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $(\sec x)'=\left(\frac1{\cos x}\right)'=\frac{\operatorname{sen}x}{\cos^2x}=\sec x\tan x$, donde $\cos x\neq0$.
+
+    Si $y=\arccos x$ con $x\in(-1,1)$, entonces $y\in(0,\pi)$, $\cos y=x$ y $\operatorname{sen}y=\sqrt{1-x^2}>0$. Por la derivada de la inversa,
+    $$(\arccos x)'=\frac1{-\operatorname{sen}y}=-\frac1{\sqrt{1-x^2}}.$$
+    :::
 
 3.  Demuestre que $\operatorname{arcsen}x+\arccos x$ tiene derivada cero en $(-1,1)$. ¿Cuánto vale?
 
+    ::: {.desplegable titulo="Solución"}
+    $(\operatorname{arcsen}x+\arccos x)'=\frac1{\sqrt{1-x^2}}-\frac1{\sqrt{1-x^2}}=0$ en $(-1,1)$, así que la suma es constante en ese intervalo. En $x=0$ vale $0+\frac\pi2$: $\operatorname{arcsen}x+\arccos x=\frac\pi2$.
+    :::
+
 4.  Use derivación logarítmica para derivar $f(x)=\dfrac{(x^2+1)^3\sqrt{x+2}}{(x-1)^4}$.
 
+    ::: {.desplegable titulo="Solución"}
+    Para $x>-2$, $x\neq1$: $\ln|f(x)|=3\ln(x^2+1)+\frac12\ln(x+2)-4\ln|x-1|$. Derivando,
+    $$\frac{f'(x)}{f(x)}=\frac{6x}{x^2+1}+\frac1{2(x+2)}-\frac4{x-1},$$
+    $$f'(x)=\frac{(x^2+1)^3\sqrt{x+2}}{(x-1)^4}\left(\frac{6x}{x^2+1}+\frac1{2(x+2)}-\frac4{x-1}\right).$$
+    :::
+
 5.  Encuentre los puntos donde la tangente a $y=xe^{-x}$ es horizontal, y la ecuación de la tangente a $y=\ln x$ que pasa por el origen.
+
+    ::: {.desplegable titulo="Solución"}
+    $(xe^{-x})'=(1-x)e^{-x}$, que se anula sólo en $x=1$: la tangente es horizontal en $\left(1,\frac1e\right)$.
+
+    La tangente a $y=\ln x$ en $(a,\ln a)$ es $y=\ln a+\frac1a(x-a)$. Pasa por el origen si $0=\ln a-1$, es decir, $a=e$. La recta es $y=\frac xe$.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.7. La regla de la cadena](3-7-la-regla-de-la-cadena.qmd){.anterior}

@@ -41,13 +41,44 @@ La demostración depende del Teorema de Heine, cuya prueba completa dejamos para
 
 1.  Calcule con la definición (usando particiones homogéneas):  (a) $\int_0^2(3x+1)\,dx$,  (b) $\int_1^3x^2\,dx$,  (c) $\int_0^bx^3\,dx$, usando que $\sum_{k=1}^nk^3=\left(\frac{n(n+1)}{2}\right)^2$.
 
+    ::: {.desplegable titulo="Solución"}
+    Con $P_n$ homogénea, $\Delta x=\frac{b-a}n$ y $x_i=a+i\Delta x$. Como las tres funciones son crecientes en sus intervalos, $U$ usa los extremos derechos y $L$ los izquierdos; basta calcular el límite de $U(f,P_n)$ y comprobar que $U-L\to0$.
+
+    (a) $\Delta x=\frac2n$, $U=\sum_{i=1}^n\left(\frac{6i}n+1\right)\frac2n=\frac{12}{n^2}\cdot\frac{n(n+1)}2+2\to6+2=8$. Además $U-L=\big(f(2)-f(0)\big)\Delta x=\frac{12}n\to0$. La integral es $8$.
+
+    (b) $\Delta x=\frac2n$, $U=\sum_{i=1}^n\left(1+\frac{2i}n\right)^2\frac2n=\frac2n\sum\left(1+\frac{4i}n+\frac{4i^2}{n^2}\right)\to2+4+\frac83=\frac{26}3$, usando $\sum i=\frac{n(n+1)}2$ y $\sum i^2=\frac{n(n+1)(2n+1)}6$. $U-L=(9-1)\frac2n\to0$.
+
+    (c) $\Delta x=\frac bn$, $U=\sum_{i=1}^n\frac{b^3i^3}{n^3}\cdot\frac bn=\frac{b^4}{n^4}\left(\frac{n(n+1)}2\right)^2\to\frac{b^4}4$, y $U-L=b^3\cdot\frac bn\to0$. La integral es $\frac{b^4}4$ (para $b>0$).
+    :::
+
 2.  Sea $f(x)=1$ si $x\in\mathbb{Q}$ y $f(x)=x$ si $x\notin\mathbb{Q}$, en $[0,1]$. Calcule las integrales inferior y superior de $f$. ¿Es integrable?
+
+    ::: {.desplegable titulo="Solución"}
+    En cada subintervalo $[x_{i-1},x_i]$ hay racionales e irracionales. El supremo de $f$ es $1$ (porque $x\leq1$ y hay racionales), y el ínfimo es $x_{i-1}$ (porque hay irracionales arbitrariamente cerca de $x_{i-1}$, donde $f(x)=x$, y $f\geq x_{i-1}$ en todo el subintervalo). Así $U(f,P)=1$ para toda $P$, y $L(f,P)=L(g,P)$ con $g(x)=x$. La integral superior es $1$ y la inferior es $\int_0^1x\,dx=\frac12$. No es integrable.
+    :::
 
 3.  Demuestre que $\lfloor x\rfloor$ es integrable en $[0,3]$ y calcule su integral.
 
+    ::: {.desplegable titulo="Solución"}
+    $\lfloor x\rfloor$ es no decreciente en $[0,3]$, y toda función monótona en un intervalo cerrado es integrable. Para calcular la integral, sea $0<\varepsilon<1$ y $P_\varepsilon=\{0,\,1-\varepsilon,\,1,\,2-\varepsilon,\,2,\,3-\varepsilon,\,3\}$. En $[1-\varepsilon,1]$, $[2-\varepsilon,2]$ y $[3-\varepsilon,3]$ la función salta; en los demás subintervalos es constante. Así
+    $$L(f,P_\varepsilon)=0+0+(1-\varepsilon)+\varepsilon+2(1-\varepsilon)+2\varepsilon=3,$$
+    $$U(f,P_\varepsilon)=0+\varepsilon+(1-\varepsilon)+2\varepsilon+2(1-\varepsilon)+3\varepsilon=3+3\varepsilon.$$
+    Como $L(f,P_\varepsilon)\leq\int_0^3\lfloor x\rfloor\,dx\leq U(f,P_\varepsilon)$ para todo $\varepsilon$, la integral es $3$.
+    :::
+
 4.  Sea $f:[a,b]\to\mathbb{R}$ acotada y continua salvo en un punto $c$. Demuestre que $f$ es integrable. *Sugerencia:* si $|f|\leq K$, construya particiones que incluyan un subintervalo pequeño alrededor de $c$, y use que $f$ es integrable fuera de él.
 
+    ::: {.desplegable titulo="Solución"}
+    Sea $|f|\leq K$ y $\varepsilon>0$. Elegimos $\eta>0$ pequeño con $4K\eta<\frac\varepsilon2$ y tal que $I=[c-\eta,c+\eta]\cap[a,b]$ tenga longitud $\leq2\eta$. Fuera de $I$, $f$ es continua en los intervalos cerrados $[a,c-\eta]$ y $[c+\eta,b]$ (si no son vacíos), y por lo tanto integrable: hay particiones $P_1$, $P_2$ de ellos con $U-L<\frac\varepsilon4$ cada una. Sea $P=P_1\cup P_2$ (que incluye los extremos de $I$). En el subintervalo $I$, $M-m\leq2K$, así que contribuye a lo más $2K\cdot2\eta<\frac\varepsilon2$ a $U(f,P)-L(f,P)$. En total $U(f,P)-L(f,P)<\varepsilon$, y por el criterio de Riemann $f$ es integrable.
+    :::
+
 5.  Calcule $\lim_{n\to\infty}\sum_{i=1}^n\frac{i^2}{n^3}$ y $$\lim_{n\to\infty}\sum_{i=1}^n\frac{1}{n}\left(1+\frac in\right)$$ interpretándolos como sumas de Riemann.
+
+    ::: {.desplegable titulo="Solución"}
+    $\sum_{i=1}^n\frac{i^2}{n^3}=\sum_{i=1}^n\left(\frac in\right)^2\frac1n$ es la suma de Riemann de $x^2$ en $[0,1]$ con la partición homogénea y los extremos derechos. Como $x^2$ es integrable, tiende a $\int_0^1x^2\,dx=\frac13$.
+
+    La segunda es la suma de Riemann de $1+x$ en $[0,1]$: tiende a $\int_0^1(1+x)\,dx=\frac32$.
+    :::
 
 ::: {.pasos}
 [Anterior: 4.3. La integral](4-3-la-integral.qmd){.anterior}

@@ -172,19 +172,75 @@ Se tiene $0\leq f+|f|\leq2|f|$, así que $\int_a^\infty(f+|f|)$ converge por la 
 1.  Decida si converge y, en su caso, calcule:\
     (a) $\int_0^\infty xe^{-x}\,dx$,  (b) $\int_2^\infty\frac{dx}{x\ln x}$,  (c) $\int_2^\infty\frac{dx}{x(\ln x)^2}$,  (d) $\int_{-\infty}^\infty\frac{dx}{x^2+2x+5}$,  (e) $\int_0^3\frac{dx}{\sqrt{9-x^2}}$,  (f) $\int_0^2\frac{dx}{(x-1)^{2/3}}$,  (g) $\int_{-\infty}^\infty xe^{-x^2}\,dx$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Por partes, $\int_0^bxe^{-x}\,dx=1-(b+1)e^{-b}\to1$. Converge a $1$.
+
+    (b) $\int_2^b\frac{dx}{x\ln x}=\ln\ln b-\ln\ln2\to\infty$. Diverge.
+
+    (c) $\int_2^b\frac{dx}{x(\ln x)^2}=\frac1{\ln2}-\frac1{\ln b}\to\frac1{\ln2}$. Converge.
+
+    (d) $x^2+2x+5=(x+1)^2+4$; $\frac12\arctan\frac{x+1}2$ tiende a $\pm\frac\pi4$ en $\pm\infty$. Converge a $\frac\pi2$.
+
+    (e) Impropia en $3$: $\operatorname{arcsen}\frac b3\to\frac\pi2$. Converge a $\frac\pi2$.
+
+    (f) Impropia en $1$. $\int(x-1)^{-2/3}dx=3(x-1)^{1/3}$; cada mitad converge: $\int_0^1=3$ e $\int_1^2=3$. Converge a $6$.
+
+    (g) $\int_0^\infty xe^{-x^2}\,dx=\frac12$ y, por imparidad, $\int_{-\infty}^0=-\frac12$. Ambas mitades convergen y la integral es $0$.
+    :::
+
 2.  Decida si converge, sin calcular:\
     (a) $\int_1^\infty\frac{\sqrt x}{x^2+1}\,dx$,  (b) $\int_1^\infty\frac{dx}{\sqrt{x^3+x}}$,  (c) $\int_1^\infty\frac{\ln x}{x^2}\,dx$,  (d) $\int_0^1\frac{dx}{\sqrt{x}+x^2}$,  (e) $\int_0^{\pi/2}\frac{dx}{\operatorname{sen}x}$,  (f) $\int_1^\infty\frac{\cos^2x}{x^2}\,dx$,  (g) $\int_0^\infty\frac{dx}{\sqrt{x}(1+x)}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $\frac{\sqrt x}{x^2+1}\leq x^{-3/2}$, y $\int_1^\infty x^{-3/2}$ converge. Converge.
+
+    (b) $\frac1{\sqrt{x^3+x}}\leq x^{-3/2}$. Converge.
+
+    (c) $\ln x\leq\sqrt x$ para $x\geq1$ (la función $\sqrt x-\ln x$ tiene su mínimo en $x=4$, donde vale $2-\ln4>0$), así que el integrando es $\leq x^{-3/2}$. Converge.
+
+    (d) $\frac1{\sqrt x+x^2}\leq\frac1{\sqrt x}$, y $\int_0^1x^{-1/2}$ converge. Converge.
+
+    (e) $\operatorname{sen}x\leq x$, así que $\frac1{\operatorname{sen}x}\geq\frac1x$ en $\left(0,\frac\pi2\right]$, y $\int_0^{\pi/2}\frac{dx}x$ diverge. Diverge.
+
+    (f) $\frac{\cos^2x}{x^2}\leq\frac1{x^2}$. Converge.
+
+    (g) Se divide en $[0,1]$ y $[1,\infty)$. En $[0,1]$, el integrando es $\leq x^{-1/2}$; en $[1,\infty)$, es $\leq x^{-3/2}$. Converge (de hecho, con $x=u^2$ su valor es $\pi$).
+    :::
+
 3.  Demuestre que si $\int_{-\infty}^cf$ e $\int_c^\infty f$ convergen, entonces para todo $d$ también convergen $\int_{-\infty}^df$ e $\int_d^\infty f$, y la suma es la misma.
 
+    ::: {.desplegable titulo="Solución"}
+    Si $d>c$, $\int_c^df$ es una integral ordinaria, así que $\int_d^\infty f=\lim_b\int_d^bf=\lim_b\left(\int_c^bf-\int_c^df\right)$ existe. Del mismo modo $\int_{-\infty}^df=\int_{-\infty}^cf+\int_c^df$ existe. Sumando,
+    $$\int_{-\infty}^df+\int_d^\infty f=\int_{-\infty}^cf+\int_c^df+\int_c^\infty f-\int_c^df=\int_{-\infty}^cf+\int_c^\infty f.$$
+    El caso $d<c$ es igual.
+    :::
+
 4.  Demuestre que $\int_0^\infty x^ne^{-x}\,dx=n!$ para todo $n\in\mathbb{N}\cup\{0\}$. *Sugerencia:* integre por partes e inducción.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $n=0$: $\int_0^\infty e^{-x}\,dx=1=0!$. Si vale para $n$, integrando por partes en $[0,b]$,
+    $$\int_0^bx^{n+1}e^{-x}\,dx=-b^{n+1}e^{-b}+(n+1)\int_0^bx^ne^{-x}\,dx.$$
+    Como $b^{n+1}e^{-b}\to0$ (L'Hôpital, $n+1$ veces), el límite es $(n+1)\cdot n!=(n+1)!$.
+    :::
 
 5.  Demuestre que $\int_1^\infty\frac{|\operatorname{sen}x|}{x}\,dx$ diverge.\
     *Sugerencia:* $$|\operatorname{sen}x|\geq\operatorname{sen}^2x=\frac{1-\cos2x}{2},$$ y $\int_1^\infty\frac{\cos2x}{x}\,dx$ converge (como en el Ejemplo [25](#r-ej-dirichlet)).
 
+    ::: {.desplegable titulo="Solución"}
+    $\frac{|\operatorname{sen}x|}x\geq\frac{\operatorname{sen}^2x}x=\frac1{2x}-\frac{\cos2x}{2x}$. Si $\int_1^\infty\frac{|\operatorname{sen}x|}x$ convergiera, también convergería $\int_1^\infty\frac{\operatorname{sen}^2x}x$ (por comparación), y entonces $\int_1^\infty\frac{dx}{2x}=\int_1^\infty\left(\frac{\operatorname{sen}^2x}x+\frac{\cos2x}{2x}\right)dx$ convergería, lo cual es falso.
+    :::
+
 6.  Dé un ejemplo de una función continua $f\geq0$ tal que $\int_0^\infty f$ converja pero $f(x)$ no tienda a $0$ cuando $x\to\infty$. *Sugerencia:* picos triangulares de altura $1$ y bases cada vez más angostas.
 
+    ::: {.desplegable titulo="Solución"}
+    Para cada $n\geq2$, sea $f$ un triángulo con base $\left[n-\frac1{n^2},n+\frac1{n^2}\right]$ y altura $1$ en $x=n$, y $f=0$ fuera de esos triángulos. $f$ es continua y no negativa, y $f(n)=1$ para todo $n$, así que $f(x)\not\to0$. Pero el área del triángulo $n$ es $\frac1{n^2}$, y para todo $b$, $\int_0^bf\leq\sum_{n\geq2}\frac1{n^2}<1$. Como $\int_0^bf$ es creciente en $b$ y acotada, converge.
+    :::
+
 7.  ¿Para qué valores de $p$ converge $\int_2^\infty\frac{dx}{x(\ln x)^p}$?
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=\ln x$, $\int_2^b\frac{dx}{x(\ln x)^p}=\int_{\ln2}^{\ln b}\frac{du}{u^p}$, que converge cuando $b\to\infty$ si y sólo si $p>1$.
+    :::
 
 ::: {.pasos}
 [Anterior: 4.12. Sustitución trigonométrica](4-12-sustitucion-trigonometrica.qmd){.anterior}

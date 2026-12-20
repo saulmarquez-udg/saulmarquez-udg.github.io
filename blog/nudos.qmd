@@ -1,0 +1,92 @@
+---
+title: "Desanudar una cuerda"
+description: "Lo que cuenta el banner del canal: qué es un nudo, cuándo dos nudos son el mismo y una demostración de que el trébol no se puede desanudar."
+date: 2026-12-20
+categories: [Topología, Divulgación]
+---
+
+El banner de este sitio, y el del canal [Matemático Anónimo](https://www.youtube.com/@MatemáticoAnónimo), muestra una cuerda enredada que, paso a paso, termina convertida en un lazo sin cruces.
+
+![La secuencia del banner: la misma cuerda, cerrada, en siete posiciones.](../recursos/banner.jpg){fig-alt="Una cuerda café sobre fondo mostaza que pasa de un enredo a un lazo simple en siete pasos."}
+
+La secuencia no corta la cuerda ni la hace pasar a través de sí misma. Para un topólogo eso significa algo preciso: la curva del primer cuadro es el **nudo trivial**, aunque no lo parezca. Esta entrada explica qué quiere decir eso y cómo se demuestra que otros nudos, como el trébol, no se pueden desanudar.
+
+## Qué es un nudo
+
+Un **nudo** es una curva cerrada en el espacio que no se corta a sí misma; piense en una cuerda cuyos extremos se pegaron. Dos nudos son **equivalentes** si uno se puede deformar en el otro de manera continua, sin cortar y sin que la cuerda se atraviese. El nudo más sencillo es una circunferencia: el **nudo trivial**.
+
+::: {layout-ncol=2}
+![El nudo trivial.](figuras/circulo.svg){fig-alt="Una circunferencia."}
+
+![El nudo trébol.](figuras/trebol.svg){fig-alt="Diagrama del trébol con tres cruces."}
+:::
+
+Para trabajar con nudos se usan **diagramas**: se proyecta la curva sobre un plano y, en cada cruce, se indica qué tramo pasa por arriba dejando un hueco en el de abajo. El trébol tiene un diagrama con tres cruces.
+
+## Los movimientos de Reidemeister
+
+Un mismo nudo tiene infinidad de diagramas. En 1927, Kurt Reidemeister demostró que basta con tres tipos de cambios locales para pasar de uno a otro:
+
+1. **Torcer o destorcer** un tramo, creando o eliminando un rizo con un cruce.
+2. **Deslizar** un tramo por encima de otro, creando o eliminando dos cruces.
+3. **Pasar** un tramo por encima o por debajo de un cruce formado por otros dos.
+
+::: {.theorem}
+**Teorema (Reidemeister).** Dos diagramas representan nudos equivalentes si y sólo si se puede pasar de uno al otro con una sucesión finita de movimientos de los tres tipos y deformaciones del plano que no cambian los cruces.
+:::
+
+El banner es, en el fondo, una sucesión de movimientos de este tipo. El teorema convierte un problema del espacio en uno combinatorio sobre dibujos, pero no dice cuántos movimientos se necesitan. Hay diagramas del nudo trivial que no se pueden simplificar sin aumentar antes el número de cruces, así que "quitar cruces mientras se pueda" no siempre funciona.
+
+## Un invariante: colorear con tres colores
+
+Para demostrar que dos nudos son **distintos** no basta con fracasar al intentar deformar uno en el otro. Se necesita un **invariante**: algo que se calcula en el diagrama y que no cambia con los movimientos de Reidemeister.
+
+En un diagrama, un **arco** es un tramo que va de un paso por debajo al siguiente. Un diagrama es **tricoloreable** si se puede pintar cada arco con uno de tres colores de modo que:
+
+- en cada cruce, los tres arcos que llegan son del mismo color o de tres colores distintos, y
+- se usan al menos dos colores.
+
+Se comprueba, revisando los tres movimientos uno por uno, que cada movimiento transforma una coloración válida en otra válida. Por lo tanto, la tricoloreabilidad es un invariante: o todos los diagramas de un nudo son tricoloreables o ninguno lo es.
+
+::: {.columns}
+::: {.column width="55%"}
+El diagrama del nudo trivial sin cruces tiene un solo arco, así que no puede usar dos colores: **no es tricoloreable**.
+
+El trébol tiene tres arcos. Si se pinta cada uno de un color distinto, en cada uno de sus tres cruces llegan los tres colores: **es tricoloreable**.
+
+Como uno es tricoloreable y el otro no, **el trébol no se puede desanudar**.
+:::
+
+::: {.column width="45%"}
+![Una coloración válida del trébol.](figuras/trebol-colores.svg){fig-alt="El trébol con un arco café, uno mostaza y uno verde."}
+:::
+:::
+
+El argumento también muestra lo que un invariante **no** puede hacer: si dos nudos no son tricoloreables, no sabemos si son iguales. Para distinguir más nudos se usan invariantes más finos, como el número de coloraciones con $p$ colores, el polinomio de Alexander o el de Jones.
+
+## Para practicar
+
+::: {.cuestionario}
+1. Un diagrama tiene un rizo: un solo cruce, en el que un arco pasa por debajo de sí mismo. ¿Es tricoloreable?
+
+   - [ ] Sí, porque tiene un cruce [En ese cruce llegan dos extremos del mismo arco y el arco de arriba, que también es el mismo; sólo hay un arco.]{.retro}
+   - [x] No, porque tiene un solo arco [Con un arco sólo se puede usar un color. Además, un rizo se elimina con el primer movimiento: es el nudo trivial.]{.retro}
+   - [ ] Depende de los colores que se elijan [La condición de usar al menos dos colores no se puede cumplir con un solo arco.]{.retro}
+
+2. Dos nudos tienen diagramas tricoloreables. ¿Qué se puede concluir?
+
+   - [ ] Que son equivalentes [Un invariante igual no prueba que los nudos sean iguales.]{.retro}
+   - [ ] Que son distintos [Para concluir que son distintos, el invariante debería ser diferente.]{.retro}
+   - [x] Nada, con este invariante [La tricoloreabilidad sólo distingue un nudo tricoloreable de uno que no lo es.]{.retro}
+
+3. ¿Qué garantiza el teorema de Reidemeister?
+
+   - [ ] Que todo nudo se desanuda con a lo más tres movimientos [No acota el número de movimientos.]{.retro}
+   - [x] Que dos diagramas del mismo nudo se conectan con una sucesión finita de movimientos [Por eso basta revisar los tres movimientos para saber si algo es un invariante.]{.retro}
+   - [ ] Que un diagrama con menos cruces es más simple [Hay diagramas del nudo trivial que primero necesitan más cruces.]{.retro}
+:::
+
+## Para leer más
+
+- C. Adams, *The Knot Book*. American Mathematical Society.
+- La [playlist de cursos del canal](https://www.youtube.com/@MatemáticoAnónimo/playlists), donde se tratan otros temas de topología y análisis.

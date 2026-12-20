@@ -114,15 +114,59 @@ La función $x^q$ es continua, creciente y derivable en $(0,\infty)$, con deriva
 
 1.  Derive, indicando dónde existe la derivada:  (a) $(3x^2-5)^7$,  (b) $\sqrt{x^2-4}$,  (c) $\dfrac{1}{\sqrt[3]{x^2+1}}$,  (d) $\left(\dfrac{x}{x+1}\right)^4$,  (e) $\sqrt{x+\sqrt{x}}$,  (f) $|x^2-1|$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $7(3x^2-5)^6\cdot6x=42x(3x^2-5)^6$, en $\mathbb{R}$.
+
+    (b) $\dfrac{x}{\sqrt{x^2-4}}$, para $|x|>2$.
+
+    (c) $(x^2+1)^{-1/3}$ tiene derivada $-\frac13(x^2+1)^{-4/3}\cdot2x=-\dfrac{2x}{3(x^2+1)^{4/3}}$, en $\mathbb{R}$.
+
+    (d) $4\left(\dfrac x{x+1}\right)^3\cdot\dfrac1{(x+1)^2}=\dfrac{4x^3}{(x+1)^5}$, para $x\neq-1$.
+
+    (e) $\dfrac{1+\frac1{2\sqrt x}}{2\sqrt{x+\sqrt x}}=\dfrac{2\sqrt x+1}{4\sqrt x\sqrt{x+\sqrt x}}$, para $x>0$.
+
+    (f) $|u|$ tiene derivada $\operatorname{sgn}u$ si $u\neq0$; así la derivada es $2x\operatorname{sgn}(x^2-1)$, para $x\neq\pm1$. En $\pm1$ no es derivable (ejercicio 3 de la sección 3.4).
+    :::
+
 2.  Sea $g$ derivable en $\mathbb{R}$. Exprese $f'$ en términos de $g'$ si:  (a) $f(x)=g(x^2)$,  (b) $f(x)=g(x)^2$,  (c) $f(x)=g(g(x))$,  (d) $f(x)=g(x+g(x_0))$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) $f'(x)=2x\,g'(x^2)$.
+
+    (b) $f'(x)=2g(x)g'(x)$.
+
+    (c) $f'(x)=g'(g(x))\,g'(x)$.
+
+    (d) $g(x_0)$ es una constante, así que $f'(x)=g'(x+g(x_0))$.
+    :::
 
 3.  Sea $f(x)=x^5+2x+1$. Demuestre que $f$ tiene inversa $g$ derivable en $\mathbb{R}$ y calcule $g'(1)$ y $g'(4)$.
 
+    ::: {.desplegable titulo="Solución"}
+    $f'(x)=5x^4+2\geq2>0$, así que $f$ es creciente; como $f(x)\to\pm\infty$ cuando $x\to\pm\infty$ y es continua, es biyectiva de $\mathbb{R}$ en $\mathbb{R}$. Por el teorema de la función inversa, $g=f^{-1}$ es derivable y $g'(y)=\frac1{f'(g(y))}$.
+
+    $f(0)=1$, así que $g(1)=0$ y $g'(1)=\frac1{f'(0)}=\frac12$. $f(1)=4$, así que $g(4)=1$ y $g'(4)=\frac1{f'(1)}=\frac17$.
+    :::
+
 4.  Demuestre la segunda mitad de la Proposición [3](#r-prop-paridad). ¿Es cierto que si $f'$ es par, entonces $f$ es impar?
+
+    ::: {.desplegable titulo="Solución"}
+    Si $f$ es impar, $f(-x)=-f(x)$. Derivando ambos lados con la regla de la cadena, $-f'(-x)=-f'(x)$, es decir, $f'(-x)=f'(x)$: $f'$ es par.
+
+    El recíproco es falso: $f(x)=x+1$ tiene $f'=1$ par, pero $f$ no es impar. Lo que sí se tiene es que $f-f(0)$ es impar: la función $h(x)=f(x)+f(-x)$ tiene derivada $f'(x)-f'(-x)=0$, así que es constante e igual a $2f(0)$.
+    :::
 
 5.  Sea $f$ derivable y periódica de periodo $T$. Demuestre que $f'$ es periódica de periodo $T$.
 
+    ::: {.desplegable titulo="Solución"}
+    De $f(x+T)=f(x)$, derivando con la regla de la cadena: $f'(x+T)\cdot1=f'(x)$.
+    :::
+
 6.  Dé un ejemplo de funciones $f$ y $g$ tales que $g\circ f$ sea derivable en $0$, pero $g$ no sea derivable en $f(0)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=x^3$ y $g(x)=\sqrt[3]x$. Entonces $(g\circ f)(x)=x$ es derivable en $0$, pero $g$ no es derivable en $f(0)=0$, porque $\frac{\sqrt[3]h}h=h^{-2/3}\to\infty$. (Un ejemplo más simple es $f=0$ y $g(x)=|x|$.) La regla de la cadena da una condición suficiente, no necesaria.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.6. Reglas de derivación](3-6-reglas-de-derivacion.qmd){.anterior}

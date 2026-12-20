@@ -4,12 +4,34 @@ aliases:
   - investigacion.html
 ---
 
-ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)
+Perfiles en [ORCID](https://orcid.org/0009-0002-3866-7620), [ResearchGate](https://www.researchgate.net/profile/Saul-Marquez-Sosa) y [YouTube](https://www.youtube.com/@MatemáticoAnónimo).
 
 ## Temas de investigación
 
 - Diseño de experimentos con mezclas y medidas repetidas, con modelos bayesianos jerárquicos
 - Análisis en retículos de Banach
+
+## Publicaciones
+
+### Artículos
+
+1.  C. Avalos-Ramos y **S. R. Márquez-Sosa**. Convergence theorems in the space of Bochner integrable functions valued in a Banach space. *Boletín de la Sociedad Matemática Mexicana* **32**(3) (2026), artículo 101. Publicado en línea el 24 de julio de 2026. [doi:10.1007/s40590-026-00926-w](https://doi.org/10.1007/s40590-026-00926-w)
+
+2.  C. Avalos Ramos y **S. R. Márquez Sosa**. Espacios OS, dos tipos de convergencia en retículos de Banach. *Memorias de la Sociedad Matemática Mexicana* **16** (2020), 85–103. Artículo de exposición. [Volumen completo (PDF)](https://memorias-smm.matem.unam.mx/contenidos/2020.pdf)
+
+    ::: {.desplegable titulo="Resumen"}
+    En un retículo normado una sucesión puede converger de dos maneras que en general no son equivalentes: en la norma y en el orden. Un espacio en el que ambas coinciden se llama espacio OS. El artículo estudia qué propiedades debe tener un retículo de Banach para ser OS y las caracteriza en términos de la continuidad de la norma respecto al orden.
+    :::
+
+### Preprints
+
+3.  **S. R. Márquez Sosa**, J. F. Gómez Brito y J. M. Márquez Bobadilla. Numbers and Sylow's Theorems. Preprint, junio de 2019. [doi:10.13140/RG.2.2.29710.64322](https://doi.org/10.13140/RG.2.2.29710.64322)
+
+### Tesis
+
+4.  **S. R. Márquez Sosa**. *Propiedades reticulares del espacio de funciones Bochner integrables y operadores Bochner representables*. Tesis de Maestría en Ciencias en Matemáticas, Centro Universitario de Ciencias Exactas e Ingenierías, Universidad de Guadalajara. [Repositorio Institucional de la UdeG](https://riudg.udg.mx/browse?type=author&value=MAESTRIA+EN+CIENCIAS+EN+MATEMATICAS)
+
+5.  **S. R. Márquez Sosa**. *Una caracterización de los espacios OS*. Tesis de Licenciatura en Matemáticas, Centro Universitario de Ciencias Exactas e Ingenierías, Universidad de Guadalajara, 2019. Directora: Celia Avalos Ramos. [Repositorio Institucional de la UdeG](https://riudg.udg.mx/handle/20.500.12104/85153)
 
 ## Ponencias
 
@@ -43,6 +65,30 @@ En esta plática discutiremos qué sucede si dotamos al espacio de Banach con un
 
 LII Congreso Nacional de la Sociedad Matemática Mexicana. Facultad de Ciencias Físico Matemáticas, Universidad Autónoma de Nuevo León, Monterrey, 25 de octubre de 2019.
 
-## Publicaciones
+## Divulgación
 
-*En preparación.*
+### Canal de YouTube *Matemático Anónimo*
+
+[youtube.com/@MatemáticoAnónimo](https://www.youtube.com/@MatemáticoAnónimo). Cursos de matemáticas en videos cortos, organizados en listas de reproducción:
+
+- [Medida e integral de Lebesgue](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqD0wmgzpk68z_GECYQeRrTW)
+- [Curso de Teoría de la Medida](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqAnOwEQrliKoe6N-3j_T3aL)
+- [Introducción al Análisis Matemático](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqDpFefuZ5RUa3vhU5OPUcK-)
+- [Introducción al Análisis Funcional](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqDeUBYJDZIOW-CNWP_ABwU5)
+- [Curso de Cálculo Diferencial e Integral](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqBtJAmcmEnDJykBLAr99TUS)
+- [Curso exprés de lógica y demostraciones](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqCW8BBq-fM3Icy8UZXL85T4)
+- [Curso de Álgebra Superior I](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqABh7x3S44jAUjDHJGQ4g85)
+- [Conjuntos y Números](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqAYgNIrkfeLk2P0K0DVUZhM)
+- [Matemáticas I](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqD5EK1S2PwMTWiu2jG44prh) y [Matemáticas III](https://www.youtube.com/playlist?list=PL8Cgl6T8RVqDfpdZw8nIuK3HajgGD_yJ-)
+
+### Textos de divulgación en este sitio
+
+- [Desanudar una cuerda](blog/nudos.qmd)
+- [¿Se puede meter el límite dentro de la integral?](blog/limite-integral.qmd)
+- [Lagrange al revés: los teoremas de Sylow](blog/sylow.qmd)
+- [Recetas en un triángulo](blog/mezclas.qmd)
+- [La elipse que se vuelve círculo](blog/elipse.qmd)
+
+### Material docente abierto
+
+Notas completas, con gráficas interactivas, de los cursos [Teoría del Cálculo I](cursos/calculo-matematicos/index.qmd) y [Cálculo para QFB](cursos/calculo-qfb/index.qmd), en la sección [Docencia](docencia.qmd).

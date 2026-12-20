@@ -89,13 +89,43 @@ El conjunto solución es $(-\infty,-2)\cup(3,\infty)$.
 
 1.  Demuestre los incisos (4) y (6) de la Proposición [9](#r-prop-orden).
 
+    ::: {.desplegable titulo="Solución"}
+    (4) Si $a,b>0$, el axioma de cerradura del producto da $ab>0$. Si $a,b<0$, entonces $-a,-b>0$, y $ab=(-a)(-b)>0$. Si $a>0>b$, entonces $-b>0$ y $a(-b)>0$, es decir, $-(ab)>0$, o sea $ab<0$; el caso $a<0<b$ es igual.
+
+    (6) Si $a>0$, entonces $\frac1a\neq0$, y si fuera $\frac1a<0$, por (4) tendríamos $1=a\cdot\frac1a<0$, lo que contradice $1>0$. Así, $\frac1a>0$. Si $0<a<b$, entonces $ab>0$ y, por lo anterior, $\frac1{ab}>0$. Multiplicando $a<b$ por $\frac1{ab}$ se obtiene $\frac1b<\frac1a$; además $\frac1b>0$.
+    :::
+
 2.  Demuestre que si $a>1$, entonces $a^2>a$, y que si $0<a<1$, entonces $a^2<a$.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $a>1$, entonces $a>0$ y, multiplicando $1<a$ por $a>0$, obtenemos $a<a^2$.
+
+    Si $0<a<1$, multiplicando $a<1$ por $a>0$ obtenemos $a^2<a$.
+    :::
 
 3.  Demuestre que si $0\leq a<b$, entonces $a^2<b^2$. ¿Es cierto si se omite la hipótesis $a\geq 0$?
 
+    ::: {.desplegable titulo="Solución"}
+    Si $0\leq a<b$, entonces $b>0$. Multiplicando $a<b$ por $b>0$ obtenemos $ab<b^2$. Si $a=0$, entonces $a^2=0<b^2$. Si $a>0$, multiplicando $a<b$ por $a$ obtenemos $a^2<ab$, y por transitividad $a^2<b^2$.
+
+    Sin la hipótesis $a\geq0$ es falso: $-3<1$, pero $(-3)^2=9>1=1^2$.
+    :::
+
 4.  Demuestre que para cualesquiera $a,b\in\mathbb{R}$ se tiene $ab\leq\frac{a^2+b^2}{2}$. *Sugerencia:* $(a-b)^2\geq 0$.
 
+    ::: {.desplegable titulo="Solución"}
+    Como $(a-b)^2\geq0$, tenemos $a^2-2ab+b^2\geq0$, es decir, $2ab\leq a^2+b^2$. Dividiendo entre $2>0$ se obtiene $ab\leq\frac{a^2+b^2}2$. La igualdad ocurre si y sólo si $a=b$.
+    :::
+
 5.  Resuelva las desigualdades:  (a) $\dfrac{x+1}{x-2}\geq 0$,  (b) $x^3>x$,  (c) $\dfrac{1}{x}>\dfrac{1}{x+1}$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) El cociente es $\geq0$ cuando numerador y denominador tienen el mismo signo, o el numerador es $0$, con $x\neq2$. Si $x>2$, ambos son positivos. Si $x<2$, el denominador es negativo, y se necesita $x+1\leq0$, es decir, $x\leq-1$. Solución: $(-\infty,-1]\cup(2,\infty)$.
+
+    (b) $x^3-x=x(x-1)(x+1)>0$. Los factores cambian de signo en $-1$, $0$ y $1$; el producto es positivo en $(-1,0)$ y en $(1,\infty)$. Solución: $(-1,0)\cup(1,\infty)$.
+
+    (c) Con $x\neq0,-1$, $\frac1x-\frac1{x+1}=\frac1{x(x+1)}>0$, lo que ocurre si y sólo si $x(x+1)>0$. Solución: $(-\infty,-1)\cup(0,\infty)$.
+    :::
 
 ::: {.pasos}
 [Anterior: 1.1. Los axiomas de campo](1-1-los-axiomas-de-campo.qmd){.anterior}

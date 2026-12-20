@@ -127,13 +127,59 @@ La hipótesis de que $I$ sea un intervalo es esencial, como siempre que se usa l
 
 1.  Encuentre el máximo y el mínimo globales en el intervalo indicado:  (a) $x^3-12x$ en $[-3,5]$,  (b) $\frac{x}{x^2+1}$ en $[0,3]$,  (c) $x-2\operatorname{sen}x$ en $[0,2\pi]$,  (d) $x^{2/3}(x-5)$ en $[-1,4]$,  (e) $|x^2-4x|$ en $[-1,5]$.
 
+    ::: {.desplegable titulo="Solución"}
+    En cada caso se comparan los valores en los puntos críticos interiores y en los extremos del intervalo.
+
+    (a) $f'=3x^2-12=0$ en $x=\pm2$. $f(-3)=9$, $f(-2)=16$, $f(2)=-16$, $f(5)=65$. Máximo $65$ en $x=5$; mínimo $-16$ en $x=2$.
+
+    (b) $f'=\frac{1-x^2}{(1+x^2)^2}=0$ en $x=1$. $f(0)=0$, $f(1)=\frac12$, $f(3)=\frac3{10}$. Máximo $\frac12$ en $x=1$; mínimo $0$ en $x=0$.
+
+    (c) $f'=1-2\cos x=0$ en $\frac\pi3$ y $\frac{5\pi}3$. $f(0)=0$, $f\left(\frac\pi3\right)=\frac\pi3-\sqrt3\approx-0.685$, $f\left(\frac{5\pi}3\right)=\frac{5\pi}3+\sqrt3\approx6.968$, $f(2\pi)=2\pi\approx6.283$. Máximo en $\frac{5\pi}3$; mínimo en $\frac\pi3$.
+
+    (d) $f'=\frac{5(x-2)}{3\sqrt[3]x}$; puntos críticos $x=2$ ($f'=0$) y $x=0$ ($f'$ no existe). $f(-1)=-6$, $f(0)=0$, $f(2)=-3\sqrt[3]4\approx-4.76$, $f(4)=-\sqrt[3]{16}\approx-2.52$. Máximo $0$ en $x=0$; mínimo $-6$ en $x=-1$.
+
+    (e) $g(x)=x^2-4x$ se anula en $0$ y $4$, donde $|g|$ no es derivable; en el resto, los puntos críticos de $|g|$ son los de $g$: $x=2$. Valores: $|g(-1)|=5$, $|g(0)|=0$, $|g(2)|=4$, $|g(4)|=0$, $|g(5)|=5$. Máximo $5$ en $x=-1$ y en $x=5$; mínimo $0$ en $x=0$ y en $x=4$.
+    :::
+
 2.  Encuentre los puntos críticos y clasifíquelos:  (a) $x^4-2x^2$,  (b) $x^2e^{-x}$,  (c) $\frac{\ln x}{x}$,  (d) $x^{1/3}(x+4)$,  (e) $x^5-5x^4$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) $f'=4x(x-1)(x+1)$. Mínimos locales en $\pm1$ (valor $-1$, que es el mínimo global); máximo local en $0$ (valor $0$).
+
+    (b) $f'=x(2-x)e^{-x}$. Mínimo en $0$ (valor $0$, global, pues $f\geq0$); máximo local en $2$ (valor $\frac4{e^2}$).
+
+    (c) En $(0,\infty)$, $f'=\frac{1-\ln x}{x^2}$, positiva antes de $e$ y negativa después: máximo global en $e$, de valor $\frac1e$.
+
+    (d) $f'=\frac43x^{-2/3}(x+1)$ para $x\neq0$. Puntos críticos: $-1$ y $0$. En $-1$, $f'$ pasa de negativa a positiva: mínimo (global), $f(-1)=-3$. En $0$, $f'$ es positiva a ambos lados: no hay extremo.
+
+    (e) $f'=5x^3(x-4)$. En $0$, $f'$ pasa de positiva a negativa: máximo local, $f(0)=0$. En $4$, pasa de negativa a positiva: mínimo local, $f(4)=-256$.
+    :::
 
 3.  Muestre con un ejemplo que la Proposición [10](#r-prop-unico) es falsa si el dominio no es un intervalo. ¿Es cierta si $f$ tiene dos puntos críticos, uno de los cuales es un mínimo local?
 
+    ::: {.desplegable titulo="Solución"}
+    En $A=(-1,1)\cup(2,3)$, sea $f(x)=x^2$ en $(-1,1)$ y $f(x)=-x$ en $(2,3)$. El único punto crítico es $0$, que es un mínimo local, pero $f(2.5)=-2.5<f(0)$.
+
+    Con dos puntos críticos tampoco es cierto: $f(x)=x^3-3x$ en $\mathbb{R}$ tiene puntos críticos $\pm1$, un mínimo local en $1$ con $f(1)=-2$, pero $f(x)\to-\infty$ cuando $x\to-\infty$.
+    :::
+
 4.  Sea $n\geq2$ y $f(x)=x^n$. Demuestre que $f$ tiene un mínimo en $0$ si $n$ es par y que no tiene un extremo en $0$ si $n$ es impar, aunque $f'(0)=\dots=f^{(n-1)}(0)=0$ en ambos casos.
 
+    ::: {.desplegable titulo="Solución"}
+    Las derivadas $f^{(k)}(x)=\frac{n!}{(n-k)!}x^{n-k}$ se anulan en $0$ para $k<n$.
+
+    Si $n$ es par, $x^n\geq0=f(0)$ para todo $x$: hay un mínimo en $0$. Si $n$ es impar, $x^n<0$ para $x<0$ y $x^n>0$ para $x>0$: en cualquier vecindad de $0$ hay valores mayores y menores que $f(0)$, y no hay extremo.
+    :::
+
 5.  Sea $f(x)=x^4\left(2+\operatorname{sen}\frac1x\right)$ para $x\neq0$ y $f(0)=0$. Demuestre que $f$ tiene un mínimo global en $0$, pero que $f'$ toma valores positivos y negativos en cualquier intervalo $(0,\delta)$. (El criterio de la primera derivada es suficiente, no necesario.)
+
+    ::: {.desplegable titulo="Solución"}
+    Para $x\neq0$, $2+\operatorname{sen}\frac1x\geq1$, así que $f(x)\geq x^4>0=f(0)$: mínimo global en $0$.
+
+    Para $x\neq0$,
+    $$f'(x)=x^2\left[4x\left(2+\operatorname{sen}\tfrac1x\right)-\cos\tfrac1x\right].$$
+    En $x_k=\frac1{2k\pi}$, el corchete vale $8x_k-1<0$ si $x_k<\frac18$. En $y_k=\frac1{(2k+1)\pi}$, vale $8y_k+1>0$. Todo intervalo $(0,\delta)$ contiene puntos de ambos tipos. Así, $f'$ no es negativa a la izquierda ni positiva a la derecha de $0$ en ninguna vecindad, y el criterio de la primera derivada no se aplica aunque hay un mínimo.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.14. El Teorema de Cauchy y la regla de L’Hôpital](3-14-el-teorema-de-cauchy-y-la-regla-de-lhopital.qmd){.anterior}

@@ -1,0 +1,68 @@
+---
+title: "Lagrange al revés: los teoremas de Sylow"
+description: "El recíproco del teorema de Lagrange es falso, pero los teoremas de Sylow recuperan una parte. Con ellos se demuestra en unas líneas que todo grupo de quince elementos es cíclico."
+date: 2026-12-20
+categories: [Álgebra]
+---
+
+## Lagrange y su recíproco
+
+El **teorema de Lagrange** dice que, en un grupo finito $G$, el orden de todo subgrupo divide al orden de $G$. Por ejemplo, un grupo con $12$ elementos sólo puede tener subgrupos de $1$, $2$, $3$, $4$, $6$ o $12$ elementos.
+
+La pregunta natural es la inversa: si $d$ divide a $|G|$, ¿existe un subgrupo con $d$ elementos? En general, **no**. El grupo alternante $A_4$, formado por las permutaciones pares de cuatro objetos, tiene $12$ elementos y ningún subgrupo de orden $6$.
+
+::: {.desplegable titulo="¿Por qué $A_4$ no tiene subgrupos de orden 6?"}
+Un subgrupo $H$ de orden $6$ tendría índice $2$ y, por lo tanto, sería normal; además, para todo $g\in A_4$ se tendría $g^2\in H$ (en el cociente de orden $2$, todo elemento al cuadrado es la identidad). $A_4$ tiene ocho $3$-ciclos, y cada $3$-ciclo $\sigma$ cumple $\sigma=(\sigma^2)^2$, así que todos estarían en $H$. Pero ocho elementos no caben en un grupo de seis.
+:::
+
+## Los teoremas de Sylow
+
+Hay, sin embargo, divisores para los que el recíproco sí vale: las potencias de primos. Escribamos $|G|=p^am$ con $p$ primo y $p\nmid m$. Un **$p$-subgrupo de Sylow** es un subgrupo de orden $p^a$, la mayor potencia de $p$ que permite Lagrange.
+
+::: {.theorem}
+**Teoremas de Sylow.** Sea $G$ un grupo finito con $|G|=p^am$ y $p\nmid m$.
+
+1. $G$ tiene al menos un $p$-subgrupo de Sylow.
+2. Dos $p$-subgrupos de Sylow cualesquiera son conjugados: si $P$ y $Q$ lo son, existe $g\in G$ con $Q=gPg^{-1}$.
+3. El número $n_p$ de $p$-subgrupos de Sylow cumple $n_p\equiv1\pmod p$ y $n_p\mid m$.
+:::
+
+La tercera parte es la que hace el trabajo en los ejemplos: restringe tanto los valores posibles de $n_p$ que a menudo sólo queda $n_p=1$. Y si un $p$-subgrupo de Sylow es único, por la segunda parte es igual a todos sus conjugados, es decir, es **normal**.
+
+## Todo grupo de orden 15 es cíclico
+
+Sea $|G|=15=3\cdot5$.
+
+- $n_3$ divide a $5$ y es $\equiv1\pmod3$. Los divisores de $5$ son $1$ y $5$, y $5\equiv2\pmod3$; así $n_3=1$.
+- $n_5$ divide a $3$ y es $\equiv1\pmod5$. Los divisores de $3$ son $1$ y $3$; así $n_5=1$.
+
+Hay entonces un único subgrupo $P$ de orden $3$ y uno único $Q$ de orden $5$, ambos normales. Por Lagrange, $P\cap Q=\{e\}$. Si $x\in P$ y $y\in Q$, el conmutador $xyx^{-1}y^{-1}$ está en $Q$ (porque $Q$ es normal) y en $P$ (porque $P$ es normal), así que es $e$: los elementos de $P$ conmutan con los de $Q$. Si $x$ genera $P$ y $y$ genera $Q$, entonces $xy$ tiene orden $15$, y $G$ es cíclico.
+
+El mismo argumento demuestra que si $p<q$ son primos y $p\nmid q-1$, todo grupo de orden $pq$ es cíclico. La hipótesis importa: hay un grupo no abeliano de orden $21=3\cdot7$, porque $3\mid6$.
+
+## Para practicar
+
+::: {.cuestionario}
+1. ¿Cuántos $5$-subgrupos de Sylow tiene un grupo de orden $20$?
+
+   - [x] Exactamente uno [$n_5$ divide a $4$ y es $\equiv1\pmod5$; sólo $n_5=1$ cumple ambas condiciones.]{.retro}
+   - [ ] Uno o cuatro [Cuatro divide a $4$, pero $4\not\equiv1\pmod5$.]{.retro}
+   - [ ] No se puede saber sin conocer el grupo [Las condiciones de Sylow bastan en este caso.]{.retro}
+
+2. En un grupo de orden $12$, ¿qué valores puede tomar $n_3$?
+
+   - [ ] Sólo $1$ [En $A_4$ hay cuatro subgrupos de orden $3$.]{.retro}
+   - [x] $1$ o $4$ [$n_3$ divide a $4$ y es $\equiv1\pmod3$: los divisores $1,2,4$ dejan sólo $1$ y $4$.]{.retro}
+   - [ ] $1$, $2$ o $4$ [$2\not\equiv1\pmod3$.]{.retro}
+
+3. ¿Es cíclico todo grupo de orden $35$?
+
+   - [x] Sí [$35=5\cdot7$ y $5\nmid6$; el argumento del orden $15$ se aplica sin cambios.]{.retro}
+   - [ ] No, porque $35$ no es primo [Hay órdenes compuestos, como $15$ y $35$, para los que todo grupo es cíclico.]{.retro}
+   - [ ] Sólo si es abeliano [Las condiciones de Sylow obligan a que sea abeliano y cíclico.]{.retro}
+:::
+
+## Referencias
+
+- S. R. Márquez Sosa, J. F. Gómez Brito y J. M. Márquez Bobadilla, *Numbers and Sylow's Theorems*. Preprint, junio de 2019. [doi:10.13140/RG.2.2.29710.64322](https://doi.org/10.13140/RG.2.2.29710.64322). Notas con demostraciones elementales de los teoremas de Sylow, a partir de resultados aritméticos.
+- J. A. Gallian, *Contemporary Abstract Algebra*. Cengage, capítulo 24.

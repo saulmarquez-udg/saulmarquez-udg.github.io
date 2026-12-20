@@ -181,27 +181,95 @@ Por el Teorema [33](#r-teo-tve), $m,M\in f([a,b])\subseteq[m,M]$, y por el Coro
 
 1.  Demuestre que la ecuación tiene al menos una solución en el intervalo indicado:  (a) $x^3-4x+1=0$ en $[0,1]$,  (b) $x=\cos^2x$ en $\left[0,\frac\pi2\right]$,  (c) $x^2+2x-7=50$ en $[0,10]$,  (d) $\operatorname{sen}x=x-1$ en $\mathbb{R}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $p(x)=x^3-4x+1$ es continua, $p(0)=1>0$ y $p(1)=-2<0$. Por el Teorema de Bolzano hay una raíz en $(0,1)$.
+
+    (b) $g(x)=x-\cos^2x$ es continua, $g(0)=-1<0$ y $g\left(\frac\pi2\right)=\frac\pi2>0$.
+
+    (c) $h(x)=x^2+2x-57$ cumple $h(0)=-57<0$ y $h(10)=63>0$.
+
+    (d) $k(x)=\operatorname{sen}x-x+1$ cumple $k(0)=1>0$ y $k(\pi)=1-\pi<0$; hay una raíz en $(0,\pi)$.
+    :::
+
 2.  Use bisección para aproximar $\sqrt2$ como raíz de $x^2-2$ en $[1,2]$, con un error menor que $\frac{1}{16}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $p(x)=x^2-2$: $p(1)<0$, $p(2)>0$. Punto medio $1.5$: $p=0.25>0$, nuevo intervalo $[1,1.5]$. Punto medio $1.25$: $p=-0.4375<0$, intervalo $[1.25,1.5]$. Punto medio $1.375$: $p=-0.109375<0$, intervalo $[1.375,1.5]$. Punto medio $1.4375$: $p=0.06640625>0$, intervalo $[1.375,1.4375]$, de longitud $\frac1{16}$. Su punto medio, $1.40625$, aproxima a $\sqrt2\approx1.41421$ con error menor que $\frac1{32}$.
+    :::
 
 3.  Sea $f:[0,1]\to\mathbb{R}$ continua con $f(0)=f(1)$. Demuestre que existe $c\in\left[0,\frac12\right]$ con $f(c)=f\left(c+\frac12\right)$. *Sugerencia:* considere $g(x)=f(x)-f\left(x+\frac12\right)$ en $\left[0,\frac12\right]$.
 
+    ::: {.desplegable titulo="Solución"}
+    $g$ es continua en $\left[0,\frac12\right]$ y $g(0)+g\left(\frac12\right)=f(0)-f\left(\frac12\right)+f\left(\frac12\right)-f(1)=0$. Así $g(0)$ y $g\left(\frac12\right)$ son cero o tienen signos opuestos; en cualquier caso, por el Teorema de Bolzano (o directamente), existe $c\in\left[0,\frac12\right]$ con $g(c)=0$.
+    :::
+
 4.  Sean $f,g:[a,b]\to\mathbb{R}$ continuas con $f(a)<g(a)$ y $f(b)>g(b)$. Demuestre que existe $c\in(a,b)$ con $f(c)=g(c)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $h=f-g$ es continua, $h(a)<0$ y $h(b)>0$. Por el Teorema de Bolzano existe $c\in(a,b)$ con $h(c)=0$.
+    :::
 
 5.  Sea $f:\mathbb{R}\to\mathbb{R}$ continua tal que $f(x)\neq0$ para todo $x$. Demuestre que $f(x)>0$ para todo $x$, o bien $f(x)<0$ para todo $x$.
 
+    ::: {.desplegable titulo="Solución"}
+    Si existieran $a,b$ con $f(a)>0$ y $f(b)<0$, por el Teorema de Bolzano $f$ se anularía entre $a$ y $b$, lo que contradice la hipótesis.
+    :::
+
 6.  Sea $f:[0,1]\to\mathbb{R}$ continua que sólo toma valores racionales. Demuestre que $f$ es constante.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $f(a)\neq f(b)$ para algunos $a,b$, por el Teorema del valor intermedio $f$ toma todos los valores entre $f(a)$ y $f(b)$, entre ellos algún irracional (los irracionales son densos). Contradicción. Así $f$ es constante.
+    :::
 
 7.  Demuestre que $J\subseteq\mathbb{R}$ es un intervalo si y sólo si para cualesquiera $u<w$ en $J$ y $u<v<w$, se tiene $v\in J$. *Sugerencia:* para la implicación no trivial, considere $\inf J$ y $\sup J$ (si existen).
 
+    ::: {.desplegable titulo="Solución"}
+    Un intervalo cumple la propiedad, por definición de intervalo.
+
+    Recíprocamente, supongamos la propiedad y sean $\alpha=\inf J$ y $\beta=\sup J$ (que pueden ser $-\infty$ y $\infty$). Afirmamos que $(\alpha,\beta)\subseteq J$: si $\alpha<v<\beta$, por las propiedades del ínfimo y del supremo existen $u,w\in J$ con $u<v<w$, y por la hipótesis $v\in J$. Como además $J\subseteq[\alpha,\beta]$, $J$ es $(\alpha,\beta)$ con o sin sus extremos finitos: es un intervalo.
+    :::
+
 8.  Para cada función, decida si se cumplen las hipótesis del Teorema de los valores extremos y si alcanza su máximo y su mínimo:  (a) $x^2$ en $[-1,2)$,  (b) $\lfloor x\rfloor$ en $[0,2]$,  (c) $\frac{1}{x}$ en $[1,\infty)$,  (d) $x\operatorname{sen}\frac1x$ en $(0,1]$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) No (el intervalo no es cerrado). Alcanza el mínimo $0$ en $x=0$, pero no el máximo: el supremo $4$ no se alcanza.
+
+    (b) No ($\lfloor x\rfloor$ no es continua en $[0,2]$). Aun así alcanza el mínimo $0$ y el máximo $2$ (en $x=2$).
+
+    (c) No (el intervalo no es acotado). Alcanza el máximo $1$ en $x=1$; el ínfimo $0$ no se alcanza.
+
+    (d) No (el intervalo no es cerrado). La función es continua en $(0,1]$ y se extiende continuamente a $[0,1]$ con valor $0$ en $0$. Su máximo es $\operatorname{sen}1$ en $x=1$ (porque $|x\operatorname{sen}\frac1x|\leq x$). Toma valores negativos, y el mínimo de la extensión se alcanza en algún punto de $(0,1]$, pues la extensión vale $0$ en $0$ y es negativa en algunos puntos; así la función sí alcanza máximo y mínimo.
+    :::
 
 9.  Dé un ejemplo de una función definida en $[0,1]$ que no sea acotada, y uno de una función acotada en $[0,1]$ que no alcance ni su máximo ni su mínimo.
 
-10.  Sea $f:\mathbb{R}\to\mathbb{R}$ continua tal que $\lim_{x\to\infty}f(x)=\lim_{x\to-\infty}f(x)=0$. Demuestre que $f$ es acotada, y que alcanza su máximo o su mínimo.
+    ::: {.desplegable titulo="Solución"}
+    No acotada: $f(x)=\frac1x$ si $x>0$ y $f(0)=0$.
 
-11.  Sea $f:[a,b]\to\mathbb{R}$ continua con $f(x)>0$ para todo $x$. Demuestre que existe $c>0$ tal que $f(x)\geq c$ para todo $x\in[a,b]$. ¿Es cierto si el intervalo es $(a,b)$?
+    Acotada sin máximo ni mínimo: $f(x)=x$ en $(0,1)$, $f(0)=f(1)=\frac12$. Su supremo es $1$ y su ínfimo $0$, y ninguno se alcanza.
+    :::
 
-12.  Sea $p$ un polinomio de grado par con coeficiente principal positivo. Demuestre que $p$ alcanza su mínimo en $\mathbb{R}$.
+10. Sea $f:\mathbb{R}\to\mathbb{R}$ continua tal que $\lim_{x\to\infty}f(x)=\lim_{x\to-\infty}f(x)=0$. Demuestre que $f$ es acotada, y que alcanza su máximo o su mínimo.
+
+    ::: {.desplegable titulo="Solución"}
+    Existe $M>0$ tal que $|f(x)|\leq1$ si $|x|>M$. En $[-M,M]$, $f$ es continua y acotada. Así $f$ es acotada en $\mathbb{R}$.
+
+    Si $f\equiv0$, alcanza ambos. Si no, existe $x_1$ con $f(x_1)\neq0$; supongamos $f(x_1)>0$. Existe $M\geq|x_1|$ con $|f(x)|<f(x_1)$ para $|x|>M$. En $[-M,M]$, $f$ alcanza su máximo en algún $c$, con $f(c)\geq f(x_1)$, que es mayor que todos los valores fuera de $[-M,M]$. Así $f(c)$ es el máximo de $f$ en $\mathbb{R}$. Si $f(x_1)<0$, se obtiene el mínimo de la misma manera.
+    :::
+
+11. Sea $f:[a,b]\to\mathbb{R}$ continua con $f(x)>0$ para todo $x$. Demuestre que existe $c>0$ tal que $f(x)\geq c$ para todo $x\in[a,b]$. ¿Es cierto si el intervalo es $(a,b)$?
+
+    ::: {.desplegable titulo="Solución"}
+    Por el Teorema de los valores extremos, $f$ alcanza su mínimo $c=f(x_0)$ en algún $x_0\in[a,b]$, y $c>0$ por la hipótesis.
+
+    En $(a,b)$ es falso: $f(x)=x$ en $(0,1)$ es positiva y $\inf f=0$.
+    :::
+
+12. Sea $p$ un polinomio de grado par con coeficiente principal positivo. Demuestre que $p$ alcanza su mínimo en $\mathbb{R}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $p(x)=a_nx^n+\cdots+a_0$ con $n$ par y $a_n>0$. Entonces $p(x)=x^n\left(a_n+\frac{a_{n-1}}x+\cdots\right)\to\infty$ cuando $x\to\pm\infty$. Existe $M>0$ con $p(x)>p(0)$ si $|x|>M$. En $[-M,M]$, $p$ alcanza un mínimo en algún $c$, y $p(c)\leq p(0)<p(x)$ para $|x|>M$. Así $p(c)$ es el mínimo en $\mathbb{R}$.
+    :::
 
 ::: {.pasos}
 [Anterior: 2.8. Continuidad](2-8-continuidad.qmd){.anterior}

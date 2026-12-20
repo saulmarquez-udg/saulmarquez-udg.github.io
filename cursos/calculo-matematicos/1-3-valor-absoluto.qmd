@@ -104,13 +104,48 @@ Por la Proposición [15](#r-prop-abs)(4), $-|a|\leq a\leq|a|$ y $-|b|\leq b\leq
 
 1.  Demuestre los incisos (1), (2) y (3) de la Proposición [15](#r-prop-abs).
 
+    ::: {.desplegable titulo="Solución"}
+    (1) Si $a\geq0$, $|a|=a\geq0$; si $a<0$, $|a|=-a>0$. Además $|a|=0$ sólo si $a=0$ en el primer caso, y nunca en el segundo.
+
+    (2) Si $a>0$, entonces $-a<0$ y $|-a|=-(-a)=a=|a|$. Si $a<0$, entonces $-a>0$ y $|-a|=-a=|a|$. Si $a=0$ es inmediato. Además, $|a|^2$ es $a^2$ o $(-a)^2=a^2$.
+
+    (3) Por (2), $|ab|^2=(ab)^2=a^2b^2=|a|^2|b|^2=(|a||b|)^2$. Como $|ab|$ y $|a||b|$ son no negativos y tienen el mismo cuadrado, son iguales (si $0\leq u<v$, entonces $u^2<v^2$). Si $b\neq0$, aplicando lo anterior a $a=\frac ab\cdot b$ se obtiene $|a|=\left|\frac ab\right||b|$, y basta dividir entre $|b|>0$.
+    :::
+
 2.  Demuestre la desigualdad del triángulo por casos, según los signos de $a$, $b$ y $a+b$.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $a,b\geq0$, entonces $a+b\geq0$ y $|a+b|=a+b=|a|+|b|$. Si $a,b<0$, entonces $a+b<0$ y $|a+b|=-a-b=|a|+|b|$.
+
+    Supongamos $a\geq0>b$ (el otro caso es simétrico). Si $a+b\geq0$, entonces $|a+b|=a+b<a\leq|a|+|b|$. Si $a+b<0$, entonces $|a+b|=-a-b\leq-b=|b|\leq|a|+|b|$. En todos los casos, $|a+b|\leq|a|+|b|$.
+    :::
 
 3.  Demuestre que $|a_1+\cdots+a_n|\leq|a_1|+\cdots+|a_n|$ para todo $n\geq 1$.
 
+    ::: {.desplegable titulo="Solución"}
+    Por inducción sobre $n$. Para $n=1$ es una igualdad. Si vale para $n$, por la desigualdad del triángulo y la hipótesis de inducción,
+    $$|a_1+\cdots+a_n+a_{n+1}|\leq|a_1+\cdots+a_n|+|a_{n+1}|\leq|a_1|+\cdots+|a_n|+|a_{n+1}|.$$
+    :::
+
 4.  Resuelva:  (a) $|x-3|<8$,  (b) $|3x-3|>2x+1$,  (c) $|x-1|\,|x+2|=3$,  (d) $|x-1|+|x-2|>1$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $|x-3|<8$ equivale a $-8<x-3<8$, es decir, $x\in(-5,11)$.
+
+    (b) Si $2x+1<0$, la desigualdad se cumple siempre. Si $2x+1\geq0$, es decir, $x\geq-\frac12$, equivale a $3x-3>2x+1$ o $3x-3<-(2x+1)$, es decir, $x>4$ o $x<\frac25$. Uniendo: $x\in\left(-\infty,\frac25\right)\cup(4,\infty)$.
+
+    (c) $|x-1||x+2|=|(x-1)(x+2)|=|x^2+x-2|=3$. Si $x^2+x-2=3$, entonces $x^2+x-5=0$ y $x=\frac{-1\pm\sqrt{21}}2$. Si $x^2+x-2=-3$, entonces $x^2+x+1=0$, que no tiene soluciones reales. Solución: $x=\frac{-1\pm\sqrt{21}}2$.
+
+    (d) Si $x\leq1$, la suma es $3-2x>1$ si y sólo si $x<1$. Si $1<x<2$, la suma es $(x-1)+(2-x)=1$, que no es mayor que $1$. Si $x\geq2$, es $2x-3>1$ si y sólo si $x>2$. Solución: $(-\infty,1)\cup(2,\infty)$.
+    :::
+
 5.  Demuestre que si $|x-2|<1$, entonces $|x^2-4|<5|x-2|$. *(Este tipo de estimación será la clave de las demostraciones de límites.)*
+
+    ::: {.desplegable titulo="Solución"}
+    Si $|x-2|<1$, entonces $1<x<3$, así que $3<x+2<5$ y $|x+2|<5$. Por lo tanto,
+    $$|x^2-4|=|x+2|\,|x-2|<5|x-2|$$
+    cuando $x\neq2$; si $x=2$ ambos lados valen $0$ y la desigualdad estricta debe leerse como $\leq$.
+    :::
 
 ::: {.pasos}
 [Anterior: 1.2. Los axiomas de orden](1-2-los-axiomas-de-orden.qmd){.anterior}

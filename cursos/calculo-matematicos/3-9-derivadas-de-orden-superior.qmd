@@ -56,15 +56,56 @@ Las clases $C^n$ son distintas entre sí, como muestran los siguientes ejemplos 
 
 1.  Calcule $f''$ para:  (a) $\sqrt{1+x^2}$,  (b) $x^2e^{-x}$,  (c) $\tan x$,  (d) $\arctan x$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $f'=\dfrac x{\sqrt{1+x^2}}$, $f''=\dfrac{\sqrt{1+x^2}-\frac{x^2}{\sqrt{1+x^2}}}{1+x^2}=\dfrac1{(1+x^2)^{3/2}}$.
+
+    (b) $f'=(2x-x^2)e^{-x}$, $f''=(2-2x)e^{-x}-(2x-x^2)e^{-x}=(x^2-4x+2)e^{-x}$.
+
+    (c) $f'=\sec^2x$, $f''=2\sec x\cdot\sec x\tan x=2\sec^2x\tan x$.
+
+    (d) $f'=\dfrac1{1+x^2}$, $f''=-\dfrac{2x}{(1+x^2)^2}$.
+    :::
+
 2.  Demuestre por inducción:  (a) $(\cos x)^{(n)}=\cos\left(x+\frac{n\pi}{2}\right)$,  (b) $$\left(\frac{1}{1-x}\right)^{(n)}=\frac{n!}{(1-x)^{n+1}},$$  (c) $(xe^x)^{(n)}=(x+n)e^x$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) Para $n=0$ es cierto. Si $(\cos x)^{(n)}=\cos\left(x+\frac{n\pi}2\right)$, entonces
+    $$(\cos x)^{(n+1)}=-\operatorname{sen}\left(x+\tfrac{n\pi}2\right)=\cos\left(x+\tfrac{n\pi}2+\tfrac\pi2\right),$$
+    por la Proposición 69 (2).
+
+    (b) Para $n=0$ es cierto. Si la $n$-ésima derivada es $n!(1-x)^{-(n+1)}$, la siguiente es $n!\cdot(n+1)(1-x)^{-(n+2)}=\frac{(n+1)!}{(1-x)^{n+2}}$.
+
+    (c) Para $n=0$ es cierto. Si $(xe^x)^{(n)}=(x+n)e^x$, entonces la siguiente derivada es $e^x+(x+n)e^x=(x+n+1)e^x$.
+    :::
 
 3.  (Fórmula de Leibniz.) Demuestre por inducción que $$(fg)^{(n)}=\sum_{k=0}^n\binom nk f^{(k)}g^{(n-k)}.$$
 
+    ::: {.desplegable titulo="Solución"}
+    Para $n=1$ es la regla del producto. Supongamos la fórmula para $n$. Derivando cada término,
+    $$(fg)^{(n+1)}=\sum_{k=0}^n\binom nk\left(f^{(k+1)}g^{(n-k)}+f^{(k)}g^{(n+1-k)}\right).$$
+    Reindexando la primera suma con $j=k+1$ y agrupando los términos con $f^{(j)}g^{(n+1-j)}$, el coeficiente es $\binom n{j-1}+\binom nj=\binom{n+1}j$ (con $\binom n{-1}=\binom n{n+1}=0$). Así
+    $$(fg)^{(n+1)}=\sum_{j=0}^{n+1}\binom{n+1}jf^{(j)}g^{(n+1-j)}.$$
+    :::
+
 4.  Demuestre que $x^2|x|$ es de clase $C^2$ en $\mathbb{R}$ pero no es tres veces derivable en $0$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=x^2|x|$ es $x^3$ para $x\geq0$ y $-x^3$ para $x<0$. Para $x\neq0$, $f'(x)=3x|x|$ y $f''(x)=6|x|$. En $0$: $\frac{f(h)}h=h|h|\to0$, así $f'(0)=0$; $\frac{f'(h)}h=3|h|\to0$, así $f''(0)=0$. Entonces $f''(x)=6|x|$ en todo $\mathbb{R}$, que es continua: $f\in C^2$. Pero $f''$ no es derivable en $0$, porque $|x|$ no lo es; $f$ no es tres veces derivable en $0$.
+    :::
 
 5.  Sea $f(x)=x^3\operatorname{sen}\frac1x$ para $x\neq0$ y $f(0)=0$. Demuestre que $f$ es de clase $C^1$ en $\mathbb{R}$, pero que $f'$ no es derivable en $0$.
 
+    ::: {.desplegable titulo="Solución"}
+    Para $x\neq0$, $f'(x)=3x^2\operatorname{sen}\frac1x-x\cos\frac1x$. En $0$, $\left|\frac{f(h)}h\right|=\left|h^2\operatorname{sen}\frac1h\right|\leq h^2\to0$, así que $f'(0)=0$. Como $|f'(x)|\leq3x^2+|x|\to0$, $f'$ es continua en $0$: $f\in C^1$.
+
+    $f'$ no es derivable en $0$: $\frac{f'(h)-f'(0)}h=3h\operatorname{sen}\frac1h-\cos\frac1h$, y el primer término tiende a $0$ mientras que $\cos\frac1h$ no tiene límite.
+    :::
+
 6.  Encuentre $a$, $b$ y $c$ tales que $f(x)=e^x$ si $x\leq0$, $f(x)=ax^2+bx+c$ si $x>0$, sea de clase $C^2$ en $\mathbb{R}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $x\leq0$, $f=f'=f''=1$ en $0$ (por la izquierda). Para $x>0$, $f(0^+)=c$, $f'(0^+)=b$ y $f''(0^+)=2a$. La continuidad de $f$, $f'$ y $f''$ en $0$ exige $c=1$, $b=1$ y $a=\frac12$. Con estos valores, por la Proposición 16 de la sección 3.13 (límite de la derivada), las derivadas laterales coinciden y $f\in C^2$.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.8. Derivadas de las funciones elementales](3-8-derivadas-de-las-funciones-elementales.qmd){.anterior}

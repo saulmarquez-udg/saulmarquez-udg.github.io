@@ -157,15 +157,65 @@ La proposición da un método para encontrar las asíntotas no verticales: prime
     
     5.  $\displaystyle\lim_{x\to2^-}\frac{x}{x^2-4}$
 
+    ::: {.desplegable titulo="Solución"}
+    1. Dividiendo entre $x^3$: $\frac{5-2/x^2}{1/x^3-4}\to-\frac54$.
+
+    2. Dividiendo entre $x^3$: $\frac{x+1/x^3}{1-2/x^3}$. El numerador tiende a $-\infty$ y el denominador a $1$: el límite es $-\infty$.
+
+    3. $\left|\frac{x\operatorname{sen}x}{x^2+5}\right|\leq\frac{x}{x^2}=\frac1x\to0$ para $x>0$: el límite es $0$.
+
+    4. $\frac{3-\operatorname{sen}5x/x^2}{1+2/x^2}\to3$, porque $\left|\frac{\operatorname{sen}5x}{x^2}\right|\leq\frac1{x^2}\to0$.
+
+    5. Cerca de $2$ por la izquierda, $x\to2$ y $x^2-4\to0$ con $x^2-4<0$. El cociente tiende a $-\infty$.
+    :::
+
 2.  Demuestre con la definición que $\lim_{x\to\infty}(x^2-x)=\infty$ y que $\lim_{x\to0^-}\frac1x=-\infty$.
+
+    ::: {.desplegable titulo="Solución"}
+    Dado $M>0$, sea $N=\max\{2,M+1\}$. Si $x>N$, entonces $x^2-x=x(x-1)\geq x>M$, porque $x-1\geq1$.
+
+    Dado $M>0$, sea $\delta=\frac1M$. Si $-\delta<x<0$, entonces $\frac1x<-\frac1\delta=-M$.
+    :::
 
 3.  Demuestre el inciso (2) de la Proposición [35](#r-prop-reglas-infinito), y dé un ejemplo que muestre que en el inciso (1) la hipótesis $f(x)>0$ es necesaria.
 
+    ::: {.desplegable titulo="Solución"}
+    (2) Dado $\varepsilon>0$, existe $\delta$ tal que $f(x)>\frac1\varepsilon$ si $0<|x-x_0|<\delta$. Entonces $0<\frac1{f(x)}<\varepsilon$.
+
+    Ejemplo para (1): $f(x)=x\to0$ en $x_0=0$, pero $\frac1x$ no tiende a $\infty$: tiende a $-\infty$ por la izquierda. Si $f$ cambia de signo arbitrariamente cerca, como $f(x)=x\operatorname{sen}\frac1x$, el cociente $\frac1f$ ni siquiera está definido en una vecindad.
+    :::
+
 4.  Enuncie y demuestre la caracterización por sucesiones para $\lim_{x\to\infty}f(x)=L$.
+
+    ::: {.desplegable titulo="Solución"}
+    **Enunciado.** Sea $f$ definida en un conjunto no acotado superiormente. Entonces $\lim_{x\to\infty}f(x)=L$ si y sólo si, para toda sucesión $(x_n)$ del dominio con $x_n\to\infty$, se tiene $f(x_n)\to L$.
+
+    **Demostración.** Si $\lim_{x\to\infty}f(x)=L$ y $x_n\to\infty$: dado $\varepsilon$, existe $M$ con $|f(x)-L|<\varepsilon$ para $x>M$, y existe $N$ con $x_n>M$ para $n\geq N$. Así $|f(x_n)-L|<\varepsilon$ para $n\geq N$.
+
+    Si el límite no es $L$, existe $\varepsilon>0$ tal que para cada $n$ hay $x_n>n$ en el dominio con $|f(x_n)-L|\geq\varepsilon$. Entonces $x_n\to\infty$ y $f(x_n)\not\to L$.
+    :::
 
 5.  Encuentre todas las asíntotas de:  (a) $\dfrac{x^2+2}{x+1}$,  (b) $\dfrac{1-x^2}{x^2-4}$,  (c) $\dfrac{x^2+3}{\sqrt{x^2+4}}$,  (d) $\dfrac{x^3}{x^2-1}$,  (e) $\dfrac{|x|}{x+1}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $\frac{x^2+2}{x+1}=x-1+\frac3{x+1}$. Asíntota vertical $x=-1$; asíntota oblicua $y=x-1$ en $\pm\infty$.
+
+    (b) $\frac{1-x^2}{x^2-4}$. Asíntotas verticales $x=\pm2$; horizontal $y=-1$ en $\pm\infty$.
+
+    (c) No hay asíntotas verticales. Para la oblicua en $\infty$, racionalizando,
+    $$x^2+3-|x|\sqrt{x^2+4}=\frac{(x^2+3)^2-x^2(x^2+4)}{x^2+3+|x|\sqrt{x^2+4}}=\frac{2x^2+9}{x^2+3+|x|\sqrt{x^2+4}}\to1,$$
+    y al dividir entre $\sqrt{x^2+4}\to\infty$ se obtiene $\frac{x^2+3}{\sqrt{x^2+4}}-|x|\to0$. Asíntotas oblicuas $y=x$ en $\infty$ y $y=-x$ en $-\infty$.
+
+    (d) $\frac{x^3}{x^2-1}=x+\frac x{x^2-1}$. Asíntotas verticales $x=\pm1$; oblicua $y=x$ en $\pm\infty$.
+
+    (e) Asíntota vertical $x=-1$. Para $x>0$, $\frac x{x+1}\to1$; para $x<0$, $\frac{-x}{x+1}\to-1$. Asíntotas horizontales $y=1$ en $\infty$ y $y=-1$ en $-\infty$.
+    :::
+
 6.  Demuestre que $$\lim_{x\to\infty}\frac{x^2(1+\operatorname{sen}^2x)}{(x+\operatorname{sen} x)^2}$$ no existe. *Sugerencia:* use $x_n=n\pi$ y $y_n=\frac\pi2+2n\pi$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $x_n=n\pi$, $\operatorname{sen}x_n=0$ y el cociente es $\frac{x_n^2}{x_n^2}=1$. Con $y_n=\frac\pi2+2n\pi$, $\operatorname{sen}y_n=1$ y el cociente es $\frac{2y_n^2}{(y_n+1)^2}\to2$. Dos sucesiones que tienden a $\infty$ dan límites distintos; por el ejercicio 4, el límite no existe.
+    :::
 
 ::: {.pasos}
 [Anterior: 2.5. Límites trigonométricos](2-5-limites-trigonometricos.qmd){.anterior}

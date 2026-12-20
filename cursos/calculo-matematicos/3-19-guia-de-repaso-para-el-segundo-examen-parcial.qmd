@@ -67,19 +67,61 @@ El segundo examen cubre las Semanas 6 a 10 y los problemas de optimización de
 
 1.  Demuestre que $\frac1x$ es uniformemente continua en $[1,\infty)$ y que $\frac{1}{x^2}$ no es uniformemente continua en $(0,1)$.
 
+    ::: {.desplegable titulo="Solución"}
+    En $[1,\infty)$, $\left|\frac1x-\frac1y\right|=\frac{|x-y|}{xy}\leq|x-y|$: es de Lipschitz con $K=1$, así que es uniformemente continua.
+
+    En $(0,1)$, con $x_n=\frac1n$ y $y_n=\frac1{n+1}$ ($n\geq2$), $|x_n-y_n|\to0$ pero $\frac1{y_n^2}-\frac1{x_n^2}=2n+1\geq1$.
+    :::
+
 2.  Calcule con la definición la derivada de $f(x)=\dfrac{1}{\sqrt{x+1}}$ en $x_0=3$.
+
+    ::: {.desplegable titulo="Solución"}
+    $$\frac{\frac1{\sqrt{x+1}}-\frac12}{x-3}=\frac{2-\sqrt{x+1}}{2\sqrt{x+1}(x-3)}=\frac{-(x-3)}{2\sqrt{x+1}(x-3)(2+\sqrt{x+1})}\to-\frac1{2\cdot2\cdot4}=-\frac1{16}.$$
+    :::
 
 3.  Encuentre $a$ y $b$ tales que $f(x)=ax^2+b$ si $x\leq2$ y $f(x)=\frac1x$ si $x>2$ sea derivable en $2$.
 
+    ::: {.desplegable titulo="Solución"}
+    Continuidad en $2$: $4a+b=\frac12$. Derivadas laterales: por la izquierda $4a$, por la derecha $-\frac14$. Así $a=-\frac1{16}$ y $b=\frac12+\frac14=\frac34$.
+    :::
+
 4.  Derive, indicando dónde existe la derivada:  (a) $\arctan\sqrt{x^2-1}$,  (b) $x^{\ln x}$,  (c) $\ln|\sec x+\tan x|$,  (d) $\operatorname{arcsen}\left(e^{-x}\right)$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) $\frac1{1+(x^2-1)}\cdot\frac x{\sqrt{x^2-1}}=\frac1{x\sqrt{x^2-1}}$, para $|x|>1$.
+
+    (b) $x^{\ln x}=e^{(\ln x)^2}$; la derivada es $x^{\ln x}\cdot\frac{2\ln x}x$, para $x>0$.
+
+    (c) $\frac{\sec x\tan x+\sec^2x}{\sec x+\tan x}=\sec x$, donde $\cos x\neq0$ y $\sec x+\tan x\neq0$.
+
+    (d) $\frac{-e^{-x}}{\sqrt{1-e^{-2x}}}=-\frac1{\sqrt{e^{2x}-1}}$, para $x>0$.
+    :::
 
 5.  Sea $f(x)=x^3+2x+e^x$. Demuestre que $f$ tiene una inversa derivable $g$ en $\mathbb{R}$ y calcule $g'(1)$.
 
+    ::: {.desplegable titulo="Solución"}
+    $f'(x)=3x^2+2+e^x>0$, así que $f$ es creciente; además $f(x)\to\pm\infty$ cuando $x\to\pm\infty$ y es continua, así que es biyectiva de $\mathbb{R}$ en $\mathbb{R}$. Por el teorema de la función inversa, $g$ es derivable. Como $f(0)=1$, $g(1)=0$ y $g'(1)=\frac1{f'(0)}=\frac13$.
+    :::
+
 6.  Encuentre la recta tangente a la curva $x^2+xy+y^2=7$ en el punto $(1,2)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $2x+y+xy'+2yy'=0$. En $(1,2)$: $4+5y'=0$, $y'=-\frac45$. La tangente es $y=2-\frac45(x-1)$.
+    :::
 
 7.  Demuestre que la ecuación $x^7+3x-1=0$ tiene exactamente una solución real.
 
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=x^7+3x-1$ cumple $f(0)=-1<0<3=f(1)$: hay al menos una raíz. $f'(x)=7x^6+3>0$: $f$ es creciente y hay a lo más una.
+    :::
+
 8.  Demuestre que $|\cos a-\cos b|\leq|a-b|$ para todos $a,b$, y que $\ln(1+x)\geq x-\frac{x^2}{2}$ para $x\geq0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por el Teorema del valor medio, $\cos a-\cos b=-\operatorname{sen}c\,(a-b)$ para algún $c$, y $|\operatorname{sen}c|\leq1$.
+
+    $g(x)=\ln(1+x)-x+\frac{x^2}2$ cumple $g(0)=0$ y $g'(x)=\frac1{1+x}-1+x=\frac{x^2}{1+x}\geq0$ para $x\geq0$. Así $g$ es no decreciente y $g(x)\geq0$.
+    :::
 
 9.  Calcule:
 
@@ -89,15 +131,50 @@ El segundo examen cubre las Semanas 6 a 10 y los problemas de optimización de
 
     3.  $$\lim_{x\to0^+}\left(\frac1x-\frac{1}{\operatorname{sen}x}\right)$$
 
+    ::: {.desplegable titulo="Solución"}
+    1. L'Hôpital dos veces: $\frac{2e^{2x}-2}{2x}\to$ forma $\frac00$, luego $\frac{4e^{2x}}2\to2$.
+
+    2. $\left(1+\frac2x\right)^{3x}=e^{3x\ln(1+2/x)}$, y $3x\ln\left(1+\frac2x\right)=6\cdot\frac{\ln(1+u)}u$ con $u=\frac2x\to0$, que tiende a $6$. El límite es $e^6$.
+
+    3. $\frac1x-\frac1{\operatorname{sen}x}=\frac{\operatorname{sen}x-x}{x\operatorname{sen}x}$. Por L'Hôpital: $\frac{\cos x-1}{\operatorname{sen}x+x\cos x}$, otra vez $\frac00$; luego $\frac{-\operatorname{sen}x}{2\cos x-x\operatorname{sen}x}\to0$.
+    :::
+
 10. Sea $f(x)=x^2\operatorname{sen}\frac1x$ para $x\neq0$ y $f(0)=0$. Demuestre que $f$ es derivable en $\mathbb{R}$ y que $f'$ no es continua en $0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $x\neq0$, $f$ es derivable por las reglas, con $f'(x)=2x\operatorname{sen}\frac1x-\cos\frac1x$. En $0$, $\left|\frac{f(h)}h\right|=\left|h\operatorname{sen}\frac1h\right|\leq|h|\to0$, así que $f'(0)=0$. Pero $f'$ no tiene límite en $0$: $2x\operatorname{sen}\frac1x\to0$ y $\cos\frac1x$ no tiene límite. Así $f'$ no es continua en $0$.
+    :::
 
 11. Haga el análisis completo y trace la gráfica de $f(x)=\dfrac{x^2-2x+4}{x-2}$.
 
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=x+\frac4{x-2}$, con dominio $x\neq2$. No corta al eje $x$ (el discriminante de $x^2-2x+4$ es negativo) y corta al eje $y$ en $-2$. Asíntota vertical $x=2$ y oblicua $y=x$.
+
+    $f'=\frac{x(x-4)}{(x-2)^2}$: crece en $(-\infty,0]$ y en $[4,\infty)$, decrece en $[0,2)$ y en $(2,4]$. Máximo local $f(0)=-2$ y mínimo local $f(4)=6$.
+
+    $f''=\frac8{(x-2)^3}$: cóncava para $x<2$ y convexa para $x>2$. No hay inflexiones.
+
+    ::: {.grafica f="x+4/(x-2)" g="x" x="-6,10" y="-12,16" ejes="x, y"}
+    :::
+    :::
+
 12. Encuentre el máximo y el mínimo globales de $f(x)=x^{2/3}(x-5)$ en $[-1,8]$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f'(x)=\frac{5(x-2)}{3\sqrt[3]x}$: puntos críticos $0$ (no derivable) y $2$. Valores: $f(-1)=-6$, $f(0)=0$, $f(2)=-3\sqrt[3]4\approx-4.76$ y $f(8)=4\cdot3=12$. Máximo global $12$ en $x=8$; mínimo global $-6$ en $x=-1$.
+    :::
 
 13. Se quiere construir un tanque cilíndrico sin tapa con volumen $V_0$. Encuentre las dimensiones que minimizan el material y justifique que el mínimo es global.
 
+    ::: {.desplegable titulo="Solución"}
+    Si el radio es $r$ y la altura $h$, $\pi r^2h=V_0$ y el área es $A=\pi r^2+2\pi rh=\pi r^2+\frac{2V_0}r$, para $r>0$. $A'(r)=2\pi r-\frac{2V_0}{r^2}=0$ en $r^3=\frac{V_0}\pi$. Como $A'<0$ antes y $A'>0$ después (o porque $A''>0$ y es el único punto crítico en el intervalo $(0,\infty)$, por la Proposición 10 de la sección 3.15), el mínimo es global. Entonces $h=\frac{V_0}{\pi r^2}=r$: la altura es igual al radio.
+    :::
+
 14. Sea $f$ dos veces derivable en $(a,b)$ con $f''>0$, y sea $c\in(a,b)$ con $f'(c)=0$. Demuestre que $f$ tiene un mínimo global en $c$.
+
+    ::: {.desplegable titulo="Solución"}
+    Como $f''>0$, $f'$ es creciente en $(a,b)$. Así $f'(x)<f'(c)=0$ para $x<c$ y $f'(x)>0$ para $x>c$: $f$ decrece en $(a,c]$ y crece en $[c,b)$. Por lo tanto $f(x)\geq f(c)$ para todo $x\in(a,b)$.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.18. Problemas de optimización](3-18-problemas-de-optimizacion.qmd){.anterior}

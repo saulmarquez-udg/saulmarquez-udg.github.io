@@ -118,13 +118,43 @@ La función $x\operatorname{sen}\frac1x$ (marrón) oscila infinitas veces cerca 
     
     3.  $$\lim_{x\to0}x^2\left(1+\operatorname{sen}^2\frac1x\right)$$
 
+    ::: {.desplegable titulo="Solución"}
+    1. Por el álgebra de límites (el denominador tiende a $2\neq0$): $\frac{-1-2}{1+1}=-\frac32$.
+
+    2. $\frac{x+5}{x-3}\to\frac91=9$, y como la raíz es continua (o por el resultado de esta sección para raíces), el límite es $3$.
+
+    3. $0\leq x^2\left(1+\operatorname{sen}^2\frac1x\right)\leq2x^2\to0$. Por el teorema del sándwich, el límite es $0$.
+    :::
+
 2.  Demuestre que si $\lim_{x\to x_0}f(x)=L$, entonces $\lim_{x\to x_0}|f(x)|=|L|$. ¿Es cierto el recíproco?
+
+    ::: {.desplegable titulo="Solución"}
+    $\big||f(x)|-|L|\big|\leq|f(x)-L|$, así que el mismo $\delta$ sirve.
+
+    El recíproco es falso: $f(x)=\operatorname{sgn}x$ cumple $|f(x)|=1$ cerca de $0$, pero $f$ no tiene límite en $0$. Si $L=0$ sí es cierto.
+    :::
 
 3.  Demuestre el inciso (1) del Teorema [11](#r-teo-algebra) directamente con la definición $\varepsilon$-$\delta$.
 
+    ::: {.desplegable titulo="Solución"}
+    Dado $\varepsilon>0$, existen $\delta_1,\delta_2$ con $|f(x)-L|<\frac\varepsilon2$ si $0<|x-x_0|<\delta_1$ y $|g(x)-M|<\frac\varepsilon2$ si $0<|x-x_0|<\delta_2$. Con $\delta=\min\{\delta_1,\delta_2\}$,
+    $$|f(x)+g(x)-(L+M)|\leq|f(x)-L|+|g(x)-M|<\varepsilon.$$
+    Para $cf$: si $c=0$ es trivial; si $c\neq0$, se toma $\delta$ con $|f(x)-L|<\frac\varepsilon{|c|}$, y $|cf(x)-cL|=|c||f(x)-L|<\varepsilon$.
+    :::
+
 4.  Sean $f$ y $g$ tales que $\lim_{x\to x_0}f(x)$ existe y $\lim_{x\to x_0}g(x)$ no existe. Demuestre que $\lim_{x\to x_0}(f+g)(x)$ no existe. ¿Qué puede decirse del producto?
 
+    ::: {.desplegable titulo="Solución"}
+    Si $f+g$ tuviera límite, $g=(f+g)-f$ lo tendría por el álgebra de límites; contradicción.
+
+    Para el producto no se puede concluir nada: con $f=0$, $fg=0$ tiene límite; con $f=1$, $fg=g$ no lo tiene.
+    :::
+
 5.  Sea $f:\mathbb{R}\to\mathbb{R}$ tal que $|f(x)-3|\leq 2|x-1|^2$ para todo $x$. Calcule $\lim_{x\to1}f(x)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $|f(x)-3|\leq2|x-1|^2\to0$, así que, por el teorema del sándwich, $\lim_{x\to1}f(x)=3$.
+    :::
 
 ::: {.pasos}
 [Anterior: 2.3. Límites laterales y caracterización por sucesiones](2-3-limites-laterales-y-caracterizacion-por-sucesion.qmd){.anterior}

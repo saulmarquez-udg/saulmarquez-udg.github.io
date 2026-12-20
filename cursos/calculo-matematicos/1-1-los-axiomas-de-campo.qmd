@@ -95,13 +95,53 @@ La identidad se obtiene desarrollando el lado derecho con (D) y la Proposición�
 
 1.  Demuestre que $1$ y $a^{-1}$ (para $a\neq 0$) son únicos.
 
+    ::: {.desplegable titulo="Solución"}
+    Supongamos que $1$ y $1'$ satisfacen ambos el axioma del neutro multiplicativo. Entonces $1=1\cdot 1'$, porque $1'$ es neutro, y $1\cdot 1'=1'$, porque $1$ es neutro. Así, $1=1'$.
+
+    Sea $a\neq0$ y supongamos que $b$ y $c$ cumplen $ab=1$ y $ac=1$. Usando la asociatividad y la conmutatividad,
+    $$b=b\cdot1=b(ac)=(ba)c=1\cdot c=c.$$
+    Por lo tanto, el inverso multiplicativo de $a$ es único.
+    :::
+
 2.  Demuestre el inciso (3) de la Proposición [4](#r-prop-algebra). Demuestre también, sin usar que $-(-a)=a$, que $-(-1)=1$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $(-a)b=-(ab)$ basta ver que $(-a)b$ es inverso aditivo de $ab$:
+    $$ab+(-a)b=\big(a+(-a)\big)b=0\cdot b=0,$$
+    por la distributividad y el inciso (1). Por la unicidad del inverso aditivo, $(-a)b=-(ab)$. Aplicando esto dos veces,
+    $$(-a)(-b)=-\big(a(-b)\big)=-\big(-(ab)\big)=ab,$$
+    donde la última igualdad es el inciso (2).
+
+    Para $-(-1)=1$ sin usar $-(-a)=a$: por definición, $-(-1)$ es el único número $y$ tal que $(-1)+y=0$. Como $(-1)+1=0$ (pues $1+(-1)=0$ y la suma es conmutativa), el número $1$ cumple esa propiedad y, por unicidad, $-(-1)=1$.
+    :::
 
 3.  Demuestre las identidades $x^3-y^3=(x-y)(x^2+xy+y^2)$ y $x^3+y^3=(x+y)(x^2-xy+y^2)$.
 
+    ::: {.desplegable titulo="Solución"}
+    Desarrollamos con la distributividad:
+    $$(x-y)(x^2+xy+y^2)=x^3+x^2y+xy^2-x^2y-xy^2-y^3=x^3-y^3,$$
+    $$(x+y)(x^2-xy+y^2)=x^3-x^2y+xy^2+x^2y-xy^2+y^3=x^3+y^3.$$
+    La segunda identidad también se obtiene de la primera cambiando $y$ por $-y$.
+    :::
+
 4.  Sean $a,b,c,d\in\mathbb{R}$ con $b,d\neq 0$. Demuestre que $(bd)^{-1}=b^{-1}d^{-1}$ y que $$\frac ab+\frac cd=\frac{ad+bc}{bd}, \qquad \frac ab\cdot\frac cd=\frac{ac}{bd}.$$
 
+    ::: {.desplegable titulo="Solución"}
+    Como $(bd)(b^{-1}d^{-1})=(bb^{-1})(dd^{-1})=1\cdot1=1$, el número $b^{-1}d^{-1}$ es inverso de $bd$ y, por unicidad, $(bd)^{-1}=b^{-1}d^{-1}$. En particular, $bd\neq0$.
+
+    Para el producto: $\frac ab\cdot\frac cd=(ab^{-1})(cd^{-1})=(ac)(b^{-1}d^{-1})=(ac)(bd)^{-1}=\frac{ac}{bd}$.
+
+    Para la suma, multiplicamos cada fracción por $1$ escrito de forma conveniente:
+    $$\frac ab+\frac cd=ab^{-1}(dd^{-1})+cd^{-1}(bb^{-1})=(ad)(bd)^{-1}+(bc)(bd)^{-1}=(ad+bc)(bd)^{-1}=\frac{ad+bc}{bd}.$$
+    :::
+
 5.  ¿Es $\{0,1\}$, con la suma y el producto "módulo 2" (es decir, $1+1=0$), un campo? ¿Qué nos dice esto sobre la posibilidad de deducir $1+1\neq 0$ de los axiomas de campo?
+
+    ::: {.desplegable titulo="Solución"}
+    Sí. Con las tablas $0+0=0$, $0+1=1+0=1$, $1+1=0$, $0\cdot0=0\cdot1=1\cdot0=0$ y $1\cdot1=1$, se verifican todos los axiomas de campo: las operaciones son la suma y el producto de enteros tomando el residuo módulo $2$, que heredan la asociatividad, la conmutatividad y la distributividad; $0$ y $1$ son neutros; el inverso aditivo de $1$ es $1$, y el inverso multiplicativo de $1$ es $1$.
+
+    En este campo $1+1=0$. Por lo tanto, la desigualdad $1+1\neq0$ no puede deducirse sólo de los axiomas de campo: hay un campo donde es falsa. En $\mathbb{R}$ se obtiene de los axiomas de orden, pues $1>0$ implica $1+1>1>0$.
+    :::
 
 ::: {.pasos}
 [Índice del curso](index.qmd){.indice}

@@ -1,0 +1,68 @@
+---
+title: "¿Se puede meter el límite dentro de la integral?"
+description: "Una sucesión de funciones que tiende a cero y cuya integral vale siempre uno, los teoremas de convergencia que evitan ese problema y su versión para funciones con valores vectoriales."
+date: 2026-12-20
+categories: [Análisis, Investigación]
+---
+
+En los cursos de cálculo aparece una y otra vez la misma tentación: si $f_n(x)\to f(x)$ para cada $x$, ¿será cierto que
+$$\lim_{n\to\infty}\int_0^1f_n(x)\,dx=\int_0^1\lim_{n\to\infty}f_n(x)\,dx\,?$$
+Intercambiar dos límites (la integral también es uno) es una operación delicada. Esta entrada muestra por qué y qué hipótesis la hacen válida.
+
+## Una sucesión que engaña
+
+Sea $f_n$ la función cuya gráfica es un triángulo con base $\left[0,\frac2n\right]$ y altura $n$, y que vale $0$ fuera de esa base. Mueva el control.
+
+::: {.grafica f="max(0, n - n^2*abs(x - 1/n))" controles="n: 1, 2, 40, 1" etiquetas="n: Índice de la sucesión, n" x="-0.1,1.1" y="-2,42" ejes="x, y"}
+:::
+
+Para cada $x>0$ fijo, en cuanto $\frac2n<x$ se tiene $f_n(x)=0$; y $f_n(0)=0$ siempre. Así que $f_n(x)\to0$ en todo punto. Sin embargo, el área de cada triángulo es $\frac12\cdot\frac2n\cdot n=1$:
+$$\lim_{n\to\infty}\int_0^1f_n=1\neq0=\int_0^1\lim_{n\to\infty}f_n.$$
+La masa no desaparece: se concentra en un pico cada vez más alto y angosto.
+
+::: {.desplegable titulo="¿Y si la convergencia es uniforme?"}
+Si $f_n\to f$ uniformemente en $[a,b]$, es decir, si $\sup_{x}|f_n(x)-f(x)|\to0$, entonces sí se puede intercambiar:
+$$\left|\int_a^bf_n-\int_a^bf\right|\leq(b-a)\sup_x|f_n(x)-f(x)|\to0.$$
+En el ejemplo, $\sup_x|f_n(x)|=n$, así que la convergencia está muy lejos de ser uniforme.
+:::
+
+## Los teoremas de convergencia
+
+La convergencia uniforme es una hipótesis demasiado fuerte para muchas aplicaciones. La integral de Lebesgue ofrece condiciones más cómodas, que sólo piden convergencia punto por punto (casi en todas partes):
+
+::: {.theorem}
+**Teorema de la convergencia monótona.** Si $0\leq f_1\leq f_2\leq\cdots$ y $f_n\to f$, entonces $\int f_n\to\int f$.
+:::
+
+::: {.theorem}
+**Teorema de la convergencia dominada.** Si $f_n\to f$ y existe una función integrable $g$ con $|f_n|\leq g$ para todo $n$, entonces $\int f_n\to\int f$.
+:::
+
+En el ejemplo de los triángulos, ninguna función integrable domina a todas las $f_n$ a la vez: la envolvente $\sup_nf_n(x)$ se comporta como $\frac1x$ cerca de $0$, que no es integrable. Por eso el teorema no se aplica, y el intercambio falla.
+
+## Cuando las funciones toman valores vectoriales
+
+En muchas áreas (ecuaciones diferenciales, probabilidad, física matemática) se integran funciones cuyos valores no son números sino elementos de un espacio de funciones o, en general, de un **espacio de Banach** $X$: un espacio vectorial con una norma en el que las sucesiones de Cauchy convergen. La **integral de Bochner** extiende la de Lebesgue a este contexto: se integra primero funciones simples y después se pasa al límite usando la norma.
+
+El teorema de la convergencia dominada sigue valiendo para la integral de Bochner, con $\|f_n(\omega)\|\leq g(\omega)$. Pero el de la convergencia monótona no tiene sentido sin más: en un espacio de Banach general no hay un orden que diga cuándo una sucesión "crece".
+
+Cuando el espacio sí tiene un orden compatible con la norma, como en un **retículo de Banach**, aparecen dos maneras de que una sucesión converja: en la norma y en el orden. En general no coinciden, y entender cuándo lo hacen permite plantear versiones vectoriales de los teoremas de convergencia. Sobre estos temas trabajamos en:
+
+- C. Avalos Ramos y S. R. Márquez Sosa, *Espacios OS, dos tipos de convergencia en retículos de Banach*. Memorias de la Sociedad Matemática Mexicana 16 (2020), 85–103. [Texto completo](https://memorias-smm.matem.unam.mx/contenidos/2020.pdf).
+- C. Avalos-Ramos y S. R. Márquez-Sosa, *Convergence theorems in the space of Bochner integrable functions valued in a Banach space*. Boletín de la Sociedad Matemática Mexicana 32 (2026), artículo 101. [doi:10.1007/s40590-026-00926-w](https://doi.org/10.1007/s40590-026-00926-w).
+
+Las referencias completas, junto con las tesis donde se desarrollaron estas ideas, están en [Actividad académica](../actividad.qmd).
+
+## Para practicar
+
+1. Sea $g_n=n\,\chi_{(0,1/n)}$ en $[0,1]$. Calcule $\lim g_n(x)$ y $\lim\int_0^1g_n$.
+
+   ::: {.desplegable titulo="Solución"}
+   Para cada $x$, $g_n(x)=0$ en cuanto $\frac1n\leq x$ (y $g_n(0)=0$), así que el límite es $0$. Pero $\int_0^1g_n=n\cdot\frac1n=1$ para todo $n$. Es el mismo fenómeno, con rectángulos en lugar de triángulos.
+   :::
+
+2. Sea $h_n(x)=x^n$ en $[0,1]$. Use el teorema de la convergencia dominada para calcular $\lim\int_0^1h_n$, y compruebe el resultado directamente.
+
+   ::: {.desplegable titulo="Solución"}
+   $h_n(x)\to0$ si $0\leq x<1$ y $h_n(1)=1$: el límite es $0$ salvo en un punto. Además $|h_n|\leq1$, que es integrable en $[0,1]$. Por el teorema, $\int_0^1h_n\to0$. Directamente, $\int_0^1x^n\,dx=\frac1{n+1}\to0$. Observe que la convergencia no es uniforme, porque $\sup_{[0,1)}x^n=1$; aun así el intercambio es válido.
+   :::

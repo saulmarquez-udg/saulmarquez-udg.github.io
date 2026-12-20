@@ -128,9 +128,23 @@ Con esto, todas las funciones que se obtienen de las funciones elementales de la
 
 1.  Sea $f:\mathbb{R}\to\mathbb{R}$, $f(x)=x^3+x$. Demuestre que $f$ es biyectiva y que $f^{-1}$ es continua. (No intente encontrar una fórmula para $f^{-1}$.)
 
+    ::: {.desplegable titulo="Solución"}
+    Si $x_1<x_2$, entonces $x_1^3<x_2^3$ (ejercicio 6 de la sección 1.8), así que $f$ es creciente y, en particular, inyectiva. Como $f$ es continua y $f(x)\to\pm\infty$ cuando $x\to\pm\infty$, por el Teorema del valor intermedio $f(\mathbb{R})=\mathbb{R}$. Así $f$ es biyectiva. Por el teorema de la función inversa de esta sección, la inversa de una función continua y estrictamente monótona en un intervalo es continua.
+    :::
+
 2.  Sea $f:[0,1]\cup[2,3]\to\mathbb{R}$, $f(x)=x$ si $x\leq1$ y $f(x)=4-x$ si $x\geq2$. ¿Es $f$ inyectiva? ¿Es monótona? ¿Es continua su inversa en $f([0,1]\cup[2,3])$?
 
+    ::: {.desplegable titulo="Solución"}
+    $f([0,1])=[0,1]$ y $f([2,3])=[1,2]$; $f(1)=1$ y $f(3)=1$, así que $f$ no es inyectiva y, por lo tanto, no tiene inversa. No es monótona: crece en $[0,1]$ y decrece en $[2,3]$.
+
+    Un ejemplo parecido que sí es inyectivo muestra por qué importa que el dominio sea un intervalo: $g(x)=x$ en $[0,1)$ y $g(x)=x-1$ en $[2,3]$ es creciente, con imagen $[0,2]$, pero $g^{-1}(1)=2$ mientras que $g^{-1}(y)=y\to1$ cuando $y\to1^-$; la inversa es discontinua en $1$.
+    :::
+
 3.  Demuestre que si $f:I\to\mathbb{R}$ es continua e inyectiva en un intervalo $I$, entonces $f$ es estrictamente monótona. *Sugerencia:* si no lo fuera, existirían $x<y<z$ en $I$ con $f(y)$ mayor (o menor) que $f(x)$ y que $f(z)$; aplique el Teorema del valor intermedio en $[x,y]$ y en $[y,z]$ para contradecir la inyectividad.
+
+    ::: {.desplegable titulo="Solución"}
+    Supongamos que $f$ no es estrictamente monótona. Como es inyectiva, existen $x<y<z$ en $I$ con $f(y)>\max\{f(x),f(z)\}$ o $f(y)<\min\{f(x),f(z)\}$. En el primer caso, sea $v$ un número con $\max\{f(x),f(z)\}<v<f(y)$. Por el Teorema del valor intermedio, existen $s\in(x,y)$ y $t\in(y,z)$ con $f(s)=v=f(t)$, y $s\neq t$, lo que contradice la inyectividad. El segundo caso es análogo.
+    :::
 
 4.  Calcule:
     
@@ -140,7 +154,19 @@ Con esto, todas las funciones que se obtienen de las funciones elementales de la
     
     3.  $$\lim_{x\to1}\operatorname{arcsen}\frac{x^2-1}{2x^2-2}$$
 
+    ::: {.desplegable titulo="Solución"}
+    1. $x^2-x\to\infty$ y $\arctan u\to\frac\pi2$ cuando $u\to\infty$: el límite es $\frac\pi2$.
+
+    2. $\frac{\arctan3x}{\operatorname{sen}2x}=\frac{\arctan3x}{3x}\cdot\frac{2x}{\operatorname{sen}2x}\cdot\frac32\to\frac32$, usando $\frac{\arctan u}u\to1$.
+
+    3. Para $x\neq1$, $\frac{x^2-1}{2x^2-2}=\frac12$; por la continuidad de $\operatorname{arcsen}$, el límite es $\operatorname{arcsen}\frac12=\frac\pi6$.
+    :::
+
 5.  Sea $f:(a,b)\to\mathbb{R}$ monótona. Demuestre que el conjunto de puntos donde $f$ es discontinua es a lo más numerable. *Sugerencia:* asocie a cada salto un número racional dentro de él. (**Para Análisis.**)
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $f$ no decreciente. Por el ejercicio 11 de la sección 2.8, en cada discontinuidad $x_0$ los laterales $f(x_0^-)<f(x_0^+)$ existen. Elegimos un racional $q(x_0)$ en el intervalo $\big(f(x_0^-),f(x_0^+)\big)$. Si $x_0<x_1$ son discontinuidades, entonces $f(x_0^+)\leq f(x_1^-)$, así que los intervalos son disjuntos y $q(x_0)\neq q(x_1)$. La función $x_0\mapsto q(x_0)$ es inyectiva del conjunto de discontinuidades en $\mathbb{Q}$, que es numerable.
+    :::
 
 ::: {.pasos}
 [Anterior: 2.9. Funciones continuas en intervalos](2-9-funciones-continuas-en-intervalos.qmd){.anterior}

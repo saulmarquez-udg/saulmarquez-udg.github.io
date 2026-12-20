@@ -329,41 +329,149 @@ El teorema es especialmente útil para sucesiones definidas recursivamente.
 1.  Demuestre con la definición:\
     (a) $\dfrac{(-1)^n}{n}\to 0$,  (b) $\dfrac{3n+1}{n+2}\to 3$,  (c) $\dfrac{1}{n^2+n}\to 0$,  (d) $\dfrac{n^2}{n^2+1}\to 1$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) $\left|\frac{(-1)^n}n-0\right|=\frac1n$. Dado $\varepsilon>0$, por la propiedad arquimediana existe $N$ con $\frac1N<\varepsilon$, y para $n\geq N$, $\frac1n\leq\frac1N<\varepsilon$.
+
+    (b) $\left|\frac{3n+1}{n+2}-3\right|=\frac5{n+2}<\frac5n$. Basta tomar $N>\frac5\varepsilon$.
+
+    (c) $\frac1{n^2+n}\leq\frac1n$; se toma $N>\frac1\varepsilon$.
+
+    (d) $\left|\frac{n^2}{n^2+1}-1\right|=\frac1{n^2+1}<\frac1n$; se toma $N>\frac1\varepsilon$.
+    :::
+
 2.  Para la sucesión $a_n=\frac{8n-5}{3n}$ y $\varepsilon=\frac{1}{100}$, encuentre el menor $N$ que cumple la definición.
+
+    ::: {.desplegable titulo="Solución"}
+    $a_n=\frac83-\frac5{3n}$, así que $|a_n-\frac83|=\frac5{3n}$. La condición $\frac5{3n}<\frac1{100}$ equivale a $n>\frac{500}3=166.\overline6$. El menor $N$ es $167$. (El límite es $\frac83$.)
+    :::
 
 3.  Demuestre que $(n)$ y $\left(n^2-n\right)$ divergen a $\infty$, y que $\left(-\sqrt n\right)$ diverge a $-\infty$.
 
+    ::: {.desplegable titulo="Solución"}
+    Dado $M>0$, si $N>M$ entonces $n>M$ para $n\geq N$: $(n)\to\infty$.
+
+    Para $n\geq2$, $n^2-n=n(n-1)\geq n$; así, si $N>\max\{M,2\}$, entonces $n^2-n\geq n>M$ para $n\geq N$.
+
+    Dado $M>0$, si $N>M^2$ entonces $\sqrt n>M$ y $-\sqrt n<-M$ para $n\geq N$: $(-\sqrt n)\to-\infty$.
+    :::
+
 4.  Demuestre que $a_n=1+\frac{(-1)^n}{n}$ converge a $1$ y que no es monótona.
+
+    ::: {.desplegable titulo="Solución"}
+    $|a_n-1|=\frac1n\to0$. No es monótona: $a_1=0$, $a_2=\frac32$, $a_3=\frac23$; sube y luego baja.
+    :::
 
 5.  Demuestre que si $a_n\to L$, entonces $|a_n|\to|L|$. Muestre con un ejemplo que el recíproco es falso. ¿Es cierto el recíproco si $L=0$?
 
+    ::: {.desplegable titulo="Solución"}
+    Por la desigualdad $\big||a_n|-|L|\big|\leq|a_n-L|$, el mismo $N$ que sirve para $(a_n)$ sirve para $(|a_n|)$.
+
+    El recíproco es falso: $a_n=(-1)^n$ no converge, pero $|a_n|=1\to1$.
+
+    Si $L=0$ el recíproco es cierto, porque $|a_n-0|=\big||a_n|-0\big|$.
+    :::
+
 6.  Sea $(a_n)$ una sucesión. Defina $b_n=a_{n+1}$. Demuestre que $(a_n)$ converge a $L$ si y sólo si $(b_n)$ converge a $L$.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $a_n\to L$, dado $\varepsilon$ existe $N$ con $|a_n-L|<\varepsilon$ para $n\geq N$; entonces $|b_n-L|=|a_{n+1}-L|<\varepsilon$ para $n\geq N$. Recíprocamente, si $|b_n-L|<\varepsilon$ para $n\geq N$, entonces $|a_n-L|<\varepsilon$ para $n\geq N+1$.
+    :::
 
 7.  Calcule los límites, justificando cada paso con los resultados de esta sección:  (a) $\dfrac{5n^3-2n}{1-4n^3}$,  (b) $\dfrac{n+1}{n^2+3}$,  (c) $\sqrt{n^2+n}-n$,  (d) $\dfrac{2^n+3^n}{3^{n+1}}$,  (e) $\dfrac{n\cos n}{n^2+1}$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Dividiendo entre $n^3$: $\frac{5-2/n^2}{1/n^3-4}\to\frac{5}{-4}=-\frac54$.
+
+    (b) Dividiendo entre $n^2$: $\frac{1/n+1/n^2}{1+3/n^2}\to\frac01=0$.
+
+    (c) $\sqrt{n^2+n}-n=\frac n{\sqrt{n^2+n}+n}=\frac1{\sqrt{1+1/n}+1}\to\frac12$.
+
+    (d) $\frac{2^n+3^n}{3^{n+1}}=\frac13\left(\frac23\right)^n+\frac13\to\frac13$, porque $\left(\frac23\right)^n\to0$.
+
+    (e) $\left|\frac{n\cos n}{n^2+1}\right|\leq\frac n{n^2+1}\leq\frac1n\to0$; por el teorema del sándwich, el límite es $0$.
+    :::
+
 8.  Demuestre que si $(a_n)$ y $(a_n+b_n)$ convergen, entonces $(b_n)$ converge. ¿Qué pasa si sólo se sabe que $(a_n+b_n)$ converge?
+
+    ::: {.desplegable titulo="Solución"}
+    $b_n=(a_n+b_n)-a_n$ es diferencia de sucesiones convergentes, así que converge (al límite de la diferencia).
+
+    Si sólo se sabe que $(a_n+b_n)$ converge, $(b_n)$ puede no converger: $a_n=n$ y $b_n=-n$.
+    :::
 
 9.  Dé ejemplos de sucesiones divergentes $(a_n)$ y $(b_n)$ tales que $\left(\frac{a_n}{b_n}\right)$ converja, y tales que $(a_nb_n)$ diverja a $\infty$.
 
-10.  Demuestre que si $a_n\geq 0$ y $a_n\to 0$, entonces $\sqrt{a_n}\to 0$.
+    ::: {.desplegable titulo="Solución"}
+    $a_n=b_n=n$: ambas divergen, $\frac{a_n}{b_n}=1$ converge y $a_nb_n=n^2\to\infty$.
+    :::
 
-11.  Sea $a_n\to L$ con $L>0$. Demuestre que existe $N$ tal que $a_n>0$ para $n\geq N$. ¿Es cierto si $L=0$?
+10. Demuestre que si $a_n\geq 0$ y $a_n\to 0$, entonces $\sqrt{a_n}\to 0$.
 
-12.  Demuestre que si $a_n\to\infty$ y $a_n\neq 0$, entonces $\frac{1}{a_n}\to 0$. ¿Es cierto el recíproco?
+    ::: {.desplegable titulo="Solución"}
+    Dado $\varepsilon>0$, existe $N$ con $a_n<\varepsilon^2$ para $n\geq N$. Como la raíz es creciente, $\sqrt{a_n}<\varepsilon$ para $n\geq N$.
+    :::
 
-13.  Dé un ejemplo de una sucesión convergente que no sea monótona, y de una sucesión de números negativos que converja a $0$ y no sea creciente.
+11. Sea $a_n\to L$ con $L>0$. Demuestre que existe $N$ tal que $a_n>0$ para $n\geq N$. ¿Es cierto si $L=0$?
 
-14.  Sea $a_1=1$ y $a_{n+1}=\dfrac{a_n}{2}+1$. Demuestre que $(a_n)$ es creciente y acotada por $2$, y calcule su límite.
+    ::: {.desplegable titulo="Solución"}
+    Con $\varepsilon=\frac L2$, existe $N$ tal que $|a_n-L|<\frac L2$ para $n\geq N$, y así $a_n>L-\frac L2=\frac L2>0$.
 
-15.  Sea $a_1=3$ y $a_{n+1}=\dfrac12\left(a_n+\dfrac{2}{a_n}\right)$. Demuestre que $a_n^2\geq 2$ para todo $n$ (*sugerencia:* $$a_{n+1}^2-2=\frac14\left(a_n-\frac{2}{a_n}\right)^2$$), que $(a_n)$ es no creciente, y que $a_n\to\sqrt2$. Calcule $a_2,a_3,a_4$ y compárelos con $\sqrt2$.
+    Si $L=0$ es falso: $a_n=-\frac1n\to0$ y todos sus términos son negativos.
+    :::
 
-16.  Sea $0<c<1$. Use el Teorema [30](#r-teo-monotona) para dar otra demostración de que $c^n\to 0$: pruebe que $(c^n)$ es decreciente y acotada, y use que $c^{n+1}=c\cdot c^n$ para calcular el límite.
+12. Demuestre que si $a_n\to\infty$ y $a_n\neq 0$, entonces $\frac{1}{a_n}\to 0$. ¿Es cierto el recíproco?
 
-17.  (El número $e$.) Sea $e_n=\left(1+\frac1n\right)^n$.
+    ::: {.desplegable titulo="Solución"}
+    Dado $\varepsilon>0$, existe $N$ con $a_n>\frac1\varepsilon$ para $n\geq N$; entonces $0<\frac1{a_n}<\varepsilon$.
+
+    El recíproco es falso: $a_n=-n$ cumple $\frac1{a_n}\to0$ y $a_n\to-\infty$. Es cierto si además $a_n>0$ para todo $n$ suficientemente grande.
+    :::
+
+13. Dé un ejemplo de una sucesión convergente que no sea monótona, y de una sucesión de números negativos que converja a $0$ y no sea creciente.
+
+    ::: {.desplegable titulo="Solución"}
+    $a_n=\frac{(-1)^n}n$ converge a $0$ y no es monótona. $b_n=-\frac1n$ es una sucesión de negativos que converge a $0$, pero es creciente; un ejemplo que no es creciente es $c_n=\frac{-1}{n}$ para $n$ par y $c_n=\frac{-1}{n^2}$ para $n$ impar: $c_1=-1$, $c_2=-\frac12$, $c_3=-\frac19$, $c_4=-\frac14$, y $c_4<c_3$.
+    :::
+
+14. Sea $a_1=1$ y $a_{n+1}=\dfrac{a_n}{2}+1$. Demuestre que $(a_n)$ es creciente y acotada por $2$, y calcule su límite.
+
+    ::: {.desplegable titulo="Solución"}
+    Por inducción, $a_n<2$: $a_1=1<2$, y si $a_n<2$, entonces $a_{n+1}=\frac{a_n}2+1<2$. Además $a_{n+1}-a_n=1-\frac{a_n}2>0$ porque $a_n<2$: la sucesión es creciente. Por el teorema de convergencia monótona converge a un $L$, y tomando límite en $a_{n+1}=\frac{a_n}2+1$ obtenemos $L=\frac L2+1$, es decir, $L=2$.
+    :::
+
+15. Sea $a_1=3$ y $a_{n+1}=\dfrac12\left(a_n+\dfrac{2}{a_n}\right)$. Demuestre que $a_n^2\geq 2$ para todo $n$ (*sugerencia:* $$a_{n+1}^2-2=\frac14\left(a_n-\frac{2}{a_n}\right)^2$$), que $(a_n)$ es no creciente, y que $a_n\to\sqrt2$. Calcule $a_2,a_3,a_4$ y compárelos con $\sqrt2$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por la identidad sugerida, $a_{n+1}^2-2\geq0$ para todo $n\geq1$; también $a_1^2=9\geq2$. Además, todos los términos son positivos (por inducción). Así,
+    $$a_n-a_{n+1}=\frac12\left(a_n-\frac2{a_n}\right)=\frac{a_n^2-2}{2a_n}\geq0,$$
+    y la sucesión es no creciente. Está acotada inferiormente por $\sqrt2$, así que converge a un $L\geq\sqrt2>0$. Tomando límite, $L=\frac12\left(L+\frac2L\right)$, es decir, $L^2=2$, y $L=\sqrt2$.
+
+    $a_2=\frac{11}6\approx1.8333$, $a_3=\frac{193}{132}\approx1.4621$, $a_4=\frac{72097}{50952}\approx1.414998$, mientras que $\sqrt2\approx1.414214$. El error se reduce aproximadamente al cuadrado en cada paso.
+    :::
+
+16. Sea $0<c<1$. Use el Teorema [30](#r-teo-monotona) para dar otra demostración de que $c^n\to 0$: pruebe que $(c^n)$ es decreciente y acotada, y use que $c^{n+1}=c\cdot c^n$ para calcular el límite.
+
+    ::: {.desplegable titulo="Solución"}
+    Como $0<c<1$, $c^{n+1}=c\cdot c^n<c^n$, así que la sucesión es decreciente, y está acotada inferiormente por $0$. Converge a un $L$. Tomando límite en $c^{n+1}=c\cdot c^n$, y usando el ejercicio 6, $L=cL$, es decir, $(1-c)L=0$; como $c\neq1$, $L=0$.
+    :::
+
+17. (El número $e$.) Sea $e_n=\left(1+\frac1n\right)^n$.
     
     1.  Use la desigualdad de Bernoulli con $h=-\frac{1}{(n+1)^2}$ para probar que $\dfrac{e_{n+1}}{e_n}\geq 1$. *Sugerencia:* escriba $$\frac{e_{n+1}}{e_n}=\left(1-\frac{1}{(n+1)^2}\right)^{n+1}\frac{n+1}{n}.$$
     
     2.  Use el binomio de Newton y la desigualdad $\frac{1}{k!}\leq\frac{1}{2^{k-1}}$ para probar que $e_n<3$.
+
+    ::: {.desplegable titulo="Solución"}
+    1. Como $\frac{n+2}{n+1}\cdot\frac{n}{n+1}=1-\frac1{(n+1)^2}$,
+    $$\frac{e_{n+1}}{e_n}=\frac{\left(\frac{n+2}{n+1}\right)^{n+1}}{\left(\frac{n+1}n\right)^n}=\left(1-\frac1{(n+1)^2}\right)^{n+1}\frac{n+1}n.$$
+    Por la desigualdad de Bernoulli, $\left(1-\frac1{(n+1)^2}\right)^{n+1}\geq1-\frac1{n+1}=\frac n{n+1}$. Así, $\frac{e_{n+1}}{e_n}\geq1$.
+
+    2. Por el binomio,
+    $$e_n=\sum_{k=0}^n\binom nk\frac1{n^k}=\sum_{k=0}^n\frac1{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k}\leq\sum_{k=0}^n\frac1{k!},$$
+    pues cada cociente $\frac{n-j}n\leq1$. Con $\frac1{k!}\leq\frac1{2^{k-1}}$ para $k\geq1$,
+    $$e_n\leq1+\sum_{k=1}^n\frac1{2^{k-1}}<1+2=3.$$
+    Así $(e_n)$ es no decreciente y acotada, y converge; su límite es el número $e$.
+    :::
 
 ::: {.pasos}
 [Anterior: 1.9. Funciones elementales](1-9-funciones-elementales.qmd){.anterior}

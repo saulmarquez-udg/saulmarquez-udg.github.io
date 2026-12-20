@@ -144,11 +144,35 @@ Para ver que $f$ es biyectiva, fijamos $y\neq 1$ y buscamos las soluciones $x\ne
 
 1.  Demuestre que $f:\mathbb{R}\to\mathbb{R}$, $f(x)=-2x+1$, es biyectiva y encuentre $f^{-1}$.
 
+    ::: {.desplegable titulo="Solución"}
+    Inyectiva: si $-2x_1+1=-2x_2+1$, entonces $x_1=x_2$. Sobreyectiva: dado $y\in\mathbb{R}$, $x=\frac{1-y}2$ cumple $f(x)=y$. Así $f$ es biyectiva y $f^{-1}(y)=\frac{1-y}2$.
+    :::
+
 2.  Sean $f:A\to B$ y $g:B\to C$. Demuestre que si $g\circ f$ es inyectiva, entonces $f$ es inyectiva, y que si $g\circ f$ es sobreyectiva, entonces $g$ es sobreyectiva. Dé ejemplos que muestren que $g$ no tiene que ser inyectiva y $f$ no tiene que ser sobreyectiva.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $f(x_1)=f(x_2)$, entonces $g(f(x_1))=g(f(x_2))$ y, como $g\circ f$ es inyectiva, $x_1=x_2$. Así $f$ es inyectiva.
+
+    Si $z\in C$, existe $x\in A$ con $g(f(x))=z$; entonces $y=f(x)\in B$ cumple $g(y)=z$. Así $g$ es sobreyectiva.
+
+    Ejemplos: $A=C=\{0\}$, $B=\{0,1\}$, $f(0)=0$ y $g(0)=g(1)=0$. Entonces $g\circ f=\mathrm{id}_{\{0\}}$ es biyectiva, pero $g$ no es inyectiva y $f$ no es sobreyectiva.
+    :::
 
 3.  Demuestre que cada función es biyectiva entre los conjuntos indicados y encuentre su inversa:  (a) $$f:\mathbb{R}\setminus\{-3\}\to\mathbb{R}\setminus\{2\},$$ $f(x)=\dfrac{2x-1}{x+3}$;  (b) $g:[2,\infty)\to[-3,\infty)$, $g(x)=x^2-4x+1$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Si $\frac{2x_1-1}{x_1+3}=\frac{2x_2-1}{x_2+3}$, al multiplicar en cruz se obtiene $7x_1=7x_2$. Dado $y\neq2$, la ecuación $y=\frac{2x-1}{x+3}$ equivale a $x(y-2)=-1-3y$, es decir, $x=\frac{3y+1}{2-y}$, que está bien definido y es distinto de $-3$ (si fuera $-3$, tendríamos $3y+1=3y-6$). Así $f$ es biyectiva y $f^{-1}(y)=\frac{3y+1}{2-y}$.
+
+    (b) $g(x)=(x-2)^2-3$. Para $x\geq2$, $x-2\geq0$, y $(x-2)^2$ es inyectiva en esos valores; además $g(x)\geq-3$. Dado $y\geq-3$, $x=2+\sqrt{y+3}\geq2$ cumple $g(x)=y$. Así $g^{-1}(y)=2+\sqrt{y+3}$.
+    :::
+
 4.  Demuestre la primera equivalencia de la observación anterior: si $A\neq\varnothing$, entonces $f:A\to B$ es inyectiva si y sólo si tiene una inversa izquierda.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $g\circ f=\mathrm{id}_A$ y $f(x_1)=f(x_2)$, entonces $x_1=g(f(x_1))=g(f(x_2))=x_2$, así que $f$ es inyectiva.
+
+    Recíprocamente, si $f$ es inyectiva, fijemos $a_0\in A$ (aquí se usa $A\neq\varnothing$). Definimos $g:B\to A$ así: si $y\in f(A)$, $g(y)$ es el único $x$ con $f(x)=y$ (único por la inyectividad); si $y\notin f(A)$, $g(y)=a_0$. Entonces $g(f(x))=x$ para todo $x\in A$.
+    :::
 
 ::: {.pasos}
 [Anterior: 1.6. Funciones](1-6-funciones.qmd){.anterior}

@@ -80,7 +80,8 @@
     }
     if (leer(div, 'tenue')) {
       var ft = compilar(leer(div, 'tenue'), ['x']);
-      b.create('functiongraph', [function (t) { return t < desde ? NaN : ft.apply(null, [t].concat(valores())); }],
+      var tope2 = leer(div, 'hasta') === '' ? Infinity : Number(leer(div, 'hasta'));
+      b.create('functiongraph', [function (t) { return (t < desde || t > tope2) ? NaN : ft.apply(null, [t].concat(valores())); }],
         { strokeColor: '#8b9296', strokeWidth: 2, highlight: false });
     }
     // dosis="P, D, T": primera dosis P y después dosis D cada T, sumando los efectos.
@@ -99,6 +100,8 @@
         };
       }
       if (desde > -Infinity) { var libre = evaluar; evaluar = function (t) { return t < desde ? NaN : libre(t); }; }
+      var tope = leer(div, 'hasta') === '' ? Infinity : Number(leer(div, 'hasta'));
+      if (tope < Infinity) { var corta = evaluar; evaluar = function (t) { return t > tope ? NaN : corta(t); }; }
       if (n === 'f') f1 = evaluar;
       evals[n] = evaluar;
       curvas[n] = b.create('functiongraph', [evaluar], { strokeColor: COLORES[n], strokeWidth: 3, highlight: false });
@@ -341,7 +344,7 @@
     refrescar();
   }
 
-  document.querySelectorAll('.grafica').forEach(function (div, i) {
+  function seguro(div, i) {
     try { dibujar(div, i); }
     catch (e) {
       div.querySelectorAll('.tablero, .eje').forEach(function (t) { t.remove(); });
@@ -349,5 +352,14 @@
       p.textContent = 'Revisa esta gráfica: ' + e.message;
       div.insertBefore(p, div.firstChild);
     }
+  }
+  // Una gráfica dentro de un desplegable cerrado no tiene ancho: se dibuja al abrirlo.
+  document.querySelectorAll('.grafica').forEach(function (div, i) {
+    var cerrado = div.closest('details:not([open])');
+    if (!cerrado) { seguro(div, i); return; }
+    cerrado.addEventListener('toggle', function abrir() {
+      if (!cerrado.open || div.dataset.dibujada) return;
+      div.dataset.dibujada = '1'; seguro(div, i);
+    });
   });
 })();

@@ -3,7 +3,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     if (document.getElementById('listing-recientes')) document.body.classList.add('portada');
     // Al cambiar graficas.js o cuestionario.js, aumente este número para que nadie reciba la versión vieja.
-    var VERSION = '?v=3';
+    var VERSION = '?v=4';
     var raiz = (document.querySelector('meta[name="quarto:offset"]') || {}).content || './';
     if (document.querySelector('.cuestionario')) {
       var q = document.createElement('script'); q.src = raiz + 'recursos/cuestionario.js' + VERSION; document.head.appendChild(q);

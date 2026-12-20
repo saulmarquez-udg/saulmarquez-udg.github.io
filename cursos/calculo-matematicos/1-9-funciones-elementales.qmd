@@ -313,23 +313,92 @@ Entre todas las bases hay una privilegiada: el número $e=2.71828\ldots$, que de
 
 1.  Sea $p$ un polinomio tal que $p(-x)=p(x)$ para todo $x\in\mathbb{R}$. Use el Corolario [60](#r-cor-raices) para demostrar que en $p$ sólo aparecen potencias pares de $x$. Enuncie y pruebe el resultado análogo para polinomios impares.
 
+    ::: {.desplegable titulo="Solución"}
+    Sea $p(x)=\sum_{k=0}^na_kx^k$. Entonces $p(-x)=\sum_{k=0}^n(-1)^ka_kx^k$. Si $p(-x)=p(x)$ para todo $x$, los polinomios $p(x)$ y $p(-x)$ coinciden en una infinidad de puntos y, por el Corolario 60, tienen los mismos coeficientes: $a_k=(-1)^ka_k$. Para $k$ impar esto da $a_k=-a_k$, es decir, $a_k=0$.
+
+    Análogamente, si $p(-x)=-p(x)$ para todo $x$, entonces $(-1)^ka_k=-a_k$, y para $k$ par se obtiene $a_k=0$: en un polinomio impar sólo aparecen potencias impares.
+    :::
+
 2.  Calcule $\lfloor\pi\rfloor$, $\lfloor -\pi\rfloor$, $\lceil -\pi\rceil$ y $\left\lfloor -\frac12\right\rfloor$. Demuestre que $\lfloor x+k\rfloor=\lfloor x\rfloor+k$ para $k\in\mathbb{Z}$ y que $$\lfloor x\rfloor+\lfloor y\rfloor\leq\lfloor x+y\rfloor\leq\lfloor x\rfloor+\lfloor y\rfloor+1.$$
+
+    ::: {.desplegable titulo="Solución"}
+    $\lfloor\pi\rfloor=3$, $\lfloor-\pi\rfloor=-4$, $\lceil-\pi\rceil=-3$ y $\left\lfloor-\frac12\right\rfloor=-1$.
+
+    Si $n=\lfloor x\rfloor$, entonces $n\leq x<n+1$ y $n+k\leq x+k<n+k+1$ con $n+k\in\mathbb{Z}$, así que $\lfloor x+k\rfloor=n+k$.
+
+    Escribamos $x=\lfloor x\rfloor+r$ y $y=\lfloor y\rfloor+s$ con $r,s\in[0,1)$. Por lo anterior, $\lfloor x+y\rfloor=\lfloor x\rfloor+\lfloor y\rfloor+\lfloor r+s\rfloor$, y como $0\leq r+s<2$, $\lfloor r+s\rfloor$ es $0$ o $1$.
+    :::
 
 3.  Dibuje las gráficas de $\lfloor 2x\rfloor$ y de $2\lfloor x\rfloor$ en $[-2,2]$. ¿Son la misma función?
 
+    ::: {.desplegable titulo="Solución"}
+    No son la misma función. $\lfloor 2x\rfloor$ salta en cada múltiplo de $\frac12$ y toma todos los enteros de $-4$ a $4$; $2\lfloor x\rfloor$ salta sólo en los enteros y toma valores pares. Por ejemplo, en $x=\frac12$: $\lfloor1\rfloor=1$ y $2\lfloor\frac12\rfloor=0$.
+    :::
+
 4.  Demuestre que ningún número irracional es periodo de la función de Dirichlet.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $t$ irracional. Si $t$ fuera periodo de la función de Dirichlet $\chi_{\mathbb{Q}}$, tendríamos $\chi_{\mathbb{Q}}(0+t)=\chi_{\mathbb{Q}}(0)=1$, es decir, $t\in\mathbb{Q}$, una contradicción.
+    :::
 
 5.  Deduzca del Teorema [A](#r-teo-trig) y de la Proposición [69](#r-prop-trig) que $\operatorname{sen}(\pi-x)=\operatorname{sen} x$, $\cos(\pi-x)=-\cos x$ y $\operatorname{sen}^2x=\frac{1-\cos 2x}{2}$.
 
+    ::: {.desplegable titulo="Solución"}
+    Por la fórmula de adición y $\operatorname{sen}\pi=0$, $\cos\pi=-1$ (Proposición 69 (3) con $x=0$):
+    $$\operatorname{sen}(\pi-x)=\operatorname{sen}\pi\cos x-\cos\pi\operatorname{sen}x=\operatorname{sen}x,$$
+    $$\cos(\pi-x)=\cos\pi\cos x+\operatorname{sen}\pi\operatorname{sen}x=-\cos x,$$
+    usando que $\cos(-x)=\cos x$ y $\operatorname{sen}(-x)=-\operatorname{sen}x$. Por último, $\cos2x=1-2\operatorname{sen}^2x$ da $\operatorname{sen}^2x=\frac{1-\cos2x}2$.
+    :::
+
 6.  Calcule $$\operatorname{arcsen}\left(\operatorname{sen}\frac{3\pi}{4}\right),$$ $\arccos\left(\cos\frac{5\pi}{3}\right)$ y $\arctan\left(\tan\frac{4\pi}{5}\right)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\operatorname{sen}\frac{3\pi}4=\operatorname{sen}\frac\pi4=\frac{\sqrt2}2$, y $\frac\pi4\in\left[-\frac\pi2,\frac\pi2\right]$: $\operatorname{arcsen}\left(\operatorname{sen}\frac{3\pi}4\right)=\frac\pi4$.
+
+    $\cos\frac{5\pi}3=\cos\left(2\pi-\frac\pi3\right)=\cos\frac\pi3$, y $\frac\pi3\in[0,\pi]$: el resultado es $\frac\pi3$.
+
+    $\tan\frac{4\pi}5=\tan\left(\frac{4\pi}5-\pi\right)=\tan\left(-\frac\pi5\right)$, y $-\frac\pi5\in\left(-\frac\pi2,\frac\pi2\right)$: el resultado es $-\frac\pi5$.
+    :::
 
 7.  Demuestre que $\operatorname{arcsen}$ y $\arctan$ son impares, que $$\tan(\operatorname{arcsen} y)=\dfrac{y}{\sqrt{1-y^2}}$$ para $|y|<1$ y que $\sec(\arctan y)=\sqrt{1+y^2}$ para todo $y\in\mathbb{R}$.
 
+    ::: {.desplegable titulo="Solución"}
+    Si $y=\operatorname{sen}\theta$ con $\theta\in\left[-\frac\pi2,\frac\pi2\right]$, entonces $-y=\operatorname{sen}(-\theta)$ con $-\theta$ en el mismo intervalo, así que $\operatorname{arcsen}(-y)=-\theta=-\operatorname{arcsen}y$. Lo mismo vale para $\arctan$, con $\tan$ impar en $\left(-\frac\pi2,\frac\pi2\right)$.
+
+    Sea $\theta=\operatorname{arcsen}y$ con $|y|<1$. Entonces $\theta\in\left(-\frac\pi2,\frac\pi2\right)$, $\cos\theta>0$ y $\cos\theta=\sqrt{1-\operatorname{sen}^2\theta}=\sqrt{1-y^2}$; así $\tan\theta=\frac y{\sqrt{1-y^2}}$.
+
+    Sea $\theta=\arctan y$. Entonces $\cos\theta>0$ y, dividiendo $\operatorname{sen}^2\theta+\cos^2\theta=1$ entre $\cos^2\theta$, $\sec^2\theta=1+\tan^2\theta=1+y^2$. Como $\sec\theta>0$, $\sec(\arctan y)=\sqrt{1+y^2}$.
+    :::
+
 8.  Demuestre los incisos (1) y (4) de la Proposición [77](#r-prop-log) y que $\log_{1/a}x=-\log_a x$.
+
+    ::: {.desplegable titulo="Solución"}
+    (1) $a^0=1$ y $a^1=a$, así que $\log_a1=0$ y $\log_aa=1$.
+
+    (4) Por (2), $\log_a\frac xy+\log_ay=\log_a\left(\frac xy\cdot y\right)=\log_ax$.
+
+    Por cambio de base, $\log_{1/a}x=\frac{\log_ax}{\log_a(1/a)}=\frac{\log_ax}{-1}=-\log_ax$, porque $\log_a\frac1a=\log_a1-\log_aa=-1$.
+    :::
 
 9.  Resuelva las ecuaciones $9^x-4\cdot 3^x+3=0$ y $\ln x+\ln(x-2)=\ln 3$. En la segunda, ¿qué ocurre con la solución negativa de la ecuación $x(x-2)=3$?
 
-10.  Determine el dominio natural de:  (a) $\sqrt{\ln x}$,  (b) $\operatorname{arcsen}(2x-1)$,  (c) $\ln(\operatorname{sen} x)$,  (d) $\dfrac{1}{\lfloor x\rfloor}$.
+    ::: {.desplegable titulo="Solución"}
+    Con $u=3^x>0$, la primera ecuación es $u^2-4u+3=(u-1)(u-3)=0$; así $3^x=1$ o $3^x=3$, y $x=0$ o $x=1$.
+
+    La segunda exige $x>0$ y $x>2$. En ese caso equivale a $\ln\big(x(x-2)\big)=\ln3$, es decir, $x^2-2x-3=(x-3)(x+1)=0$. La única solución es $x=3$. La raíz $x=-1$ de $x(x-2)=3$ no es solución: ahí ni $\ln x$ ni $\ln(x-2)$ están definidos.
+    :::
+
+10. Determine el dominio natural de:  (a) $\sqrt{\ln x}$,  (b) $\operatorname{arcsen}(2x-1)$,  (c) $\ln(\operatorname{sen} x)$,  (d) $\dfrac{1}{\lfloor x\rfloor}$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) $\ln x\geq0$ si y sólo si $x\geq1$: dominio $[1,\infty)$.
+
+    (b) $-1\leq2x-1\leq1$ si y sólo si $0\leq x\leq1$: dominio $[0,1]$.
+
+    (c) $\operatorname{sen}x>0$: dominio $\bigcup_{k\in\mathbb{Z}}(2k\pi,(2k+1)\pi)$.
+
+    (d) $\lfloor x\rfloor\neq0$ si y sólo si $x\notin[0,1)$: dominio $(-\infty,0)\cup[1,\infty)$.
+    :::
 
 ::: {.pasos}
 [Anterior: 1.8. Paridad, monotonía y acotación](1-8-paridad-monotonia-y-acotacion.qmd){.anterior}

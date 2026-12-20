@@ -116,6 +116,8 @@ Las notas semanales completas, para leer o imprimir.
 
 En el taller se resuelven problemas guiados, en el estilo de los exámenes, y los estudiantes pasan al pizarrón a resolver algunos.
 
+Cada entrada termina con ejercicios, y cada ejercicio tiene su solución en un desplegable. Conviene intentar el ejercicio antes de abrirla: la solución sirve para comprobar el razonamiento, no para sustituirlo.
+
 ## Evaluación
 
 | Examen | Contenido | Fecha |

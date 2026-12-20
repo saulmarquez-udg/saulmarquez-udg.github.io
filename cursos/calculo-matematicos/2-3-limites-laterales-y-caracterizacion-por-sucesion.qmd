@@ -132,13 +132,43 @@ Si el límite existiera y valiera $L$, por el Teorema [5](#r-teo-sucesiones) te
 
 1.  Calcule los límites laterales en el punto indicado y decida si el límite existe:  (a) $\dfrac{|x-2|}{x-2}$ en $2$,  (b) $\lfloor x\rfloor+\lfloor -x\rfloor$ en $1$,  (c) $x-\lfloor x\rfloor$ en $3$,  (d) $\dfrac{x^2-x}{|x|}$ en $0$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Por la derecha el cociente vale $1$, por la izquierda $-1$: el límite no existe.
+
+    (b) Para $1<x<2$: $\lfloor x\rfloor+\lfloor-x\rfloor=1+(-2)=-1$. Para $0<x<1$: $0+(-1)=-1$. Ambos laterales valen $-1$ y el límite es $-1$ (aunque la función vale $0$ en $x=1$).
+
+    (c) Por la derecha, $x-\lfloor x\rfloor=x-3\to0$; por la izquierda, $x-2\to1$. El límite no existe.
+
+    (d) $\frac{x^2-x}{|x|}=\frac{x(x-1)}{|x|}$. Por la derecha es $x-1\to-1$; por la izquierda es $-(x-1)\to1$. El límite no existe.
+    :::
+
 2.  Sea $f(x)=x^2+a$ si $x<2$ y $f(x)=3x-1$ si $x\geq 2$. ¿Para qué valores de $a$ existe $\lim_{x\to2}f(x)$?
+
+    ::: {.desplegable titulo="Solución"}
+    $\lim_{x\to2^-}f(x)=4+a$ y $\lim_{x\to2^+}f(x)=5$. El límite existe si y sólo si $4+a=5$, es decir, $a=1$.
+    :::
 
 3.  Demuestre que $\lim_{x\to0}\cos\frac1x$ y $\lim_{x\to0}\frac1x\operatorname{sen}\frac1x$ no existen.
 
+    ::: {.desplegable titulo="Solución"}
+    Para $\cos\frac1x$: con $x_n=\frac1{2n\pi}\to0$, $\cos\frac1{x_n}=1$; con $y_n=\frac1{(2n+1)\pi}\to0$, $\cos\frac1{y_n}=-1$. Dos sucesiones que tienden a $0$ dan límites distintos, así que el límite no existe.
+
+    Para $\frac1x\operatorname{sen}\frac1x$: con $x_n=\frac1{2n\pi+\pi/2}$, el valor es $2n\pi+\frac\pi2\to\infty$, así que la función no es acotada cerca de $0$ y no tiene límite finito; además con $y_n=\frac1{n\pi}$ el valor es $0$.
+    :::
+
 4.  Demuestre que $\lim_{x\to x_0}x\,\chi_{\mathbb{Q}}(x)$ no existe si $x_0\neq0$.
 
+    ::: {.desplegable titulo="Solución"}
+    Si $x_0\neq0$, sean $q_n\to x_0$ racionales y $r_n\to x_0$ irracionales (existen por la densidad). Entonces $f(q_n)=q_n\to x_0$ y $f(r_n)=0\to0$. Como $x_0\neq0$, los límites difieren, y por la caracterización por sucesiones el límite no existe.
+    :::
+
 5.  Sea $f:\mathbb{R}\to\mathbb{R}$ tal que $\lim_{x\to0}f(x)=L$. Demuestre que $\lim_{x\to0}f(x^2)=L$ y que $\lim_{x\to0}f(2x)=L$. ¿Es cierto que si $\lim_{x\to0}f(x^2)$ existe, entonces $\lim_{x\to0}f(x)$ existe?
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $x_n\to0$ con $x_n\neq0$. Entonces $x_n^2\to0$ y $x_n^2\neq0$, así que $f(x_n^2)\to L$; por la caracterización por sucesiones, $\lim_{x\to0}f(x^2)=L$. Lo mismo con $2x_n$.
+
+    El recíproco es falso: si $f(x)=\operatorname{sgn}x$, entonces $f(x^2)=1$ para $x\neq0$ y $\lim_{x\to0}f(x^2)=1$, pero $\lim_{x\to0}f(x)$ no existe. La composición con $x^2$ sólo "ve" los valores de $f$ en los positivos.
+    :::
 
 ::: {.pasos}
 [Anterior: 2.2. Límite de una función](2-2-limite-de-una-funcion.qmd){.anterior}

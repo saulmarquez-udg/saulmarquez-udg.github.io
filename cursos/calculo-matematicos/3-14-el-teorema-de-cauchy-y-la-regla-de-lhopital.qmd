@@ -93,11 +93,45 @@ La regla de L'Hôpital tiene varias versiones, que enunciamos sin demostración 
     
     7.  $\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}$
 
+    ::: {.desplegable titulo="Solución"}
+    1. Forma $\frac00$. Derivando: $\frac{\sec^2x-1}{3x^2}=\frac{\tan^2x}{3x^2}\to\frac13$. Por L'Hôpital, el límite es $\frac13$.
+
+    2. Forma $\frac00$. Derivando: $\frac{e^x+e^{-x}}{\cos x}\to2$.
+
+    3. Forma $\frac00$. Derivando: $\frac{\frac1{1+x^2}-1}{3x^2}=\frac{-x^2}{3x^2(1+x^2)}\to-\frac13$.
+
+    4. Forma $\frac\infty\infty$. Derivando: $\frac{2\ln x/x}{1/(2\sqrt x)}=\frac{4\ln x}{\sqrt x}$, otra vez $\frac\infty\infty$; derivando de nuevo, $\frac{4/x}{1/(2\sqrt x)}=\frac8{\sqrt x}\to0$. El límite es $0$.
+
+    5. $x^{\operatorname{sen}x}=e^{\operatorname{sen}x\ln x}$. Y $\operatorname{sen}x\ln x=\frac{\operatorname{sen}x}x\cdot x\ln x\to1\cdot0=0$, donde $x\ln x=\frac{\ln x}{1/x}\to0$ por L'Hôpital ($\frac{1/x}{-1/x^2}=-x\to0$). El límite es $e^0=1$.
+
+    6. $\frac1x-\frac1{e^x-1}=\frac{e^x-1-x}{x(e^x-1)}$, forma $\frac00$. Derivando: $\frac{e^x-1}{e^x-1+xe^x}$, otra vez $\frac00$; derivando: $\frac{e^x}{2e^x+xe^x}\to\frac12$.
+
+    7. $(\cos x)^{1/x^2}=e^{\ln\cos x/x^2}$. $\frac{\ln\cos x}{x^2}$ es $\frac00$; derivando: $\frac{-\tan x}{2x}\to-\frac12$. El límite es $e^{-1/2}$.
+    :::
+
 2.  Explique el error: $$\lim_{x\to1}\frac{x^2+x-2}{x^2-1}=\lim_{x\to1}\frac{2x+1}{2x}=\lim_{x\to1}\frac{2}{2}=1.$$ ¿Cuál es el valor correcto?
+
+    ::: {.desplegable titulo="Solución"}
+    En el primer paso se aplicó correctamente L'Hôpital, pero en el segundo no: $\frac{2x+1}{2x}$ ya no es una forma indeterminada en $x=1$ (vale $\frac32$), y derivar otra vez no está justificado. El valor correcto es $\frac32$. También se ve factorizando: $\frac{(x+2)(x-1)}{(x+1)(x-1)}=\frac{x+2}{x+1}\to\frac32$.
+    :::
 
 3.  Demuestre que $$\lim_{x\to\infty}\frac{x-\operatorname{sen}x}{x+\operatorname{sen}x}=1$$ y que no se puede obtener con la regla de L'Hôpital.
 
+    ::: {.desplegable titulo="Solución"}
+    $\frac{x-\operatorname{sen}x}{x+\operatorname{sen}x}=\frac{1-\frac{\operatorname{sen}x}x}{1+\frac{\operatorname{sen}x}x}\to\frac{1-0}{1+0}=1$, pues $\left|\frac{\operatorname{sen}x}x\right|\leq\frac1x$.
+
+    El cociente de las derivadas es $\frac{1-\cos x}{1+\cos x}$, que no tiene límite (vale $0$ en $2k\pi$ y no está definido en $(2k+1)\pi$, donde tiende a $\infty$). La regla de L'Hôpital no se aplica porque su hipótesis principal, la existencia del límite de $\frac{f'}{g'}$, falla.
+    :::
+
 4.  Sea $f$ dos veces derivable en un intervalo abierto que contiene a $x_0$, con $f''$ continua en $x_0$. Demuestre que $$\lim_{h\to0}\frac{f(x_0+h)-2f(x_0)+f(x_0-h)}{h^2}=f''(x_0).$$
+
+    ::: {.desplegable titulo="Solución"}
+    Es una forma $\frac00$ en $h$. Derivando respecto a $h$:
+    $$\frac{f'(x_0+h)-f'(x_0-h)}{2h},$$
+    otra vez $\frac00$ (porque $f'$ es continua). Derivando de nuevo:
+    $$\frac{f''(x_0+h)+f''(x_0-h)}2\to f''(x_0),$$
+    por la continuidad de $f''$ en $x_0$. Por L'Hôpital (aplicado dos veces), el límite es $f''(x_0)$.
+    :::
 
 ::: {.pasos}
 [Anterior: 3.13. Consecuencias del Teorema del valor medio](3-13-consecuencias-del-teorema-del-valor-medio.qmd){.anterior}

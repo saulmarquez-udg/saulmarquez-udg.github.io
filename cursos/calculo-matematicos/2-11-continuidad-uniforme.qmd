@@ -117,15 +117,62 @@ En resumen, para funciones definidas en un intervalo, $$\text{de Lipschitz}\ \Lo
 
 1.  Demuestre la identidad $$\operatorname{sen}x-\operatorname{sen}y=2\cos\frac{x+y}{2}\operatorname{sen}\frac{x-y}{2}.$$ *Sugerencia:* escriba $x=u+v$ y $y=u-v$. Deduzca que $\cos$ es de Lipschitz con $K=1$.
 
+    ::: {.desplegable titulo="Solución"}
+    Con $x=u+v$, $y=u-v$:
+    $$\operatorname{sen}x-\operatorname{sen}y=\operatorname{sen}(u+v)-\operatorname{sen}(u-v)=2\cos u\operatorname{sen}v,$$
+    y $u=\frac{x+y}2$, $v=\frac{x-y}2$.
+
+    Para el coseno, $\cos x=\operatorname{sen}\left(x+\frac\pi2\right)$, así que
+    $$|\cos x-\cos y|=2\left|\cos\left(\tfrac{x+y}2+\tfrac\pi2\right)\right|\left|\operatorname{sen}\tfrac{x-y}2\right|\leq2\cdot\frac{|x-y|}2=|x-y|.$$
+    :::
+
 2.  Demuestre que $\frac1x$ es uniformemente continua en $[a,\infty)$ para todo $a>0$, y que $\frac{1}{x^2}$ no es uniformemente continua en $(0,\infty)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $x,y\geq a>0$, $\left|\frac1x-\frac1y\right|=\frac{|x-y|}{xy}\leq\frac{|x-y|}{a^2}$: es de Lipschitz con $K=\frac1{a^2}$, y por lo tanto uniformemente continua.
+
+    $\frac1{x^2}$ no lo es en $(0,\infty)$: con $x_n=\frac1n$ y $y_n=\frac1{n+1}$, $|x_n-y_n|\to0$ pero $|f(x_n)-f(y_n)|=(n+1)^2-n^2=2n+1\geq1$.
+    :::
 
 3.  Decida si cada función es uniformemente continua en el conjunto indicado:  (a) $x^3$ en $[-2,2]$,  (b) $x^3$ en $\mathbb{R}$,  (c) $\frac{1}{1+x^2}$ en $\mathbb{R}$,  (d) $\operatorname{sen}(x^2)$ en $\mathbb{R}$,  (e) $\frac{x}{x+1}$ en $[0,\infty)$,  (f) $\ln x$ en $(0,1)$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Sí: es continua en un intervalo cerrado y acotado (Teorema de Heine).
+
+    (b) No: con $x_n=n+\frac1n$ y $y_n=n$, $x_n^3-y_n^3\geq3n^2\cdot\frac1n=3n\geq1$.
+
+    (c) Sí: $\left|\frac1{1+x^2}-\frac1{1+y^2}\right|=\frac{|x+y||x-y|}{(1+x^2)(1+y^2)}\leq|x-y|$, porque $|x+y|\leq|x|+|y|$ y $\frac{|x|}{1+x^2}\leq\frac12$.
+
+    (d) No: con $x_n=\sqrt{n\pi+\frac\pi2}$ y $y_n=\sqrt{n\pi}$, $x_n-y_n=\frac{\pi/2}{x_n+y_n}\to0$, pero $|\operatorname{sen}x_n^2-\operatorname{sen}y_n^2|=1$.
+
+    (e) Sí: $\left|\frac x{x+1}-\frac y{y+1}\right|=\frac{|x-y|}{(x+1)(y+1)}\leq|x-y|$ en $[0,\infty)$.
+
+    (f) No: con $x_n=e^{-n}$ y $y_n=e^{-n-1}$, $|x_n-y_n|\to0$ y $|\ln x_n-\ln y_n|=1$.
+    :::
+
 4.  Demuestre que si $f$ y $g$ son uniformemente continuas en $A$, entonces $f+g$ también lo es. Muestre con un ejemplo que $fg$ puede no serlo (*sugerencia:* $f(x)=g(x)=x$ en $\mathbb{R}$), y pruebe que sí lo es si además $f$ y $g$ son acotadas.
+
+    ::: {.desplegable titulo="Solución"}
+    Dado $\varepsilon$, se toman $\delta_1$, $\delta_2$ para $\frac\varepsilon2$ y $\delta=\min\{\delta_1,\delta_2\}$; entonces $|(f+g)(x)-(f+g)(y)|<\varepsilon$ si $|x-y|<\delta$.
+
+    $f(x)=g(x)=x$ son uniformemente continuas, pero $x^2$ no lo es en $\mathbb{R}$ (con $x_n=n+\frac1n$, $y_n=n$, $x_n^2-y_n^2>2$).
+
+    Si $|f|,|g|\leq M$, entonces
+    $$|f(x)g(x)-f(y)g(y)|\leq|f(x)||g(x)-g(y)|+|g(y)||f(x)-f(y)|\leq M\big(|g(x)-g(y)|+|f(x)-f(y)|\big),$$
+    y basta tomar $\delta$ para $\frac\varepsilon{2M}$ en ambas.
+    :::
 
 5.  Demuestre que la composición de funciones uniformemente continuas es uniformemente continua.
 
+    ::: {.desplegable titulo="Solución"}
+    Sean $f:A\to B$ y $g:B\to\mathbb{R}$ uniformemente continuas. Dado $\varepsilon$, existe $\eta$ con $|g(u)-g(v)|<\varepsilon$ si $|u-v|<\eta$, y existe $\delta$ con $|f(x)-f(y)|<\eta$ si $|x-y|<\delta$. Así $|g(f(x))-g(f(y))|<\varepsilon$ si $|x-y|<\delta$.
+    :::
+
 6.  Sea $f:(0,1)\to\mathbb{R}$ uniformemente continua. Demuestre que $f$ es acotada. *Sugerencia:* tome $\delta$ correspondiente a $\varepsilon=1$ y cubra $(0,1)$ con un número finito de intervalos de longitud $\delta$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $\delta\in(0,1)$ correspondiente a $\varepsilon=1$. Sea $N$ con $\frac1N<\delta$ y considere los puntos $x_k=\frac kN$, $k=1,\dots,N-1$. Todo $x\in(0,1)$ está a distancia menor que $\frac1N<\delta$ de algún $x_k$ (para $x<\frac1N$ se usa $x_1$, y $|x-x_1|<\frac1N$). Entonces $|f(x)|<|f(x_k)|+1\leq\max_k|f(x_k)|+1$. Así $f$ es acotada.
+    :::
 
 ::: {.pasos}
 [Anterior: 2.10. Monotonía, continuidad y funciones inversas](2-10-monotonia-continuidad-y-funciones-inversas.qmd){.anterior}

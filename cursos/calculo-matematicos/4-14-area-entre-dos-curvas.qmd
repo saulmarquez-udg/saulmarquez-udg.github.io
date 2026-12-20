@@ -86,19 +86,65 @@ Con las integrales impropias de la Semana 14 se puede calcular el área de algu
 
 1.  Calcule el área de la región limitada por las curvas:  (a) $y=x^2$ y $y=x+2$,  (b) $y=x^2-4$ y $y=4-x^2$,  (c) $y=\sqrt x$ y $y=\frac x2$,  (d) $y=x^3-3x$ y $y=x$,  (e) $y=e^x$, $y=e^{-x}$ y $x=1$.
 
+    ::: {.desplegable titulo="Solución"}
+    (a) Se cortan en $x=-1$ y $x=2$: $\int_{-1}^2(x+2-x^2)\,dx=\frac92$.
+
+    (b) Se cortan en $x=\pm2$: $\int_{-2}^2(8-2x^2)\,dx=\frac{64}3$.
+
+    (c) $\sqrt x=\frac x2$ en $x=0$ y $x=4$: $\int_0^4\left(\sqrt x-\frac x2\right)dx=\frac{16}3-4=\frac43$.
+
+    (d) $x^3-3x=x$ en $x=0,\pm2$. Por simetría, el área es $2\int_0^2\big(x-(x^3-3x)\big)\,dx=2(8-4)=8$.
+
+    (e) En $[0,1]$, $e^x\geq e^{-x}$: $\int_0^1(e^x-e^{-x})\,dx=e+\frac1e-2$.
+    :::
+
 2.  Calcule el área de la región limitada por $x=y^2-4y$ y $x=2y-y^2$, integrando respecto a $y$.
+
+    ::: {.desplegable titulo="Solución"}
+    $y^2-4y=2y-y^2$ si $2y^2-6y=0$: $y=0$ y $y=3$. En $(0,3)$, $2y-y^2\geq y^2-4y$. El área es $\int_0^3\left(6y-2y^2\right)dy=27-18=9$.
+    :::
 
 3.  Calcule el área de la región limitada por $y=|x|$ y $y=2-x^2$, de dos maneras: respecto a $x$ y respecto a $y$.
 
+    ::: {.desplegable titulo="Solución"}
+    Se cortan donde $|x|=2-x^2$, es decir, en $x=\pm1$. Respecto a $x$, por simetría: $2\int_0^1(2-x^2-x)\,dx=2\left(2-\frac13-\frac12\right)=\frac73$.
+
+    Respecto a $y$: para $0\leq y\leq1$ el ancho es $2y$ (entre $-y$ y $y$); para $1\leq y\leq2$ es $2\sqrt{2-y}$. Así el área es $\int_0^12y\,dy+\int_1^22\sqrt{2-y}\,dy=1+\frac43=\frac73$.
+    :::
+
 4.  Calcule el área total de la región entre $y=\operatorname{sen}x$ y el eje $x$ en $[0,2\pi]$, y compárela con $\int_0^{2\pi}\operatorname{sen}x\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    El área total es $\int_0^\pi\operatorname{sen}x\,dx+\int_\pi^{2\pi}(-\operatorname{sen}x)\,dx=2+2=4$, mientras que $\int_0^{2\pi}\operatorname{sen}x\,dx=0$: la integral cuenta con signo y las dos partes se cancelan.
+    :::
 
 5.  Encuentre $c>0$ tal que la recta $y=c$ divida en dos partes de igual área a la región limitada por $y=x^2$ y $y=4$.
 
+    ::: {.desplegable titulo="Solución"}
+    La región entre $y=x^2$ y $y=4$ tiene área $\int_{-2}^2(4-x^2)\,dx=\frac{32}3$. La parte bajo $y=c$ tiene área $\int_{-\sqrt c}^{\sqrt c}(c-x^2)\,dx=\frac43c^{3/2}$. Igualando a $\frac{16}3$: $c^{3/2}=4$, es decir, $c=4^{2/3}=2\sqrt[3]2\approx2.52$.
+    :::
+
 6.  Encuentre $m>0$ tal que el área de la región limitada por $y=mx$ y $y=x^2$ sea $\frac92$.
+
+    ::: {.desplegable titulo="Solución"}
+    Se cortan en $x=0$ y $x=m$: el área es $\int_0^m(mx-x^2)\,dx=\frac{m^3}6$. Igualando a $\frac92$: $m^3=27$, $m=3$.
+    :::
 
 7.  Calcule el área de la región no acotada entre $y=\frac{1}{1+x^2}$ y el eje $x$, y el área entre $y=xe^{-x^2}$ y el eje $x$ para $x\geq0$.
 
+    ::: {.desplegable titulo="Solución"}
+    $\int_{-\infty}^\infty\frac{dx}{1+x^2}=\lim\big(\arctan b-\arctan a\big)=\pi$.
+
+    $\int_0^\infty xe^{-x^2}\,dx=\lim_b\frac{1-e^{-b^2}}2=\frac12$.
+    :::
+
 8.  Demuestre que el área de la región limitada por la parábola $y=x^2$ y la recta que pasa por $(a,a^2)$ y $(b,b^2)$, con $a<b$, es $\frac{(b-a)^3}{6}$. (Arquímedes lo demostró con el método exhaustivo.)
+
+    ::: {.desplegable titulo="Solución"}
+    La recta es $y=(a+b)x-ab$ (pasa por ambos puntos). En $[a,b]$ queda arriba de la parábola, y
+    $$(a+b)x-ab-x^2=-(x-a)(x-b).$$
+    Así el área es $\int_a^b-(x-a)(x-b)\,dx$. Con $u=x-a$ y $h=b-a$, es $\int_0^hu(h-u)\,du=\frac{h^3}2-\frac{h^3}3=\frac{h^3}6=\frac{(b-a)^3}6$.
+    :::
 
 ::: {.pasos}
 [Anterior: 4.13. Integrales impropias](4-13-integrales-impropias.qmd){.anterior}
