@@ -1,7 +1,7 @@
 ---
-title: "2.2. Interpretación geométrica del límite y su definición intuitiva"
+title: "2.2. Interpretación geométrica del límite, definición intuitiva y límites laterales"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
-description: "La idea intuitiva de límite a partir de mediciones de laboratorio."
+description: "La idea intuitiva de límite a partir de mediciones de laboratorio, su estimación numérica y gráfica, los límites laterales y las formas en que un límite puede no existir."
 date: 2026-12-19
 categories: [Cálculo para QFB]
 aliases:
@@ -44,6 +44,167 @@ Visualmente, si graficáramos esta función con el tiempo en el eje horizontal $
 
 La clave fundamental del concepto de límite radica en una regla: no importa lo que pasa exactamente en el punto crítico, sino lo que sucede muy cerca de él. La matemática evalúa la tendencia del camino. Si al acercarnos a una entrada (el tiempo 3) por ambos lados las salidas apuntan hacia el mismo valor numérico (60), entonces decimos que el límite existe.
 
+::: {#def-limite-intuitivo}
+## Límite (idea intuitiva)
+Se escribe $\displaystyle\lim_{x\to a}f(x)=L$, y se lee "el límite de $f(x)$ cuando $x$ tiende a $a$ es $L$", si los valores de $f(x)$ pueden hacerse tan cercanos a $L$ como se quiera tomando $x$ suficientemente cerca de $a$, por ambos lados, pero **sin que $x$ sea igual a $a$**.
+:::
+
+La última condición es esencial: el límite describe lo que ocurre **cerca** de $a$, no **en** $a$. La función puede no estar definida en $a$, o tener allí un valor distinto de $L$, y el límite existir de todos modos. Por eso los límites son la herramienta adecuada para expresiones como el cociente de diferencias $\frac{C(h)-C(0)}h$, que no tiene sentido justo en el valor que interesa, $h=0$. Newton y Leibniz razonaban con cantidades "infinitamente pequeñas" sin un fundamento claro; el concepto de límite, precisado por Cauchy y Weierstrass en el siglo XIX, resolvió el problema. La definición precisa se presenta en la entrada 2.6.
+
+## Estimación numérica
+
+La manera más directa de explorar un límite es la del termómetro: calcular $f(x)$ para valores de $x$ cada vez más cercanos a $a$, por la izquierda y por la derecha, y observar hacia dónde se dirigen los resultados. Conviene acercarse con valores que se reduzcan por factores de 10.
+
+### Ejemplo resuelto: un límite que no se puede calcular sustituyendo
+
+**Problema.** Estime $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}x}x$, con $x$ en radianes.
+
+**Paso 1. Por qué no basta sustituir.** En $x=0$ se obtiene $\frac00$, que no es un número: la función no está definida ahí.
+
+**Paso 2. Tabular.** Como $\frac{\operatorname{sen}(-x)}{-x}=\frac{\operatorname{sen}x}x$, la función es par y basta tabular con $x>0$:
+
+| $x$ | 0.5 | 0.1 | 0.01 | 0.001 |
+|:---:|:---:|:---:|:---:|:---:|
+| $\frac{\operatorname{sen}x}x$ | 0.958851 | 0.998334 | 0.999983 | 0.99999983 |
+
+**Paso 3. Concluir.** Los valores se acercan a $1$:
+$$\lim_{x\to0}\frac{\operatorname{sen}x}x=1.$$
+Este límite se demostrará en la entrada 2.3 y es la base de todas las derivadas trigonométricas.
+
+Un segundo límite del mismo tipo explica el papel especial del número $e$. Al tabular $\frac{e^x-1}x$ con $x=\pm0.1,\pm0.01,\pm0.001$ se obtienen $0.9516$, $0.9950$ y $0.9995$ por la izquierda y $1.0517$, $1.0050$ y $1.0005$ por la derecha: ambos lados se acercan a $1$. Con base 2, en cambio, $\frac{2^h-1}h\to\ln2\approx0.693$. La base $e$ es precisamente la que hace que este límite valga 1, y por eso, como se verá en la unidad 3, la derivada de $e^x$ es la propia $e^x$.
+
+**Una advertencia.** La calculadora trabaja con un número finito de cifras: al evaluar $\frac{1-\cos x}{x^2}$ con $x=10^{-8}$, muchas calculadoras dan $0$, aunque el límite es $\frac12$, porque redondean $\cos\left(10^{-8}\right)$ a 1. Las tablas sugieren el límite; las leyes de los límites lo demuestran.
+
+### Aplicación: la velocidad inicial de una reacción enzimática
+
+**Problema.** Para medir la actividad de una enzima se sigue la formación de producto: $P(t)=40\left(1-e^{-0.25t}\right)$ µM, con $t$ en minutos. Estime la velocidad inicial $v_0$, es decir, el límite de la velocidad promedio $\frac{P(h)-P(0)}h$ cuando $h\to0$.
+
+**Paso 1.** Como $P(0)=0$, la velocidad promedio en $[0,h]$ es $\frac{P(h)}h$.
+
+**Paso 2. Tabular.**
+
+| $h$ (min) | 2 | 1 | 0.5 | 0.1 | 0.01 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| $\frac{P(h)}h$ (µM/min) | 7.87 | 8.85 | 9.40 | 9.88 | 9.99 |
+
+**Paso 3.** Los valores crecen hacia 10: $v_0=\lim_{h\to0}\frac{P(h)}h=10$ µM/min.
+
+**Interpretación.** La velocidad promedio subestima la inicial, porque la reacción se frena a medida que se agota el sustrato. Por eso en los ensayos enzimáticos se reporta la velocidad **inicial**, medida en los primeros instantes, cuando la curva es casi recta. Con esas velocidades se construyen las gráficas de Michaelis–Menten.
+
+## Explore 1. La velocidad promedio se acerca a la inicial
+
+La curva es la formación de producto $P(t)$. La recta punteada es la secante entre $0$ y $h$; la verde, la tangente en $t=0$. Reduzca $h$.
+
+::: {.grafica f="40*(1-exp(-0.25*x))" secante="0, h" controles="h: 0.05, 4, 10, 0.05" etiquetas="h: Duración del intervalo en minutos, h" unidades="min, µM" x="-0.5,16" y="-2,42" desde="0" ejes="t (min), P (µM)"}
+:::
+
+1. ¿Qué pasa con la diferencia entre la secante y la tangente cuando $h$ se hace pequeño?
+2. ¿Por qué la secante siempre queda por debajo de la tangente?
+
+::: {.desplegable titulo="Respuestas"}
+1. Tiende a cero: con $h=0.05$ la diferencia es menor que el 1 %. La pendiente de la tangente, 10 µM/min, es el límite de las pendientes de las secantes.
+2. Porque la curva se dobla hacia abajo (la reacción se frena): cualquier punto posterior queda por debajo de la tangente inicial.
+:::
+
+## Estimación gráfica
+
+En una gráfica, $\lim_{x\to a}f(x)=L$ significa que, al recorrer la curva hacia $x=a$ desde cualquiera de los dos lados, la altura se acerca a $L$. Lo que ocurre exactamente en $x=a$, sea un hueco o un punto fuera de lugar, no importa.
+
+La función $f(x)=\frac{x^2-1}{x-1}$ no está definida en $x=1$, pero para $x\neq1$ coincide con $x+1$, porque el factor $x-1$ se cancela. Su gráfica es la recta $y=x+1$ con un **hueco** en $(1,2)$, y al acercarse a $x=1$ la altura se acerca a 2. Si se define una nueva función $g$ igual a $f$ salvo en $g(1)=5$, el límite sigue siendo 2: el punto aislado no cambia lo que ocurre alrededor.
+
+## Explore 2. El hueco no importa
+
+La curva es $f(x)=\frac{x^2-1}{x-1}$; el punto rojo es el valor (equivocado) $g(1)=5$. La recta verde marca la altura de la curva en $x=a$.
+
+::: {.grafica f="(x^2-1)/(x-1)" tangente="a" puntos="1,5" controles="a: 0, 0.5, 2, 0.001" etiquetas="a: Punto de observación, x" x="-1,3" y="-0.5,6" ejes="x, y"}
+:::
+
+Acerque $a$ a 1 por la izquierda y por la derecha y observe la lectura. ¿Qué valor aparece cuando $a$ es exactamente 1? ¿Por qué?
+
+::: {.desplegable titulo="Respuesta"}
+Por ambos lados, $f(a)$ se acerca a 2. Exactamente en $a=1$ la lectura no da un número (la calculadora intenta dividir $0$ entre $0$): la función no está definida ahí. El límite, 2, existe de todos modos, y el punto $g(1)=5$ no lo cambia.
+:::
+
+## Límites laterales
+
+No siempre la función se acerca al mismo valor por ambos lados: en muchos fenómenos hay un cambio brusco de régimen. Esa información no debe perderse, porque describe exactamente cómo es el salto.
+
+::: {#def-laterales}
+## Límites laterales
+$\displaystyle\lim_{x\to a^-}f(x)=L$, el **límite por la izquierda**, significa que $f(x)$ se acerca a $L$ cuando $x$ se acerca a $a$ con $x<a$. Análogamente, $\displaystyle\lim_{x\to a^+}f(x)=L$, el **límite por la derecha**, significa lo mismo con $x>a$.
+:::
+
+::: {#thm-laterales}
+## Límite y límites laterales
+$\displaystyle\lim_{x\to a}f(x)=L$ si y sólo si $\displaystyle\lim_{x\to a^-}f(x)=L$ y $\displaystyle\lim_{x\to a^+}f(x)=L$.
+:::
+
+Para calcular un límite lateral de una función por tramos se usa la fórmula del tramo correspondiente, porque a ese lado del punto la función coincide con ella.
+
+### Ejemplo resuelto: límites laterales de una función por tramos
+
+**Problema.** Si $f(x)=x^2+1$ para $x<1$ y $f(x)=3x-1$ para $x\geq1$, calcule los límites laterales en $x=1$ y decida si existe $\lim_{x\to1}f(x)$.
+
+**Paso 1. Por la izquierda** se usa el primer tramo: $\lim_{x\to1^-}\left(x^2+1\right)=2$.
+
+**Paso 2. Por la derecha**, el segundo: $\lim_{x\to1^+}(3x-1)=2$.
+
+**Paso 3.** Los límites laterales coinciden, así que $\lim_{x\to1}f(x)=2$.
+
+Si la recta fuera $3x$ en lugar de $3x-1$, llegaría a la altura 3, la gráfica tendría un salto y el límite no existiría. En un extremo del dominio sólo tiene sentido un límite lateral: $\lim_{x\to0^+}\sqrt x=0$, pero a la izquierda de $0$ no hay valores de $\sqrt x$.
+
+## Explore 3. ¿Coinciden los dos lados?
+
+La parábola $x^2+1$ (para $x<1$) y la recta $3x+c$ (para $x\geq1$).
+
+::: {.grafica f="(x^2+1)*sqrt(1-x)/sqrt(1-x)" g="(3*x+c)*sqrt(x-1)/sqrt(x-1)" controles="c: -3, 0, 2, 0.1" etiquetas="c: Ordenada de la recta, c" x="-2,3" y="-1,8" ejes="x, y"}
+:::
+
+¿Para qué valor de $c$ existe $\lim_{x\to1}f(x)$? Para los demás valores, ¿cuánto mide el salto?
+
+::: {.desplegable titulo="Respuesta"}
+El límite por la izquierda es siempre 2 y el de la derecha, $3+c$. Coinciden sólo si $c=-1$. Para otros valores, el salto mide $|3+c-2|=|1+c|$.
+:::
+
+## Límites que no existen
+
+Un límite puede no existir de tres maneras típicas:
+
+1. **Los límites laterales son distintos**: un salto. El caso más simple es $\frac{|x|}x$, que vale $1$ para $x>0$ y $-1$ para $x<0$.
+2. **Los valores crecen sin cota**, como $\frac1{x^2}$ cerca de $0$: corresponde a una asíntota vertical y se estudia en la entrada 2.4.
+3. **La función oscila** cada vez más rápido sin estabilizarse, como $\operatorname{sen}\frac1x$ cerca de $0$.
+
+::: {.grafica f="sin(1/x)" x="-0.5,0.5" y="-1.4,1.4" ejes="x, y"}
+:::
+
+Cerca de $0$, la función $\operatorname{sen}\frac1x$ toma todos los valores entre $-1$ y $1$ en cualquier intervalo, por pequeño que sea: no se acerca a ningún valor.
+
+### Aplicación: la respuesta todo o nada de una neurona
+
+Los saltos describen fenómenos de **umbral**: una neurona no dispara un potencial de acción "a medias", una enzima se desnaturaliza por encima de cierta temperatura, un termostato enciende o apaga una resistencia.
+
+**Problema.** Una neurona en reposo, con potencial de membrana de $-70$ mV, dispara un potencial de acción sólo si un estímulo despolariza la membrana hasta el umbral, cerca de $-55$ mV. De manera idealizada, la amplitud de la respuesta es $R(V)=0$ si $V<-55$ y $R(V)=100$ mV si $V\geq-55$. ¿Existe $\lim_{V\to-55}R(V)$?
+
+**Paso 1. Por la izquierda** del umbral no hay respuesta: $\lim_{V\to-55^-}R(V)=0$.
+
+**Paso 2. Por la derecha**, la respuesta es completa: $\lim_{V\to-55^+}R(V)=100$.
+
+**Paso 3.** Los laterales son distintos: el límite no existe.
+
+**Interpretación.** La ausencia de límite expresa la ley del "todo o nada", que Bowditch describió en 1871 para el músculo cardiaco: no hay respuestas intermedias.
+
+Otro salto con consecuencias prácticas ocurre al congelarse el agua: la densidad del hielo cerca de 0 °C es de unos 0.917 g/mL, mientras que la del agua líquida es de 0.9998 g/mL. Los límites laterales de la densidad en $T=0$ son distintos, y el agua aumenta su volumen cerca de un 9 % al congelarse; por eso los frascos con disoluciones acuosas pueden fracturarse en el congelador.
+
+### Ejemplo resuelto: una infusión que se suspende
+
+**Problema.** Una infusión aporta fármaco a 50 mg/h desde $t=0$ hasta $t=2$ h y luego se suspende. La velocidad de aporte es $r(t)=50$ para $0\leq t<2$ y $r(t)=0$ para $t\geq2$; la cantidad administrada es $Q(t)=50t$ para $t\leq2$ y $Q(t)=100$ para $t>2$. Calcule los límites laterales de $r$ y de $Q$ en $t=2$.
+
+**Paso 1. Velocidad de aporte.** $\lim_{t\to2^-}r(t)=50$ y $\lim_{t\to2^+}r(t)=0$: tiene un salto.
+
+**Paso 2. Cantidad acumulada.** $\lim_{t\to2^-}Q(t)=50\cdot2=100$ y $\lim_{t\to2^+}Q(t)=100$: no salta.
+
+**Interpretación.** Una cantidad **acumulada** no tiene saltos, aunque la velocidad con que se acumula sí los tenga. Cerrar la llave de una infusión detiene de golpe el aporte, pero la cantidad que ya entró al paciente no desaparece. Este hecho se precisará en la unidad 4, con el teorema fundamental del cálculo.
+
 ## Aplicaciones en ciencias químicas
 
 En su formación profesional encontrará con variables dinámicas que requieren esta misma lógica de aproximación de manera constante:
@@ -69,6 +230,18 @@ Sus notas de laboratorio registran las siguientes aproximaciones:
 
 1. Intuitivamente, ¿cuál es el valor del $\lim_{\text{pH} \to 4} V(\text{pH})$?
 2. ¿Es estrictamente necesario conocer qué pasa al $\text{pH} = 4.00$ para asegurar la existencia de dicho límite?
+
+::: {.desplegable titulo="Respuestas"}
+1. Por la izquierda los valores se acercan a 15 (14.5, 14.95) y por la derecha también (15.4, 15.05): el límite es, intuitivamente, $15\ \mu\text{mol/min}$.
+2. No. El límite sólo depende de los valores cercanos a pH 4, por ambos lados; lo que ocurra exactamente en pH 4 no lo afecta. Con dos mediciones por lado se tiene una buena indicación, aunque para estar seguros se necesita un modelo o más mediciones.
+:::
+
+::: {.callout-important icon=false}
+## Idea clave
+El límite describe hacia dónde se dirigen los valores de una función cuando la variable se acerca a un punto, sin importar lo que pase en el punto mismo. Existe sólo si los dos límites laterales coinciden. Las tablas y las gráficas sugieren su valor; las leyes de los límites, en la siguiente entrada, lo demuestran.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
 
 ::: {.pasos}
 [Anterior: 2.1. ¿A dónde llega la concentración, y con qué rapidez sube?](problema-2-lidocaina.qmd){.anterior}

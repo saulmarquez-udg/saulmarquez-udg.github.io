@@ -1,87 +1,197 @@
 ---
-title: "2.6. Sucesiones y dosis repetidas"
+title: "2.6. La definición formal de límite y las sucesiones"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
-description: "Límites de sucesiones, la serie geométrica y la acumulación de un fármaco hasta el estado estacionario; definición formal de límite."
+description: "La definición épsilon-delta como una especificación de calidad, la tolerancia al medir un jarabe, las sucesiones y su límite, la acumulación en dosis repetidas, las diluciones seriadas y los lavados de un precipitado."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Un paciente toma la misma dosis cada $\tau$ horas. Tras cada toma, la concentración sube; entre tomas, baja. ¿Se acumula el fármaco sin control o se estabiliza? La respuesta es un límite, pero de una **sucesión**.
-
-## Sucesiones y su límite
-
-Una **sucesión** es una lista infinita $a_1,a_2,a_3,\dots$; formalmente, una función con dominio en los naturales. Decimos que $\lim_{n\to\infty}a_n=L$ si los términos se acercan a $L$ tanto como se quiera para $n$ suficientemente grande.
-
-Un caso fundamental es la sucesión geométrica $r^n$: tiende a $0$ si $|r|<1$ y crece sin límite si $r>1$.
-
-## La serie geométrica
-
-Si $|r|<1$,
-$$1+r+r^2+\cdots+r^{n-1}=\frac{1-r^n}{1-r}\xrightarrow[n\to\infty]{}\frac1{1-r}.$$
-
-## Acumulación con dosis repetidas
-
-Con eliminación de primer orden, entre dos tomas la concentración se multiplica por $r=e^{-k\tau}$. Si cada dosis eleva la concentración en $C_0$, el pico tras la dosis $n$ es
-$$C_n=C_0\left(1+r+\cdots+r^{n-1}\right)=C_0\frac{1-r^n}{1-r}.$$
-Como $0<r<1$, los picos tienden a
-$$C_{\max,ss}=\frac{C_0}{1-e^{-k\tau}}.$$
-El cociente $R=\frac1{1-e^{-k\tau}}$ es el **factor de acumulación**. Si el intervalo entre dosis es igual a la vida media, $r=\frac12$ y $R=2$: en el equilibrio, los picos duplican el de la primera dosis.
-
-## Explore. Hacia el estado estacionario
-
-La curva suma las contribuciones de todas las dosis. La primera dosis es $P$ y las siguientes $D$, cada $T$ horas; la vida media es de 6 h.
-
-::: {.grafica f="exp(-0.1155*x)" dosis="P, D, T" controles="P: 0, 1, 3, 0.1; D: 0, 1, 2, 0.1; T: 2, 6, 24, 1" etiquetas="P: Primera dosis, P; D: Dosis de mantenimiento, D; T: Intervalo en horas, τ" x="-2,72" y="-0.2,4.2" desde="0" franja="1,2" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
-:::
-
-1. Con $P=D=1$ y $\tau=6$ h, ¿a qué valor tienden los picos?
-2. ¿Qué primera dosis $P$ hace que el estado estacionario se alcance desde la primera toma?
-3. ¿Qué pasa con la oscilación si reduce $\tau$ a 3 h y la dosis a la mitad?
-
-::: {.desplegable titulo="Respuestas"}
-1. A $R=\frac1{1-0.5}=2$ mg/L.
-2. Una **dosis de carga** $P=R\cdot D=2$: así el primer pico ya vale lo mismo que los del equilibrio.
-3. El nivel medio queda casi igual, pero las oscilaciones entre pico y valle son menores.
-:::
+La definición intuitiva de límite usa frases como "tan cerca como se quiera" y "suficientemente cerca", que no son precisas. Cauchy definió el límite con palabras, y a veces sus demostraciones fallaban. Karl Weierstrass, que fue maestro de secundaria hasta los cuarenta años, dio en sus cursos de Berlín de la década de 1860 la definición que hoy se usa, sin ninguna referencia al movimiento ni a cantidades infinitamente pequeñas. Con ella el cálculo quedó fundado sobre la aritmética de los números reales. Esta entrada la presenta, junto con los límites de **sucesiones**, que aparecen cada vez que un proceso ocurre por etapas: dosis sucesivas, diluciones en serie, lavados de un precipitado.
 
 ## La definición formal de límite
 
-Las ideas de "acercarse tanto como se quiera" tienen una formulación precisa, que sostiene todo el cálculo.
+La idea es un desafío entre dos personas: una fija una **tolerancia $\varepsilon>0$ para el error en la salida**, y la otra debe encontrar una **tolerancia $\delta>0$ para la entrada** que garantice ese error. El límite existe si la segunda persona siempre puede ganar, por pequeña que sea la tolerancia que le exijan.
 
-::: {#def-limite-formal}
-## Límite de una función
-$\lim_{x\to a}f(x)=L$ si para cada $\varepsilon>0$ existe $\delta>0$ tal que $0<|x-a|<\delta$ implica $|f(x)-L|<\varepsilon$.
+::: {#def-epsilon-delta}
+## Definición épsilon–delta de límite
+$\displaystyle\lim_{x\to a}f(x)=L$ si para cada $\varepsilon>0$ existe un $\delta>0$ tal que
+$$0<|x-a|<\delta\quad\Longrightarrow\quad|f(x)-L|<\varepsilon.$$
 :::
 
-En términos de laboratorio: $\varepsilon$ es la tolerancia que se exige en el resultado y $\delta$ la precisión necesaria en la medición de entrada para garantizarla.
+Geométricamente: por estrecha que sea la banda horizontal de semiancho $\varepsilon$ alrededor de $L$, hay una banda vertical de semiancho $\delta$ alrededor de $a$ tal que la parte de la gráfica que queda dentro de ella no se sale de la banda horizontal.
 
-::: {.desplegable titulo="Ejemplo: un límite lineal"}
-$|(3x-1)-5|=3|x-2|$. Para que sea menor que $\varepsilon$ basta $|x-2|<\frac\varepsilon3$: se elige $\delta=\frac\varepsilon3$.
+Hay una analogía útil con las especificaciones de calidad. Si el contenido de principio activo de una tableta debe estar dentro de $\pm\varepsilon$ del valor declarado, el proceso debe controlar la masa de polvo que entra a la matriz dentro de $\pm\delta$. **Que el límite exista significa que, por estricta que sea la especificación, siempre hay una tolerancia del proceso que la cumple.** Con esta definición se demuestran las leyes de los límites y el teorema del emparedado.
+
+### Ejemplo resuelto: una función lineal
+
+**Problema.** Demuestre que $\displaystyle\lim_{x\to2}(3x-1)=5$.
+
+**Paso 1. Escribir el error en la salida en términos del error en la entrada.**
+$$|(3x-1)-5|=|3x-6|=3|x-2|.$$
+
+**Paso 2. Elegir $\delta$.** Para que $3|x-2|<\varepsilon$ basta $|x-2|<\frac\varepsilon3$. Se elige $\delta=\frac\varepsilon3$.
+
+**Paso 3. Verificar.** Si $0<|x-2|<\delta$, entonces $|(3x-1)-5|=3|x-2|<3\delta=\varepsilon$. ✓
+
+Por ejemplo, para garantizar un error menor que $0.03$ en la salida basta que $x$ esté a menos de $0.01$ de 2. **La razón entre las dos tolerancias es la pendiente de la recta**, 3; en la unidad 3 se verá que, para una función cualquiera, ese papel lo desempeña la derivada.
+
+### Ejemplo resuelto: una función cuadrática
+
+Cuando la función no es lineal, la pendiente cambia de un punto a otro y hay que acotarla cerca de $a$.
+
+**Problema.** Demuestre que $\displaystyle\lim_{x\to3}x^2=9$.
+
+**Paso 1. Factorizar el error.** $|x^2-9|=|x-3|\,|x+3|$.
+
+**Paso 2. Acotar el factor que no se controla.** Si se pide de entrada $|x-3|<1$, entonces $2<x<4$ y $|x+3|<7$. Así,
+$$|x^2-9|<7|x-3|.$$
+
+**Paso 3. Ajustar.** Para que $7|x-3|<\varepsilon$ basta $|x-3|<\frac\varepsilon7$. Como también se necesita $|x-3|<1$, se elige
+$$\delta=\min\left(1,\frac\varepsilon7\right).$$
+
+**Paso 4. Verificar.** Si $0<|x-3|<\delta$, entonces $|x+3|<7$ y $|x^2-9|<7\delta\leq\varepsilon$. ✓
+
+La primera restricción sirve para acotar el factor que no se controla directamente; la segunda hace pequeño el error. Esta estrategia de **"acotar y luego ajustar"** es la que se usa en casi todas las demostraciones con $\varepsilon$ y $\delta$.
+
+### Aplicación: la tolerancia al medir un jarabe
+
+**Problema.** Un jarabe contiene 25 mg/mL de principio activo, así que la dosis es $D(V)=25V$ mg si se miden $V$ mililitros. La dosis prescrita es de 250 mg con una tolerancia de $\pm5$ mg. ¿Con qué precisión hay que medir el volumen? Interprete el resultado como una demostración de que $\lim_{V\to10}D(V)=250$.
+
+**Paso 1. El error en la dosis, en términos del error en el volumen.** $|D(V)-250|=|25V-250|=25|V-10|$.
+
+**Paso 2. Con $\varepsilon=5$.** Se necesita $25|V-10|<5$, es decir, $|V-10|<0.2$ mL.
+
+**Paso 3. Para cualquier tolerancia.** $25|V-10|<\varepsilon$ se cumple si $|V-10|<\frac\varepsilon{25}$: basta $\delta=\frac\varepsilon{25}$.
+
+**Interpretación.** Hay que medir entre 9.8 y 10.2 mL, una precisión que se logra con una jeringa dosificadora pero no con una cuchara doméstica. Como para cada tolerancia $\varepsilon$ existe la tolerancia $\delta=\frac\varepsilon{25}$, el límite de la dosis cuando $V\to10$ es 250 mg: es exactamente la definición épsilon–delta.
+
+## Explore 1. El desafío épsilon–delta
+
+La recta es $D(V)=25V$. Las rectas horizontales marcan la tolerancia en la dosis, $250\pm\varepsilon$; las verticales, la tolerancia en el volumen, $10\pm\delta$. El desafío se gana si, entre las rectas verticales, la gráfica no se sale de la banda horizontal.
+
+::: {.grafica f="25*x" g="250+e" h="250-e" implicita="(x-10)^2-d^2" iguales="no" controles="e: 0.5, 5, 10, 0.5; d: 0.02, 0.4, 0.5, 0.01" etiquetas="e: Tolerancia en la dosis en mg, ε; d: Tolerancia en el volumen en mL, δ" x="9.4,10.6" y="236,264" ejes="V (mL), D (mg)"}
+:::
+
+1. Con $\varepsilon=5$, ¿cuál es el mayor $\delta$ con el que se gana el desafío?
+2. Reduzca $\varepsilon$ a 1 mg. ¿Qué $\delta$ necesita ahora? ¿Siempre hay uno?
+
+::: {.desplegable titulo="Respuestas"}
+1. $\delta=0.2$ mL: con $\delta$ mayor, la recta sale de la banda horizontal cerca de los bordes verticales.
+2. $\delta=\frac1{25}=0.04$ mL. Para cualquier $\varepsilon>0$ funciona $\delta=\frac\varepsilon{25}$: por eso el límite existe.
+:::
+
+## Sucesiones
+
+Una **sucesión** es una función cuyo dominio son los enteros positivos: $a_1,a_2,a_3,\dots$ Su límite, $\lim_{n\to\infty}a_n=L$, se define como el de una función cuando $x\to\infty$, y se calcula con las mismas técnicas. La **ley de los grandes números** de la estadística es, de hecho, un resultado sobre límites de sucesiones: la frecuencia relativa de un resultado en $n$ repeticiones tiende a su probabilidad cuando $n\to\infty$.
+
+Las más frecuentes en el laboratorio son las **sucesiones geométricas**, en que cada término es el anterior multiplicado por una razón fija $r$: $a_n=a_1r^{n-1}$. Si $|r|<1$, sus términos tienden a 0; si $r>1$, crecen sin cota. Y su suma tiene una fórmula cerrada: si $r\neq1$,
+$$1+r+r^2+\cdots+r^{n-1}=\frac{1-r^n}{1-r}.$$
+
+::: {.desplegable titulo="¿De dónde sale la fórmula de la suma geométrica?"}
+Sea $S=1+r+\cdots+r^{n-1}$. Al multiplicar por $r$, $rS=r+r^2+\cdots+r^n$. Al restar, todos los términos intermedios se cancelan: $S-rS=1-r^n$, es decir, $S(1-r)=1-r^n$, y se divide entre $1-r$.
+:::
+
+### Aplicación: la acumulación en dosis repetidas
+
+Un paciente toma la misma dosis cada $\tau$ horas. Tras cada toma, la concentración sube; entre tomas, baja. ¿Se acumula el fármaco sin control o se estabiliza?
+
+**Problema.** Un fármaco con eliminación de primer orden se administra en bolos iguales cada $\tau$ horas. Cada dosis eleva la concentración en $C_0=10$ mg/L y, entre dosis, la concentración se multiplica por $r=e^{-k\tau}$. Con $t_{1/2}=\tau=6$ h, encuentre la concentración máxima tras la dosis $n$ y su límite cuando $n\to\infty$.
+
+**Paso 1. La razón.** Con $\tau=t_{1/2}$, en cada intervalo la concentración se reduce a la mitad: $r=\frac12$.
+
+**Paso 2. Primeras dosis.** Justo después de cada dosis:
+$$C_1=10,\qquad C_2=10+5=15,\qquad C_3=10+7.5=17.5,\qquad C_4=10+8.75=18.75.$$
+Cada pico es la nueva dosis más lo que quedaba del pico anterior: $C_{n+1}=10+rC_n$.
+
+**Paso 3. Fórmula general.** El pico $n$ suma lo que queda de cada una de las $n$ dosis: la última aporta $C_0$, la penúltima $C_0r$, y así sucesivamente:
+$$C_n=C_0\left(1+r+\cdots+r^{n-1}\right)=C_0\,\frac{1-r^n}{1-r}.$$
+
+**Paso 4. El límite.** Como $0<r<1$, $r^n\to0$:
+$$\lim_{n\to\infty}C_n=\frac{C_0}{1-r}=\frac{10}{0.5}=20\ \text{mg/L}.$$
+
+**Interpretación.** Las concentraciones máximas se acumulan hasta un **estado estacionario** igual al doble de la primera. El cociente $R=\frac1{1-e^{-k\tau}}$ se llama **factor de acumulación**: si las dosis se espacian más, $r$ disminuye y la acumulación es menor. Tras cuatro dosis ya se alcanza el $1-r^4\approx94\ \%$ del estado estacionario.
+
+## Explore 2. Hacia el estado estacionario
+
+La curva suma las contribuciones de todas las dosis. La primera dosis eleva la concentración en $P$ y las siguientes en $D$, cada $\tau$ horas; la vida media es de 6 h. La franja es una ventana terapéutica de 10 a 20 mg/L.
+
+::: {.grafica f="exp(-0.1155*x)" dosis="P, D, T" controles="P: 0, 10, 30, 0.5; D: 0, 10, 20, 0.5; T: 2, 6, 24, 1" etiquetas="P: Primera dosis en mg/L, P; D: Dosis de mantenimiento en mg/L, D; T: Intervalo entre dosis en horas, τ" x="-2,72" y="-1,42" desde="0" franja="10,20" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $P=D=10$ y $\tau=6$ h, ¿a qué valor tienden los picos? ¿Y los valles?
+2. ¿Qué primera dosis $P$ hace que el estado estacionario se alcance desde la primera toma?
+3. Reduzca $\tau$ a 3 h y la dosis a 5. ¿Qué pasa con el nivel medio y con las oscilaciones?
+
+::: {.desplegable titulo="Respuestas"}
+1. Los picos tienden a 20 mg/L y los valles, a la mitad, 10 mg/L: en el estado estacionario la concentración oscila justo entre los bordes de la ventana.
+2. Una **dosis de carga** $P=R\cdot D=20$: así el primer pico ya vale lo mismo que los del estado estacionario.
+3. El nivel medio queda casi igual (se administra la misma cantidad por día), pero las oscilaciones entre pico y valle son menores: el paciente pasa más tiempo dentro de la ventana.
+:::
+
+### Ejemplo resuelto: una dilución seriada
+
+**Problema.** Una suspensión con $10^8$ células/mL se diluye repetidamente 1:10. Escriba la concentración $c_n$ tras $n$ diluciones, su límite y cuántas diluciones se necesitan para que quede menos de 1 célula/mL.
+
+**Paso 1.** Cada dilución multiplica por $\frac1{10}$: $c_n=10^8\cdot10^{-n}=10^{8-n}$.
+
+**Paso 2. Límite.** $10^{-n}\to0$, así que $\lim_{n\to\infty}c_n=0$.
+
+**Paso 3. Desigualdad.** $10^{8-n}<1\iff8-n<0\iff n>8$: a partir de $n=9$.
+
+En escala logarítmica, la sucesión baja exactamente una unidad por dilución: $\log_{10}c_n=8-n$.
+
+### Ejemplo resuelto: los lavados de un precipitado
+
+**Problema.** Cada lavado de un precipitado elimina el 80 % de la impureza soluble que retiene. Si al inicio hay 50 mg de impureza, ¿cuánta queda tras $n$ lavados? ¿Cuántos se necesitan para dejar menos de 0.01 mg?
+
+**Paso 1.** Cada lavado conserva el 20 %: $q_n=50\,(0.2)^n$.
+
+**Paso 2. Desigualdad.** $50(0.2)^n<0.01$, es decir, $(0.2)^n<0.0002$. Con logaritmos: $n\ln0.2<\ln0.0002$.
+
+**Paso 3. Dividir entre $\ln0.2<0$: el sentido se invierte.**
+$$n>\frac{\ln0.0002}{\ln0.2}=\frac{-8.517}{-1.609}\approx5.3,$$
+así que se necesitan 6 lavados.
+
+**Interpretación.** Explica una regla práctica de la química analítica: **varios lavados con poco disolvente eliminan más impureza que uno solo con mucho**, porque la impureza decrece geométricamente con el número de lavados. Ningún número finito de lavados la elimina por completo; sólo el límite es cero.
+
+## Explore 3. Los lavados en escala logarítmica
+
+La recta es $\log_{10}q_n$, el logaritmo de la impureza que queda tras $n$ lavados si cada uno elimina el porcentaje $p$. La recta horizontal marca el umbral de 0.01 mg ($\log_{10}0.01=-2$). Lea dónde la cruza.
+
+::: {.grafica f="log(50*(1-p/100)^x)/2.302585" g="-2" tangente="n" controles="p: 30, 80, 95, 1; n: 0, 6, 12, 1" etiquetas="p: Porcentaje eliminado en cada lavado, p; n: Número de lavados, n" nombre="log q" x="-0.5,12.5" y="-8,2.5" desde="0" ejes="n, log₁₀ q"}
+:::
+
+1. Con $p=80$, ¿cuántos lavados hacen falta para bajar del umbral? ¿Y con $p=50$?
+2. ¿Por qué la gráfica es una recta?
+
+::: {.desplegable titulo="Respuestas"}
+1. Con $p=80$, 6 lavados ($\log_{10}q_6\approx-2.5$). Con $p=50$, la impureza se reduce a la mitad en cada lavado: hacen falta $n>\frac{\ln0.0002}{\ln0.5}\approx12.3$, es decir, 13 lavados.
+2. Porque $\log_{10}q_n=\log_{10}50+n\log_{10}(1-p/100)$ es lineal en $n$: una sucesión geométrica se ve como una recta en escala logarítmica, igual que una exponencial.
 :::
 
 ## Ejercicios
 
-1.  Calcule $\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n^2+3n}$ y $\displaystyle\lim_{n\to\infty}0.8^n$.
+1.  Demuestre con la definición épsilon–delta que $\displaystyle\lim_{x\to-1}(5-2x)=7$. ¿Qué $\delta$ garantiza un error menor que 0.001?
 
     ::: {.desplegable titulo="Solución"}
-    $2$ y $0$.
+    $|(5-2x)-7|=|-2x-2|=2|x+1|$. Para que sea menor que $\varepsilon$ basta $|x+1|<\frac\varepsilon2$: se elige $\delta=\frac\varepsilon2$. Si $0<|x+1|<\delta$, entonces $|(5-2x)-7|<2\delta=\varepsilon$. Con $\varepsilon=0.001$, $\delta=0.0005$.
     :::
 
-2.  Un fármaco con vida media de 8 h se administra cada 12 h. Calcule el factor de acumulación.
+2.  Un fármaco con vida media de 8 h se administra cada 12 h, y cada dosis eleva la concentración en 6 mg/L. Calcule el factor de acumulación, los picos del estado estacionario y la dosis de carga que los alcanza de inmediato.
 
     ::: {.desplegable titulo="Solución"}
-    $r=\left(\frac12\right)^{12/8}=0.354$, así que $R=\frac1{1-0.354}\approx1.55$.
+    $r=\left(\frac12\right)^{12/8}=\left(\frac12\right)^{1.5}\approx0.354$, así que $R=\frac1{1-0.354}\approx1.55$. Los picos del estado estacionario son $6\cdot1.55\approx9.3$ mg/L. Una dosis de carga que eleve la concentración en $9.3$ mg/L (es decir, $1.55$ veces la de mantenimiento) los alcanza desde la primera toma.
     :::
 
-3.  Para $\lim_{x\to1}(4x+2)=6$, ¿qué $\delta$ garantiza un error menor que $0.01$?
+3.  Calcule $\displaystyle\lim_{n\to\infty}\frac{3n^2-n}{n^2+5}$ y $\displaystyle\lim_{n\to\infty}\left(1+\frac{0.05}n\right)^n$.
 
     ::: {.desplegable titulo="Solución"}
-    $|4x+2-6|=4|x-1|<0.01$ si $|x-1|<0.0025$: $\delta=0.0025$.
+    Dividiendo entre $n^2$: $\frac{3-1/n}{1+5/n^2}\to3$. La segunda es el límite $\left(1+\frac rn\right)^n\to e^r$ con $r=0.05$: $e^{0.05}\approx1.0513$. Es lo que crece un capital al 5 % anual con capitalización continua.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Con dosis repetidas, los picos forman una serie geométrica que converge: el fármaco se acumula hasta un estado estacionario, determinado por el factor $\frac1{1-e^{-k\tau}}$. Una dosis de carga lo alcanza de inmediato.
+La definición épsilon–delta convierte "tan cerca como se quiera" en una especificación precisa: para cada tolerancia en la salida hay una tolerancia en la entrada que la garantiza. Las sucesiones geométricas describen los procesos por etapas; con dosis repetidas, los picos forman una serie geométrica que converge a un estado estacionario.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

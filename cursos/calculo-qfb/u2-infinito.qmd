@@ -1,75 +1,266 @@
 ---
 title: "2.4. Límites infinitos, límites al infinito y asíntotas"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
-description: "Asíntotas verticales y horizontales, el comportamiento a largo plazo de los modelos, la comparación de crecimientos y el número e."
+description: "Asíntotas verticales y huecos, el tiempo para completar una reacción, el potencial de Lennard–Jones, asíntotas horizontales de funciones racionales y con radicales, el estado estacionario de una infusión, el error estándar, la comparación de crecimientos y el número e."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Dos preguntas frecuentes sobre un modelo son qué pasa cerca de un valor prohibido y qué pasa a largo plazo. Las responden los límites infinitos y los límites al infinito.
+Dos preguntas frecuentes sobre un modelo son qué pasa cerca de un valor prohibido y qué pasa a largo plazo. Las responden los límites infinitos y los límites al infinito, y sus respuestas suelen ser los parámetros más importantes del sistema: un valor inalcanzable, un equilibrio, una capacidad máxima, una saturación.
 
 ## Límites infinitos y asíntotas verticales
 
-$\lim_{x\to a}f(x)=\infty$ significa que $f(x)$ se hace tan grande como se quiera cuando $x$ se acerca a $a$. En ese caso la recta $x=a$ es una **asíntota vertical**. Ocurre típicamente cuando el denominador tiende a $0$ y el numerador no: $\lim_{x\to2^+}\frac1{x-2}=\infty$ y $\lim_{x\to2^-}\frac1{x-2}=-\infty$.
+Cuando la sustitución directa da $\frac c0$ con $c\neq0$, el cociente no se acerca a ningún número: el numerador se mantiene cerca de $c$ mientras el denominador se hace diminuto, y el cociente crece sin cota en valor absoluto. En sentido estricto el límite no existe, pero conviene describir **cómo** no existe.
+
+::: {#def-limite-infinito}
+## Límites infinitos y asíntota vertical
+$\displaystyle\lim_{x\to a}f(x)=\infty$ significa que $f(x)$ puede hacerse tan grande como se quiera tomando $x$ suficientemente cerca de $a$, con $x\neq a$. Análogamente se definen $\lim_{x\to a}f(x)=-\infty$ y los límites laterales infinitos. La recta $x=a$ es una **asíntota vertical** de la gráfica de $f$ si al menos uno de los límites laterales en $a$ es $\infty$ o $-\infty$.
+:::
+
+Escribir $\lim f(x)=\infty$ no significa que el límite exista ni que $\infty$ sea un número: es una manera abreviada de decir que los valores crecen sin cota. **El signo** se determina con el signo del numerador y el del denominador a cada lado de $a$. Por ejemplo, en $\frac{x+1}{x-2}$ el numerador tiende a $3$ cuando $x\to2$, y el denominador es negativo a la izquierda de $2$ y positivo a la derecha:
+
+| | $x\to2^-$ | $x\to2^+$ |
+|:---|:---:|:---:|
+| $x+1$ | $+$ (tiende a 3) | $+$ (tiende a 3) |
+| $x-2$ | $-$ (tiende a 0) | $+$ (tiende a 0) |
+| $\frac{x+1}{x-2}$ | $-\infty$ | $+\infty$ |
+
+Una potencia **par** en el denominador nunca cambia de signo: $\frac1{(x-2)^2}\to+\infty$ por ambos lados. Las funciones trascendentes también tienen asíntotas verticales: $\lim_{x\to0^+}\ln x=-\infty$ y $\lim_{x\to\frac\pi2^-}\tan x=+\infty$.
+
+### Ejemplo resuelto: ¿asíntota o hueco?
+
+**Problema.** Encuentre las asíntotas verticales de $f(x)=\dfrac{x^2-x-2}{x^2-4}$.
+
+**Paso 1. Factorizar.** El denominador se anula en $\pm2$:
+$$f(x)=\frac{(x-2)(x+1)}{(x-2)(x+2)}=\frac{x+1}{x+2},\qquad x\neq2.$$
+
+**Paso 2. En $x=2$.** La forma es $\frac00$ y, al cancelar, el límite es finito: $\lim_{x\to2}f(x)=\frac34$. Hay un **hueco**, no una asíntota.
+
+**Paso 3. En $x=-2$.** El numerador simplificado vale $-1\neq0$ y el denominador se anula: $x=-2$ es la **única** asíntota vertical. A la izquierda, $\frac{-}{-}\to+\infty$; a la derecha, $\frac{-}{+}\to-\infty$.
+
+**Un error frecuente.** Concluir que hay una asíntota vertical en cada raíz del denominador. Si el numerador también se anula, puede haber un simple hueco. Siempre hay que simplificar primero.
+
+::: {.grafica f="(x^2-x-2)/(x^2-4)" g="1" x="-7,6" y="-6,7" ejes="x, y"}
+:::
+
+En la gráfica se distinguen los dos ceros del denominador: en $x=-2$ la curva se dispara, y en $x=2$ sólo hay un hueco (invisible a simple vista: la curva pasa "sin interrupción" aparente por $\left(2,\frac34\right)$). La recta clara $y=1$ es una asíntota horizontal, que se estudia más abajo.
+
+### Aplicación: ¿cuánto tarda en completarse una reacción?
+
+**Problema.** En una reacción de primer orden con $k=0.1$ min$^{-1}$, la fracción de reactivo transformada es $f=1-e^{-kt}$. Despeje el tiempo $t(f)$ necesario para transformar la fracción $f$ y calcule $\lim_{f\to1^-}t(f)$.
+
+**Paso 1. Despejar.** $e^{-kt}=1-f$, así que $-kt=\ln(1-f)$ y
+$$t(f)=-\frac{\ln(1-f)}k=-10\ln(1-f)\ \text{min}.$$
+
+**Paso 2. Evaluar.** $t(0.90)=10\ln10\approx23$, $t(0.99)=10\ln100\approx46$ y $t(0.999)=10\ln1000\approx69$ min.
+
+**Paso 3. El límite.** Cuando $f\to1^-$, $1-f\to0^+$ y $\ln(1-f)\to-\infty$, así que $\lim_{f\to1^-}t(f)=+\infty$.
+
+**Interpretación.** Según el modelo, la reacción nunca se completa: $f=1$ es una asíntota vertical de $t(f)$, y **cada "nueve" adicional cuesta otros 23 minutos**. Por eso en química y en farmacocinética se habla del tiempo para alcanzar el 90 o el 99 %, y no del tiempo para terminar, y se dice que tras unas cinco vidas medias un fármaco se ha eliminado "prácticamente" (un 97 %).
+
+::: {.grafica f="-log(1-x)/k" tangente="f" controles="k: 0.05, 0.1, 0.5, 0.01; f: 0, 0.9, 0.999, 0.001" etiquetas="k: Constante por minuto, k; f: Fracción transformada, f" nombre="t" unidades=", min" x="-0.05,1.1" y="-5,110" desde="0" hasta="0.9999" ejes="f, t (min)"}
+:::
+
+Lleve $f$ a 0.99 y después a 0.999: la lectura confirma los 46 y 69 minutos. Observe la pendiente de la tangente: cerca de $f=1$, cada milésima adicional cuesta cada vez más tiempo.
+
+### Aplicación: el potencial de Lennard–Jones
+
+La energía de interacción entre dos átomos neutros separados por una distancia $r$ se modela con el potencial de **Lennard–Jones**,
+$$U(r)=4\varepsilon\left[\left(\frac\sigma r\right)^{12}-\left(\frac\sigma r\right)^6\right],\qquad\varepsilon,\sigma>0.$$
+Al factorizar, $U(r)=4\varepsilon\left(\frac\sigma r\right)^6\left[\left(\frac\sigma r\right)^6-1\right]$, y cuando $r\to0^+$ ambos factores tienden a $+\infty$: $\lim_{r\to0^+}U(r)=+\infty$. La recta $r=0$ es una asíntota vertical: acercar indefinidamente dos átomos requeriría una energía infinita, porque sus nubes electrónicas se repelen. A distancias mayores domina el término atractivo, $-\left(\frac\sigma r\right)^6$, y $U(r)\to0^-$ cuando $r\to\infty$.
+
+::: {.grafica f="4*ep*((s/x)^12-(s/x)^6)" controles="ep: 0.2, 1, 2, 0.05; s: 0.5, 1, 2, 0.05" etiquetas="ep: Profundidad del pozo, ε; s: Diámetro molecular, σ" x="0,4" y="-2.5,3" desde="0.3" ejes="r, U(r)"}
+:::
+
+¿Dónde cruza la curva el eje $r$? ¿Dónde está el mínimo, y cuánto vale?
+
+::: {.desplegable titulo="Respuesta"}
+$U(r)=0$ cuando $\left(\frac\sigma r\right)^6=1$, es decir, en $r=\sigma$. El mínimo, $-\varepsilon$, ocurre en $r_0=2^{1/6}\sigma\approx1.12\sigma$ (se calculará con la derivada en la unidad 3): es la distancia de equilibrio. Ese equilibrio entre repulsión y atracción fija el tamaño de las moléculas y explica las desviaciones del gas ideal de la entrada anterior.
+:::
 
 ## Límites al infinito y asíntotas horizontales
 
-$\lim_{x\to\infty}f(x)=L$ significa que $f(x)$ se acerca a $L$ cuando $x$ crece sin límite; la recta $y=L$ es una **asíntota horizontal**. Para funciones racionales se divide entre la mayor potencia del denominador:
-$$\lim_{x\to\infty}\frac{3x^2+1}{2x^2-x}=\lim_{x\to\infty}\frac{3+1/x^2}{2-1/x}=\frac32.$$
+Muchas preguntas científicas se refieren al comportamiento **a largo plazo**. ¿A qué concentración se estabiliza un fármaco en infusión? ¿Qué tamaño alcanza un cultivo? ¿A qué temperatura termina una muestra que se enfría?
 
-En los modelos, la asíntota horizontal es el **estado de equilibrio**. Durante una infusión intravenosa a velocidad constante, la concentración
-$$C(t)=C_{ss}\left(1-e^{-kt}\right)$$
-tiende a $C_{ss}$ porque $e^{-kt}\to0$: es la concentración en estado estacionario, que nunca se alcanza exactamente.
+::: {#def-limite-al-infinito}
+## Límites al infinito y asíntota horizontal
+$\displaystyle\lim_{x\to\infty}f(x)=L$ significa que $f(x)$ puede hacerse tan cercano a $L$ como se quiera tomando $x$ suficientemente grande; análogamente para $x\to-\infty$. La recta $y=L$ es una **asíntota horizontal** si $\lim_{x\to\infty}f(x)=L$ o $\lim_{x\to-\infty}f(x)=L$.
+:::
+
+Los dos límites básicos son
+$$\lim_{x\to\pm\infty}\frac1{x^r}=0\ \ (r>0)\qquad\text{y}\qquad\lim_{x\to\infty}e^{-x}=0.$$
+Con ellos y con las leyes de los límites, que valen también cuando $x\to\pm\infty$, se calculan casi todos los límites al infinito del curso.
+
+### Funciones racionales
+
+La técnica consiste en **dividir el numerador y el denominador entre la mayor potencia de $x$ que aparece en el denominador**. Todos los términos de grado menor se convierten en cocientes que tienden a cero, y sólo sobreviven los términos principales.
+
+**(a) Grados iguales.** $\displaystyle\lim_{x\to\infty}\frac{3x^2-x}{5x^2+2}$. Dividiendo entre $x^2$:
+$$\frac{3-\frac1x}{5+\frac2{x^2}}\ \to\ \frac{3-0}{5+0}=\frac35.$$
+
+**(b) Grado del numerador menor.** $\displaystyle\lim_{x\to\infty}\frac{4x+1}{x^2+3}$. Dividiendo entre $x^2$:
+$$\frac{\frac4x+\frac1{x^2}}{1+\frac3{x^2}}\ \to\ \frac01=0.$$
+
+**(c) Grado del numerador mayor.** $\displaystyle\lim_{x\to\infty}\frac{x^3}{2x^2+1}$. Dividiendo entre $x^2$:
+$$\frac x{2+\frac1{x^2}}\ \to\ \infty.$$
+
+**Regla.** Con grados iguales, la asíntota horizontal es el cociente de los coeficientes principales; si el numerador tiene menor grado, la asíntota es $y=0$; si tiene mayor grado, no hay asíntota horizontal. Y una gráfica **puede cruzar** su asíntota horizontal: la asíntota describe el comportamiento lejano, no una barrera.
+
+## Explore 1. Los tres casos
+
+La curva es $\dfrac{x^n}{2x^2+1}$. Cambie el grado del numerador.
+
+::: {.grafica f="x^n/(2*x^2+1)" controles="n: 0, 2, 3, 1" etiquetas="n: Grado del numerador, n" x="-10,10" y="-3,3" ejes="x, y"}
+:::
+
+1. Con $n=2$, ¿a qué valor se acerca la curva por ambos lados?
+2. Con $n=0$ y $n=1$, ¿cuál es la asíntota? ¿Cuál de las dos curvas cruza su asíntota?
+3. ¿Qué pasa con $n=3$?
+
+::: {.desplegable titulo="Respuestas"}
+1. A $\frac12$, el cociente de los coeficientes principales.
+2. En ambos casos, $y=0$. La de $n=1$, $\frac x{2x^2+1}$, cruza el eje en el origen y se acerca a él desde arriba por la derecha y desde abajo por la izquierda.
+3. No hay asíntota horizontal: la curva crece sin cota hacia la derecha y decrece sin cota hacia la izquierda, parecida a la recta $y=\frac x2$ (una asíntota **oblicua**).
+:::
+
+### Funciones con radicales
+
+Con raíces hay que recordar que $\sqrt{x^2}=|x|$, que vale $x$ si $x>0$ y $-x$ si $x<0$; por eso los límites en $+\infty$ y en $-\infty$ pueden ser distintos.
+
+**Problema.** Calcule $\displaystyle\lim_{x\to\pm\infty}\frac{\sqrt{4x^2+1}}{x-3}$.
+
+**Paso 1. Si $x>0$**, $\sqrt{4x^2+1}=\sqrt{x^2\left(4+\frac1{x^2}\right)}=x\sqrt{4+\frac1{x^2}}$, y
+$$\lim_{x\to\infty}\frac{x\sqrt{4+1/x^2}}{x(1-3/x)}=\frac{\sqrt4}1=2.$$
+
+**Paso 2. Si $x<0$**, $\sqrt{x^2}=-x$, así que $\sqrt{4x^2+1}=-x\sqrt{4+\frac1{x^2}}$, y
+$$\lim_{x\to-\infty}\frac{-x\sqrt{4+1/x^2}}{x(1-3/x)}=-2.$$
+
+La función tiene **dos asíntotas horizontales distintas**, $y=2$ a la derecha y $y=-2$ a la izquierda, algo que no ocurre con las funciones racionales.
+
+::: {.grafica f="sqrt(4*x^2+1)/(x-3)" g="2" h="-2" x="-25,30" y="-8,10" ejes="x, y"}
+:::
+
+Las diferencias de la forma $\infty-\infty$ también son indeterminadas y se resuelven racionalizando:
+$$\sqrt{x^2+6x}-x=\frac{\left(x^2+6x\right)-x^2}{\sqrt{x^2+6x}+x}=\frac{6x}{\sqrt{x^2+6x}+x}=\frac6{\sqrt{1+6/x}+1}\ \to\ 3.$$
+
+## Exponenciales: el valor de equilibrio de un modelo
+
+Los modelos de la unidad 1 tienen casi siempre un término $e^{-kt}$, que tiende a $0$ cuando $t\to\infty$. El límite da entonces el **valor de equilibrio** del modelo, y la constante $k$ indica qué tan rápido se llega a él.
+
+### Aplicación: el estado estacionario de una infusión
+
+Si un fármaco se infunde a velocidad constante $R$ y se elimina con cinética de primer orden, con constante $k$ y volumen de distribución $V$, su concentración es
+$$C(t)=\frac R{kV}\left(1-e^{-kt}\right).$$
+
+**Paso 1. El límite.** Como $e^{-kt}\to0$, la concentración tiende al **estado estacionario**
+$$C_{ss}=\frac R{kV},$$
+que se alcanza cuando la velocidad de entrada iguala a la de eliminación. Con $R=100$ mg/h, $k=0.2$ h$^{-1}$ y $V=50$ L, $C_{ss}=\frac{100}{0.2\cdot50}=10$ mg/L.
+
+**Paso 2. ¿Cuándo se alcanza?** Nunca exactamente, porque $e^{-kt}$ nunca es cero. En una vida media, $t_{1/2}=\frac{\ln2}k$, se tiene $e^{-kt_{1/2}}=\frac12$ y $C=\frac12C_{ss}$; en dos, $\frac34C_{ss}$; en tres, $\frac78C_{ss}$; en general, tras $n$ vidas medias, $\left(1-2^{-n}\right)C_{ss}$.
+
+**Interpretación.** Cada vida media recorre la mitad de lo que falta. En la práctica, el estado estacionario se considera alcanzado tras 4 o 5 vidas medias (94 a 97 %), **sea cual sea la velocidad de infusión**: la velocidad decide a qué nivel se llega, no cuándo. Por eso, en un fármaco con vida media de 36 h, como la digoxina, el efecto pleno tardaría casi una semana, y se administra una **dosis de carga** al iniciar el tratamiento.
+
+## Explore 2. El estado estacionario
+
+La curva es la concentración durante la infusión y la recta clara, su asíntota $C_{ss}$. La tangente permite leer la concentración en cualquier instante.
+
+::: {.grafica f="R/(k*V)*(1-exp(-k*x))" g="R/(k*V)" tangente="t" controles="R: 20, 100, 200, 5; k: 0.05, 0.2, 1, 0.01; V: 20, 50, 100, 1; t: 0, 3.47, 40, 0.01" etiquetas="R: Velocidad de infusión en mg/h, R; k: Constante de eliminación por hora, k; V: Volumen de distribución en L, V; t: Tiempo en horas, t" nombre="C" unidades="h, mg/L" x="-1,40" y="-1,22" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con los valores iniciales, ¿qué concentración hay al cabo de una vida media ($t=3.47$ h)? ¿Y de cuatro ($t=13.9$ h)?
+2. Duplique $R$. ¿Cambia el tiempo para llegar al 94 %?
+3. Duplique $k$. ¿Qué pasa con el nivel y con la rapidez?
+
+::: {.desplegable titulo="Respuestas"}
+1. 5 mg/L (la mitad) y unos 9.4 mg/L (el 94 %).
+2. No: la curva se estira verticalmente al doble, pero llega al 94 % en el mismo tiempo.
+3. El nivel baja a la mitad ($C_{ss}=\frac R{kV}$), pero se llega antes, porque la vida media se reduce a la mitad.
+:::
+
+### Aplicación: la disolución y la solubilidad
+
+En 1897, Noyes y Whitney encontraron que la velocidad de disolución es proporcional a la diferencia entre la solubilidad y la concentración. En un volumen fijo de medio, la concentración sigue
+$$C(t)=C_s\left(1-e^{-kt}\right),$$
+donde $C_s$ es la solubilidad.
+
+**Problema.** Con $C_s=2$ mg/mL y $k=0.3$ min$^{-1}$, calcule $\lim_{t\to\infty}C(t)$ y el tiempo para alcanzar el 95 % de ese valor.
+
+**Paso 1.** $\lim_{t\to\infty}2\left(1-e^{-0.3t}\right)=2(1-0)=2$ mg/mL.
+
+**Paso 2.** $1-e^{-0.3t}=0.95$ da $e^{-0.3t}=0.05$ y $t=\frac{\ln20}{0.3}\approx10$ min.
+
+**Interpretación.** La asíntota es la solubilidad, una propiedad del fármaco que no depende de la tableta. La constante $k$, en cambio, sí depende de ella: del área superficial, del tamaño de partícula y de la agitación. Por eso las pruebas de disolución comparan formulaciones por su $k$.
+
+### Aplicación: ¿por qué se repiten las mediciones?
+
+Si una medición tiene desviación estándar $\sigma$, el promedio de $n$ mediciones independientes tiene una incertidumbre, el **error estándar**, igual a $\mathrm{EE}(n)=\frac\sigma{\sqrt n}$.
+
+**Problema.** Para una valoración con $\sigma=5$ mg, calcule el error estándar con 1, 4, 25 y 100 mediciones, su límite cuando $n\to\infty$ y cuántas mediciones hacen falta para que sea menor que 0.5 mg.
+
+**Paso 1. Evaluar.** $\frac5{\sqrt1}=5$, $\frac5{\sqrt4}=2.5$, $\frac5{\sqrt{25}}=1$ y $\frac5{\sqrt{100}}=0.5$ mg.
+
+**Paso 2. Límite.** Como $\sqrt n\to\infty$, $\lim_{n\to\infty}\frac5{\sqrt n}=0$.
+
+**Paso 3. La desigualdad.** $\frac5{\sqrt n}<0.5\iff\sqrt n>10\iff n>100$.
+
+**Interpretación.** Promediar mejora la precisión, pero con rendimientos decrecientes: **para reducir el error a la mitad hay que cuadruplicar el número de mediciones**. Además, el límite cero sólo se refiere al error aleatorio; un error sistemático, como el de una balanza mal calibrada, no disminuye por más que se repita la medición.
+
+::: {.grafica f="s/sqrt(x)" tangente="n" controles="s: 1, 5, 10, 0.5; n: 1, 4, 120, 1" etiquetas="s: Desviación estándar de una medición en mg, σ; n: Número de mediciones, n" nombre="EE" unidades="mediciones, mg" x="-3,125" y="-0.3,10.5" desde="1" ejes="n, EE (mg)"}
+:::
 
 ## Comparación de crecimientos
 
-Cuando $x\to\infty$, las exponenciales dominan a las potencias y las potencias dominan a los logaritmos:
-$$\lim_{x\to\infty}\frac{x^n}{e^x}=0,\qquad\lim_{x\to\infty}\frac{\ln x}{x^p}=0\quad(p>0).$$
-Por eso, en $C(t)=ate^{-kt}$, el factor exponencial gana y la concentración vuelve a cero.
+Cuando $x\to\infty$, los logaritmos, las potencias y las exponenciales tienden a infinito, pero con rapidez muy distinta:
+$$\ln x\ \ll\ x^r\ \ll\ a^x\qquad(r>0,\ a>1),$$
+donde $f\ll g$ significa que $\lim_{x\to\infty}\frac{f(x)}{g(x)}=0$. Por ejemplo, $\lim_{x\to\infty}\frac{x^{10}}{e^x}=0$: **a la larga, cualquier exponencial supera a cualquier potencia**, aunque para valores moderados de $x$ la potencia pueda ser mayor. Con $x=20$ se tiene $\ln x\approx3$, $x^2=400$ y $e^x\approx4.9\times10^8$. Así se explica que un crecimiento bacteriano exponencial agote cualquier medio de cultivo, por grande que sea. Esta jerarquía se demostrará con la regla de L'Hôpital en la unidad 3.
 
-## El número $e$
-
-$$e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.71828.$$
-Aparece al capitalizar continuamente: si una cantidad crece a tasa $r$ repartida en $n$ pasos, al final vale $\left(1+\frac rn\right)^n$ veces la inicial, y con $n\to\infty$ esto tiende a $e^r$.
-
-## Explore. ¿Quién gana a largo plazo?
+## Explore 3. ¿Quién gana a largo plazo?
 
 La gráfica muestra $x^ne^{-x}$ dividida entre su valor máximo, para que curvas con distintas $n$ quepan en la misma escala.
 
-::: {.grafica f="(x/n)^n*exp(n-x)" controles="n: 1, 3, 8, 1" etiquetas="n: Potencia, n" x="-0.5,25" y="-0.1,1.3" desde="0" ejes="x, y"}
+::: {.grafica f="(x/n)^n*exp(n-x)" controles="n: 1, 3, 10, 1" etiquetas="n: Potencia, n" x="-0.5,40" y="-0.1,1.3" desde="0" ejes="x, y"}
 :::
 
-1. Para $n=3$, ¿dónde alcanza su máximo $x^3e^{-x}$? ¿Y para $n=8$?
+1. ¿Dónde está el máximo de $x^ne^{-x}$ para $n=3$? ¿Y para $n=10$?
 2. ¿Qué pasa siempre cuando $x$ es grande?
 
 ::: {.desplegable titulo="Respuestas"}
-1. En $x=3$ y en $x=8$: el máximo de $x^ne^{-x}$ está en $x=n$ (se verá con la derivada).
-2. La función tiende a cero: la exponencial domina a cualquier potencia, aunque la potencia gane al principio.
+1. En $x=3$ y en $x=10$: el máximo está en $x=n$ (se verá con la derivada). Mientras $x<n$, la potencia "va ganando".
+2. La curva tiende a cero: la exponencial domina a cualquier potencia, aunque la potencia gane al principio.
+:::
+
+## El número e como límite
+
+Si una cantidad crece un 100 % por unidad de tiempo, pero el crecimiento se acumula en $n$ etapas iguales, al final de una unidad de tiempo se ha multiplicado por $\left(1+\frac1n\right)^n$. Con 1, 10, 100, 1000 y 10 000 etapas, el factor vale $2$, $2.5937$, $2.7048$, $2.7169$ y $2.7181$: los valores se acercan a $e\approx2.71828$. En general,
+$$\lim_{n\to\infty}\left(1+\frac1n\right)^n=e,\qquad\lim_{n\to\infty}\left(1+\frac rn\right)^n=e^r.$$
+Este límite explica por qué $e$ aparece en todo crecimiento continuo. Un cultivo cuyas células se dividen de forma asíncrona, en cualquier instante, crece como si el crecimiento se acumulara en infinitas etapas, es decir, como $e^{rt}$. Lo mismo vale para el decaimiento: un fármaco que se elimina continuamente decae como $e^{-kt}$.
+
+::: {.grafica f="(1+1/x)^x" g="2.718282" tangente="n" controles="n: 1, 1, 60, 1" etiquetas="n: Número de etapas, n" nombre="F" x="-2,62" y="1.9,2.85" desde="1" ejes="n, factor"}
 :::
 
 ## Ejercicios
 
-1.  Encuentre las asíntotas de $f(x)=\dfrac{2x^2}{x^2-9}$.
+1.  Encuentre las asíntotas verticales y horizontales de $f(x)=\dfrac{2x^2+x-1}{x^2-1}$.
 
     ::: {.desplegable titulo="Solución"}
-    Verticales $x=\pm3$ (el numerador vale $18\neq0$ ahí). Horizontal $y=2$.
+    $2x^2+x-1=(2x-1)(x+1)$ y $x^2-1=(x-1)(x+1)$, así que $f(x)=\frac{2x-1}{x-1}$ para $x\neq-1$. En $x=-1$ hay un hueco (el límite es $\frac{-3}{-2}=\frac32$). En $x=1$ hay una asíntota vertical: $\lim_{x\to1^+}f=+\infty$ y $\lim_{x\to1^-}f=-\infty$. Asíntota horizontal: $y=2$, el cociente de los coeficientes principales.
     :::
 
 2.  Calcule $\displaystyle\lim_{x\to\infty}\left(\sqrt{x^2+4x}-x\right)$.
 
     ::: {.desplegable titulo="Solución"}
-    Racionalizando, $\frac{4x}{\sqrt{x^2+4x}+x}=\frac4{\sqrt{1+4/x}+1}\to2$.
+    Forma $\infty-\infty$. Racionalizando, $\frac{4x}{\sqrt{x^2+4x}+x}=\frac4{\sqrt{1+4/x}+1}\to\frac42=2$.
     :::
 
-3.  Una infusión produce $C(t)=4.4\left(1-e^{-0.35t}\right)$ mg/L. ¿Cuál es la concentración de equilibrio y cuánto tarda en alcanzar el 90 % de ella?
+3.  Una infusión de teofilina a 40 mg/h en un paciente con $k=0.08$ h$^{-1}$ y $V=35$ L. ¿Cuál es la concentración de estado estacionario? ¿Cuánto tarda en alcanzar el 90 % de ella? ¿Qué velocidad de infusión daría $C_{ss}=15$ mg/L?
 
     ::: {.desplegable titulo="Solución"}
-    $C_{ss}=4.4$ mg/L. $1-e^{-0.35t}=0.9$ da $t=\frac{\ln10}{0.35}\approx6.6$ h.
+    $C_{ss}=\frac{40}{0.08\cdot35}\approx14.3$ mg/L. El 90 % se alcanza cuando $e^{-0.08t}=0.1$, es decir, $t=\frac{\ln10}{0.08}\approx28.8$ h. Para $C_{ss}=15$ se necesita $R=C_{ss}kV=15\cdot0.08\cdot35=42$ mg/h.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Las asíntotas verticales señalan valores prohibidos donde la función se dispara; las horizontales, el comportamiento a largo plazo, que en un modelo es su equilibrio. A largo plazo, la exponencial domina a las potencias y éstas a los logaritmos.
+Las asíntotas verticales señalan valores prohibidos o inalcanzables donde la función se dispara (y hay que simplificar antes de declararlas); las horizontales, el comportamiento a largo plazo, que en un modelo es su equilibrio. A largo plazo, la exponencial domina a las potencias y éstas a los logaritmos.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

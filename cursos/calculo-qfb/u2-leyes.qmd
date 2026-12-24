@@ -1,80 +1,282 @@
 ---
 title: "2.3. Leyes de los límites y formas indeterminadas"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
-description: "Sustitución directa, el teorema del emparedado, límites trigonométricos y técnicas algebraicas para resolver la forma 0/0."
+description: "Las leyes de los límites y la sustitución directa, el teorema del emparedado, los límites trigonométricos fundamentales y las técnicas algebraicas para la forma 0/0: factorizar, racionalizar y simplificar, con la rapidez de liberación de una tableta y la pendiente inicial de Michaelis–Menten."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Estimar un límite con una tabla o una gráfica da una idea, pero no una certeza. Las **leyes de los límites** permiten calcularlos con exactitud.
+Estimar un límite con una tabla es útil para explorar, pero no es una demostración y, como vimos, puede engañar. Las **leyes de los límites** permiten calcularlos con exactitud, descomponiendo una expresión complicada en partes cuyos límites se conocen. Augustin-Louis Cauchy las demostró en su *Cours d'analyse* de 1821, escrito para sus alumnos de la Escuela Politécnica de París. Todas coinciden con la intuición: si $f(x)$ se acerca a $L$ y $g(x)$ se acerca a $M$, la suma se acerca a $L+M$, el producto a $LM$, y así sucesivamente. Lo importante es la condición que todas comparten: **los límites de las partes deben existir**.
 
 ::: {#thm-leyes}
 ## Leyes de los límites
-Si $\lim_{x\to a}f(x)=L$ y $\lim_{x\to a}g(x)=M$, entonces
-$$\lim(f\pm g)=L\pm M,\qquad\lim(cf)=cL,\qquad\lim(fg)=LM,\qquad\lim\frac fg=\frac LM\ \text{ si }M\neq0,$$
-y $\lim\sqrt[n]{f}=\sqrt[n]L$ cuando la raíz está definida.
+Si $\lim_{x\to a}f(x)=L$ y $\lim_{x\to a}g(x)=M$ existen y $c$ es una constante, entonces:
+
+1. $\lim\,[f(x)\pm g(x)]=L\pm M$ (suma y diferencia);
+2. $\lim\,c\,f(x)=cL$ (múltiplo constante);
+3. $\lim\,f(x)g(x)=LM$ (producto);
+4. $\lim\dfrac{f(x)}{g(x)}=\dfrac LM$, si $M\neq0$ (cociente);
+5. $\lim\,[f(x)]^n=L^n$ y $\lim\sqrt[n]{f(x)}=\sqrt[n]L$ (potencia y raíz, cuando la raíz está definida).
+
+Además, $\lim_{x\to a}c=c$ y $\lim_{x\to a}x=a$. Las mismas leyes valen para los límites laterales.
 :::
 
-De estas leyes se sigue la **sustitución directa**: si $f$ es un polinomio, una función racional con denominador distinto de cero en $a$, o se construye con exponenciales, logaritmos y trigonométricas en su dominio, entonces $\lim_{x\to a}f(x)=f(a)$.
+## Sustitución directa
 
-## La forma indeterminada $\frac00$
+Si se aplican repetidamente las leyes a un polinomio, se obtiene $\lim_{x\to a}p(x)=p(a)$: el límite se calcula sustituyendo. Con la ley del cociente, lo mismo vale para una función racional, siempre que el denominador no se anule en $a$. Esta propiedad se extiende a todas las familias de la unidad 1.
 
-Si la sustitución da $\frac00$, el límite puede valer cualquier cosa: hay que transformar la expresión.
+::: {#thm-sustitucion-directa}
+## Sustitución directa
+Si $f$ es un polinomio, una función racional, una raíz, una exponencial, un logaritmo, una función trigonométrica o hiperbólica, o una combinación de ellas mediante operaciones y composición, y $a$ está en el dominio de $f$, entonces $\displaystyle\lim_{x\to a}f(x)=f(a)$.
+:::
 
-- **Factorizar y cancelar**: $\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}=\lim_{x\to3}(x+3)=6$.
-- **Racionalizar**: $\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2}x=\lim_{x\to0}\frac{x}{x\left(\sqrt{x+4}+2\right)}=\frac14$.
-- **Simplificar fracciones compuestas**: $\displaystyle\lim_{h\to0}\frac{\frac1{2+h}-\frac12}h=\lim_{h\to0}\frac{-1}{2(2+h)}=-\frac14$.
+En la entrada 2.5 esta propiedad recibirá su nombre: estas funciones son **continuas** en su dominio. En la práctica, **el primer paso para calcular un límite es siempre intentar la sustitución directa**:
 
-Cancelar $x-3$ es válido porque el límite sólo depende de los valores con $x\neq3$.
+- si da un número, ése es el límite;
+- si da $\frac c0$ con $c\neq0$, hay una asíntota vertical (entrada 2.4);
+- si da $\frac00$, hay que transformar la expresión antes de sustituir (más abajo en esta entrada).
 
-## El teorema del emparedado y los límites trigonométricos
+### Ejemplo resuelto: las leyes, paso a paso
+
+**(a)** Calcule $\displaystyle\lim_{x\to2}\frac{x^3+1}{x^2+5}$ justificando cada paso.
+
+Como el límite del denominador, $2^2+5=9$, no es cero, se puede aplicar la ley del cociente:
+$$\lim_{x\to2}\frac{x^3+1}{x^2+5}=\frac{\lim_{x\to2}(x^3+1)}{\lim_{x\to2}(x^2+5)}\quad\text{(cociente)}$$
+$$=\frac{\lim x^3+\lim1}{\lim x^2+\lim5}\quad\text{(suma)}=\frac{2^3+1}{2^2+5}\quad\text{(potencia, }\lim x=2,\ \lim c=c)=\frac99=1.$$
+
+**(b)** Calcule $\displaystyle\lim_{t\to0}10\left(e^{-0.2t}-e^{-t}\right)$ e interprételo si es la concentración tras una dosis oral.
+
+La exponencial admite sustitución directa: $10\left(e^0-e^0\right)=10(1-1)=0$. Inmediatamente después de una dosis oral, la concentración plasmática es prácticamente nula, porque el fármaco todavía no se ha absorbido.
+
+### Aplicación: el gas ideal como límite
+
+El **factor de compresibilidad** $Z=\frac{PV}{nRT}$ mide cuánto se aparta un gas del comportamiento ideal, para el que $Z=1$. Para el nitrógeno a 300 K y presiones moderadas,
+$$Z(P)\approx1-0.0002P+0.000004P^2,$$
+con $P$ en atmósferas. Como $Z$ es un polinomio, $\lim_{P\to0}Z(P)=Z(0)=1$: cuando la presión tiende a cero, las moléculas están tan separadas que su volumen propio y sus atracciones se vuelven despreciables, y **todo gas se comporta como ideal**. En cambio, $Z(100)=1-0.02+0.04=1.02$: a 100 atm el gas real ocupa un 2 % más que el ideal. Por eso la constante $R$ se determina, en rigor, como un límite: el valor de $\frac{PV}{nT}$ cuando $P\to0$.
+
+::: {.grafica f="1-0.0002*x+0.000004*x^2" g="1" tangente="P" controles="P: 0, 100, 200, 1" etiquetas="P: Presión en atm, P" nombre="Z" x="-10,210" y="0.97,1.14" desde="0" ejes="P (atm), Z"}
+:::
+
+Observe que, a presiones bajas, $Z$ es ligeramente **menor** que 1 (dominan las atracciones entre moléculas) y a presiones altas, mayor (domina el volumen propio). ¿A qué presión vuelve a valer exactamente 1?
+
+::: {.desplegable titulo="Respuesta"}
+$1-0.0002P+0.000004P^2=1$ da $P(0.000004P-0.0002)=0$, es decir, $P=0$ o $P=50$ atm. Ésa es la presión a la que, para este gas y esta temperatura, las dos desviaciones se compensan.
+:::
+
+## El teorema del emparedado
+
+Algunas funciones no pueden tratarse con las leyes anteriores, porque uno de sus factores no tiene límite. El teorema siguiente resuelve muchos de esos casos con una idea muy simple: si una función queda atrapada entre otras dos que tienden al mismo valor, no tiene más remedio que tender también a ese valor.
 
 ::: {#thm-emparedado}
 ## Teorema del emparedado
-Si $g(x)\leq f(x)\leq h(x)$ cerca de $a$ y $\lim g=\lim h=L$, entonces $\lim f=L$.
+Si $g(x)\leq f(x)\leq h(x)$ para todo $x$ cercano a $a$, excepto quizá en $a$, y $\displaystyle\lim_{x\to a}g(x)=\lim_{x\to a}h(x)=L$, entonces $\displaystyle\lim_{x\to a}f(x)=L$.
 :::
 
-Con él se demuestra que $\lim_{x\to0}x^2\operatorname{sen}\frac1x=0$, porque $-x^2\leq x^2\operatorname{sen}\frac1x\leq x^2$, y el límite trigonométrico fundamental:
-$$\lim_{x\to0}\frac{\operatorname{sen}x}x=1\qquad(x\text{ en radianes}).$$
+### Ejemplo resuelto
 
-## Explore. Un emparedado
+**Problema.** Calcule $\displaystyle\lim_{x\to0}x^2\operatorname{sen}\frac1x$.
 
-La curva oscila entre las dos parábolas $\pm x^2$, que la aprietan contra el cero.
+**Paso 1. Por qué no sirve la ley del producto.** $\lim_{x\to0}\operatorname{sen}\frac1x$ no existe: es la oscilación de la entrada anterior.
+
+**Paso 2. Acotar.** El seno siempre está entre $-1$ y $1$: $-1\leq\operatorname{sen}\frac1x\leq1$. Al multiplicar por $x^2\geq0$, las desigualdades se conservan:
+$$-x^2\leq x^2\operatorname{sen}\frac1x\leq x^2.$$
+
+**Paso 3. Aplicar el teorema.** Como $\lim_{x\to0}(-x^2)=\lim_{x\to0}x^2=0$, se concluye que $\lim_{x\to0}x^2\operatorname{sen}\frac1x=0$.
+
+## Explore 1. Un emparedado
+
+La curva oscura es $x^2\operatorname{sen}\frac1x$; las otras dos, las parábolas $\pm x^2$ que la aprietan contra el cero.
 
 ::: {.grafica f="x^2*sin(1/x)" g="x^2" h="-x^2" x="-0.5,0.5" y="-0.25,0.25" ejes="x, y"}
 :::
 
-1. ¿Qué le pasa a la oscilación cerca de $x=0$?
-2. ¿Por qué no basta la sustitución directa para calcular el límite?
+Las oscilaciones siguen existiendo cerca de $0$ (de hecho, son infinitamente rápidas), pero su amplitud se reduce a cero, encerrada entre las dos parábolas. Use la rueda del ratón con la tecla Mayús para acercarse al origen.
+
+## Límites trigonométricos
+
+El emparedado permite demostrar el límite que se estimó numéricamente en la entrada anterior. La demostración compara las áreas de un triángulo, un sector circular y otro triángulo para obtener, cuando $x$ es pequeño,
+$$\cos x<\frac{\operatorname{sen}x}x<1,$$
+y después aplica el teorema: como $\cos x\to1$, el cociente queda emparedado entre dos funciones que tienden a 1.
+
+::: {#thm-trig-fundamentales}
+## Límites trigonométricos fundamentales
+Con $x$ en radianes,
+$$\lim_{x\to0}\frac{\operatorname{sen}x}x=1\qquad\text{y}\qquad\lim_{x\to0}\frac{1-\cos x}x=0.$$
+:::
+
+El uso típico consiste en hacer aparecer exactamente el patrón $\frac{\operatorname{sen}u}u$, con el **mismo** argumento en el numerador y en el denominador.
+
+### Ejemplo resuelto: tres límites trigonométricos
+
+**(a)** $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}5x}x$. Se multiplica y divide entre 5 para que el denominador sea $5x$:
+$$\lim_{x\to0}\frac{\operatorname{sen}5x}x=\lim_{x\to0}5\cdot\frac{\operatorname{sen}5x}{5x}=5\lim_{u\to0}\frac{\operatorname{sen}u}u=5,$$
+porque $u=5x\to0$ cuando $x\to0$.
+
+**(b)** $\displaystyle\lim_{x\to0}\frac{\tan x}x$. Con $\tan x=\frac{\operatorname{sen}x}{\cos x}$ y la ley del producto:
+$$\lim_{x\to0}\frac{\operatorname{sen}x}x\cdot\lim_{x\to0}\frac1{\cos x}=1\cdot1=1.$$
+
+**(c)** $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$. Se multiplica por el conjugado $1+\cos x$ y se usa $1-\cos^2x=\operatorname{sen}^2x$:
+$$\frac{1-\cos x}{x^2}\cdot\frac{1+\cos x}{1+\cos x}=\frac{\operatorname{sen}^2x}{x^2(1+\cos x)}=\left(\frac{\operatorname{sen}x}x\right)^2\frac1{1+\cos x}\to1^2\cdot\frac12=\frac12.$$
+
+El inciso (c) dice que, para $x$ pequeño, $\cos x\approx1-\frac{x^2}2$, y el primer límite fundamental dice que $\operatorname{sen}x\approx x$. Estas **aproximaciones de ángulo pequeño** simplifican muchas fórmulas de las ciencias, siempre que se sepa cuánto error introducen.
+
+## Explore 2. El patrón sen(ku)/u
+
+La curva es $\frac{\operatorname{sen}kx}x$, que no está definida en $x=0$.
+
+::: {.grafica f="sin(k*x)/x" tangente="a" controles="k: 0.5, 5, 8, 0.5; a: -2, 0.5, 2, 0.001" etiquetas="k: Constante, k; a: Punto de observación, x" x="-3,3" y="-2.5,9" ejes="x, y"}
+:::
+
+1. Acerque el punto de observación a 0 con $k=5$. ¿A qué altura se acerca la curva?
+2. Cambie $k$. ¿Qué relación hay entre $k$ y la altura del hueco?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Se vuelve infinitamente rápida, pero su amplitud se reduce a cero, porque está atrapada entre $-x^2$ y $x^2$.
-2. Porque la función no está definida en $0$ y $\operatorname{sen}\frac1x$ no tiene límite; es el factor $x^2$ el que decide.
+1. A 5.
+2. La altura del hueco es $k$: $\lim_{x\to0}\frac{\operatorname{sen}kx}x=k$, por el mismo argumento del inciso (a).
+:::
+
+### Aplicación: dispersión de rayos X a ángulo pequeño
+
+La dispersión de rayos X a ángulo pequeño (SAXS) se usa para medir el tamaño de liposomas y nanopartículas. La ley de Bragg relaciona la distancia característica $d$ con el ángulo $\theta$: $\lambda=2d\operatorname{sen}\theta$.
+
+**Problema.** Si se usa $\operatorname{sen}\theta\approx\theta$, ¿qué error relativo se comete con $\theta=2°$, $5°$ y $10°$?
+
+**Paso 1. El error relativo** al sustituir $\operatorname{sen}\theta$ por $\theta$ (en radianes) es
+$$\varepsilon(\theta)=\frac{\theta-\operatorname{sen}\theta}{\operatorname{sen}\theta}=\frac\theta{\operatorname{sen}\theta}-1.$$
+
+**Paso 2. Convertir a radianes.** $2°=0.0349$, $5°=0.0873$ y $10°=0.1745$.
+
+**Paso 3. Evaluar.** $\varepsilon\approx0.020\ \%$, $0.13\ \%$ y $0.51\ \%$.
+
+**Interpretación.** Como $\frac{\operatorname{sen}\theta}\theta\to1$, el error tiende a cero cuando el ángulo disminuye, y en el intervalo de SAXS, de unos pocos grados, es despreciable frente a la incertidumbre experimental. Por eso el análisis se hace con la fórmula simplificada $d\approx\frac\lambda{2\theta}$.
+
+::: {.grafica f="100*(x/57.29578/sin(x/57.29578)-1)" tangente="t" controles="t: 0.5, 5, 20, 0.1" etiquetas="t: Ángulo en grados, θ" nombre="ε" unidades="°, %" x="-0.5,21" y="-0.1,2.2" desde="0.1" ejes="θ (grados), error (%)"}
+:::
+
+La lectura da el error para el ángulo elegido. ¿Hasta qué ángulo se mantiene por debajo del 1 %?
+
+::: {.desplegable titulo="Respuesta"}
+Hasta unos 14°. El error crece aproximadamente como $\frac{\theta^2}6$ (con $\theta$ en radianes): duplicar el ángulo cuadruplica el error.
+:::
+
+## Formas indeterminadas
+
+Los límites más interesantes del cálculo son justamente los que la sustitución directa no resuelve. La rapidez instantánea, $\lim_{h\to0}\frac{C(h)-C(0)}h$, da $\frac00$ al sustituir, y lo mismo ocurrirá con **toda** derivada. La expresión $\frac00$ se llama **forma indeterminada**, porque no determina el valor del límite: según la función, puede ser cualquier número, puede ser infinito o el límite puede no existir. Basta comparar tres casos:
+$$\lim_{x\to0}\frac{2x}x=2,\qquad\lim_{x\to0}\frac{x^2}x=0,\qquad\lim_{x\to0}\frac x{x^2}\ \text{no existe}.$$
+Los tres dan $\frac00$ al sustituir y se comportan de manera distinta. Lo que decide el límite es **con qué rapidez** se anulan el numerador y el denominador.
+
+El fundamento de todas las técnicas es que **el límite no depende del valor en $x=a$**. Si dos funciones coinciden para todo $x\neq a$ cercano a $a$, tienen el mismo límite en $a$. La estrategia consiste en encontrar una función que coincida con la original fuera de $a$ y que sí admita la sustitución directa. Y no hay que escribir $\frac00=1$ ni $\frac00=0$: la forma $\frac00$ no es un número, sino la señal de que hay que seguir trabajando.
+
+### Factorizar y cancelar
+
+Si se obtiene $\frac00$ en un cociente de polinomios, el teorema del factor garantiza que $x-a$ es factor del numerador y del denominador, y puede cancelarse.
+
+**(a)** $\displaystyle\lim_{x\to3}\frac{x^2-x-6}{x^2-9}$. Sustituir da $\frac{9-3-6}{9-9}=\frac00$. Se factoriza y se cancela $x-3$, que no es cero porque $x\neq3$:
+$$\frac{(x-3)(x+2)}{(x-3)(x+3)}=\frac{x+2}{x+3}\ \to\ \frac56.$$
+
+**(b)** $\displaystyle\lim_{x\to1}\frac{x^3-1}{x^2-1}$. Con la diferencia de cubos, $x^3-1=(x-1)(x^2+x+1)$:
+$$\frac{(x-1)(x^2+x+1)}{(x-1)(x+1)}=\frac{x^2+x+1}{x+1}\ \to\ \frac32.$$
+
+### Aplicación: la rapidez instantánea de liberación
+
+**Problema.** Una tableta matricial libera $Q(t)=6t-0.3t^2$ mg de fármaco en las primeras 10 h. Calcule la rapidez de liberación en el instante $t=2$ h y en un instante cualquiera $t=a$.
+
+**Paso 1. Rapidez promedio en $[2,2+h]$.** Con $Q(2)=12-1.2=10.8$ y
+$$Q(2+h)=6(2+h)-0.3(2+h)^2=12+6h-1.2-1.2h-0.3h^2=10.8+4.8h-0.3h^2,$$
+se tiene
+$$\frac{Q(2+h)-Q(2)}h=\frac{4.8h-0.3h^2}h.$$
+
+**Paso 2. Cancelar $h\neq0$.** $\dfrac{h(4.8-0.3h)}h=4.8-0.3h$.
+
+**Paso 3. Tomar el límite.** $\lim_{h\to0}(4.8-0.3h)=4.8$ mg/h.
+
+**Paso 4. En general.** El mismo cálculo con $a$ en lugar de 2 da
+$$\lim_{h\to0}\frac{Q(a+h)-Q(a)}h=\lim_{h\to0}\frac{6h-0.6ah-0.3h^2}h=6-0.6a.$$
+
+**Interpretación.** La tableta libera 4.8 mg/h a las 2 h, y la rapidez disminuye linealmente: 6 mg/h al inicio y 3 mg/h a las 5 h. Cada cociente es la pendiente de una secante; cuando $h\to0$, las secantes giran hasta la **recta tangente**. Pierre de Fermat usaba hacia 1630 este mismo procedimiento (comparar $f(x)$ con $f(x+h)$, dividir entre $h$ y hacer después $h=0$) para encontrar tangentes, medio siglo antes de Newton y Leibniz. En la unidad 3 este límite se llamará la derivada de $Q$.
+
+## Explore 3. Las secantes giran hasta la tangente
+
+::: {.grafica f="6*x-0.3*x^2" secante="a, h" controles="a: 0, 2, 9, 0.1; h: -2, 3, 3, 0.01" etiquetas="a: Instante en horas, a; h: Incremento, h" unidades="h, mg" x="-0.5,11" y="-2,32" desde="0" hasta="10" ejes="t (h), Q (mg)"}
+:::
+
+1. Con $a=2$, reduzca $h$ hacia cero y compruebe que la pendiente de la secante es $4.8-0.3h$.
+2. Mueva $a$ y compruebe la fórmula general $6-0.6a$. ¿En qué instante dejaría de liberar fármaco la tableta?
+
+::: {.desplegable titulo="Respuestas"}
+1. Con $h=3$ la secante tiene pendiente $3.9$; con $h=1$, $4.5$; con $h=0.1$, $4.77$: se acerca a $4.8$.
+2. La rapidez $6-0.6a$ se anula en $a=10$ h, el instante en que $Q$ alcanza su máximo de 30 mg. Por eso el modelo sólo es válido en las primeras 10 horas.
+:::
+
+### Racionalizar
+
+Si la expresión contiene raíces, se multiplican el numerador y el denominador por el **conjugado**, para aprovechar la identidad $(\sqrt A-B)(\sqrt A+B)=A-B^2$, que elimina la raíz y hace aparecer el factor que se cancela.
+
+**Problema.** Calcule $\displaystyle\lim_{x\to0}\frac{\sqrt{x+9}-3}x$.
+
+**Paso 1.** Sustituir da $\frac{3-3}0=\frac00$.
+
+**Paso 2. Multiplicar por el conjugado.**
+$$\frac{\sqrt{x+9}-3}x\cdot\frac{\sqrt{x+9}+3}{\sqrt{x+9}+3}=\frac{(x+9)-9}{x\left(\sqrt{x+9}+3\right)}=\frac x{x\left(\sqrt{x+9}+3\right)}.$$
+
+**Paso 3. Cancelar $x\neq0$ y sustituir.**
+$$\frac1{\sqrt{x+9}+3}\ \to\ \frac1{3+3}=\frac16.$$
+
+Racionalizar no cambia la función: sólo la reescribe de modo que el valor del límite se pueda leer por sustitución.
+
+### Simplificar fracciones compuestas
+
+Cuando el numerador contiene fracciones, se escribe con un denominador común antes de cancelar.
+
+**Problema.** Calcule $\displaystyle\lim_{h\to0}\frac{f(x+h)-f(x)}h$ para $f(x)=\dfrac1x$.
+
+**Paso 1. Denominador común.** $\dfrac1{x+h}-\dfrac1x=\dfrac{x-(x+h)}{x(x+h)}=\dfrac{-h}{x(x+h)}$.
+
+**Paso 2. Dividir entre $h$ y tomar el límite.** $\dfrac{-1}{x(x+h)}\to-\dfrac1{x^2}$.
+
+### Aplicación: la pendiente inicial de la curva de Michaelis–Menten
+
+**Problema.** Para $v(S)=\dfrac{V_{\max}S}{K_m+S}$, calcule $\displaystyle\lim_{S\to0}\frac{v(S)-v(0)}S$ e interprételo.
+
+**Paso 1.** Como $v(0)=0$, el cociente es $\dfrac{V_{\max}S}{S(K_m+S)}$, que da $\frac00$ al sustituir.
+
+**Paso 2. Cancelar $S\neq0$ y sustituir.** $\dfrac{V_{\max}}{K_m+S}\to\dfrac{V_{\max}}{K_m}$.
+
+**Interpretación.** A concentraciones bajas de sustrato, $v\approx\frac{V_{\max}}{K_m}S$: la velocidad es casi proporcional a $S$. El cociente $\frac{V_{\max}}{K_m}$, la **eficiencia catalítica**, mide qué tan rápido actúa la enzima en las condiciones diluidas de la célula. Con $V_{\max}=12$ y $K_m=3$ vale 4 (µmol/min)/mM.
+
+::: {.grafica f="V*x/(K+x)" secante="0, h" controles="V: 5, 12, 20, 0.5; K: 0.5, 3, 10, 0.5; h: 0.05, 4, 15, 0.05" etiquetas="V: Velocidad máxima, Vmáx; K: Constante de Michaelis, Km; h: Concentración final de la secante, S" x="-0.5,16" y="-1,21" desde="0" ejes="S (mM), v (µmol/min)"}
+:::
+
+Reduzca $h$: la pendiente de la secante se acerca a $\frac{V_{\max}}{K_m}$, la pendiente de la tangente en el origen. ¿Qué enzima es más eficiente: una con $V_{\max}=20$ y $K_m=10$, u otra con $V_{\max}=8$ y $K_m=1$?
+
+::: {.desplegable titulo="Respuesta"}
+La segunda: su eficiencia es $\frac81=8$, contra $\frac{20}{10}=2$ de la primera. Aunque la primera es más rápida cuando hay mucho sustrato, la segunda trabaja mucho mejor a concentraciones bajas.
 :::
 
 ## Ejercicios
 
-1.  Calcule $\displaystyle\lim_{x\to2}\frac{x^2-5x+6}{x^2-4}$.
+1.  Calcule $\displaystyle\lim_{x\to2}\frac{x^2-5x+6}{x^2-4}$ y $\displaystyle\lim_{x\to-2}\frac{x^2-5x+6}{x^2-4}$.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{(x-2)(x-3)}{(x-2)(x+2)}=\frac{x-3}{x+2}\to-\frac14$.
+    Factorizando, $\frac{(x-2)(x-3)}{(x-2)(x+2)}=\frac{x-3}{x+2}$ para $x\neq2$. En $x\to2$ (forma $\frac00$), el límite es $\frac{-1}4$. En $x\to-2$ la sustitución da $\frac{20}0$: no es una forma indeterminada, sino una asíntota vertical, y el límite no existe (los valores crecen sin cota, con signos opuestos a cada lado).
     :::
 
 2.  Calcule $\displaystyle\lim_{x\to9}\frac{3-\sqrt x}{9-x}$.
 
     ::: {.desplegable titulo="Solución"}
-    $9-x=(3-\sqrt x)(3+\sqrt x)$, así que el cociente es $\frac1{3+\sqrt x}\to\frac16$.
+    Forma $\frac00$. Como $9-x=\left(3-\sqrt x\right)\left(3+\sqrt x\right)$, el cociente es $\frac1{3+\sqrt x}$ para $x\neq9$, y el límite es $\frac16$. (También se puede multiplicar por el conjugado $3+\sqrt x$.)
     :::
 
-3.  Calcule $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}4x}{x}$ y $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$.
+3.  Calcule $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}3x}{\operatorname{sen}7x}$.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{\operatorname{sen}4x}x=4\cdot\frac{\operatorname{sen}4x}{4x}\to4$. Para el segundo, multiplicando por $1+\cos x$: $\frac{\operatorname{sen}^2x}{x^2(1+\cos x)}\to\frac12$.
+    Se hace aparecer el patrón en el numerador y en el denominador:
+    $$\frac{\operatorname{sen}3x}{\operatorname{sen}7x}=\frac{3x\cdot\frac{\operatorname{sen}3x}{3x}}{7x\cdot\frac{\operatorname{sen}7x}{7x}}=\frac37\cdot\frac{\frac{\operatorname{sen}3x}{3x}}{\frac{\operatorname{sen}7x}{7x}}\ \to\ \frac37\cdot\frac11=\frac37.$$
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Cuando la sustitución directa funciona, el límite es el valor de la función. Cuando da $\frac00$, hay que factorizar, racionalizar o simplificar, o acotar la función entre otras dos.
+Cuando la sustitución directa funciona, el límite es el valor de la función. Cuando da $\frac00$, hay que transformar la expresión (factorizar, racionalizar, simplificar) sin cambiarla fuera del punto, o acotarla entre otras dos con el teorema del emparedado. Con estas técnicas se calcula la rapidez instantánea, que es el límite de las pendientes de las secantes.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
