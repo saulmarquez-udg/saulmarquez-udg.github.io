@@ -48,7 +48,7 @@ Para la eliminación saturable con una infusión $R<V_{\max}$, $f(C)=R-\frac{V_{
 
 ## Ejercicios
 
-1.  Con $V_{\max}=10$ mg/L/h, $K_m=4$ mg/L y una infusión que aporta 6 mg/L por hora, calcule $C_{ss}$. ¿Qué pasa si la infusión sube a 8 mg/h?
+1.  Con $V_{\max}=10$ mg/L/h, $K_m=4$ mg/L y una infusión que aporta 6 mg/L por hora, calcule $C_{ss}$. ¿Qué pasa si la infusión sube a 8 mg/L por hora?
 
     ::: {.desplegable titulo="Solución"}
     $C_{ss}=\frac{6\cdot4}{4}=6$ mg/L. Con 8 mg/L por hora: $C_{ss}=\frac{32}2=16$ mg/L. Un aumento de 33 % en la infusión casi triplica la concentración.
