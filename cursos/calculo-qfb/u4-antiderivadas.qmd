@@ -1,77 +1,229 @@
 ---
 title: "4.2. Antiderivadas y problemas de valor inicial"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
-description: "Cómo recuperar una cantidad a partir de su rapidez de cambio: antiderivadas, la integral indefinida y la condición inicial."
+description: "Cómo recuperar una cantidad a partir de su rapidez de cambio: diferenciales, antiderivadas, la integral indefinida, la tabla de fórmulas y los problemas de valor inicial, con la exposición a un fármaco como hilo conductor."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Hasta ahora, conocida una función, se calculaba su rapidez de cambio. Muchas veces el problema es el inverso: se conoce la rapidez con que se libera un fármaco y se quiere saber cuánto se ha liberado.
+En la unidad 3 se aprendió a pasar de una función a su rapidez de cambio: de la concentración de un reactivo a su velocidad de consumo, de la cantidad de fármaco en el organismo a su velocidad de eliminación. En el laboratorio ocurre muchas veces lo contrario. Un espectrofotómetro con celda de flujo registra la *velocidad* con que se forma un producto; una bomba de infusión indica cuántos miligramos por hora entran al paciente; un calorímetro mide la capacidad calorífica, que es la rapidez con que cambia la entalpía con la temperatura. En todos estos casos se conoce la derivada y se busca la función. Recorrer ese camino en sentido inverso se llama **antiderivar**, y es el primer paso hacia la integral.
+
+## Diferenciales: las reglas de derivación leídas al revés
+
+Si $y=f(x)$, su **diferencial** es $dy=f'(x)\,dx$ (sección 3.10). Con esta notación, cada regla de derivación se escribe como una **fórmula diferencial** que no depende del nombre de la variable. Si $u$ y $v$ son funciones derivables y $c$ una constante:
+
+| | | | |
+|:--|:--|:--|:--|
+| $d(cu)=c\,du$ | $d(u+v)=du+dv$ | $d(uv)=u\,dv+v\,du$ | $d\!\left(\dfrac uv\right)=\dfrac{v\,du-u\,dv}{v^2}$ |
+| $d(u^n)=nu^{n-1}\,du$ | $d(e^u)=e^u\,du$ | $d(\ln u)=\dfrac{du}u$ | $d(\arctan u)=\dfrac{du}{1+u^2}$ |
+| $d(\operatorname{sen}u)=\cos u\,du$ | $d(\cos u)=-\operatorname{sen}u\,du$ | $d(\tan u)=\sec^2u\,du$ | $d(c)=0$ |
+
+Las fórmulas se leen en los dos sentidos. De izquierda a derecha derivan; de derecha a izquierda, que es como se usarán en esta unidad, **reconocen de qué función proviene una diferencial**. Por ejemplo, $\frac{du}{1+u^2}$ es la diferencial de $\arctan u$ y $\frac{du}u$ es la de $\ln u$. Calcular una integral será, en el fondo, reconocer una expresión $f(x)\,dx$ como la diferencial $dF$ de alguna función $F$.
+
+Esta lectura es la que usan las ciencias. En termodinámica, el cambio de entalpía al calentar una sustancia a presión constante se escribe $dH=C_p\,dT$, y el cambio total entre dos temperaturas se obtiene «sumando» esas diferenciales, que es exactamente lo que hace la integral.
+
+## Antiderivadas
 
 ::: {#def-antiderivada}
-## Antiderivada
-$F$ es una **antiderivada** de $f$ en un intervalo si $F'(x)=f(x)$ en todo el intervalo. Si $F$ es una antiderivada, todas las demás son de la forma $F(x)+C$, y se escribe
-$$\int f(x)\,dx=F(x)+C.$$
+## Antiderivada e integral indefinida
+Una función $F$ es una **antiderivada** (o primitiva) de $f$ en un intervalo $I$ si $F'(x)=f(x)$ para todo $x$ en $I$. La **integral indefinida** de $f$ es el conjunto de todas sus antiderivadas:
+$$\int f(x)\,dx=F(x)+C\qquad\text{significa}\qquad F'(x)=f(x).$$
+La función $f$ es el **integrando**, $dx$ indica la variable de integración y $C$ es la **constante de integración**.
 :::
 
-Que dos antiderivadas difieran en una constante es consecuencia del teorema del valor medio: una función con derivada cero en un intervalo es constante.
+La definición habla de *una* antiderivada, no de *la* antiderivada. $F(x)=x^3$ es una antiderivada de $3x^2$, pero también lo son $x^3+5$ y $x^3-\pi$, porque la derivada de una constante es cero. Sumar una constante desplaza la gráfica verticalmente sin cambiar su pendiente en ningún punto. La pregunta natural es si existen antiderivadas de $3x^2$ que *no* sean de la forma $x^3+C$. El teorema siguiente responde que no, siempre que se trabaje en un intervalo.
 
-## Tabla básica
+::: {#thm-antiderivada-general}
+## Antiderivada general
+Si $F$ es una antiderivada de $f$ en un intervalo $I$, toda antiderivada de $f$ en $I$ es de la forma $F(x)+C$, con $C$ constante.
+:::
 
-$$\begin{aligned}
-\int x^n\,dx&=\frac{x^{n+1}}{n+1}+C\ (n\neq-1), & \int\frac1x\,dx&=\ln|x|+C, & \int e^{kx}\,dx&=\frac1ke^{kx}+C,\\
-\int\cos x\,dx&=\operatorname{sen}x+C, & \int\operatorname{sen}x\,dx&=-\cos x+C, & \int\frac{dx}{1+x^2}&=\arctan x+C.
-\end{aligned}$$
-Cada fórmula se comprueba derivando el lado derecho. La integral de una suma es la suma de las integrales, y las constantes salen de la integral.
+::: {.desplegable titulo="Demostración"}
+Sea $G$ otra antiderivada y $H=G-F$. Entonces $H'(x)=f(x)-f(x)=0$ en todo $I$. Si $x_1<x_2$ están en $I$, el teorema del valor medio (sección 3.7) da un $c$ entre ellos con $H(x_2)-H(x_1)=H'(c)(x_2-x_1)=0$. Así, $H$ toma el mismo valor en todos los puntos de $I$: es una constante $C$, y $G=F+C$.
+
+La hipótesis del intervalo es necesaria. La función que vale $\ln|x|+1$ para $x>0$ y $\ln|x|-3$ para $x<0$ tiene derivada $\frac1x$ en todo su dominio, pero no es de la forma $\ln|x|+C$ con una sola constante: el dominio $\mathbb R\setminus\{0\}$ no es un intervalo.
+:::
+
+Geométricamente, las antiderivadas de $f$ forman una **familia de curvas idénticas desplazadas verticalmente**: en cada valor de $x$, todas tienen la misma pendiente, $f(x)$. Una sola información adicional, como el valor de la función en un punto, basta para elegir exactamente una de ellas.
+
+## Explore 1. La familia de antiderivadas
+
+Las rayitas forman el **campo de pendientes** de $A'(t)=6-0.6t$: en cada punto del plano, una rayita con la pendiente que debe tener ahí cualquier antiderivada. La curva oscura es $A(t)=6t-0.3t^2+C$, que corresponde a la infusión del ejemplo de más abajo.
+
+::: {.grafica f="6*x-0.3*x^2+C" campo="6-0.6*x" tangente="t" controles="C: -10, 2, 20, 0.5; t: 0, 4, 12, 0.01" etiquetas="C: Constante de integración, C; t: Tiempo en horas, t" nombre="A" unidades="h, mg" x="-0.5,12.5" y="-12,52" desde="0" ejes="t (h), A (mg)"}
+:::
+
+1. Mueva $C$. ¿Cambian las rayitas? ¿Cambia la pendiente de la curva en un mismo instante $t$?
+2. ¿Por qué todas las rayitas de una misma columna vertical son paralelas?
+3. ¿Qué valor de $C$ corresponde a un paciente que empieza la infusión con 2 mg de fármaco en el organismo?
+
+::: {.desplegable titulo="Respuestas"}
+1. Las rayitas no cambian: dependen sólo de la ecuación $A'=6-0.6t$. La curva se desplaza hacia arriba o hacia abajo y sigue siendo tangente a las rayitas; su pendiente en un instante $t$ es la misma para todo $C$.
+2. Porque la pendiente $6-0.6t$ sólo depende de $t$, no de la altura $A$. Por eso cualquier traslación vertical de una solución es otra solución. (Cuando la pendiente depende también de la altura, como en $A'=-kA$, las columnas ya no son paralelas: es una ecuación diferencial, tema de la unidad 5.)
+3. $C=2$, porque $A(0)=C$.
+:::
+
+## Fórmulas fundamentales
+
+Como antiderivar es derivar al revés, cada fórmula de derivación conocida produce, leída de derecha a izquierda, una fórmula de integración. En la tabla, $k\neq0$ y $a>0$ son constantes.
+
+$$\begin{array}{ll}
+1.\ \displaystyle\int u^n\,du=\frac{u^{n+1}}{n+1}+C,\ n\neq-1 & 2.\ \displaystyle\int\frac{du}u=\ln|u|+C\\[2ex]
+3.\ \displaystyle\int e^u\,du=e^u+C & 4.\ \displaystyle\int e^{ku}\,du=\frac{e^{ku}}k+C\\[2ex]
+5.\ \displaystyle\int\operatorname{sen}u\,du=-\cos u+C & 6.\ \displaystyle\int\cos u\,du=\operatorname{sen}u+C\\[2ex]
+7.\ \displaystyle\int\sec^2u\,du=\tan u+C & 8.\ \displaystyle\int\sec u\tan u\,du=\sec u+C\\[2ex]
+9.\ \displaystyle\int\frac{du}{a^2+u^2}=\frac1a\arctan\frac ua+C & 10.\ \displaystyle\int\frac{du}{\sqrt{a^2-u^2}}=\arcsin\frac ua+C
+\end{array}$$
+
+Cada fórmula se comprueba derivando el lado derecho. La fórmula 2 lleva valor absoluto porque $\ln|u|$ también es antiderivada de $\frac1u$ para $u<0$: si $u<0$, $\frac d{du}\ln(-u)=\frac{-1}{-u}=\frac1u$. La fórmula 4 aparece en todos los modelos de eliminación de primer orden: **al integrar $e^{-kt}$ hay que dividir entre $-k$, no multiplicar**.
+
+::: {.callout-tip icon=false}
+## Compruebe siempre derivando
+Toma segundos y detecta casi cualquier error de signo o de constante. Si al derivar su respuesta no recupera exactamente el integrando, la antiderivada está mal. Es la misma lógica de una titulación por retroceso: el resultado se verifica con una operación independiente de la que lo produjo.
+:::
+
+Para combinar las fórmulas se necesita saber cómo se comporta la integral frente a sumas y múltiplos constantes, y la respuesta es la misma que para la derivada.
+
+::: {#thm-linealidad-integral}
+## Linealidad
+Si $f$ y $g$ tienen antiderivadas y $c$ es una constante,
+$$\int\big[f(x)\pm g(x)\big]\,dx=\int f(x)\,dx\pm\int g(x)\,dx,\qquad\int c\,f(x)\,dx=c\int f(x)\,dx.$$
+:::
+
+La justificación es inmediata: si $F'=f$ y $G'=g$, entonces $(F\pm G)'=f\pm g$ y $(cF)'=cf$.
+
+::: {.callout-warning icon=false}
+## Error frecuente
+No existe una «regla del producto» para integrales: $\int fg\,dx\neq\int f\,dx\cdot\int g\,dx$. Por ejemplo, $\int x\cdot x\,dx=\frac{x^3}3+C$, mientras que $\int x\,dx\cdot\int x\,dx=\frac{x^4}4+\cdots$. Los productos y cocientes requieren las técnicas de las secciones 4.5 y 4.6.
+:::
+
+### Ejemplo resuelto: integración término a término
+
+**Problema.** Calcule $\displaystyle\int\left(3\sqrt x-\frac2{x^3}+5\right)dx$.
+
+**Paso 1. Reescribir raíces y cocientes como potencias.** El primer paso casi nunca es integrar, sino poner el integrando en una forma que la tabla reconozca:
+$$\int\left(3x^{1/2}-2x^{-3}+5\right)dx.$$
+
+**Paso 2. Aplicar la linealidad y la fórmula 1 a cada término.** Se suma 1 al exponente y se divide entre el nuevo exponente:
+$$3\cdot\frac{x^{3/2}}{3/2}-2\cdot\frac{x^{-2}}{-2}+5x+C.$$
+
+**Paso 3. Simplificar.** Dividir entre $\frac32$ es multiplicar por $\frac23$:
+$$2x^{3/2}+\frac1{x^2}+5x+C.$$
+
+**Paso 4. Comprobar derivando.** $\frac d{dx}\left(2x^{3/2}+x^{-2}+5x\right)=3x^{1/2}-2x^{-3}+5$, que es el integrando. Basta una constante $C$ para toda la expresión, aunque se hayan integrado tres términos: la suma de tres constantes arbitrarias es otra constante arbitraria.
+
+### Ejemplo resuelto: reescribir antes de integrar
+
+**Problema.** Calcule $\displaystyle\int\frac{\operatorname{sen}x}{\cos^2x}\,dx$.
+
+**Paso 1. Separar el cociente.** El integrando no aparece en la tabla, pero puede escribirse como producto de dos cocientes conocidos:
+$$\frac{\operatorname{sen}x}{\cos^2x}=\frac1{\cos x}\cdot\frac{\operatorname{sen}x}{\cos x}=\sec x\tan x.$$
+
+**Paso 2. Reconocer la fórmula 8.** $\displaystyle\int\sec x\tan x\,dx=\sec x+C$.
+
+La habilidad consiste en ver qué forma conocida se esconde detrás de la expresión.
 
 ## Problemas de valor inicial
 
-Si se conoce $F'=f$ y además un valor, $F(t_0)=y_0$, la constante queda determinada.
+En la práctica rara vez basta la integral indefinida. Además de la razón de cambio, casi siempre se conoce el valor de la cantidad en algún instante: la dosis inicial, la concentración al comenzar una reacción, la temperatura de partida de una muestra. Ese dato selecciona una sola curva de la familia. Un problema que combina una derivada conocida con un valor conocido se llama **problema de valor inicial** (PVI), y se resuelve siempre igual: **antiderivar y después usar el dato para calcular la constante**.
 
-::: {.desplegable titulo="Ejemplo: liberación desde un parche"}
-Un parche libera fármaco a razón de $r(t)=6e^{-0.5t}$ mg/h. La cantidad liberada $Q(t)$ cumple $Q'(t)=6e^{-0.5t}$ y $Q(0)=0$. Entonces
-$$Q(t)=-12e^{-0.5t}+C,\qquad Q(0)=-12+C=0\Rightarrow C=12,$$
-y $Q(t)=12\left(1-e^{-0.5t}\right)$. A las 2 h se han liberado $7.59$ mg; en total se liberarán, a lo sumo, 12 mg.
+### Ejemplo resuelto: cantidad de fármaco durante una infusión
+
+**Problema.** Durante una infusión de 10 h, la cantidad de fármaco en el organismo cambia según $\frac{dA}{dt}=6-0.6t$ (mg/h). Si al inicio hay $A(0)=2$ mg, encuentre $A(t)$ y la cantidad al terminar la infusión.
+
+**Paso 1. Antiderivar.** Se conoce la razón de cambio; la cantidad es una antiderivada:
+$$A(t)=\int(6-0.6t)\,dt=6t-0.3t^2+C.$$
+
+**Paso 2. Usar la condición inicial.** $A(0)=0-0+C=2$, de modo que $C=2$ y
+$$A(t)=6t-0.3t^2+2.$$
+
+**Paso 3. Evaluar.** $A(10)=60-30+2=32$ mg.
+
+**Interpretación.** Como $A'(t)=6-0.6t>0$ para $t<10$, la cantidad crece durante toda la infusión, cada vez más despacio, y la pendiente se anula justo al terminar. Sin el dato $A(0)=2$ habría una infinidad de respuestas, todas desplazadas verticalmente, como se vio en el Explore 1.
+
+::: {.callout-note icon=false}
+## Unidades de una integral
+Las unidades de una antiderivada son las del integrando multiplicadas por las de la variable. Si $A'$ está en mg/h y $t$ en horas, $A$ está en mg. Si $C$ está en mg/L y $t$ en horas, la exposición $\int C\,dt$ se mide en mg·h/L.
 :::
 
-## Explore. La familia de antiderivadas
+¿Cuándo basta antiderivar? Cuando la velocidad depende **sólo del tiempo**, como en una liberación programada o una infusión con velocidad conocida. Si depende de la propia cantidad, como en $\frac{dA}{dt}=k_0-kA$, la incógnita aparece en ambos lados y se tiene una ecuación diferencial, que se resuelve en la unidad 5.
 
-La curva clara es la rapidez $Q'(t)=6e^{-0.5t}$. La oscura es una antiderivada, $Q(t)=12(1-e^{-0.5t})+C$. La tangente muestra su pendiente.
+### Aplicación: exposición acumulada tras un bolo intravenoso
 
-::: {.grafica f="12*(1-exp(-0.5*x))+C" g="6*exp(-0.5*x)" tangente="t" controles="C: -4, 0, 4, 0.5; t: 0, 2, 10, 0.01" etiquetas="C: Constante, C; t: Tiempo, t" x="-0.5,10" y="-5,17" desde="0" ejes="t (h), mg"}
+La **exposición** del organismo a un fármaco es la concentración *acumulada* en el tiempo. Si $E(t)$ es la exposición desde la administración hasta el instante $t$, cada hora que pasa añade a $E$ tanto como la concentración en ese momento: la razón de cambio de la exposición es la concentración, $E'(t)=C(t)$, con la condición evidente $E(0)=0$.
+
+**Problema.** Tras un bolo intravenoso, $C(t)=10e^{-0.2t}$ mg/L ($t$ en horas). Encuentre $E(t)$, la exposición a las 12 h y la exposición total cuando $t\to\infty$.
+
+**Paso 1. Integrar con la fórmula 4** ($k=-0.2$):
+$$E(t)=\int10e^{-0.2t}\,dt=\frac{10}{-0.2}e^{-0.2t}+K=-50e^{-0.2t}+K.$$
+
+**Paso 2. Fijar la constante.** $E(0)=-50+K=0$, así que $K=50$ y
+$$E(t)=50\left(1-e^{-0.2t}\right).$$
+
+**Paso 3. Evaluar a las 12 h.** $E(12)=50\left(1-e^{-2.4}\right)\approx50(1-0.0907)\approx45.5$ mg·h/L.
+
+**Paso 4. Límite.** Como $e^{-0.2t}\to0$, $E(t)\to50$ mg·h/L $=\frac{C_0}k$.
+
+**Interpretación.** La exposición total, 50 mg·h/L, es el **área bajo la curva** completa (AUC$_\infty$) y vale $\frac{C_0}k$. A las 12 h el organismo ya recibió el 91 % de esa exposición. Junto con la concentración máxima y el tiempo en que se alcanza, el AUC es el parámetro con el que se comparan dos formulaciones en los estudios de bioequivalencia del problema 4.1.
+
+## Explore 2. La antiderivada es un área
+
+La región sombreada es el área bajo $C(t)=10e^{-0.2t}$ entre 0 y $b$; la curva verde es la exposición acumulada $E(t)$.
+
+::: {.grafica f="10*exp(-0.2*x)" integral="0, b" acumulada="si" tenue="50" controles="b: 0, 12, 30, 0.1" etiquetas="b: Tiempo en horas, b" nombre="C" unidades-area="mg·h/L" x="-1,30" y="-3,55" ejes="t (h), mg/L y mg·h/L"}
 :::
 
-1. Al cambiar $C$, ¿cambia la pendiente de la curva oscura en un mismo $t$?
-2. ¿Qué valor de $C$ corresponde a un parche nuevo?
+1. Con $b=12$, compare el área de la lectura con $E(12)=45.5$ calculado arriba.
+2. ¿Cuánto tarda la exposición en llegar a la mitad de su valor total? Compare con la vida media, $\frac{\ln2}{0.2}\approx3.47$ h.
+3. La lectura da la pendiente de la curva acumulada en $b$. ¿Con qué valor coincide?
 
 ::: {.desplegable titulo="Respuestas"}
-1. No: todas las curvas de la familia son traslaciones verticales y tienen la misma pendiente, igual a la altura de la curva clara.
-2. $C=0$, porque al inicio no se ha liberado nada.
+1. Coinciden: el área bajo la concentración entre 0 y 12 es el valor de la antiderivada que se anula en 0.
+2. $E(t)=25$ cuando $e^{-0.2t}=\frac12$, es decir, $t=3.47$ h: exactamente una vida media. Tras cada vida media se recibe la mitad de la exposición que faltaba.
+3. Con la altura $C(b)$ de la curva. La rapidez con que crece el área es la altura de la curva: es el teorema fundamental del cálculo, que se estudia en la sección 4.4.
+:::
+
+La observación del Explore 2 anticipa la idea central de la unidad: **la antiderivada $E(t)$ y el área bajo la curva $C(t)$ son la misma cosa vista desde dos ángulos**. En las secciones 4.3 y 4.4 esa observación se convierte en un teorema, y en la sección 4.8 se usa para calcular el AUC a partir de datos medidos, sin conocer la fórmula de la concentración.
+
+::: {.desplegable titulo="Nota histórica: el signo de integral"}
+Leibniz usó el signo $\int$ por primera vez en un manuscrito del 29 de octubre de 1675. Es una S alargada, inicial de *summa*: la integral es una suma de una infinidad de términos $f(x)\,dx$. Johann Bernoulli propuso llamarla *integral*, y Joseph Fourier añadió hacia 1820 los límites de integración arriba y abajo del signo. La notación de Leibniz se impuso porque hace casi automáticos el cambio de variable y la integración por partes.
 :::
 
 ## Ejercicios
 
-1.  Calcule $\displaystyle\int\left(3x^2-\frac4x+e^{2x}\right)dx$.
+1.  Calcule $\displaystyle\int\frac{x^3-2x+5}x\,dx$ y $\displaystyle\int\frac{x+1}{\sqrt x}\,dx$.
 
     ::: {.desplegable titulo="Solución"}
-    $x^3-4\ln|x|+\frac12e^{2x}+C$.
+    Se divide término a término antes de integrar. $\frac{x^3-2x+5}x=x^2-2+\frac5x$, así que la integral es $\frac{x^3}3-2x+5\ln|x|+C$. Para la segunda, $\frac{x+1}{\sqrt x}=x^{1/2}+x^{-1/2}$, cuya integral es $\frac23x^{3/2}+2x^{1/2}+C$. Derivando se recuperan los integrandos.
     :::
 
-2.  Resuelva $f'(x)=\sqrt x$, $f(4)=10$.
+2.  Resuelva $f''(x)=12x$, con $f(0)=1$ y $f'(0)=2$.
 
     ::: {.desplegable titulo="Solución"}
-    $f(x)=\frac23x^{3/2}+C$; $f(4)=\frac{16}3+C=10$, así que $C=\frac{14}3$.
+    Se antideriva dos veces y cada vez aparece una constante. $f'(x)=6x^2+C_1$, y $f'(0)=2$ da $C_1=2$. Luego $f(x)=2x^3+2x+C_2$, y $f(0)=1$ da $C_2=1$: $f(x)=2x^3+2x+1$. Una ecuación de segundo orden necesita dos datos.
     :::
 
-3.  Un objeto cae con velocidad $v(t)=-9.8t$ m/s desde 50 m. ¿Cuándo llega al suelo?
+3.  La velocidad de excreción urinaria de un fármaco es $r(t)=12e^{-0.3t}$ mg/h. Encuentre la cantidad excretada $A_e(t)$, con $A_e(0)=0$, y el total excretado.
 
     ::: {.desplegable titulo="Solución"}
-    $s(t)=50-4.9t^2$; $s(t)=0$ en $t=\sqrt{50/4.9}\approx3.19$ s.
+    $A_e(t)=\int12e^{-0.3t}\,dt=-40e^{-0.3t}+K$; con $A_e(0)=0$, $K=40$ y $A_e(t)=40\left(1-e^{-0.3t}\right)$ mg. El total excretado es $\lim_{t\to\infty}A_e(t)=40$ mg.
+    :::
+
+4.  Para el agua líquida, $C_p\approx75.3$ J/(mol·K). ¿Cuánto calor se necesita para calentar 13.9 mol (250 mL) de 20 a 37 °C?
+
+    ::: {.desplegable titulo="Solución"}
+    $dH=n\,C_p\,dT$ con $C_p$ constante, así que $\Delta H=nC_p(T_2-T_1)=13.9(75.3)(17)\approx17\,800$ J $\approx17.8$ kJ.
+    :::
+
+5.  Verifique, derivando, que $\displaystyle\int\ln x\,dx=x\ln x-x+C$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por la regla del producto, $\frac d{dx}(x\ln x-x)=\ln x+x\cdot\frac1x-1=\ln x$. En la sección 4.6 se verá cómo se obtiene esta antiderivada.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Integrar es invertir la derivación: de la rapidez se recupera la cantidad, salvo una constante, que fija una condición inicial.
+Integrar es invertir la derivación: de la rapidez se recupera la cantidad, salvo una constante, y una condición inicial fija esa constante. Las antiderivadas de una función forman una familia de curvas paralelas. La exposición a un fármaco es la antiderivada de la concentración, y su valor coincide con el área bajo la curva.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

@@ -1,41 +1,110 @@
 ---
 title: "4.7. Área entre curvas y valor promedio"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
-description: "Áreas entre dos gráficas, el valor promedio de una función y la concentración promedio durante un intervalo de dosificación."
+description: "El área entre dos curvas, la exposición por encima de la concentración mínima inhibitoria, la comparación de formulaciones y el valor promedio de una función, con la concentración promedio en estado estacionario."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
+Con el teorema fundamental, la integral se convierte en una herramienta para medir: áreas, cantidades acumuladas, exposiciones. Esta sección presenta dos aplicaciones que aparecen constantemente en las ciencias. La primera mide la región comprendida entre dos curvas, como la exposición de un fármaco por encima de su concentración mínima eficaz; la segunda define el valor promedio de una cantidad que cambia continuamente, como la concentración media durante un intervalo de dosificación.
+
 ## Área entre curvas
 
-Si $f(x)\geq g(x)$ en $[a,b]$, el área de la región entre las gráficas es
-$$A=\int_a^b\big(f(x)-g(x)\big)\,dx.$$
-Cada rectángulo delgado tiene altura $f(x)-g(x)$, la curva de arriba menos la de abajo. Si las curvas se cruzan, se divide el intervalo en los puntos de corte y se integra $|f-g|$.
+Si $f(x)\geq g(x)$ en $[a,b]$, la región comprendida entre las dos gráficas se puede dividir en franjas verticales de altura $f(x)-g(x)$ y ancho $dx$. Su área es la suma de todas ellas:
+$$A=\int_a^b\big[f(x)-g(x)\big]\,dx.$$
 
-::: {.desplegable titulo="Ejemplo: entre una raíz y una recta"}
-$y=\sqrt x$ y $y=\frac x2$ se cortan en $x=0$ y $x=4$, y en medio la raíz está arriba. El área es
-$$\int_0^4\left(\sqrt x-\frac x2\right)dx=\left[\frac23x^{3/2}-\frac{x^2}4\right]_0^4=\frac{16}3-4=\frac43.$$
+La fórmula vale aunque las curvas estén por debajo del eje: lo que importa es la *diferencia* de alturas, que no cambia si las dos curvas se trasladan juntas hacia arriba o hacia abajo. Si las curvas se cruzan dentro del intervalo, hay que localizar los cruces y, en cada subintervalo, restar la curva de abajo a la de arriba, porque el área siempre es positiva:
+$$A=\int_a^b|f(x)-g(x)|\,dx.$$
+
+::: {.callout-tip icon=false}
+## Procedimiento
+1. Dibuje (o imagine) las curvas y encuentre sus cruces resolviendo $f(x)=g(x)$.
+2. En cada subintervalo entre cruces, decida cuál curva está arriba evaluando en un punto intermedio.
+3. Integre «arriba menos abajo» en cada subintervalo y sume.
 :::
 
-En farmacia, el área entre las curvas de dos formulaciones mide la diferencia de exposición entre ellas, y el área entre una curva de concentración y la concentración mínima eficaz mide la "exposición útil".
+### Ejemplo resuelto: dos regiones
 
-## Valor promedio
+**Problema.** Calcule el área total de la región comprendida entre $y=x^3$ y $y=x$.
 
-::: {#def-promedio}
-## Valor promedio de una función
-El valor promedio de $f$ en $[a,b]$ es
-$$\bar f=\frac1{b-a}\int_a^bf(x)\,dx.$$
+**Paso 1. Cruces.** $x^3=x$ equivale a $x(x^2-1)=0$: $x=-1$, $x=0$, $x=1$.
+
+**Paso 2. ¿Quién está arriba?** En $x=-\frac12$: $x^3=-\frac18$ y $x=-\frac12$, así que $x^3$ está arriba. En $x=\frac12$: $x^3=\frac18$ y $x=\frac12$, así que la recta está arriba. Las curvas intercambian sus papeles en el origen.
+
+**Paso 3. Integrar por partes.**
+$$A=\int_{-1}^0(x^3-x)\,dx+\int_0^1(x-x^3)\,dx=\left[\frac{x^4}4-\frac{x^2}2\right]_{-1}^0+\left[\frac{x^2}2-\frac{x^4}4\right]_0^1=\frac14+\frac14=\frac12.$$
+
+**Advertencia.** Si se integra sin más $\int_{-1}^1(x-x^3)\,dx$, se obtiene 0: las dos regiones se cancelan porque una cuenta con signo positivo y la otra con signo negativo. La integral de la diferencia es un área *neta*; el área geométrica requiere el valor absoluto.
+
+### Aplicación: la exposición por encima de la concentración mínima inhibitoria
+
+**Problema.** Tras una dosis oral de un antibiótico, $C(t)=10\left(e^{-0.2t}-e^{-t}\right)$ mg/L. El antibiótico es eficaz mientras su concentración supera la **concentración mínima inhibitoria** (CMI), 3 mg/L. Encuentre el tiempo en que la concentración está por encima de ese valor y el área entre la curva y la recta $C=3$ en ese intervalo.
+
+**Paso 1. Cruces.** La ecuación $10\left(e^{-0.2t}-e^{-t}\right)=3$ no se puede despejar: mezcla dos exponenciales distintas. Se resuelve numéricamente, con bisección (sección 2.4) o con el método de Newton (sección 3.10):
+$$t_1\approx0.50\ \text{h},\qquad t_2\approx5.98\ \text{h}.$$
+
+**Paso 2. Tiempo por encima de la CMI.** $t_2-t_1\approx5.47$ h.
+
+**Paso 3. Plantear el área.** Entre los cruces, la curva está arriba de la recta:
+$$A=\int_{t_1}^{t_2}\Big[10\left(e^{-0.2t}-e^{-t}\right)-3\Big]\,dt.$$
+
+**Paso 4. Antiderivada.** $\int10e^{-0.2t}\,dt=-50e^{-0.2t}$ y $\int10e^{-t}\,dt=-10e^{-t}$, de modo que
+$$F(t)=-50e^{-0.2t}+10e^{-t}-3t.$$
+
+**Paso 5. Evaluar.** $F(5.98)\approx-15.14+0.03-17.93=-33.05$ y $F(0.50)\approx-45.24+6.04-1.51=-40.71$, de donde $A\approx7.6$ mg·h/L.
+
+**Interpretación.** El antibiótico permanece por encima de la CMI unas 5.5 h. Para los antibióticos **dependientes del tiempo**, como las penicilinas, la eficacia se relaciona con ese tiempo, expresado como porcentaje del intervalo entre dosis; para los **dependientes de la concentración**, como los aminoglucósidos, importa más el área por encima de la CMI o el cociente entre la concentración máxima y la CMI.
+
+## Explore 1. El tiempo y el área sobre la CMI
+
+Mueva la concentración mínima inhibitoria y la constante de absorción. La región sombreada es el área entre la curva $C(t)=\frac{10\,k_a}{k_a-0.2}\cdot0.8\left(e^{-0.2t}-e^{-k_at}\right)$ y la recta horizontal; con $k_a=1$ es la curva del ejemplo.
+
+```{=html}
+<div class="widget cmi">
+  <canvas id="cm-lienzo" width="760" height="320" role="img" aria-label="Curva de concentración de un antibiótico y región por encima de la concentración mínima inhibitoria"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="cm-et-m">Concentración mínima inhibitoria, CMI = 3.0 mg/L</span><input id="cm-m" type="range" min="0.5" max="7" step="0.1" value="3" aria-label="Concentración mínima inhibitoria"></label>
+    <label class="larga"><span id="cm-et-k">Constante de absorción, ka = 1.00 h⁻¹</span><input id="cm-k" type="range" min="0.3" max="3" step="0.05" value="1" aria-label="Constante de absorción"></label>
+  </div>
+  <p class="lectura" id="cm-lectura" aria-live="polite"></p>
+</div>
+<style>.cmi canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('cm-lienzo'),cx=c.getContext('2d'),rm=document.getElementById('cm-m'),rk=document.getElementById('cm-k');
+  var em=document.getElementById('cm-et-m'),ek=document.getElementById('cm-et-k'),le=document.getElementById('cm-lectura');
+  var W=c.width,H=c.height,t0=0,t1=16,ymax=9,izq=40,der=16,arr=14,aba=34;
+  function X(t){return izq+(t-t0)/(t1-t0)*(W-izq-der);} function Y(v){return arr+(1-v/ymax)*(H-arr-aba);}
+  function dibujar(){
+    var m=+rm.value,ka=+rk.value;em.textContent='Concentración mínima inhibitoria, CMI = '+m.toFixed(1)+' mg/L';ek.textContent='Constante de absorción, ka = '+ka.toFixed(2)+' h⁻¹';
+    var f=function(t){return Math.abs(ka-0.2)<1e-6?8*ka*t*Math.exp(-0.2*t):8*ka/(ka-0.2)*(Math.exp(-0.2*t)-Math.exp(-ka*t));};
+    cx.clearRect(0,0,W,H);cx.strokeStyle='#e4ddd0';cx.lineWidth=1;cx.fillStyle='#555';cx.font='12px sans-serif';
+    for(var k=0;k<=8;k+=2){cx.beginPath();cx.moveTo(X(t0),Y(k));cx.lineTo(X(t1),Y(k));cx.stroke();cx.fillText(k,izq-16,Y(k)+4);}
+    for(var t=0;t<=16;t+=2){cx.fillText(t,X(t)-3,H-aba+16);} cx.fillText('t (h)',W-der-30,H-6);
+    var N=3200,h=(t1-t0)/N,area=0,dentro=0,ini=null,fin=null,max=0,tmax=0;
+    cx.fillStyle='rgba(47,107,91,0.35)';
+    for(var i=0;i<N;i++){var a=t0+i*h,v=f(a+h/2);if(v>max){max=v;tmax=a;} if(v>m){area+=(v-m)*h;dentro+=h;if(ini===null)ini=a;fin=a+h;cx.fillRect(X(a),Y(v),X(a+h)-X(a)+0.6,Y(m)-Y(v));}}
+    cx.strokeStyle='#c0801a';cx.lineWidth=2;cx.setLineDash([6,4]);cx.beginPath();cx.moveTo(X(t0),Y(m));cx.lineTo(X(t1),Y(m));cx.stroke();cx.setLineDash([]);
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(var j=0;j<=400;j++){var t=t0+(t1-t0)*j/400;j?cx.lineTo(X(t),Y(f(t))):cx.moveTo(X(t),Y(f(t)));}cx.stroke();cx.lineWidth=1;
+    cx.strokeStyle='#8b9296';cx.beginPath();cx.moveTo(X(t0),Y(0));cx.lineTo(X(t1),Y(0));cx.moveTo(X(t0),Y(0));cx.lineTo(X(t0),Y(ymax));cx.stroke();
+    le.textContent='Concentración máxima: '+max.toFixed(2)+' mg/L a las '+tmax.toFixed(2)+' h. '+(ini===null?'La concentración nunca supera la CMI.':'Por encima de la CMI de '+ini.toFixed(2)+' a '+fin.toFixed(2)+' h: '+dentro.toFixed(2)+' h. Área sobre la CMI: '+area.toFixed(2)+' mg·h/L. Cmáx/CMI = '+(max/m).toFixed(2)+'.');
+  }
+  rm.addEventListener('input',dibujar);rk.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con $k_a=1$, compruebe los valores del ejemplo. ¿Qué CMI hace que el tiempo por encima sea de 8 h?
+2. Fije la CMI en 3 y aumente $k_a$. ¿Qué pasa con el máximo, el tiempo por encima de la CMI y el área? ¿Qué formulación conviene a un antibiótico dependiente del tiempo?
+3. ¿Para qué CMI el antibiótico deja de ser eficaz con $k_a=1$?
+
+::: {.desplegable titulo="Respuestas"}
+1. Los cruces quedan en 0.50 y 5.98 h, con área de 7.64 mg·h/L. Para 8 h por encima hace falta una CMI cerca de 1.9 mg/L.
+2. Al absorberse más rápido, el pico sube y llega antes, y el área sobre la CMI aumenta (de 7.6 a 9.5 mg·h/L con $k_a=3$); en cambio, el tiempo por encima de la CMI no mejora: incluso baja un poco, de 5.5 a 5.1 h, porque la curva también cae antes. Para un antibiótico dependiente del tiempo interesa sobre todo mantener la concentración por encima de la CMI el mayor tiempo posible, y para eso importan más el intervalo entre dosis y la eliminación que la rapidez de absorción.
+3. Cuando la CMI supera la concentración máxima, 5.35 mg/L: entonces la curva nunca la alcanza.
 :::
 
-Es la altura del rectángulo con base $[a,b]$ que tiene la misma área que la región bajo la curva. Por el **teorema del valor medio para integrales**, si $f$ es continua, existe $c\in[a,b]$ con $f(c)=\bar f$.
-
-::: {.desplegable titulo="Ejemplo: la concentración promedio entre dosis"}
-Si entre dos dosis la concentración es $C(t)=10e^{-0.2t}$ mg/L durante $\tau=6$ h,
-$$\bar C=\frac16\int_0^610e^{-0.2t}\,dt=\frac{50\left(1-e^{-1.2}\right)}6\approx5.82\ \text{mg/L}.$$
-La concentración promedio en el estado estacionario es $\frac{\mathrm{AUC}_\tau}\tau$; es la cifra que se compara con el intervalo terapéutico.
-:::
-
-## Explore. Área entre dos formulaciones
+## Explore 2. Dos formulaciones con la misma dosis
 
 Ambas formulaciones liberan la misma dosis; la oscura se absorbe más rápido que la clara. La lectura da el área bajo cada una y su cociente.
 
@@ -44,35 +113,105 @@ Ambas formulaciones liberan la misma dosis; la oscura se absorbe más rápido qu
 
 1. Con $b=24$, compare las dos áreas. ¿Por qué son casi iguales, aunque las curvas sean distintas?
 2. ¿En qué intervalo es mayor la concentración de la formulación lenta?
+3. Con $b=2$, ¿qué formulación da más exposición? ¿Qué significa para un analgésico, del que se quiere un efecto rápido?
 
 ::: {.desplegable titulo="Respuestas"}
-1. El área total depende de la dosis absorbida y de la eliminación, no de la rapidez de absorción: ambas formulaciones dan la misma exposición total, pero con picos distintos.
+1. El área total depende de la dosis absorbida y de la eliminación, no de la rapidez de absorción: ambas formulaciones dan la misma exposición total, pero con picos distintos. Por eso los estudios de bioequivalencia comparan también la concentración máxima y el tiempo en que se alcanza.
 2. Después del cruce de las curvas: la formulación lenta tiene un pico menor y más tardío, y mantiene concentraciones más altas al final.
+3. La rápida: en las primeras horas su área es mucho mayor. El área entre las dos curvas en $[0,2]$ mide cuánta exposición temprana se pierde con la formulación lenta.
 :::
+
+## Valor promedio de una función
+
+El promedio de $n$ números es su suma dividida entre $n$. Si se toman $n$ valores igualmente espaciados de una función continua en $[a,b]$, con $\Delta x=\frac{b-a}n$,
+$$\frac{f(x_1)+\cdots+f(x_n)}n=\frac1{b-a}\sum_{i=1}^nf(x_i)\,\Delta x\ \xrightarrow[n\to\infty]{}\ \frac1{b-a}\int_a^bf(x)\,dx.$$
+La suma se convierte en una integral y $n$ en la longitud del intervalo.
+
+::: {#def-promedio}
+## Valor promedio de una función
+El **valor promedio** de una función integrable $f$ en $[a,b]$ es
+$$\bar f=\frac1{b-a}\int_a^bf(x)\,dx.$$
+:::
+
+Geométricamente, $\bar f$ es la altura del rectángulo de base $[a,b]$ que tiene **la misma área** que la región bajo la gráfica. Por el **teorema del valor medio para integrales**, si $f$ es continua existe al menos un $c$ en $[a,b]$ con $f(c)=\bar f$: la concentración pasa por su valor promedio en algún momento del intervalo.
+
+### Ejemplo resuelto: la concentración promedio entre dosis
+
+**Problema.** Entre dos dosis, la concentración de un fármaco es $C(t)=10e^{-0.2t}$ mg/L durante $\tau=6$ h. Calcule la concentración promedio y el instante en que la concentración la iguala.
+
+**Paso 1. Área.** $\displaystyle\int_0^610e^{-0.2t}\,dt=-50e^{-0.2t}\Big|_0^6=50\left(1-e^{-1.2}\right)\approx34.94$ mg·h/L.
+
+**Paso 2. Promedio.** $\bar C=\frac{34.94}6\approx5.82$ mg/L.
+
+**Paso 3. ¿Cuándo vale eso la concentración?** $10e^{-0.2c}=5.82$ da $c=-5\ln0.582\approx2.70$ h.
+
+**Interpretación.** El promedio no es el promedio de los extremos, $\frac{10+3.01}2=6.5$ mg/L: la curva pasa más tiempo con valores bajos que con valores altos, y el promedio verdadero es menor. El instante $c=2.70$ h está antes de la mitad del intervalo. En el estado estacionario, la concentración promedio se calcula exactamente así, $\bar C_{ss}=\frac{\mathrm{AUC}_\tau}\tau$, y es la cifra que se compara con la ventana terapéutica al ajustar un régimen.
+
+## Explore 3. El rectángulo de igual área
+
+La curva oscura es $C(t)=10e^{-0.2t}$ y la recta clara está a la altura del valor promedio en $[0,b]$. La lectura da las dos áreas y su cociente.
+
+::: {.grafica f="10*exp(-0.2*x)" g="50*(1-exp(-0.2*b))/b" integral="0, b" controles="b: 0.5, 6, 20, 0.05" etiquetas="b: Duración del intervalo en horas, τ" nombre="C" nombre2="el rectángulo" unidades-area="mg·h/L" x="-0.5,20.5" y="-0.8,11" ejes="t (h), C (mg/L)"}
+:::
+
+1. ¿Por qué el cociente de las áreas es siempre 100 %?
+2. ¿Dónde corta la recta del promedio a la curva? Compare con la mitad del intervalo para $\tau=6$ y $\tau=20$.
+3. ¿Qué le ocurre al promedio cuando $\tau$ crece mucho? ¿Por qué un intervalo de dosificación muy largo es un problema?
+
+::: {.desplegable titulo="Respuestas"}
+1. Por definición del promedio: el rectángulo de altura $\bar C$ y base $\tau$ tiene área $\bar C\,\tau=\int_0^\tau C$.
+2. Para $\tau=6$, en $t=2.70$ h, antes de la mitad (3 h). Para $\tau=20$, el promedio es 2.45 mg/L y la curva lo alcanza en $t=7.0$ h, muy antes de la mitad (10 h).
+3. Tiende a cero, como $\frac{50}\tau$: casi toda la exposición ocurre al principio y durante mucho tiempo la concentración es muy baja. Un promedio razonable puede esconder largos periodos fuera de la ventana terapéutica.
+:::
+
+### Ejemplo resuelto: un ritmo biológico
+
+**Problema.** La temperatura corporal sigue un ritmo circadiano, $T(t)=37+0.5\cos\left(\frac\pi{12}(t-17)\right)$ °C. Calcule su promedio a lo largo de un día.
+
+**Paso 1. Separar la integral.**
+$$\bar T=\frac1{24}\int_0^{24}37\,dt+\frac{0.5}{24}\int_0^{24}\cos\left(\frac\pi{12}(t-17)\right)dt.$$
+
+**Paso 2. Primera parte.** $\frac1{24}\cdot37\cdot24=37$.
+
+**Paso 3. Segunda parte.** Con la sustitución lineal, la antiderivada del coseno es $\frac{12}\pi\operatorname{sen}\left(\frac\pi{12}(t-17)\right)$, y entre 0 y 24 el argumento recorre un periodo completo, de $-\frac{17\pi}{12}$ a $\frac{7\pi}{12}$; como el seno tiene periodo $2\pi$, los dos valores coinciden y la integral es cero.
+
+**Conclusión.** $\bar T=37$ °C. Las áreas por encima y por debajo de la recta $T=37$ se compensan: en un periodo completo, el promedio de una oscilación sinusoidal es su línea central.
 
 ## Ejercicios
 
-1.  Encuentre el área entre $y=x$ y $y=x^2$.
+1.  Encuentre el área entre $y=\sqrt x$ y $y=x^2$.
 
     ::: {.desplegable titulo="Solución"}
-    Se cortan en $0$ y $1$, con $x\geq x^2$: $\int_0^1(x-x^2)\,dx=\frac16$.
+    Se cortan en 0 y 1, con $\sqrt x\geq x^2$ en medio: $\int_0^1\left(x^{1/2}-x^2\right)dx=\frac23-\frac13=\frac13$.
     :::
 
 2.  Calcule el valor promedio de $f(x)=\operatorname{sen}x$ en $[0,\pi]$.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac1\pi\int_0^\pi\operatorname{sen}x\,dx=\frac2\pi\approx0.64$.
+    $\frac1\pi\int_0^\pi\operatorname{sen}x\,dx=\frac1\pi\left[-\cos x\right]_0^\pi=\frac2\pi\approx0.64$. Es la razón entre el valor promedio y el valor máximo de una corriente alterna rectificada.
     :::
 
-3.  La temperatura corporal es $T(t)=36.8+0.4\cos\left(\frac\pi{12}(t-17)\right)$. ¿Cuál es su promedio en un día?
+3.  Dos formulaciones producen $C_1(t)=12te^{-0.5t}$ y $C_2(t)=6te^{-0.5t}$ mg/L. Calcule el área entre ambas curvas de 0 a 4 h e interprétela.
 
     ::: {.desplegable titulo="Solución"}
-    En un periodo completo, la integral del coseno es cero: el promedio es $36.8$ °C.
+    $C_1\geq C_2$, y la diferencia es $6te^{-0.5t}$. Por partes (sección 4.6), $\int_0^46te^{-0.5t}\,dt=\left[-(12t+24)e^{-0.5t}\right]_0^4=24-72e^{-2}\approx14.3$ mg·h/L: la exposición adicional que da la primera formulación en las primeras 4 h.
+    :::
+
+4.  En estado estacionario, un fármaco administrado cada 8 h tiene $\mathrm{AUC}_{0-8}=96$ mg·h/L. Calcule la concentración promedio y diga si está en una ventana terapéutica de 10 a 15 mg/L.
+
+    ::: {.desplegable titulo="Solución"}
+    $\bar C_{ss}=\frac{96}8=12$ mg/L, dentro de la ventana. (Eso no garantiza que la concentración esté dentro de la ventana todo el tiempo: el máximo y el mínimo deben revisarse por separado.)
+    :::
+
+5.  Encuentre $k$ tal que la recta $y=k$ divida en dos partes de igual área la región entre $y=x^2$ y $y=4$.
+
+    ::: {.desplegable titulo="Solución"}
+    El área total es $\int_{-2}^2(4-x^2)\,dx=\frac{32}3$. La parte bajo $y=k$ es $\int_{-\sqrt k}^{\sqrt k}(k-x^2)\,dx=\frac43k^{3/2}$. Se pide $\frac43k^{3/2}=\frac{16}3$, es decir, $k^{3/2}=4$ y $k=4^{2/3}\approx2.52$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-El área entre curvas se calcula integrando la diferencia "de arriba menos de abajo", y el valor promedio es la integral dividida entre la longitud del intervalo.
+El área entre curvas se calcula integrando «arriba menos abajo», partiendo el intervalo en los cruces. El valor promedio es la integral dividida entre la longitud del intervalo: la altura del rectángulo con la misma área. En farmacia miden la exposición por encima de la CMI, la diferencia entre formulaciones y la concentración promedio entre dosis.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

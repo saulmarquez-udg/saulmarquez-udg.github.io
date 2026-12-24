@@ -1,26 +1,60 @@
 ---
 title: "4.9. Integrales impropias: el AUC hasta el infinito"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
-description: "Integrales sobre intervalos infinitos o con integrandos no acotados, la extrapolación del AUC y las funciones de densidad de probabilidad."
+description: "Integrales con límites infinitos o integrandos no acotados, el criterio de las potencias, el AUC hasta infinito y la respuesta al problema de bioequivalencia, el área extrapolada, la depuración y las densidades de probabilidad."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-La exposición total a un fármaco es el área bajo $C(t)$ desde $0$ hasta $\infty$: el fármaco nunca se elimina por completo. ¿Puede ser finita el área de una región infinitamente larga?
+La exposición total a un fármaco no termina a las 12 horas: la concentración tiende a cero, pero nunca se anula, y el AUC completo es el área bajo la curva desde 0 hasta infinito. ¿Puede ser finita el área de una región infinitamente larga? La respuesta, que a primera vista parece paradójica, es que sí, siempre que la curva se acerque al eje lo bastante rápido.
+
+## Definición
+
+Una integral con un límite infinito, o con un integrando que crece sin cota, se llama **impropia**. No se puede calcular con sumas de Riemann, que necesitan un intervalo acotado y una función acotada; se define con un límite de integrales ordinarias.
 
 ::: {#def-impropia}
-## Integral impropia
+## Integrales impropias
+Si $f$ es continua en $[a,\infty)$, se define
 $$\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx.$$
-Si el límite existe, la integral **converge**; si no, **diverge**. Del mismo modo, si $f$ no está acotada cerca de $a$, $\int_a^bf=\lim_{t\to a^+}\int_t^bf$.
+Si el límite existe, la integral **converge**; si no, **diverge**. Del mismo modo, si $f$ es continua en $(a,b]$ y no está acotada cerca de $a$,
+$$\int_a^bf(x)\,dx=\lim_{t\to a^+}\int_t^bf(x)\,dx.$$
+Las integrales de $-\infty$ a $\infty$ se separan en un punto, $\int_{-\infty}^\infty f=\int_{-\infty}^0f+\int_0^\infty f$, y convergen sólo si convergen las dos partes.
 :::
 
-## Ejemplos
+### Ejemplo resuelto: dos que convergen y una que diverge
 
-- $\displaystyle\int_0^\infty C_0e^{-kt}\,dt=\lim_{b\to\infty}\frac{C_0}k\left(1-e^{-kb}\right)=\frac{C_0}k$. La exposición total es finita.
-- $\displaystyle\int_1^\infty\frac{dx}{x^p}$ converge si $p>1$ (vale $\frac1{p-1}$) y diverge si $p\leq1$. En particular, $\int_1^\infty\frac{dx}x=\infty$, aunque $\frac1x\to0$.
-- $\displaystyle\int_0^1\frac{dx}{\sqrt x}=\lim_{t\to0^+}\left(2-2\sqrt t\right)=2$: un integrando no acotado puede encerrar un área finita.
+**(a)** $\displaystyle\int_1^\infty\frac{dx}{x^2}$.
 
-## Explore. ¿Converge el área?
+**Paso 1. Integral hasta $b$.** $\displaystyle\int_1^b\frac{dx}{x^2}=\left[-\frac1x\right]_1^b=1-\frac1b$.
+
+**Paso 2. Límite.** $\displaystyle\lim_{b\to\infty}\left(1-\frac1b\right)=1$. La integral converge y vale 1.
+
+**(b)** $\displaystyle\int_1^\infty\frac{dx}x$.
+
+**Paso 1.** $\displaystyle\int_1^b\frac{dx}x=\ln b$.
+
+**Paso 2.** $\ln b\to\infty$: la integral diverge, aunque el integrando tienda a cero.
+
+**(c)** $\displaystyle\int_0^1\frac{dx}{\sqrt x}$. El integrando no está acotado cerca de 0.
+
+**Paso 1.** $\displaystyle\int_t^1x^{-1/2}\,dx=\left[2\sqrt x\right]_t^1=2-2\sqrt t$.
+
+**Paso 2.** $\displaystyle\lim_{t\to0^+}\left(2-2\sqrt t\right)=2$. Converge: un integrando no acotado puede encerrar un área finita.
+
+Los dos primeros incisos muestran que la convergencia depende de **qué tan rápido decrece el integrando**: $\frac1{x^2}$ decrece lo suficiente para que el área total sea finita, y $\frac1x$ no.
+
+::: {#thm-potencias}
+## Integrales de potencias
+$$\int_1^\infty\frac{dx}{x^p}\ \text{converge si }p>1\ \left(\text{y vale }\tfrac1{p-1}\right)\text{ y diverge si }p\leq1.$$
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $p\neq1$, $\int_1^bx^{-p}\,dx=\frac{b^{1-p}-1}{1-p}$. Si $p>1$, el exponente $1-p$ es negativo y $b^{1-p}\to0$, así que el límite es $\frac{-1}{1-p}=\frac1{p-1}$. Si $p<1$, $b^{1-p}\to\infty$ y la integral diverge. El caso $p=1$ es el inciso (b).
+:::
+
+Las exponenciales decrecientes decrecen más rápido que cualquier potencia, de modo que sus integrales hasta infinito siempre convergen, como ocurre con todas las curvas de concentración: $\displaystyle\int_0^\infty e^{-kt}\,dt=\lim_{b\to\infty}\frac{1-e^{-kb}}k=\frac1k$.
+
+## Explore 1. ¿Converge el área?
 
 La curva oscura es $\frac1x$ y la clara $\frac1{x^2}$. La lectura da el área bajo cada una desde 1 hasta $b$.
 
@@ -29,47 +63,140 @@ La curva oscura es $\frac1x$ y la clara $\frac1{x^2}$. La lectura da el área ba
 
 1. ¿Qué pasa con cada área al aumentar $b$?
 2. Con $b=200$, ¿cuánto vale el área bajo $\frac1x$? ¿Qué número es?
+3. Las dos curvas se ven casi iguales para $x$ grande. ¿Por qué una área converge y la otra no?
 
 ::: {.desplegable titulo="Respuestas"}
-1. La de $\frac1{x^2}$ se acerca a $1$; la de $\frac1x$ sigue creciendo, cada vez más despacio, sin límite.
+1. La de $\frac1{x^2}$ se acerca a 1; la de $\frac1x$ sigue creciendo, cada vez más despacio, sin límite.
 2. $\ln200\approx5.30$: el área hasta $b$ es $\ln b$, que tiende a infinito.
+3. Lo que importa es el área de las colas. Entre $x$ y $2x$, el área bajo $\frac1x$ es siempre $\ln2\approx0.69$, sin importar lo grande que sea $x$: cada duplicación añade lo mismo, y hay infinitas duplicaciones. Bajo $\frac1{x^2}$, esa área es $\frac1{2x}$, que se reduce a la mitad en cada duplicación, y la suma total es finita.
+:::
+
+## El AUC hasta infinito
+
+### Aplicación: la exposición total de las dos tabletas
+
+**Problema.** Las curvas del problema 4.1 son $C_R(t)=60\left(e^{-0.35t}-e^{-1.8t}\right)$ para la referencia y $C_G(t)=68\left(e^{-0.35t}-e^{-1.2t}\right)$ para el genérico, en mg/L. Calcule el $\mathrm{AUC}_{0-\infty}$ de cada una y su cociente.
+
+**Paso 1. Fórmula general.** Para una curva de absorción y eliminación $A\left(e^{-kt}-e^{-k_at}\right)$, como $\int_0^\infty e^{-kt}\,dt=\frac1k$,
+$$\int_0^\infty A\left(e^{-kt}-e^{-k_at}\right)dt=A\left(\frac1k-\frac1{k_a}\right).$$
+
+**Paso 2. Referencia.** $\mathrm{AUC}_R=60\left(\frac1{0.35}-\frac1{1.8}\right)=60(2.857-0.556)\approx138.1$ mg·h/L.
+
+**Paso 3. Genérico.** $\mathrm{AUC}_G=68\left(\frac1{0.35}-\frac1{1.2}\right)=68(2.857-0.833)\approx137.6$ mg·h/L.
+
+**Paso 4. Cociente.** $\frac{\mathrm{AUC}_G}{\mathrm{AUC}_R}\approx0.996=99.6\ \%$.
+
+**Interpretación.** Las dos tabletas entregan prácticamente la misma cantidad de fármaco, aunque sus curvas sean muy distintas: el cociente está dentro del intervalo de 80 a 125 % que exige la norma. Es la respuesta a la pregunta del problema 4.1 en lo que toca a la exposición total. Pero el AUC no basta para declarar la bioequivalencia: las áreas casi coinciden, mientras que la concentración máxima y el tiempo en que se alcanza son distintos.
+
+## Explore 2. Las dos tabletas
+
+La oscura es la referencia y la clara el genérico. La lectura da las dos áreas entre 0 y $b$ y el cociente genérico/referencia.
+
+::: {.grafica f="60*(exp(-0.35*x)-exp(-1.8*x))" g="68*(exp(-0.35*x)-exp(-1.2*x))" integral="0, b" controles="b: 0.5, 4, 40, 0.1" etiquetas="b: Tiempo en horas, b" nombre="la referencia" nombre2="el genérico" unidades-area="mg·h/L" x="-0.5,24" y="-2,40" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $b=2$, ¿cuál es el cociente? ¿Y con $b=12$ y $b=40$?
+2. ¿A partir de qué tiempo el cociente queda dentro del intervalo de 80 a 125 %?
+
+::: {.desplegable titulo="Respuestas"}
+1. Con $b=2$, el cociente es de un 86 %: el genérico se absorbe más despacio y al principio ha entregado menos. Con $b=12$ sube a un 99 %, y con $b=40$ se estabiliza en 99.6 %.
+2. Hacia $b\approx1.2$ h ya supera el 80 %. Por eso las normas piden el AUC hasta el final del muestreo y hasta infinito, no el de las primeras horas, que depende de la rapidez de absorción.
 :::
 
 ## El AUC extrapolado
 
 En la práctica, las muestras terminan en un último tiempo $t_n$ con concentración $C_n$. Si a partir de ahí la eliminación es exponencial con constante $k$,
 $$\mathrm{AUC}_{0\text{–}\infty}=\mathrm{AUC}_{0\text{–}t_n}+\int_{t_n}^\infty C_ne^{-k(t-t_n)}\,dt=\mathrm{AUC}_{0\text{–}t_n}+\frac{C_n}k.$$
-Para los datos de la [entrada 4.8](u4-trapecio.qmd), con $k=\frac{\ln(3.4/1.7)}4\approx0.173$ h$^{-1}$ a partir de las dos últimas muestras, la cola vale $\frac{1.7}{0.173}\approx9.8$ y $\mathrm{AUC}_{0\text{–}\infty}\approx58.6+9.8=68.4$ mg·h/L. Las guías de bioequivalencia piden que la parte extrapolada no supere el 20 % del total; aquí es el 14 %.
+
+### Ejemplo resuelto: la tableta de referencia
+
+**Paso 1. AUC observado.** Con la regla del trapecio (sección 4.8), $\mathrm{AUC}_{0-12}\approx129.2$ mg·h/L.
+
+**Paso 2. Constante de eliminación.** Las tres últimas muestras, 3.6, 1.8 y 0.9 mg/L a las 8, 10 y 12 h, se reducen a la mitad cada 2 h: la vida media es de 2 h y $k=\frac{\ln2}2\approx0.347$ h⁻¹.
+
+**Paso 3. Área extrapolada.** $\frac{C_n}k=\frac{0.9}{0.347}\approx2.6$ mg·h/L.
+
+**Paso 4. Total.** $\mathrm{AUC}_{0-\infty}\approx129.2+2.6=131.8$ mg·h/L.
+
+**Interpretación.** La parte extrapolada es el 2 % del total. Las guías de bioequivalencia piden que no supere el 20 %; si lo hiciera, el muestreo habría terminado demasiado pronto. (La calculadora de la sección 4.8 hace este cálculo con una regresión sobre los tres últimos puntos.)
+
+::: {.grafica f="0.9*exp(-0.3466*(x-12))" integral="12, b" tenue="2.597" controles="b: 12, 16, 40, 0.1" etiquetas="b: Límite superior en horas, b" nombre="la cola" unidades-area="mg·h/L" x="11,40" y="-0.1,3" desde="12" ejes="t (h), mg/L y mg·h/L"}
+:::
+
+La curva es la cola exponencial que se supone después de la última muestra. Mueva $b$: ¿cuántas vidas medias después de las 12 h se ha acumulado el 99 % del área de la cola?
+
+::: {.desplegable titulo="Respuesta"}
+El área entre 12 y $b$ es $\frac{0.9}k\left(1-e^{-k(b-12)}\right)$; el 99 % se alcanza cuando $e^{-k(b-12)}=0.01$, es decir, $b-12=\frac{\ln100}k\approx13.3$ h: unas 6.6 vidas medias.
+:::
+
+### Aplicación: la depuración
+
+La **depuración** (o aclaramiento) de un fármaco, el volumen de plasma que el organismo limpia por unidad de tiempo, se calcula con el AUC hasta infinito: $CL=\frac{\text{dosis}}{\mathrm{AUC}_{0-\infty}}$. Tras un bolo de 500 mg con $C(t)=20e^{-0.25t}$ mg/L, $\mathrm{AUC}=\frac{20}{0.25}=80$ mg·h/L y $CL=\frac{500}{80}=6.25$ L/h.
 
 ## Densidades de probabilidad
 
-Una función $f\geq0$ con $\int_{-\infty}^\infty f=1$ es una **densidad**: $P(a\leq X\leq b)=\int_a^bf(x)\,dx$. El tiempo que una molécula permanece en el organismo con eliminación de primer orden tiene densidad $f(t)=ke^{-kt}$ para $t\geq0$. Su media es
-$$\int_0^\infty t\,ke^{-kt}\,dt=\frac1k,$$
-el tiempo medio de residencia de la entrada 4.6. La probabilidad de que una molécula siga en el cuerpo después de una vida media es $e^{-\ln2}=\frac12$, como era de esperar.
+Una función $f\geq0$ con $\int_{-\infty}^\infty f(x)\,dx=1$ es una **densidad de probabilidad**: la probabilidad de que una variable aleatoria caiga en $[a,b]$ es $\int_a^bf(x)\,dx$, y su media es $\mu=\int_{-\infty}^\infty xf(x)\,dx$.
+
+Un ejemplo importante es la **densidad exponencial**, $f(t)=ke^{-kt}$ para $t\geq0$, que describe el tiempo que permanece una molécula de fármaco en el organismo antes de eliminarse, o el que tarda en desintegrarse un núcleo radiactivo.
+
+- **Área total.** $\int_0^\infty ke^{-kt}\,dt=k\cdot\frac1k=1$.
+- **Probabilidad de seguir en el organismo después de $t$.** $\int_t^\infty ke^{-ks}\,ds=e^{-kt}$: la fracción de la dosis que queda.
+- **Media.** Por partes (sección 4.6), $\int_0^\infty t\,ke^{-kt}\,dt=\frac1k$.
+
+Ese tiempo medio, que en farmacocinética se llama tiempo medio de residencia, es $\frac1k=\frac{t_{1/2}}{\ln2}\approx1.44\,t_{1/2}$: en promedio, una molécula permanece en el organismo casi una vida media y media. La densidad normal también cumple $\int_{-\infty}^\infty\varphi(z)\,dz=1$, aunque esa integral no puede calcularse con antiderivadas elementales.
+
+## Explore 3. La densidad exponencial
+
+La curva es $f(t)=ke^{-kt}$; el área sombreada es la probabilidad de que una molécula se elimine antes del tiempo $b$.
+
+::: {.grafica f="k*exp(-k*x)" integral="0, b" controles="k: 0.1, 0.5, 1.5, 0.01; b: 0, 2, 15, 0.01" etiquetas="k: Constante de eliminación, k; b: Tiempo en horas, b" nombre="f" x="-0.3,15" y="-0.08,1.6" ejes="t (h), densidad"}
+:::
+
+1. Coloque $b$ en la vida media, $\frac{\ln2}k$. ¿Cuánto vale el área?
+2. Coloque $b$ en la media, $\frac1k$. ¿Qué probabilidad hay de eliminarse antes? ¿Depende de $k$?
+3. ¿Por qué, si la media es $\frac1k$, la mayoría de las moléculas se eliminan antes de la media?
+
+::: {.desplegable titulo="Respuestas"}
+1. 0.5 para cualquier $k$: la vida media es la mediana de la distribución.
+2. $1-e^{-1}\approx0.632$, sea cual sea $k$.
+3. Porque la distribución es asimétrica: unas pocas moléculas permanecen mucho tiempo y jalan la media hacia la derecha. La mediana ($0.69/k$) es menor que la media ($1/k$).
+:::
 
 ## Ejercicios
 
 1.  Calcule $\displaystyle\int_0^\infty te^{-t}\,dt$.
 
     ::: {.desplegable titulo="Solución"}
-    Por partes, $\left[-(t+1)e^{-t}\right]_0^b\to1$.
+    Por partes, $\int_0^bte^{-t}\,dt=\left[-(t+1)e^{-t}\right]_0^b=1-(b+1)e^{-b}\to1$, porque la exponencial domina a $b+1$.
     :::
 
-2.  ¿Converge $\displaystyle\int_1^\infty\frac{dx}{x\sqrt x}$?
+2.  ¿Converge $\displaystyle\int_1^\infty\frac{dx}{x\sqrt x}$? ¿Y $\displaystyle\int_0^4\frac{dx}{\sqrt{4-x}}$?
 
     ::: {.desplegable titulo="Solución"}
-    Sí: $p=\frac32>1$, y vale $\frac1{1/2}=2$.
+    La primera sí: $p=\frac32>1$, y vale $\frac1{1/2}=2$. La segunda no está acotada cerca de 4: $\int_0^t(4-x)^{-1/2}\,dx=\left[-2\sqrt{4-x}\right]_0^t=4-2\sqrt{4-t}\to4$. También converge.
     :::
 
-3.  Tras una dosis IV de 500 mg, $C(t)=12e^{-0.25t}$ mg/L. Calcule el AUC total y el aclaramiento $\mathrm{CL}=\frac{\text{Dosis}}{\mathrm{AUC}}$.
+3.  Calcule $\displaystyle\int_{-\infty}^\infty\frac{dx}{1+x^2}$.
 
     ::: {.desplegable titulo="Solución"}
-    $\mathrm{AUC}=\frac{12}{0.25}=48$ mg·h/L y $\mathrm{CL}=\frac{500}{48}\approx10.4$ L/h.
+    Se separa en 0: $\int_0^b\frac{dx}{1+x^2}=\arctan b\to\frac\pi2$, y por simetría la otra mitad también vale $\frac\pi2$. Total: $\pi$.
+    :::
+
+4.  Tras una dosis IV de 600 mg, $C(t)=12e^{-0.25t}$ mg/L. Calcule el AUC total y la depuración.
+
+    ::: {.desplegable titulo="Solución"}
+    $\mathrm{AUC}=\frac{12}{0.25}=48$ mg·h/L y $CL=\frac{600}{48}=12.5$ L/h.
+    :::
+
+5.  El tiempo de degradación de un lote sigue una densidad exponencial con $k=0.05$ mes⁻¹. Calcule la probabilidad de que una unidad se degrade antes de 12 meses y el tiempo medio.
+
+    ::: {.desplegable titulo="Solución"}
+    $P(T\leq12)=1-e^{-0.6}\approx0.45$; la media es $\frac1{0.05}=20$ meses.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Una región infinita puede tener área finita: la integral impropia es un límite de integrales ordinarias. Así se calcula la exposición total a un fármaco y se trabaja con densidades de probabilidad.
+Una región infinita puede tener área finita: la integral impropia es un límite de integrales ordinarias, y converge si el integrando decae lo bastante rápido. Así se calcula la exposición total a un fármaco, se completa el AUC medido con el área extrapolada, se obtiene la depuración y se trabaja con densidades de probabilidad.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

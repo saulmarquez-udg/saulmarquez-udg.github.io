@@ -1,37 +1,170 @@
 ---
 title: "4.6. Integración por partes"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
-description: "La regla del producto al revés, con aplicaciones al área bajo curvas de Bateman y al tiempo medio de residencia."
+description: "La regla del producto leída al revés: la fórmula de integración por partes, su interpretación geométrica, la elección de u con LIATE, el método tabular, las integrales cíclicas, la excreción urinaria y el tiempo medio de residencia."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
+La regla de sustitución invierte la regla de la cadena. La regla del producto también tiene su versión inversa, y es la herramienta para integrar **productos de funciones de familias distintas**, como $te^{-kt}$, que aparece en la farmacocinética de la dosis oral, o $x\ln x$. Ninguna sustitución resuelve $\int te^{-kt}\,dt$: con $u=-kt$ queda una $t$ suelta, y con $u=t$ no se gana nada.
+
+## La fórmula
+
+Si se integra la fórmula diferencial $d(uv)=u\,dv+v\,du$, se obtiene $uv=\int u\,dv+\int v\,du$, y al despejar resulta la fórmula de **integración por partes**.
+
 ::: {#thm-partes}
 ## Integración por partes
+Si $u$ y $v$ son funciones derivables,
 $$\int u\,dv=uv-\int v\,du,\qquad\int_a^bu\,dv=\Bigl[uv\Bigr]_a^b-\int_a^bv\,du.$$
 :::
 
-Se obtiene al integrar la regla del producto, $(uv)'=u'v+uv'$. Sirve cuando el integrando es un producto de funciones de familias distintas. Conviene elegir como $u$ la función que se simplifica al derivar (un polinomio, un logaritmo) y como $dv$ la que se integra con facilidad (una exponencial, un seno).
+La fórmula cambia una integral por otra, y es útil cuando la nueva, $\int v\,du$, es más sencilla que la original. Todo depende de cómo se reparta el integrando entre $u$ y $dv$: conviene que $u$ **se simplifique al derivarla**, como $x$ o $\ln x$, y que $dv$ **sea fácil de integrar**, como $e^x\,dx$ o $\operatorname{sen}x\,dx$.
 
-## Ejemplos
+::: {.callout-tip icon=false}
+## La regla LIATE
+Para elegir $u$, recorra el orden **L**ogaritmos, **I**nversas trigonométricas, **A**lgebraicas, **T**rigonométricas, **E**xponenciales. La primera familia que aparezca en el integrando es una buena $u$, y el resto es $dv$. Funciona porque las primeras se simplifican al derivarse (la derivada de $\ln x$ es $\frac1x$, una potencia) y las últimas no se complican al integrarse.
+:::
 
-- $\displaystyle\int te^{-kt}\,dt$: con $u=t$, $dv=e^{-kt}dt$, se tiene $v=-\frac1ke^{-kt}$ y
-$$\int te^{-kt}\,dt=-\frac tke^{-kt}+\frac1k\int e^{-kt}\,dt=-\frac{e^{-kt}}{k^2}(kt+1)+C.$$
-- $\displaystyle\int\ln x\,dx$: con $u=\ln x$, $dv=dx$, queda $x\ln x-x+C$.
-- $\displaystyle\int x^2e^x\,dx$: aplicando la regla dos veces, $e^x(x^2-2x+2)+C$.
-- $\displaystyle\int e^x\cos x\,dx$: aplicándola dos veces reaparece la integral original, y al despejarla queda $\frac{e^x}2(\operatorname{sen}x+\cos x)+C$.
+## Explore 1. La fórmula es una cuenta de áreas
+
+La curva describe a $v$ como función de $u$ entre los puntos $(u_1,v_1)$ y $(u_2,v_2)$. El área bajo la curva (respecto al eje $u$) es $\int v\,du$; el área a su izquierda (respecto al eje $v$) es $\int u\,dv$. Juntas forman el rectángulo grande menos el pequeño.
+
+```{=html}
+<div class="widget partes">
+  <canvas id="pa-lienzo" width="760" height="340" role="img" aria-label="Interpretación geométrica de la integración por partes con dos regiones que completan un rectángulo"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="pa-et">Punto final, u₂ = 2.50</span><input id="pa-u" type="range" min="1.2" max="3" step="0.01" value="2.5" aria-label="Punto final"></label>
+  </div>
+  <p class="lectura" id="pa-lectura" aria-live="polite"></p>
+</div>
+<style>.partes canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('pa-lienzo'),cx=c.getContext('2d'),ru=document.getElementById('pa-u'),et=document.getElementById('pa-et'),le=document.getElementById('pa-lectura');
+  var W=c.width,H=c.height,izq=50,aba=34,arr=14,um=3.2,vm=3.2,u1=1;
+  function v(u){return Math.log(u)+0.8*Math.sqrt(u)-0.3;}  // creciente
+  function X(u){return izq+u/um*(W-izq-20);} function Y(t){return arr+(1-t/vm)*(H-arr-aba);}
+  function dibujar(){
+    var u2=+ru.value;et.textContent='Punto final, u₂ = '+u2.toFixed(2);cx.clearRect(0,0,W,H);
+    var v1=v(u1),v2=v(u2),i,N=200;
+    // ∫ v du: bajo la curva
+    cx.fillStyle='rgba(192,128,26,0.32)';cx.beginPath();cx.moveTo(X(u1),Y(0));
+    for(i=0;i<=N;i++){var u=u1+(u2-u1)*i/N;cx.lineTo(X(u),Y(v(u)));}cx.lineTo(X(u2),Y(0));cx.closePath();cx.fill();
+    // ∫ u dv: a la izquierda de la curva
+    cx.fillStyle='rgba(47,107,91,0.32)';cx.beginPath();cx.moveTo(X(0),Y(v1));
+    for(i=0;i<=N;i++){var u=u1+(u2-u1)*i/N;cx.lineTo(X(u),Y(v(u)));}cx.lineTo(X(0),Y(v2));cx.closePath();cx.fill();
+    // rectángulo pequeño u1 v1
+    cx.fillStyle='rgba(139,146,150,0.18)';cx.fillRect(X(0),Y(v1),X(u1)-X(0),Y(0)-Y(v1));
+    cx.strokeStyle='#8b9296';cx.setLineDash([4,4]);cx.strokeRect(X(0),Y(v2),X(u2)-X(0),Y(0)-Y(v2));cx.strokeRect(X(0),Y(v1),X(u1)-X(0),Y(0)-Y(v1));cx.setLineDash([]);
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(i=0;i<=300;i++){var u=0.62+(um-0.67)*i/300;i?cx.lineTo(X(u),Y(v(u))):cx.moveTo(X(u),Y(v(u)));}cx.stroke();cx.lineWidth=1;
+    cx.strokeStyle='#555';cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(um),Y(0));cx.moveTo(X(0),Y(0));cx.lineTo(X(0),Y(vm));cx.stroke();
+    cx.fillStyle='#333';cx.font='13px sans-serif';cx.fillText('u',X(um)-12,Y(0)+18);cx.fillText('v',X(0)-18,Y(vm)+12);
+    cx.fillText('u₁',X(u1)-6,Y(0)+18);cx.fillText('u₂',X(u2)-6,Y(0)+18);cx.fillText('v₁',X(0)-24,Y(v1)+4);cx.fillText('v₂',X(0)-24,Y(v2)+4);
+    var Ivdu=0,Iudv=0,h=(u2-u1)/2000;for(i=0;i<2000;i++){var a=u1+i*h,b=a+h;Ivdu+=h*(v(a)+v(b))/2;Iudv+=(a+b)/2*(v(b)-v(a));}
+    le.textContent='∫ v du (ocre) = '+Ivdu.toFixed(3)+'.  ∫ u dv (verde) = '+Iudv.toFixed(3)+'.  Suma = '+(Ivdu+Iudv).toFixed(3)+'.  u₂v₂ − u₁v₁ = '+(u2*v2-u1*v1).toFixed(3)+'.';
+  }
+  ru.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+Mueva $u_2$ y compruebe en la lectura que las dos áreas siempre suman $u_2v_2-u_1v_1$: el rectángulo grande menos el pequeño gris. Ésa es la fórmula $\int_{v_1}^{v_2}u\,dv=\big[uv\big]-\int_{u_1}^{u_2}v\,du$: si se conoce una de las áreas, la otra se obtiene restando.
+
+### Ejemplo resuelto: la integral de la dosis oral
+
+**Problema.** Calcule $\displaystyle\int te^{-kt}\,dt$, con $k>0$ constante.
+
+**Paso 1. Elegir $u$ y $dv$.** Hay un factor algebraico, $t$, y uno exponencial. Por LIATE, $u=t$ y $dv=e^{-kt}\,dt$.
+
+**Paso 2. Calcular $du$ y $v$.** $du=dt$ y $v=\int e^{-kt}\,dt=-\frac1ke^{-kt}$. (Al calcular $v$ no hace falta constante: cualquier antiderivada sirve.)
+
+**Paso 3. Aplicar la fórmula.**
+$$\int te^{-kt}\,dt=t\left(-\frac1ke^{-kt}\right)-\int\left(-\frac1ke^{-kt}\right)dt=-\frac tke^{-kt}+\frac1k\int e^{-kt}\,dt.$$
+La integral que queda es inmediata: el factor $t$ desapareció al derivarlo.
+
+**Paso 4. Terminar y simplificar.**
+$$-\frac tke^{-kt}-\frac1{k^2}e^{-kt}+C=-\frac{e^{-kt}}{k^2}(kt+1)+C.$$
+
+**Comprobación.** Por la regla del producto, $\frac d{dt}\left[-\frac{e^{-kt}}{k^2}(kt+1)\right]=\frac{e^{-kt}}k(kt+1)-\frac{e^{-kt}}{k^2}\cdot k=te^{-kt}$.
+
+**¿Y con la elección contraria?** Si $u=e^{-kt}$ y $dv=t\,dt$, entonces $v=\frac{t^2}2$ y la nueva integral es $\int\frac{t^2}2\cdot(-k)e^{-kt}\,dt$, con un $t^2$: peor que la original. Cuando la integral se complica, basta intercambiar los papeles.
+
+### Ejemplo resuelto: el logaritmo
+
+**Problema.** Calcule $\displaystyle\int x\ln x\,dx$.
+
+**Paso 1.** Por LIATE, el logaritmo va primero: $u=\ln x$, $dv=x\,dx$. Así $du=\frac{dx}x$ y $v=\frac{x^2}2$.
+
+**Paso 2.**
+$$\int x\ln x\,dx=\frac{x^2}2\ln x-\int\frac{x^2}2\cdot\frac1x\,dx=\frac{x^2}2\ln x-\frac12\int x\,dx=\frac{x^2}2\ln x-\frac{x^2}4+C.$$
+
+Con $u=x$ no habría funcionado: habría que integrar $\ln x$, que no es inmediato. El mismo truco, con $dv=dx$, da $\int\ln x\,dx=x\ln x-x+C$, la antiderivada que en la sección 4.2 sólo se pudo comprobar.
+
+## El método tabular
+
+Cuando $u$ es un polinomio, la fórmula se aplica varias veces seguidas, hasta que el polinomio se anula al derivarlo. El **método tabular** organiza esos pasos en dos columnas: a la izquierda se deriva $u$ hasta llegar a 0; a la derecha se integra $dv$ las mismas veces. El resultado es la suma de los productos en diagonal con signos alternados, $+,-,+,\dots$
+
+| Signo | Derivadas de $u=x^2$ | Integrales de $dv=e^{2x}dx$ |
+|:--:|:--|:--|
+| $+$ | $x^2$ | $e^{2x}$ |
+| $-$ | $2x$ | $\frac12e^{2x}$ |
+| $+$ | $2$ | $\frac14e^{2x}$ |
+| | $0$ | $\frac18e^{2x}$ |
+
+Cada fila se multiplica por la integral de la fila siguiente:
+$$\int x^2e^{2x}\,dx=x^2\cdot\tfrac12e^{2x}-2x\cdot\tfrac14e^{2x}+2\cdot\tfrac18e^{2x}+C=\frac14e^{2x}\left(2x^2-2x+1\right)+C,$$
+sin escribir tres veces la fórmula.
+
+## Integrales cíclicas
+
+A veces, después de aplicar la fórmula dos veces reaparece la integral original. Entonces se despeja como si fuera una incógnita. El ejemplo típico es el producto de una exponencial por un seno o un coseno, que aparece en los modelos de ritmos biológicos amortiguados.
+
+**Ejemplo.** Sea $I=\int e^x\operatorname{sen}x\,dx$. Con $u=\operatorname{sen}x$, $dv=e^xdx$: $I=e^x\operatorname{sen}x-\int e^x\cos x\,dx$. Otra vez, con $u=\cos x$, $dv=e^xdx$:
+$$I=e^x\operatorname{sen}x-\left(e^x\cos x+\int e^x\operatorname{sen}x\,dx\right)=e^x(\operatorname{sen}x-\cos x)-I.$$
+Despejando, $2I=e^x(\operatorname{sen}x-\cos x)$, e $I=\frac12e^x(\operatorname{sen}x-\cos x)+C$. En la segunda aplicación hay que mantener la misma elección (la trigonométrica como $u$); si se intercambia, se deshace el primer paso y se llega a la identidad inútil $I=I$.
+
+## Aplicación: excreción urinaria tras una dosis oral
+
+**Problema.** Tras una dosis oral, la velocidad de excreción urinaria de un fármaco es $r(t)=6te^{-0.5t}$ mg/h. Encuentre la cantidad excretada $A(t)$, con $A(0)=0$, la cantidad a las 4 h y el total que se llega a excretar.
+
+**Paso 1. Por partes,** con $u=6t$ y $dv=e^{-0.5t}dt$, de modo que $du=6\,dt$ y $v=-2e^{-0.5t}$:
+$$\int6te^{-0.5t}\,dt=-12te^{-0.5t}+12\int e^{-0.5t}\,dt=-12te^{-0.5t}-24e^{-0.5t}+C=-(12t+24)e^{-0.5t}+C.$$
+
+**Paso 2. Condición inicial.** $A(0)=-24+C=0$, así que $C=24$ y
+$$A(t)=24-(12t+24)e^{-0.5t}.$$
+
+**Paso 3. A las 4 h.** $A(4)=24-72e^{-2}\approx24-9.74=14.3$ mg.
+
+**Paso 4. Total.** Como $te^{-0.5t}\to0$ (la exponencial domina a cualquier potencia, sección 3.6), $\lim_{t\to\infty}A(t)=24$ mg.
+
+**Interpretación.** A las 4 h se ha excretado el 60 % de lo que llegará a excretarse. Comparar el total con la dosis permite estimar la fracción del fármaco que se elimina sin cambio por el riñón.
+
+## Explore 2. La curva de excreción
+
+La curva oscura es la velocidad de excreción $r(t)=6te^{-0.5t}$; la verde, la cantidad excretada.
+
+::: {.grafica f="6*x*exp(-0.5*x)" integral="0, b" acumulada="si" tenue="24" controles="b: 0, 4, 25, 0.05" etiquetas="b: Tiempo en horas, b" nombre="r" unidades-area="mg" x="-0.5,25" y="-1.5,27" ejes="t (h), mg/h y mg"}
+:::
+
+1. ¿En qué instante es máxima la velocidad de excreción? ¿Qué le ocurre ahí a la curva verde?
+2. ¿Cuánto tiempo hace falta para excretar el 90 % del total?
+
+::: {.desplegable titulo="Respuestas"}
+1. $r'(t)=6e^{-0.5t}(1-0.5t)=0$ en $t=2$ h. Ahí la cantidad excretada tiene su punto de inflexión: crece cada vez más rápido antes de las 2 h y cada vez más despacio después.
+2. Se necesita $A(t)=21.6$, es decir, $(12t+24)e^{-0.5t}=2.4$; numéricamente, $t\approx7.8$ h.
+:::
 
 ## Tiempo medio de residencia
 
 ¿Cuánto tiempo permanece en promedio una molécula de fármaco en el organismo? Es el **tiempo medio de residencia**,
 $$\mathrm{MRT}=\frac{\int_0^\infty t\,C(t)\,dt}{\int_0^\infty C(t)\,dt}=\frac{\mathrm{AUMC}}{\mathrm{AUC}}.$$
-Para $C(t)=C_0e^{-kt}$, el primer ejemplo con $t\to\infty$ da $\mathrm{AUMC}=\frac{C_0}{k^2}$, y como $\mathrm{AUC}=\frac{C_0}k$, resulta $\mathrm{MRT}=\frac1k$. Con $C(t)=10e^{-0.5t}$, el MRT es de 2 horas.
+El numerador, el área bajo la curva del **primer momento**, pondera cada instante por el tiempo transcurrido, igual que el promedio ponderado de una distribución. Para $C(t)=C_0e^{-kt}$, el primer ejemplo con $t\to\infty$ da $\mathrm{AUMC}=\frac{C_0}{k^2}$, y como $\mathrm{AUC}=\frac{C_0}k$, resulta $\mathrm{MRT}=\frac1k$. Con $C(t)=10e^{-0.5t}$, el MRT es de 2 horas, un poco menos de tres vidas medias de 1.39 h.
 
-## Explore. El área bajo $t\,e^{-kt}$
+## Explore 3. El área bajo $t\,e^{-kt}$
 
 La curva $C(t)=20te^{-0.5t}$ describe una absorción rápida seguida de eliminación. Su área total, por partes, es $\frac{20}{0.5^2}=80$.
 
-::: {.grafica f="20*x*exp(-0.5*x)" integral="0, b" acumulada="si" controles="b: 0, 4, 30, 0.1" etiquetas="b: Tiempo en horas, b" nombre="C" unidades-area="mg·h/L" x="-0.5,30" y="-4,90" desde="0" ejes="t (h)"}
+::: {.grafica f="20*x*exp(-0.5*x)" integral="0, b" acumulada="si" tenue="80" controles="b: 0, 4, 30, 0.1" etiquetas="b: Tiempo en horas, b" nombre="C" unidades-area="mg·h/L" x="-0.5,30" y="-4,90" desde="0" ejes="t (h)"}
 :::
 
 1. ¿Qué porcentaje del área total se acumula en las primeras 4 horas?
@@ -42,29 +175,53 @@ La curva $C(t)=20te^{-0.5t}$ describe una absorción rápida seguida de eliminac
 2. A $80$ mg·h/L.
 :::
 
+## Estrategia de integración
+
+Con la sustitución y las partes se resuelven casi todas las integrales de este curso. La dificultad ya no es aplicar un método, sino reconocer cuál conviene. Conviene recorrer estas preguntas en orden, porque las primeras son las más rápidas:
+
+| Paso | Pregunta | Acción |
+|:--:|:--|:--|
+| 1 | ¿Se puede simplificar o reescribir? | Desarrollar, dividir, usar identidades o leyes de los logaritmos. |
+| 2 | ¿Es una fórmula básica? | Usar la tabla de la sección 4.2. |
+| 3 | ¿Aparece una función y su derivada? | Sustitución. |
+| 4 | ¿Hay un trinomio cuadrado? | Completar el cuadrado y sustituir. |
+| 5 | ¿Es un producto de funciones de distinto tipo? | Partes (LIATE; tabular o cíclica). |
+
 ## Ejercicios
 
 1.  Calcule $\displaystyle\int x\cos x\,dx$.
 
     ::: {.desplegable titulo="Solución"}
-    Con $u=x$, $dv=\cos x\,dx$: $x\operatorname{sen}x+\cos x+C$.
+    Con $u=x$, $dv=\cos x\,dx$: $du=dx$, $v=\operatorname{sen}x$, y $\int x\cos x\,dx=x\operatorname{sen}x-\int\operatorname{sen}x\,dx=x\operatorname{sen}x+\cos x+C$.
     :::
 
 2.  Calcule $\displaystyle\int_1^ex\ln x\,dx$.
 
     ::: {.desplegable titulo="Solución"}
-    Con $u=\ln x$, $dv=x\,dx$: $\left[\frac{x^2}2\ln x-\frac{x^2}4\right]_1^e=\frac{e^2}4+\frac14\approx2.10$.
+    Con la antiderivada del ejemplo: $\left[\frac{x^2}2\ln x-\frac{x^2}4\right]_1^e=\left(\frac{e^2}2-\frac{e^2}4\right)-\left(0-\frac14\right)=\frac{e^2}4+\frac14\approx2.10$.
     :::
 
 3.  Calcule $\displaystyle\int\arctan x\,dx$.
 
     ::: {.desplegable titulo="Solución"}
-    Con $u=\arctan x$, $dv=dx$: $x\arctan x-\frac12\ln(1+x^2)+C$.
+    Con $u=\arctan x$, $dv=dx$: $x\arctan x-\int\frac x{1+x^2}\,dx=x\arctan x-\frac12\ln(1+x^2)+C$. La segunda integral se resolvió por sustitución.
+    :::
+
+4.  Calcule $\displaystyle\int x^3e^x\,dx$ con el método tabular.
+
+    ::: {.desplegable titulo="Solución"}
+    Derivadas: $x^3,3x^2,6x,6,0$; integrales: $e^x$ en todas las filas. Con signos alternados: $e^x\left(x^3-3x^2+6x-6\right)+C$.
+    :::
+
+5.  Cuando $k_a=k$, la concentración tras una dosis oral es $C(t)=\frac{Dk}V\,t\,e^{-kt}$. Con $\frac{Dk}V=8$ mg/(L·h) y $k=0.2$ h⁻¹, encuentre la exposición total $\int_0^\infty C\,dt$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por el primer ejemplo, $\int_0^\infty te^{-kt}\,dt=\frac1{k^2}=25$ h², así que la exposición es $8\cdot25=200$ mg·h/L.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-La integración por partes cambia la integral de un producto por otra más sencilla. En farmacocinética, permite calcular el área bajo curvas con factores $t$ y el tiempo medio de residencia.
+La integración por partes cambia la integral de un producto por otra más sencilla: $u$ debe simplificarse al derivar y $dv$ ser fácil de integrar. Geométricamente, reparte un rectángulo en dos áreas. En farmacocinética permite calcular el área bajo curvas con factores $t$, la excreción tras una dosis oral y el tiempo medio de residencia.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

@@ -1,7 +1,7 @@
 ---
 title: "4.4. El teorema fundamental del cálculo"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
-description: "La exposición acumulada, su derivada y por qué el área bajo una curva se calcula con una antiderivada."
+description: "La exposición acumulada, su derivada y por qué el área bajo una curva se calcula con una antiderivada. Evaluación de integrales definidas, la función de área de la curva normal y el teorema del cambio neto."
 date: 2026-12-20
 categories: [Cálculo para QFB]
 ---
@@ -14,6 +14,62 @@ Si $f$ es continua en $[a,b]$, la función
 $$A(x)=\int_a^x f(t)\,dt$$
 da el área acumulada desde $a$ hasta $x$. Si $f$ es la concentración de un fármaco, $A(x)$ es la exposición acumulada hasta el instante $x$. Cuando $x$ aumenta un poco, en $h$, el área aumenta en una franja delgada cuya altura es casi $f(x)$; así, $A(x+h)-A(x)\approx f(x)\,h$. Al dividir entre $h$ y tomar el límite se obtiene $A'(x)=f(x)$.
 
+Observe el cambio de nombre de la variable: dentro de la integral se escribe $t$, porque $x$ ya está ocupada como límite superior. La variable de integración es muda, como el índice de una suma: $\int_a^xf(t)\,dt$ y $\int_a^xf(s)\,ds$ son la misma función de $x$.
+
+## Explore 1. La franja que se añade
+
+La región clara es el área acumulada $A(x)$ bajo $C(t)=60\left(e^{-0.35t}-e^{-1.8t}\right)$; la franja oscura es lo que se añade al pasar de $x$ a $x+h$. La lectura compara el cociente $\frac{A(x+h)-A(x)}h$, que es la altura promedio de la franja, con la altura $C(x)$.
+
+```{=html}
+<div class="widget franja">
+  <canvas id="fr-lienzo" width="760" height="320" role="img" aria-label="Área acumulada bajo una curva de concentración y franja añadida al aumentar el extremo derecho"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="fr-et-x">Extremo derecho, x = 3.00 h</span><input id="fr-x" type="range" min="0.2" max="14" step="0.05" value="3" aria-label="Extremo derecho"></label>
+    <label class="larga"><span id="fr-et-h">Ancho de la franja, h = 2.00 h</span><input id="fr-h" type="range" min="0.02" max="3" step="0.01" value="2" aria-label="Ancho de la franja"></label>
+  </div>
+  <p class="lectura" id="fr-lectura" aria-live="polite"></p>
+</div>
+<style>.franja canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('fr-lienzo'),cx=c.getContext('2d'),rx=document.getElementById('fr-x'),rh=document.getElementById('fr-h');
+  var ex=document.getElementById('fr-et-x'),eh=document.getElementById('fr-et-h'),le=document.getElementById('fr-lectura');
+  var W=c.width,H=c.height,t0=0,t1=17,ymax=40,izq=46,der=16,arr=14,aba=34;
+  function f(t){return 60*(Math.exp(-0.35*t)-Math.exp(-1.8*t));}
+  function F(t){return 60*(-Math.exp(-0.35*t)/0.35+Math.exp(-1.8*t)/1.8);}
+  function A(x){return F(x)-F(0);}
+  function X(t){return izq+(t-t0)/(t1-t0)*(W-izq-der);} function Y(v){return arr+(1-v/ymax)*(H-arr-aba);}
+  function region(a,b,col){cx.fillStyle=col;cx.beginPath();cx.moveTo(X(a),Y(0));for(var i=0;i<=120;i++){var t=a+(b-a)*i/120;cx.lineTo(X(t),Y(f(t)));}cx.lineTo(X(b),Y(0));cx.closePath();cx.fill();}
+  function dibujar(){
+    var x=+rx.value,h=+rh.value;ex.textContent='Extremo derecho, x = '+x.toFixed(2)+' h';eh.textContent='Ancho de la franja, h = '+h.toFixed(2)+' h';
+    cx.clearRect(0,0,W,H);cx.strokeStyle='#e4ddd0';cx.lineWidth=1;cx.fillStyle='#555';cx.font='12px sans-serif';
+    for(var k=0;k<=40;k+=10){cx.beginPath();cx.moveTo(X(t0),Y(k));cx.lineTo(X(t1),Y(k));cx.stroke();cx.fillText(k,izq-24,Y(k)+4);}
+    for(var t=0;t<=16;t+=2){cx.fillText(t,X(t)-3,H-aba+16);} cx.fillText('t (h)',W-der-30,H-6);
+    region(0,x,'rgba(192,128,26,0.22)');region(x,x+h,'rgba(47,107,91,0.45)');
+    var q=(A(x+h)-A(x))/h;
+    cx.strokeStyle='#2f6b5b';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(x),Y(q));cx.lineTo(X(x+h),Y(q));cx.stroke();cx.setLineDash([]);
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(var j=0;j<=400;j++){var t=t0+(t1-t0)*j/400;j?cx.lineTo(X(t),Y(f(t))):cx.moveTo(X(t),Y(f(t)));}cx.stroke();cx.lineWidth=1;
+    cx.fillStyle='#5a2a1e';cx.beginPath();cx.arc(X(x),Y(f(x)),4,0,6.3);cx.fill();
+    cx.strokeStyle='#8b9296';cx.beginPath();cx.moveTo(X(t0),Y(0));cx.lineTo(X(t1),Y(0));cx.moveTo(X(t0),Y(0));cx.lineTo(X(t0),Y(ymax));cx.stroke();
+    le.textContent='A(x) = '+A(x).toFixed(2)+' mg·h/L. Área de la franja: '+(A(x+h)-A(x)).toFixed(3)+' mg·h/L. Cociente [A(x+h) − A(x)]/h = '+q.toFixed(3)+' mg/L. Altura C(x) = '+f(x).toFixed(3)+' mg/L.';
+  }
+  rx.addEventListener('input',dibujar);rh.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con $x=3$, reduzca $h$ de 2 a 0.02. ¿A qué valor se acerca el cociente?
+2. Con $h$ pequeño, coloque $x$ en el máximo de la concentración (cerca de 1.13 h). ¿Qué pasa si $x$ está en la parte creciente y $h$ es grande?
+3. La línea discontinua es la altura promedio de la franja. ¿Por qué siempre corta a la curva dentro de la franja?
+
+::: {.desplegable titulo="Respuestas"}
+1. A $C(3)\approx20.73$ mg/L: el cociente de incrementos del área tiende a la altura de la curva. Eso es $A'(x)=C(x)$.
+2. En la parte creciente, la franja es más alta a la derecha que a la izquierda, y el cociente es mayor que $C(x)$; al reducir $h$ la diferencia desaparece.
+3. Porque la franja tiene la misma área que el rectángulo de altura igual al cociente, y una curva continua no puede quedar toda por encima ni toda por debajo de esa altura. Es el teorema del valor medio para integrales, que se usa en la demostración del teorema fundamental.
+:::
+
+## El teorema
+
 ::: {#thm-tfc}
 ## Teorema fundamental del cálculo
 Sea $f$ continua en $[a,b]$.
@@ -23,7 +79,20 @@ Sea $f$ continua en $[a,b]$.
 (ii) Si $F$ es cualquier antiderivada de $f$, entonces $\displaystyle\int_a^b f(x)\,dx=F(b)-F(a)$.
 :::
 
-## Explore. El área acumulada y su pendiente
+::: {.desplegable titulo="Demostración"}
+**Parte (i).** Por la propiedad aditiva, $A(x+h)-A(x)=\int_x^{x+h}f(t)\,dt$. Si $m_h$ y $M_h$ son el mínimo y el máximo de $f$ en el intervalo entre $x$ y $x+h$ (existen porque $f$ es continua), la propiedad de acotación da $m_h\,h\leq\int_x^{x+h}f\leq M_h\,h$, es decir,
+$$m_h\leq\frac{A(x+h)-A(x)}h\leq M_h.$$
+Cuando $h\to0$, el intervalo se reduce al punto $x$ y, por la continuidad de $f$, tanto $m_h$ como $M_h$ tienden a $f(x)$. Por el teorema del sándwich, el cociente tiende a $f(x)$: $A'(x)=f(x)$.
+
+**Parte (ii).** Por la parte (i), $A$ es una antiderivada de $f$. Si $F$ es otra, el teorema de la antiderivada general (sección 4.2) da $F(x)=A(x)+C$. Entonces
+$$F(b)-F(a)=\big(A(b)+C\big)-\big(A(a)+C\big)=A(b)-A(a)=\int_a^bf(t)\,dt-0.$$
+:::
+
+Se escribe $F(x)\big|_a^b=F(b)-F(a)$, o también $\big[F(x)\big]_a^b$. La constante de integración se cancela en la resta y no hace falta escribirla. **Evalúe siempre primero en el límite superior y reste después el valor en el inferior**: los errores más comunes en este paso son de signo, sobre todo cuando $F(a)$ es negativo y hay que restar un negativo.
+
+Las dos partes dicen que **derivar e integrar son operaciones inversas**, como multiplicar y dividir. La parte (ii) es la que se usa para calcular. La parte (i) tiene una lectura igual de importante: derivar una cantidad acumulada devuelve la rapidez con que se acumula.
+
+## Explore 2. El área acumulada y su pendiente
 
 La curva marrón es la concentración de ibuprofeno de la referencia, $C(t)=60\left(e^{-0.35t}-e^{-1.8t}\right)$. La curva verde es la exposición acumulada $A(x)=\int_0^x C(t)\,dt$. Mueva $b$.
 
@@ -36,7 +105,7 @@ La curva marrón es la concentración de ibuprofeno de la referencia, $C(t)=60\l
 
 ::: {.desplegable titulo="Respuestas"}
 1. Coinciden: la rapidez con que se acumula la exposición es la concentración, $A'(x)=C(x)$.
-2. Cerca de $t\approx1.13$ h, donde la concentración es máxima.
+2. Cerca de $t\approx1.13$ h, donde la concentración es máxima: ahí la curva de exposición tiene su punto de inflexión.
 3. A $60\left(\frac1{0.35}-\frac1{1.8}\right)\approx138.1$ mg·h/L, el AUC total.
 :::
 
@@ -44,13 +113,111 @@ La curva marrón es la concentración de ibuprofeno de la referencia, $C(t)=60\l
 
 La parte (ii) es la que se usa para calcular: basta encontrar una antiderivada y restar sus valores en los extremos. Por ejemplo,
 $$\int_0^{12}60\left(e^{-0.35t}-e^{-1.8t}\right)dt=60\left[-\frac{e^{-0.35t}}{0.35}+\frac{e^{-1.8t}}{1.8}\right]_0^{12}\approx135.5\ \text{mg·h/L},$$
-el valor al que se acercaban las sumas de rectángulos de la [entrada 4.1](problema-4-bioequivalencia.qmd).
+el valor al que se acercaban las sumas de rectángulos de la [entrada 4.1](problema-4-bioequivalencia.qmd). Del mismo modo, el área de la sección 4.3, que con sumas de Riemann sólo se pudo estimar, se calcula en una línea:
+$$\int_0^840e^{-0.25t}\,dt=-160e^{-0.25t}\Big|_0^8=160\left(1-e^{-2}\right)\approx138.3\ \text{mg·h/L}.$$
+
+### Ejemplo resuelto: tres usos del teorema
+
+**Problema.** Calcule (a) $\displaystyle\int_1^3(x^2-2x)\,dx$; (b) $\displaystyle\int_0^{\pi/2}\cos x\,dx$; (c) $\displaystyle\frac d{dx}\int_0^xe^{-t^2}\,dt$.
+
+**(a) Paso 1. Antiderivada término a término.** $F(x)=\frac{x^3}3-x^2$.
+
+**Paso 2. Evaluar arriba y restar abajo.**
+$$\left[\frac{x^3}3-x^2\right]_1^3=(9-9)-\left(\frac13-1\right)=0-\left(-\frac23\right)=\frac23.$$
+
+**Paso 3. Interpretar.** $x^2-2x$ es negativa en $(1,2)$ y positiva en $(2,3)$. La integral es el área sobre el eje ($\frac43$) menos el área bajo el eje ($\frac23$). El área geométrica total sería $\frac43+\frac23=2$.
+
+**(b)** $\displaystyle\int_0^{\pi/2}\cos x\,dx=\operatorname{sen}x\Big|_0^{\pi/2}=1-0=1$. El área bajo un arco de coseno, una región curva, es exactamente 1.
+
+**(c)** Por la parte (i), $\displaystyle\frac d{dx}\int_0^xe^{-t^2}\,dt=e^{-x^2}$, sin calcular la integral.
+
+El inciso (c) es notable: la función $e^{-t^2}$, la de la curva normal, **no tiene una antiderivada que pueda escribirse con funciones elementales**, y sin embargo el teorema garantiza que tiene una, la función de área, y dice cuál es su derivada. Las tablas de la distribución normal son, justamente, tablas de valores de esa función de área.
+
+## Explore 3. Una antiderivada que no tiene fórmula
+
+La curva oscura es $e^{-t^2}$ y la verde es su función de área $\int_0^xe^{-t^2}\,dt$, con signo: para $x<0$ el área se recorre al revés y cuenta negativa. La línea tenue marca el valor $\frac{\sqrt\pi}2\approx0.8862$.
+
+::: {.grafica f="exp(-x^2)" integral="0, b" acumulada="si" tenue="0.8862" controles="b: -3.5, 1, 3.5, 0.01" etiquetas="b: Límite superior, x" x="-3.6,3.6" y="-1.2,1.3" ejes="t, y"}
+:::
+
+1. ¿Por qué la curva verde es creciente en todo su dominio? ¿Dónde tiene su punto de inflexión?
+2. ¿Hacia qué valor tiende cuando $x\to\infty$? ¿Y cuando $x\to-\infty$?
+3. ¿Qué fracción del área total está entre $-1$ y 1?
+
+::: {.desplegable titulo="Respuestas"}
+1. Su derivada es $e^{-x^2}>0$. Su segunda derivada es $-2xe^{-x^2}$, que cambia de signo en 0: el punto de inflexión está en el origen, donde la curva normal tiene su máximo.
+2. A $\frac{\sqrt\pi}2\approx0.886$ y a $-0.886$. El área total bajo la curva es $\sqrt\pi$, un resultado que se demuestra con integrales dobles.
+3. El área entre 0 y 1 es 0.7468, así que entre $-1$ y 1 hay $\frac{2(0.7468)}{1.7725}\approx84\ \%$ del área total. Con la escala de la distribución normal estándar, esto corresponde a $\pm\sqrt2$ desviaciones estándar.
+:::
+
+## El teorema del cambio neto
+
+La parte (ii), escrita para una función $F$ y su derivada, dice que
+$$\int_a^bF'(t)\,dt=F(b)-F(a):$$
+**la integral de una razón de cambio es el cambio neto de la cantidad**. Este enunciado, llamado teorema del cambio neto, es la forma en que el teorema fundamental se usa en todas las ciencias. La integral de la velocidad de reacción da el cambio de concentración; la de la velocidad de crecimiento, el cambio de la población; la de la velocidad de infusión, la cantidad administrada, y la de la capacidad calorífica, el calor absorbido.
+
+### Aplicación: el cambio de entalpía al calentar un gas
+
+**Problema.** La capacidad calorífica molar del nitrógeno a presión constante es
+$$C_p(T)=28.58+3.77\times10^{-3}\,T-0.50\times10^5\,T^{-2}\quad\text{J/(mol·K)}.$$
+Como $\frac{dH}{dT}=C_p$, calcule el cambio de entalpía de 1 mol al calentarlo de 300 a 400 K.
+
+**Paso 1. Plantear con el cambio neto.** $\Delta H=\displaystyle\int_{300}^{400}C_p(T)\,dT$.
+
+**Paso 2. Antiderivada término a término.** El último término es $-0.50\times10^5\,T^{-2}$, cuya antiderivada es $-0.50\times10^5\frac{T^{-1}}{-1}=\frac{0.50\times10^5}T$:
+$$\left[28.58\,T+\frac{3.77\times10^{-3}}2T^2+\frac{0.50\times10^5}T\right]_{300}^{400}.$$
+
+**Paso 3. Evaluar cada término.**
+$$28.58(100)=2858,\qquad1.885\times10^{-3}(160\,000-90\,000)=132,\qquad0.50\times10^5\left(\tfrac1{400}-\tfrac1{300}\right)=-41.7.$$
+
+**Paso 4. Sumar.** $\Delta H\approx2858+132-41.7\approx2948$ J.
+
+**Interpretación.** Se necesitan unos 2.95 kJ por mol. Si se hubiera usado una capacidad calorífica constante, igual a la de 300 K ($29.16$ J/(mol·K)), el resultado sería 2916 J, un 1 % menor: la integral toma en cuenta que $C_p$ cambia con la temperatura.
+
+::: {.grafica f="28.58+0.00377*x-50000/x^2" integral="300, b" controles="b: 300, 400, 500, 1" etiquetas="b: Temperatura final en K, T" nombre="Cₚ" unidades-area="J/mol" x="280,510" y="28,30.6" iguales="no" ejes="T (K), Cₚ (J/(mol·K))"}
+:::
+
+El área bajo $C_p(T)$ entre 300 K y la temperatura final es el cambio de entalpía; el eje vertical no empieza en cero. Mueva la temperatura final a 500 K: ¿el calor necesario para pasar de 400 a 500 K es mayor o menor que el de 300 a 400 K? ¿Por qué?
+
+::: {.desplegable titulo="Respuesta"}
+Es mayor (unos 3003 J contra 2948 J), porque $C_p$ crece con la temperatura: la franja de 400 a 500 K es un poco más alta.
+:::
 
 La regla del producto también tiene una versión inversa, la [integración por partes](u4-partes.qmd), y la regla de la cadena da la [sustitución](u4-sustitucion.qmd). Ambas amplían mucho la lista de funciones a las que se les puede encontrar una antiderivada.
 
+::: {.desplegable titulo="Nota histórica: Barrow, Newton y Leibniz"}
+Isaac Barrow, maestro de Newton en Cambridge, demostró en 1670 con argumentos geométricos que el problema de las tangentes y el de las áreas son inversos uno del otro. Newton y Leibniz convirtieron esa observación en un método de cálculo: para obtener un área basta encontrar una antiderivada. Por eso a ellos, y no a Barrow, se les atribuye la invención del cálculo, aunque la idea central del teorema fundamental ya estaba en sus *Lecciones geométricas*.
+:::
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\int_1^4\left(\sqrt x-\frac1{x^2}\right)dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Antiderivada: $\frac23x^{3/2}+\frac1x$. Evaluación: $\left(\frac23\cdot8+\frac14\right)-\left(\frac23+1\right)=\frac{16}3+\frac14-\frac53=\frac{47}{12}\approx3.92$.
+    :::
+
+2.  Calcule $\displaystyle\frac d{dx}\int_2^{x^2}\ln t\,dt$.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $A(u)=\int_2^u\ln t\,dt$, la función es $A(x^2)$. Por la regla de la cadena y la parte (i): $A'(x^2)\cdot2x=\ln(x^2)\cdot2x=4x\ln x$.
+    :::
+
+3.  La velocidad de una reacción es $v(t)=0.8e^{-0.1t}$ mM/min. ¿Cuánto producto se forma entre los minutos 5 y 15?
+
+    ::: {.desplegable titulo="Solución"}
+    Por el cambio neto, $\int_5^{15}0.8e^{-0.1t}\,dt=-8e^{-0.1t}\Big|_5^{15}=8\left(e^{-0.5}-e^{-1.5}\right)\approx8(0.6065-0.2231)\approx3.07$ mM.
+    :::
+
+4.  Explique el error: $\displaystyle\int_{-1}^1\frac{dx}{x^2}=\left[-\frac1x\right]_{-1}^1=-1-1=-2$.
+
+    ::: {.desplegable titulo="Solución"}
+    El integrando es positivo, así que la integral no puede ser negativa. El teorema fundamental exige que $f$ sea continua en $[a,b]$, y $\frac1{x^2}$ no está definida en $x=0$. Esta integral es impropia (sección 4.9) y diverge.
+    :::
+
 ::: {.callout-important icon=false}
 ## Idea clave
-Derivar una cantidad acumulada devuelve la rapidez con que se acumula. Por eso el área bajo una curva se calcula con una antiderivada.
+Derivar una cantidad acumulada devuelve la rapidez con que se acumula. Por eso el área bajo una curva se calcula con una antiderivada: $\int_a^bf=F(b)-F(a)$. Leído para una razón de cambio, el teorema dice que integrar la rapidez da el cambio neto.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

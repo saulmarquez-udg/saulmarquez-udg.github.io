@@ -1,81 +1,237 @@
 ---
 title: "4.3. Sumas de Riemann y la integral definida"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
-description: "Del área aproximada con rectángulos a la integral definida: notación sigma, la definición como límite y sus propiedades."
+description: "El área bajo una curva como límite de sumas de rectángulos: la exposición a un fármaco, la definición de integral definida, el área neta, la cantidad acumulada y las propiedades de la integral."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-En la entrada 4.1 se aproximó la exposición a un fármaco con rectángulos. Esa idea, llevada al límite, define la integral.
+La antiderivada resuelve el problema de recuperar una cantidad a partir de su rapidez de cambio. El segundo problema del problema 4.1, el del área bajo una curva, parece de otra naturaleza: es una suma de infinitas contribuciones pequeñas. En esta sección se define esa suma con precisión; en la siguiente se verá que los dos problemas son el mismo.
 
-## Notación sigma
+## El problema del área
 
-$$\sum_{i=1}^na_i=a_1+a_2+\cdots+a_n.$$
-Son útiles $\sum_{i=1}^ni=\frac{n(n+1)}2$ y $\sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6$.
+Para un bolo intravenoso con $C(t)=40e^{-0.25t}$ mg/L, ¿cuál es la exposición durante las primeras 8 horas, es decir, el área bajo la curva entre $t=0$ y $t=8$? Ninguna fórmula de geometría elemental da el área de una región limitada por una exponencial. La idea es:
 
-## Sumas de Riemann
+1. dividir $[0,8]$ en $n$ partes iguales de ancho $\Delta t=\frac8n$;
+2. en cada parte, hacer como si la concentración fuera constante, por ejemplo igual a su valor en el extremo izquierdo;
+3. sumar las áreas de los rectángulos resultantes.
 
-Se divide $[a,b]$ en $n$ subintervalos de ancho $\Delta x=\frac{b-a}n$, se elige un punto $x_i^*$ en cada uno y se suma el área de los rectángulos:
-$$R_n=\sum_{i=1}^nf(x_i^*)\,\Delta x.$$
-Si $x_i^*$ es el extremo izquierdo, derecho o el punto medio, se habla de suma izquierda, derecha o del punto medio.
+Cada rectángulo tiene área $C(t_i)\,\Delta t$, en mg/L por h, y representa aproximadamente la exposición acumulada en ese pequeño intervalo. Como la concentración decrece, los rectángulos con altura en el extremo izquierdo **sobreestiman** el área, y los de extremo derecho la **subestiman**.
 
-::: {#def-integral}
-## Integral definida
-Si $f$ está definida en $[a,b]$, su **integral definida** es
-$$\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\,\Delta x,$$
-cuando el límite existe y no depende de la elección de los puntos $x_i^*$. Toda función continua en $[a,b]$ es integrable.
+### Ejemplo resuelto: cuatro rectángulos
+
+**Paso 1. Partición.** Con $n=4$, $\Delta t=2$ h y los puntos son $0,2,4,6,8$.
+
+**Paso 2. Alturas.** $C(0)=40$, $C(2)=24.26$, $C(4)=14.72$, $C(6)=8.93$, $C(8)=5.41$ mg/L.
+
+**Paso 3. Suma izquierda.** Usa las cuatro primeras alturas:
+$$L_4=2\,(40+24.26+14.72+8.93)=2(87.91)\approx175.8\ \text{mg·h/L}.$$
+
+**Paso 4. Suma derecha.** Usa las cuatro últimas:
+$$R_4=2\,(24.26+14.72+8.93+5.41)=2(53.32)\approx106.6\ \text{mg·h/L}.$$
+
+**Conclusión.** El área está entre 106.6 y 175.8: una estimación muy burda. La diferencia entre ambas sumas es $2\,(C(0)-C(8))=69.2$, porque sólo difieren en el primer y el último rectángulo. Al aumentar $n$, las sumas se acercan:
+
+| $n$ | 4 | 8 | 16 | 100 |
+|:--|:--:|:--:|:--:|:--:|
+| Extremo izquierdo | 175.8 | 156.4 | 147.2 | 139.7 |
+| Extremo derecho | 106.6 | 121.8 | 129.9 | 137.0 |
+
+Ambas se estabilizan cerca de 138.3 mg·h/L, que es el valor exacto, $160\left(1-e^{-2}\right)$, como se verá en la sección 4.4.
+
+## Explore 1. Más rectángulos, mejor estimación
+
+Las dos sumas de rectángulos para la exposición entre 0 y 8 h. La lectura da ambas y el valor exacto.
+
+::: {.grafica f="40*exp(-0.25*x)" riemann="n, 0, 8, left+right" controles="n: 1, 4, 100, 1" etiquetas="n: Número de rectángulos, n" unidades-area="mg·h/L" x="-0.5,10" y="-3,44" ejes="t (h), C (mg/L)"}
 :::
 
-Si $f\geq0$, la integral es el área bajo la curva. Si $f$ cambia de signo, es el área por encima del eje menos el área por debajo. Y si $f$ es una rapidez, es el **cambio neto** de la cantidad: integrar una velocidad da un desplazamiento; integrar una concentración, una exposición.
-
-::: {.desplegable titulo="Ejemplo: el área bajo x² en [0, 2] con la definición"}
-Con extremos derechos, $\Delta x=\frac2n$ y $x_i=\frac{2i}n$:
-$$R_n=\sum_{i=1}^n\frac{4i^2}{n^2}\cdot\frac2n=\frac8{n^3}\cdot\frac{n(n+1)(2n+1)}6\xrightarrow[n\to\infty]{}\frac{16}6=\frac83.$$
-:::
-
-## Explore. Las sumas superior e inferior
-
-::: {.grafica f="x^2" riemann="n, 0, 2, lower+upper" controles="n: 1, 4, 100, 1" etiquetas="n: Número de rectángulos, n" x="-0.3,2.4" y="-0.4,4.6" ejes="x, y"}
-:::
-
-1. Con $n=4$, ¿cuánto valen las dos sumas? ¿Entre qué valores queda el área?
-2. ¿Cómo se comporta la diferencia entre las sumas al duplicar $n$?
+1. ¿Cuál es la diferencia entre las dos sumas para $n=4$, $n=8$ y $n=16$? ¿Qué regla sigue?
+2. ¿Cuántos rectángulos hacen falta para que la diferencia sea menor que 1 mg·h/L?
+3. El promedio de las dos sumas, ¿se acerca más rápido al valor exacto que cada una por separado?
 
 ::: {.desplegable titulo="Respuestas"}
-1. La inferior vale $1.75$ y la superior $3.75$; el área está entre ambas.
-2. Se reduce a la mitad: la diferencia es $\frac{f(2)-f(0)}n\cdot2=\frac8n$, que tiende a cero, y ambas sumas convergen a $\frac83$.
+1. La diferencia es $\frac8n\,(C(0)-C(8))=\frac{276.7}n$: 69.2, 34.6 y 17.3. Se reduce a la mitad cada vez que $n$ se duplica.
+2. Se necesita $\frac{276.7}n<1$, es decir, $n\geq277$.
+3. Sí, mucho más rápido: con $n=4$ el promedio es 141.2, a menos de 3 unidades del valor exacto. Ese promedio es la regla del trapecio, que se estudia en la sección 4.8.
 :::
 
-## Propiedades
+## Definición de integral definida
 
-$$\begin{aligned}
-&\int_a^b(f\pm g)=\int_a^bf\pm\int_a^bg, \qquad \int_a^bcf=c\int_a^bf, \qquad \int_a^cf+\int_c^bf=\int_a^bf,\\
-&\int_a^af=0,\qquad\int_b^af=-\int_a^bf,\qquad f\leq g\ \Rightarrow\ \int_a^bf\leq\int_a^bg.
-\end{aligned}$$
+::: {#def-integral-definida}
+## Integral definida
+Sea $f$ una función definida en $[a,b]$. Se divide $[a,b]$ en $n$ subintervalos de ancho $\Delta x=\frac{b-a}n$ y se elige un punto $x_i^*$ en cada uno. La **integral definida** de $f$ de $a$ a $b$ es
+$$\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\,\Delta x,$$
+si el límite existe y es el mismo para cualquier elección de los puntos $x_i^*$. Las sumas de la derecha se llaman **sumas de Riemann**. Toda función continua en $[a,b]$ es integrable en $[a,b]$.
+:::
+
+La notación recuerda la construcción: el símbolo $\int$ es una S alargada, de «suma»; $f(x)$ es la altura de cada rectángulo y $dx$ recuerda el ancho $\Delta x$. Los números $a$ y $b$ son los **límites de integración**. A diferencia de la integral indefinida, que es una familia de funciones, **la integral definida es un número**.
+
+La condición de que el límite no dependa de los puntos elegidos es importante: garantiza que la integral mide algo de la función y no del método. El siguiente explore lo pone a prueba.
+
+::: {.desplegable titulo="La notación sigma"}
+La suma $a_1+a_2+\cdots+a_n$ se abrevia $\displaystyle\sum_{i=1}^na_i$. La letra $i$ es un índice mudo: $\sum_{i=1}^ni^2$ y $\sum_{k=1}^nk^2$ son lo mismo. Dos fórmulas útiles son
+$$\sum_{i=1}^ni=\frac{n(n+1)}2,\qquad\sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6.$$
+La primera se atribuye a Gauss niño: al sumar $1+2+\cdots+100$ en el orden directo y en el inverso, cada par suma 101, y hay 100 pares, así que la suma doble es 10 100.
+:::
+
+## Explore 2. ¿Importa dónde se toma la altura?
+
+En cada subintervalo, la altura del rectángulo se toma en el punto que está a una fracción $\theta$ del ancho: $\theta=0$ es el extremo izquierdo, $\theta=0.5$ el punto medio y $\theta=1$ el derecho. La función es la concentración $C(t)=40e^{-0.25t}$ en $[0,8]$.
+
+```{=html}
+<div class="widget muestreo">
+  <canvas id="mu-lienzo" width="760" height="330" role="img" aria-label="Suma de Riemann con el punto de muestra elegido dentro de cada subintervalo"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="mu-et-n">Número de rectángulos, n = 4</span><input id="mu-n" type="range" min="1" max="60" step="1" value="4" aria-label="Número de rectángulos"></label>
+    <label class="larga"><span id="mu-et-t">Posición del punto de muestra, θ = 0.00</span><input id="mu-t" type="range" min="0" max="1" step="0.01" value="0" aria-label="Posición del punto de muestra"></label>
+  </div>
+  <p class="lectura" id="mu-lectura" aria-live="polite"></p>
+</div>
+<style>.muestreo canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('mu-lienzo'),cx=c.getContext('2d'),rn=document.getElementById('mu-n'),rt=document.getElementById('mu-t');
+  var en=document.getElementById('mu-et-n'),et=document.getElementById('mu-et-t'),le=document.getElementById('mu-lectura');
+  var W=c.width,H=c.height,a=0,b=8,ymax=44,izq=46,der=16,arr=14,aba=34;
+  function f(t){return 40*Math.exp(-0.25*t);}
+  var exacta=160*(1-Math.exp(-2));
+  function X(t){return izq+(t-a)/(b-a)*(W-izq-der);} function Y(v){return arr+(1-v/ymax)*(H-arr-aba);}
+  function dibujar(){
+    var n=+rn.value,th=+rt.value;en.textContent='Número de rectángulos, n = '+n;et.textContent='Posición del punto de muestra, θ = '+th.toFixed(2);
+    cx.clearRect(0,0,W,H);var dx=(b-a)/n,s=0;
+    cx.strokeStyle='#e4ddd0';cx.lineWidth=1;cx.fillStyle='#555';cx.font='12px sans-serif';
+    for(var k=0;k<=40;k+=10){cx.beginPath();cx.moveTo(X(a),Y(k));cx.lineTo(X(b),Y(k));cx.stroke();cx.fillText(k,izq-24,Y(k)+4);}
+    for(var t=0;t<=8;t+=2){cx.fillText(t,X(t)-3,H-aba+16);}
+    cx.fillText('t (h)',W-der-30,H-6);
+    for(var i=0;i<n;i++){var x0=a+i*dx,xs=x0+th*dx,h=f(xs);s+=h*dx;
+      cx.fillStyle='rgba(192,128,26,0.28)';cx.fillRect(X(x0),Y(h),X(x0+dx)-X(x0),Y(0)-Y(h));
+      cx.strokeStyle='#c0801a';cx.strokeRect(X(x0),Y(h),X(x0+dx)-X(x0),Y(0)-Y(h));
+      if(n<=30){cx.fillStyle='#2f6b5b';cx.beginPath();cx.arc(X(xs),Y(h),3.2,0,6.3);cx.fill();}}
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();
+    for(var j=0;j<=300;j++){var t=a+(b-a)*j/300;j?cx.lineTo(X(t),Y(f(t))):cx.moveTo(X(t),Y(f(t)));}cx.stroke();cx.lineWidth=1;
+    cx.strokeStyle='#8b9296';cx.beginPath();cx.moveTo(X(a),Y(0));cx.lineTo(X(b),Y(0));cx.moveTo(X(a),Y(0));cx.lineTo(X(a),Y(ymax));cx.stroke();
+    var err=s-exacta;
+    le.textContent='Suma de Riemann: '+s.toFixed(2)+' mg·h/L. Valor exacto: '+exacta.toFixed(2)+' mg·h/L. Error: '+(err>=0?'+':'−')+Math.abs(err).toFixed(2)+' ('+(100*Math.abs(err)/exacta).toFixed(2)+' %).';
+  }
+  rn.addEventListener('input',dibujar);rt.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con $n=4$, mueva $\theta$ de 0 a 1. ¿Para qué valor de $\theta$ el error es casi cero?
+2. Fije $\theta=0.5$ (punto medio) y compare su error con el de $\theta=0$ para $n=4$ y $n=8$. ¿Cuál mejora más rápido al duplicar $n$?
+3. Con $n=60$, ¿importa mucho el valor de $\theta$?
+
+::: {.desplegable titulo="Respuestas"}
+1. Cerca de $\theta\approx0.48$, un poco antes del punto medio: como la curva es cóncava hacia arriba, el punto medio subestima ligeramente.
+2. Con $\theta=0$, el error pasa de 37.5 a 18.0: se reduce a la mitad. Con el punto medio pasa de $-1.43$ a $-0.36$: se reduce a la cuarta parte. El punto medio es mucho mejor porque en cada rectángulo lo que sobra de un lado compensa casi lo que falta del otro.
+3. Casi nada: todas las elecciones dan valores entre 136 y 141, y al seguir aumentando $n$ todas convergen al mismo número. Eso es lo que exige la definición de integral.
+:::
+
+## Área neta y cantidad acumulada
+
+Si $f\geq0$, la integral es el área bajo la gráfica. Si $f$ toma valores negativos, los rectángulos bajo el eje tienen «altura» negativa, y la integral es un **área neta**: el área por encima del eje menos el área por debajo.
+
+La interpretación más útil en las ciencias es otra: **si $f$ es la rapidez con que cambia una cantidad, la integral es el cambio neto de la cantidad**. Si $r(t)$ es la velocidad de infusión en mg/h, cada producto $r(t_i)\,\Delta t$ es, aproximadamente, la cantidad que entró en un intervalo corto, y la suma de todos es la cantidad total. Las unidades lo confirman: las de la integral son las de $f$ multiplicadas por las de $x$.
+
+| Integrando | Variable | La integral es |
+|:--|:--|:--|
+| Concentración plasmática (mg/L) | tiempo (h) | exposición, AUC (mg·h/L) |
+| Velocidad de infusión (mg/h) | tiempo (h) | cantidad administrada (mg) |
+| Velocidad de reacción (mM/min) | tiempo (min) | cambio de concentración (mM) |
+| Capacidad calorífica (J/K) | temperatura (K) | calor absorbido (J) |
+| Flujo por un catéter (mL/min) | tiempo (min) | volumen (mL) |
+
+## Explore 3. Entradas y salidas
+
+La curva es el flujo neto de agua hacia un compartimento, $q(t)=2\operatorname{sen}(0.5t)$ mL/min: positivo cuando entra agua, negativo cuando sale. La lectura da la integral entre 0 y $b$, es decir, el cambio neto de volumen.
+
+::: {.grafica f="2*sin(0.5*x)" integral="0, b" acumulada="si" controles="b: 0, 4, 18, 0.05" etiquetas="b: Tiempo en minutos, b" nombre="q" unidades-area="mL" x="-0.5,18.5" y="-3,5" ejes="t (min), mL/min y mL"}
+:::
+
+1. ¿En qué instante es máximo el volumen acumulado (curva verde)? ¿Qué pasa con $q$ en ese instante?
+2. ¿Cuánto vale el cambio neto en $b=4\pi\approx12.57$? Explique por qué, aunque entró y salió agua.
+3. ¿Cuál es el volumen total que *salió* entre $2\pi$ y $4\pi$?
+
+::: {.desplegable titulo="Respuestas"}
+1. En $t=2\pi\approx6.28$ min, donde $q$ cambia de positivo a negativo: hasta ahí sólo ha entrado agua; después empieza a salir. El volumen acumulado vale 8 mL.
+2. Cero: el área por encima del eje (8 mL que entraron) se cancela con el área por debajo (8 mL que salieron). La integral mide el cambio neto, no el volumen total que circuló.
+3. 8 mL. Para obtener el volumen total que circuló habría que integrar $|q|$: 16 mL.
+:::
+
+## Propiedades de la integral definida
+
+::: {#thm-propiedades-integral}
+## Propiedades
+Si $f$ y $g$ son integrables y $c$ es constante:
+
+1. $\displaystyle\int_a^b[f\pm g]\,dx=\int_a^bf\,dx\pm\int_a^bg\,dx$ y $\displaystyle\int_a^bcf\,dx=c\int_a^bf\,dx$;
+2. $\displaystyle\int_a^bf\,dx=\int_a^cf\,dx+\int_c^bf\,dx$;
+3. $\displaystyle\int_a^af\,dx=0$ y $\displaystyle\int_b^af\,dx=-\int_a^bf\,dx$;
+4. si $m\leq f(x)\leq M$ en $[a,b]$, entonces $m(b-a)\leq\displaystyle\int_a^bf\,dx\leq M(b-a)$.
+:::
+
+Cada propiedad tiene una lectura natural. La 1 dice que las sumas de Riemann se pueden separar. La 2 dice que la exposición entre 0 y 12 h es la de 0 a 4 h más la de 4 a 12 h. La 3 convierte en convención que recorrer el intervalo al revés cambia el signo de $\Delta x$. La 4 encierra el área entre dos rectángulos, uno de altura mínima y otro de altura máxima.
+
+### Ejemplo resuelto: una integral con la definición
+
+**Problema.** Calcule $\displaystyle\int_0^1x^2\,dx$ con sumas de Riemann de extremo derecho.
+
+**Paso 1. Partición.** $\Delta x=\frac1n$ y los extremos derechos son $x_i=\frac in$, $i=1,\dots,n$.
+
+**Paso 2. Escribir la suma.** Cada rectángulo tiene altura $\left(\frac in\right)^2$ y ancho $\frac1n$:
+$$R_n=\sum_{i=1}^n\left(\frac in\right)^2\frac1n=\frac1{n^3}\sum_{i=1}^ni^2.$$
+
+**Paso 3. Usar la fórmula de la suma de cuadrados.**
+$$R_n=\frac1{n^3}\cdot\frac{n(n+1)(2n+1)}6=\frac{2n^2+3n+1}{6n^2}.$$
+
+**Paso 4. Tomar el límite.** Dividiendo numerador y denominador entre $n^2$:
+$$\int_0^1x^2\,dx=\lim_{n\to\infty}\frac{2+\frac3n+\frac1{n^2}}6=\frac13.$$
+
+**Comprobación.** Con $n=5$, $R_5=\frac{50+15+1}{150}=0.44$; con $n=100$, $R_{100}=0.33835$. El exceso sobre $\frac13$ es $\frac1{2n}+\frac1{6n^2}$, que tiende a cero.
+
+El cálculo funciona, pero depende de conocer una fórmula para la suma, y para una exponencial o un logaritmo sería mucho más difícil. La sección siguiente ofrece un camino incomparablemente más corto.
+
+::: {.desplegable titulo="Nota histórica: Bernhard Riemann"}
+El matemático alemán Bernhard Riemann (1826–1866) dio en 1854 la definición moderna de la integral como límite de sumas de áreas de rectángulos, en su tesis de habilitación para obtener una plaza de profesor en Gotinga. La necesitaba para estudiar series trigonométricas con funciones muy irregulares. En el mismo examen presentó las ideas de la geometría que, sesenta años después, Einstein usaría en la relatividad general.
+:::
 
 ## Ejercicios
 
-1.  Calcule $\displaystyle\sum_{i=1}^{10}(2i+1)$.
+1.  Las concentraciones de un fármaco a las 0, 2, 4, 6 y 8 h fueron 20, 14, 9.8, 6.9 y 4.8 mg/L. Estime el AUC de 0 a 8 h con rectángulos de extremo izquierdo y de extremo derecho.
 
     ::: {.desplegable titulo="Solución"}
-    $2\cdot55+10=120$.
+    Con $\Delta t=2$: izquierda, $2(20+14+9.8+6.9)=101.4$ mg·h/L; derecha, $2(14+9.8+6.9+4.8)=71.0$ mg·h/L. Como la concentración decrece, el AUC está entre 71.0 y 101.4. El promedio, 86.2, es una estimación mucho mejor (es la regla del trapecio de la sección 4.8).
     :::
 
-2.  Aproxime $\int_0^2(1+x)\,dx$ con cuatro rectángulos izquierdos y compare con el área exacta.
+2.  Si $\int_0^5f=8$ y $\int_0^2f=3$, calcule $\int_2^5f$ y $\int_5^2f$.
 
     ::: {.desplegable titulo="Solución"}
-    $0.5(1+1.5+2+2.5)=3.5$. El área exacta (un trapecio) es $4$.
+    Por la propiedad 2, $\int_2^5f=8-3=5$; por la 3, $\int_5^2f=-5$.
     :::
 
-3.  Una enzima produce a razón de $r(t)$ µmol/min. ¿Qué representa $\int_0^{10}r(t)\,dt$?
+3.  Acote $\int_0^1e^{-x^2}\,dx$ con la propiedad 4.
 
     ::: {.desplegable titulo="Solución"}
-    La cantidad total de producto, en µmol, formada en los primeros 10 minutos.
+    En $[0,1]$, $e^{-x^2}$ decrece de 1 a $e^{-1}\approx0.368$. Así, $0.368\leq\int_0^1e^{-x^2}\,dx\leq1$. (El valor es 0.7468; esta integral no tiene antiderivada elemental y es la base de la distribución normal.)
+    :::
+
+4.  Interprete $\int_{-1}^1x^3\,dx$ geométricamente y calcule su valor sin integrar.
+
+    ::: {.desplegable titulo="Solución"}
+    $x^3$ es impar: el área por debajo del eje en $[-1,0]$ es igual al área por encima en $[0,1]$. El área neta es 0.
+    :::
+
+5.  La capacidad calorífica de una sustancia es $C_p(T)$ en J/K. ¿Qué representa $\int_{298}^{310}C_p(T)\,dT$?
+
+    ::: {.desplegable titulo="Solución"}
+    El calor, en joules, que hay que suministrar a presión constante para llevar la sustancia de 298 a 310 K: el cambio de entalpía $\Delta H$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-La integral definida es el límite de sumas de rectángulos. Mide áreas y, sobre todo, la acumulación neta de una magnitud a partir de su rapidez.
+La integral definida es el límite de sumas de rectángulos, y no depende de dónde se tome la altura de cada uno. Mide áreas netas y, sobre todo, la acumulación de una magnitud a partir de su rapidez: integrar una concentración da una exposición; una velocidad de infusión, una cantidad.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

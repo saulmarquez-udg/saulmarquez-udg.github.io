@@ -1,36 +1,40 @@
 ---
 title: "4.8. Integración numérica: el AUC a partir de datos"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
-description: "Regla del trapecio, regla de Simpson y el método log-trapezoidal para calcular el área bajo la curva con muestras de sangre."
+description: "La regla del trapecio con datos equiespaciados y no equiespaciados, su error, la regla log-trapezoidal, la regla de Simpson y tres aplicaciones: el gasto cardiaco, el área de un pico cromatográfico y el cociente AUC/CMI de la vancomicina. Incluye una calculadora de AUC."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-En un estudio clínico no se tiene una fórmula para $C(t)$: se tienen concentraciones medidas en unos cuantos instantes. El área bajo la curva (AUC) se calcula entonces con métodos numéricos.
+En un estudio farmacocinético real no se conoce la fórmula de la concentración: se conocen las mediciones de las muestras de sangre, tomadas a ciertas horas. El área bajo la curva debe estimarse a partir de esos datos, y el método estándar, que reconocen las normas de bioequivalencia, es la **regla del trapecio**.
 
 ## La regla del trapecio
 
-Se unen los puntos con segmentos y se suma el área de los trapecios:
-$$\int_a^bf(x)\,dx\approx\sum_{i=1}^n\frac{f(x_{i-1})+f(x_i)}2\,(x_i-x_{i-1}).$$
-Con puntos igualmente espaciados, $T_n=\frac{\Delta x}2\big(f(x_0)+2f(x_1)+\cdots+2f(x_{n-1})+f(x_n)\big)$. El error es del orden de $\Delta x^2$: al duplicar el número de puntos, se reduce a la cuarta parte.
+Si se unen con segmentos los puntos medidos, la región bajo la poligonal está formada por trapecios. El trapecio entre $(t_i,C_i)$ y $(t_{i+1},C_{i+1})$ tiene bases verticales $C_i$ y $C_{i+1}$ y altura horizontal $t_{i+1}-t_i$, así que su área es el ancho por el promedio de las alturas. El área total es la suma
+$$\mathrm{AUC}\approx\sum_i\frac{C_i+C_{i+1}}2\,(t_{i+1}-t_i),$$
+que **no exige intervalos iguales**. Si los intervalos son iguales, de ancho $h$, cada valor interior aparece en dos trapecios y la suma toma la forma compacta
+$$T_n=\frac h2\Big[f(x_0)+2f(x_1)+2f(x_2)+\cdots+2f(x_{n-1})+f(x_n)\Big].$$
 
-## La regla de Simpson
+La regla del trapecio es el promedio de las sumas de Riemann izquierda y derecha (sección 4.3): $T_n=\frac{L_n+R_n}2$. Es exacta para funciones lineales y, en general, **su error disminuye como $h^2$**: al reducir el intervalo a la mitad, el error se divide aproximadamente entre cuatro.
 
-Si se unen los puntos de tres en tres con parábolas ($n$ par, espaciado uniforme):
-$$S_n=\frac{\Delta x}3\big(f(x_0)+4f(x_1)+2f(x_2)+4f(x_3)+\cdots+4f(x_{n-1})+f(x_n)\big).$$
-Su error es del orden de $\Delta x^4$. Para $\int_0^2e^{-x}dx=0.86466$, con $n=4$, el trapecio da $0.88260$ y Simpson $0.86496$.
+### Ejemplo resuelto: el AUC de la tableta de referencia
 
-## Ejemplo: el AUC de un estudio
+**Problema.** Para la tableta de referencia del problema 4.1 se obtuvieron estas concentraciones de ibuprofeno. Estime el $\mathrm{AUC}_{0-12}$ con la regla del trapecio.
 
-| $t$ (h) | 0 | 0.5 | 1 | 2 | 4 | 6 | 8 | 12 |
-|---|---|---|---|---|---|---|---|---|
-| $C$ (mg/L) | 0 | 5.2 | 7.8 | 8.6 | 6.9 | 4.9 | 3.4 | 1.7 |
+| $t$ (h) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| $C$ (mg/L) | 0 | 32.4 | 28.2 | 20.7 | 14.8 | 10.4 | 7.3 | 3.6 | 1.8 | 0.9 |
 
-Los trapecios miden $1.30$, $3.25$, $8.20$, $15.50$, $11.80$, $8.30$ y $10.20$, así que $\mathrm{AUC}_{0\text{–}12}\approx58.6$ mg·h/L.
+**Paso 1. Trapecios de 1 h, entre 0 y 6 h.** Con ancho 1, cada área es la semisuma de las alturas:
+$$\tfrac12(0+32.4)+\tfrac12(32.4+28.2)+\tfrac12(28.2+20.7)+\tfrac12(20.7+14.8)+\tfrac12(14.8+10.4)+\tfrac12(10.4+7.3)$$
+$$=16.2+30.3+24.45+17.75+12.6+8.85=110.15.$$
 
-En la fase de eliminación, la curva real es exponencial y convexa, y los segmentos rectos quedan por encima de ella: el trapecio sobrestima. El **método log-trapezoidal** usa en esos tramos
-$$\frac{C_{i-1}-C_i}{\ln(C_{i-1}/C_i)}\,(t_i-t_{i-1}),$$
-que es exacto para una exponencial. Con el trapecio lineal hasta el pico (2 h) y el logarítmico después, se obtiene $57.9$ mg·h/L.
+**Paso 2. Trapecios de 2 h, entre 6 y 12 h.** Con ancho 2, cada área es la suma de las alturas:
+$$(7.3+3.6)+(3.6+1.8)+(1.8+0.9)=10.9+5.4+2.7=19.0.$$
+
+**Paso 3. Sumar.** $\mathrm{AUC}_{0-12}\approx110.15+19.0\approx129.2$ mg·h/L.
+
+**Interpretación.** El valor queda algo por debajo del área exacta del modelo, 135.5 mg·h/L en $[0,12]$ (sección 4.4), sobre todo porque entre 0 y 1 h la curva sube y empieza a bajar con rapidez y un solo trapecio la representa mal: el segmento de $(0,0)$ a $(1,32.4)$ deja fuera el pico, que ocurre hacia 1.1 h con unos 33 mg/L. Por eso los protocolos concentran las primeras muestras alrededor del máximo esperado.
 
 ## Explore 1. Trapecios contra la curva real
 
@@ -42,45 +46,197 @@ que es exacto para una exponencial. Con el trapecio lineal hasta el pico (2 h) y
 
 ::: {.desplegable titulo="Respuestas"}
 1. Subestima, y mucho: con tan pocos puntos, los segmentos pasan por debajo de la subida rápida y recortan el pico. Esa pérdida pesa más que la ligera sobrestimación de la fase de eliminación.
-2. Unos 24 trapecios, es decir, una muestra por hora. Por eso los protocolos concentran las muestras alrededor del pico, donde la curva cambia más.
+2. Unos 25 trapecios, casi una muestra por hora. Por eso los protocolos concentran las muestras alrededor del pico, donde la curva cambia más.
 :::
 
-## Explore 2. Los datos del estudio
+## El error de la regla del trapecio
 
-La curva es un modelo ajustado a los datos, $C(t)=14.1\left(e^{-0.176t}-e^{-1.23t}\right)$.
+### Ejemplo resuelto: cómo disminuye el error
 
-::: {.grafica f="14.09*(exp(-0.1764*x)-exp(-1.2274*x))" puntos="0,0; 0.5,5.2; 1,7.8; 2,8.6; 4,6.9; 6,4.9; 8,3.4; 12,1.7" desde="0" x="-0.5,13" y="-0.5,10" ejes="t (h), C (mg/L)"}
+**Problema.** Estime $\int_0^48e^{-0.5t}\,dt$, la exposición en las primeras 4 h tras un bolo, con $n=2$, 4 y 8 trapecios. El valor exacto es $16\left(1-e^{-2}\right)\approx13.8346$.
+
+**Paso 1. $n=2$, $h=2$.** Valores: $f(0)=8$, $f(2)=2.9430$, $f(4)=1.0827$:
+$$T_2=\tfrac22\big[8+2(2.9430)+1.0827\big]\approx14.9688.$$
+
+**Paso 2. $n=4$, $h=1$.** Se añaden $f(1)=4.8522$ y $f(3)=1.7850$:
+$$T_4=\tfrac12\big[8+2(4.8522+2.9430+1.7850)+1.0827\big]\approx14.1217.$$
+
+**Paso 3. $n=8$, $h=0.5$.** Con siete valores interiores, $T_8\approx13.9066$.
+
+**Paso 4. Errores.**
+
+| $n$ | $h$ | $T_n$ | Error | Cociente con el anterior |
+|:--:|:--:|:--:|:--:|:--:|
+| 2 | 2 | 14.9688 | 1.134 | — |
+| 4 | 1 | 14.1217 | 0.287 | 3.95 |
+| 8 | 0.5 | 13.9066 | 0.072 | 3.99 |
+
+Cada vez que se divide $h$ entre 2, el error se divide casi exactamente entre 4: es el comportamiento $h^2$. Además, el error es siempre positivo: en una curva **cóncava hacia arriba**, como la de eliminación, cada segmento queda por encima de la curva y el trapecio **sobrestima**; en una cóncava hacia abajo, como la fase de absorción, la **subestima**.
+
+::: {.desplegable titulo="¿Por qué el error es proporcional a h²?"}
+En un intervalo de ancho $h$, la diferencia entre el segmento y la curva es aproximadamente una parábola con curvatura $f''$, que vale cero en los extremos. Su altura máxima es del orden de $\frac{|f''|}8h^2$, y su área, del orden de $\frac{|f''|}{12}h^3$. Hay $\frac{b-a}h$ intervalos, así que el error total es del orden de $\frac{b-a}{12}|f''|\,h^2$. La fórmula precisa es
+$$|E_T|\leq\frac{(b-a)\,M}{12}h^2,\qquad M=\max_{[a,b]}|f''|.$$
 :::
 
-1. ¿Entre qué muestras está el trapecio de mayor área? ¿Por qué no es el del pico?
+## La regla log-trapezoidal
+
+En la fase de eliminación, la concentración decae exponencialmente, y la recta que une dos puntos queda por encima de la curva, porque la exponencial es cóncava hacia arriba: el trapecio sobreestima el área. Si en un intervalo la concentración decae como $C_ie^{-k(t-t_i)}$, el área exacta es
+$$\int_{t_i}^{t_{i+1}}C\,dt=\frac{C_i-C_{i+1}}{\ln(C_i/C_{i+1})}\,(t_{i+1}-t_i),$$
+que es la **regla log-trapezoidal**.
+
+::: {.desplegable titulo="Deducción"}
+Con $k=\frac{\ln(C_i/C_{i+1})}{t_{i+1}-t_i}$, la exponencial $C_ie^{-k(t-t_i)}$ pasa por los dos puntos. Su integral en el intervalo es
+$$\frac{C_i}k\left(1-e^{-k(t_{i+1}-t_i)}\right)=\frac{C_i-C_{i+1}}k=\frac{C_i-C_{i+1}}{\ln(C_i/C_{i+1})}\,(t_{i+1}-t_i).$$
+:::
+
+Para la tableta de referencia, entre 4 y 12 h, el trapecio lineal da 40.5 mg·h/L y el log-trapezoidal 39.5 mg·h/L: una diferencia del 2.5 % que, acumulada en un estudio con muchos voluntarios, puede ser decisiva para declarar o no la bioequivalencia. Las guías regulatorias recomiendan el trapecio lineal en la fase ascendente y el log-trapezoidal en la descendente. La regla log-trapezoidal no se usa en la fase ascendente, donde la concentración no decae exponencialmente, ni cuando dos concentraciones consecutivas son iguales o una es cero, porque el logaritmo no está definido o se anula en el denominador.
+
+## Explore 2. Calculadora de AUC
+
+Escriba los tiempos de muestreo y las concentraciones, separados por comas; los datos iniciales son los de la tableta de referencia. La calculadora dibuja los trapecios y, con el método «lineal arriba, logarítmico abajo», reemplaza cada segmento descendente por la exponencial que pasa por sus dos puntos. Además estima la constante de eliminación con los tres últimos puntos y el área desde la última muestra hasta el infinito, $\frac{C_{\text{último}}}{k}$ (sección 4.9).
+
+```{=html}
+<div class="widget calcauc">
+  <canvas id="au-lienzo" width="760" height="320" role="img" aria-label="Datos de concentración con los trapecios de la regla del trapecio"></canvas>
+  <div class="controles">
+    <label class="larga">Tiempos (h)<input id="au-t" type="text" value="0, 1, 2, 3, 4, 5, 6, 8, 10, 12" aria-label="Tiempos de muestreo en horas"></label>
+    <label class="larga">Concentraciones (mg/L)<input id="au-c" type="text" value="0, 32.4, 28.2, 20.7, 14.8, 10.4, 7.3, 3.6, 1.8, 0.9" aria-label="Concentraciones en mg por litro"></label>
+    <label class="larga">Método
+      <select id="au-m" aria-label="Método de integración">
+        <option value="lin">Trapecio lineal</option>
+        <option value="log">Lineal arriba, logarítmico abajo</option>
+      </select>
+    </label>
+  </div>
+  <p class="lectura" id="au-lectura" aria-live="polite"></p>
+</div>
+<style>.calcauc canvas{width:100%;height:auto;display:block}.calcauc input[type=text]{width:100%;font:inherit;padding:.25rem .4rem;border:1px solid #c9bfae;border-radius:3px;background:#fffdf9}.calcauc select{font:inherit;margin-left:.4rem;max-width:100%}</style>
+<script>
+(function(){
+  var c=document.getElementById('au-lienzo'),cx=c.getContext('2d'),it=document.getElementById('au-t'),ic=document.getElementById('au-c'),im=document.getElementById('au-m'),le=document.getElementById('au-lectura');
+  var W=c.width,H=c.height,izq=46,der=16,arr=14,aba=34;
+  function leer(s){return s.split(/[,;\s]+/).filter(function(x){return x!=='';}).map(Number);}
+  function dibujar(){
+    var T=leer(it.value),C=leer(ic.value),met=im.value;
+    if(T.length!==C.length||T.length<2||T.some(isNaN)||C.some(isNaN)){le.textContent='Escriba la misma cantidad de tiempos y de concentraciones (al menos dos de cada uno), separados por comas.';cx.clearRect(0,0,W,H);return;}
+    for(var i=1;i<T.length;i++){if(!(T[i]>T[i-1])){le.textContent='Los tiempos deben estar en orden creciente.';cx.clearRect(0,0,W,H);return;}}
+    var tmax=T[T.length-1],cmax=Math.max.apply(null,C),ym=cmax*1.12||1;
+    var X=function(t){return izq+(t-T[0])/(tmax-T[0])*(W-izq-der);},Y=function(v){return arr+(1-v/ym)*(H-arr-aba);};
+    cx.clearRect(0,0,W,H);cx.fillStyle='#555';cx.font='12px sans-serif';cx.strokeStyle='#e4ddd0';
+    var paso=Math.pow(10,Math.floor(Math.log10(ym)))/ (ym/Math.pow(10,Math.floor(Math.log10(ym)))<3?2:1);
+    for(var k=0;k<=ym;k+=paso){cx.beginPath();cx.moveTo(X(T[0]),Y(k));cx.lineTo(X(tmax),Y(k));cx.stroke();cx.fillText(+k.toFixed(2),4,Y(k)+4);}
+    T.forEach(function(t){cx.fillText(t,X(t)-4,H-aba+16);});cx.fillText('t (h)',W-der-30,H-6);
+    var auc=0,imax=C.indexOf(cmax);
+    for(var i=0;i<T.length-1;i++){
+      var a=T[i],b=T[i+1],ca=C[i],cb=C[i+1],usarlog=(met==='log'&&i>=imax&&ca>cb&&cb>0);
+      var A=usarlog?(ca-cb)/Math.log(ca/cb)*(b-a):(ca+cb)/2*(b-a);auc+=A;
+      cx.fillStyle=usarlog?'rgba(47,107,91,0.3)':'rgba(192,128,26,0.3)';cx.strokeStyle=usarlog?'#2f6b5b':'#c0801a';
+      cx.beginPath();cx.moveTo(X(a),Y(0));
+      if(usarlog){var kk=Math.log(ca/cb)/(b-a);for(var j=0;j<=40;j++){var s=a+(b-a)*j/40;cx.lineTo(X(s),Y(ca*Math.exp(-kk*(s-a))));}}
+      else{cx.lineTo(X(a),Y(ca));cx.lineTo(X(b),Y(cb));}
+      cx.lineTo(X(b),Y(0));cx.closePath();cx.fill();cx.stroke();
+    }
+    cx.fillStyle='#5a2a1e';T.forEach(function(t,i){cx.beginPath();cx.arc(X(t),Y(C[i]),3.5,0,6.3);cx.fill();});
+    cx.strokeStyle='#8b9296';cx.beginPath();cx.moveTo(X(T[0]),Y(0));cx.lineTo(X(tmax),Y(0));cx.moveTo(X(T[0]),Y(0));cx.lineTo(X(T[0]),Y(ym));cx.stroke();
+    var s='AUC de '+T[0]+' a '+tmax+' h: '+auc.toFixed(2)+' mg·h/L. Cmáx = '+cmax+' mg/L a las '+T[imax]+' h.';
+    var n=T.length;if(n>=3&&C[n-1]>0&&C[n-2]>0&&C[n-3]>0&&imax<n-3){
+      var xs=T.slice(n-3),ys=C.slice(n-3).map(Math.log),mx=(xs[0]+xs[1]+xs[2])/3,my=(ys[0]+ys[1]+ys[2])/3,sxy=0,sxx=0;
+      for(var q=0;q<3;q++){sxy+=(xs[q]-mx)*(ys[q]-my);sxx+=(xs[q]-mx)*(xs[q]-mx);}
+      var kel=-sxy/sxx;if(kel>0){var ext=C[n-1]/kel;s+=' Constante de eliminación (tres últimos puntos): '+kel.toFixed(3)+' h⁻¹; vida media: '+(Math.log(2)/kel).toFixed(2)+' h. Área extrapolada: '+ext.toFixed(2)+' mg·h/L ('+(100*ext/(auc+ext)).toFixed(1)+' % del total). AUC hasta infinito: '+(auc+ext).toFixed(2)+' mg·h/L.';}
+    }
+    le.textContent=s;
+  }
+  it.addEventListener('input',dibujar);ic.addEventListener('input',dibujar);im.addEventListener('change',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Compruebe el valor de 129.2 mg·h/L con el trapecio lineal. ¿Cuánto cambia con el método logarítmico en la fase descendente?
+2. Añada una muestra a las 0.5 h con 22 mg/L y otra a 1.5 h con 31 mg/L (en sus lugares, en ambas listas). ¿Cómo cambia el AUC? ¿Por qué?
+3. Escriba los datos de la tableta genérica: tiempos $0,1,2,3,4,5,6,8,10,12$ y concentraciones $0,27.4,27.6,21.9,16.2,11.6,8.3,4.1,2.1,1.0$. Calcule el cociente de los AUC genérico/referencia.
 
 ::: {.desplegable titulo="Respuestas"}
-1. Entre 2 y 4 h (15.5 mg·h/L): combina concentraciones altas con un intervalo de 2 h. El tramo de 8 a 12 h también pesa (10.2) por su duración, aunque las concentraciones sean bajas.
+1. Con el método logarítmico en la fase descendente (desde 1 h) el AUC baja a unos 127.8 mg·h/L, porque la exponencial queda por debajo de cada segmento.
+2. Sube a unos 132.4 mg·h/L: las nuevas muestras recuperan el área del pico que el segmento de 0 a 1 h dejaba fuera.
+3. El AUC del genérico es de unos 130.6 mg·h/L, y el cociente, 1.01. En exposición total, las dos formulaciones son prácticamente iguales; la diferencia está en la concentración máxima (27.6 contra 32.4 mg/L) y en su tiempo, que se analizan en el problema 4.1.
 :::
+
+## La regla de Simpson
+
+Si los puntos se unen de tres en tres con parábolas, en lugar de con segmentos, se obtiene la **regla de Simpson**. Con $n$ par y espaciado uniforme $h$:
+$$S_n=\frac h3\Big[f(x_0)+4f(x_1)+2f(x_2)+4f(x_3)+\cdots+2f(x_{n-2})+4f(x_{n-1})+f(x_n)\Big].$$
+Su error es del orden de $h^4$: al dividir $h$ entre 2, se divide entre 16. Para $\int_0^2e^{-x}\,dx=0.86466$, con $n=4$, el trapecio da 0.88260 (error 0.018) y Simpson 0.86496 (error 0.0003). Es la regla que usan muchas calculadoras y programas, y la que emplean internamente las gráficas de este curso para calcular áreas. En farmacocinética se usa poco, porque los tiempos de muestreo casi nunca son equiespaciados.
+
+## Más allá del AUC
+
+El AUC no es la única integral que se calcula con datos. Siempre que una cantidad acumulada sea la integral de una razón medida a ciertos tiempos (un flujo, una velocidad de excreción, la señal de un detector), la regla del trapecio da su valor.
+
+### Aplicación: el gasto cardiaco por dilución de un indicador
+
+**Problema.** En el método de Stewart-Hamilton se inyectan 3 mg de verde de indocianina en una vena y se mide su concentración en una arteria cada 2 s. El gasto cardiaco es $Q=\frac{\text{dosis}}{\int_0^\infty C\,dt}$. Con estos datos, en los que ya se eliminó la recirculación, estime $Q$ en L/min.
+
+| $t$ (s) | 0 | 2 | 4 | 6 | 8 | 10 | 12 | 14 | 16 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| $C$ (mg/L) | 0 | 0.8 | 3.2 | 4.4 | 3.6 | 2.4 | 1.4 | 0.8 | 0.4 |
+
+**Paso 1. Trapecio con $h=2$ s.** Los extremos una vez, los interiores dos veces:
+$$\tfrac22\big[0+2(0.8+3.2+4.4+3.6+2.4+1.4+0.8)+0.4\big]=2(16.6)+0.4=33.6\ \text{mg·s/L}.$$
+
+**Paso 2. Gasto cardiaco.** $Q=\frac3{33.6}\approx0.0893$ L/s $\approx5.4$ L/min.
+
+**Fundamento.** Es un balance de masa: todo el indicador pasa por la arteria, y la cantidad que pasa en un tiempo $dt$ es $Q\,C\,dt$; integrando, $\text{dosis}=Q\int C\,dt$. El valor obtenido es normal en reposo.
+
+### Aplicación: el área de un pico cromatográfico
+
+**Problema.** En un análisis por HPLC, la cantidad de analito es proporcional al área del pico del detector. La señal de una muestra (en mAU) se registró cada 0.1 min: 0, 12, 48, 96, 110, 82, 40, 14 y 2, de $t=4.0$ a 4.8 min. Un estándar de 10 µg/mL dio un pico de área 52.0 mAU·min. Estime la concentración de la muestra.
+
+**Paso 1. Área del pico.**
+$$\tfrac{0.1}2\big[0+2(12+48+96+110+82+40+14)+2\big]=0.05(806)\approx40.3\ \text{mAU·min}.$$
+
+**Paso 2. Proporción con el estándar.** $c=10\cdot\frac{40.3}{52.0}\approx7.75$ µg/mL.
+
+**Interpretación.** Los integradores de los cromatógrafos hacen exactamente esta suma, con cientos de lecturas por segundo; el analista sólo decide dónde empieza y dónde termina el pico, es decir, los límites de integración.
+
+### Aplicación: el cociente AUC/CMI de la vancomicina
+
+**Problema.** La eficacia de la vancomicina se asocia a un cociente $\mathrm{AUC}_{0-24}/\mathrm{CMI}$ entre 400 y 600, con el AUC en mg·h/L. Un paciente en estado estacionario recibe una dosis cada 12 h (infusión de 1 h), y en un intervalo se midió $C=12,38,32,25,20,16$ y $11$ mg/L en $t=0,1,2,4,6,8$ y 12 h. Si la CMI del estafilococo aislado es de 1 mg/L, ¿está el paciente en el intervalo objetivo?
+
+**Paso 1. Trapecios con anchos 1, 1, 2, 2, 2 y 4 h.**
+$$\tfrac12(12+38)+\tfrac12(38+32)+(32+25)+(25+20)+(20+16)+2(16+11)=25+35+57+45+36+54=252.$$
+
+**Paso 2. AUC de 24 h.** En estado estacionario, todos los intervalos son iguales: $\mathrm{AUC}_{0-24}\approx2(252)=504$ mg·h/L.
+
+**Paso 3. Cociente.** $\frac{504}1=504$: dentro del intervalo objetivo. Si la CMI fuera de 2 mg/L, el cociente bajaría a 252 y habría que aumentar la dosis o acortar el intervalo.
 
 ## Ejercicios
 
-1.  Aproxime $\int_0^1\frac{dx}{1+x^2}$ con el trapecio y $n=2$. (El valor exacto es $\frac\pi4\approx0.7854$.)
+1.  Estime $\int_1^2\frac1x\,dx$ con la regla del trapecio y $n=4$, y compare con $\ln2$.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{0.5}2\left(1+2\cdot0.8+0.5\right)=0.775$.
+    $h=0.25$: $T_4=0.125\left[1+2\left(\frac1{1.25}+\frac1{1.5}+\frac1{1.75}\right)+\frac12\right]=0.125(1+2(2.0381)+0.5)\approx0.6970$. Como $\ln2=0.6931$, el error es 0.0039, positivo porque $\frac1x$ es cóncava hacia arriba.
     :::
 
-2.  Repita con Simpson y $n=2$.
+2.  Las concentraciones tras un bolo fueron 12.0, 7.28, 4.41, 2.68 y 1.62 mg/L a las 0, 2, 4, 6 y 8 h. Estime el $\mathrm{AUC}_{0-8}$ con el trapecio lineal y con el log-trapezoidal. ¿Cuál es más apropiado?
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{0.5}3\left(1+4\cdot0.8+0.5\right)=0.7833$.
+    Lineal: $(12+7.28)+(7.28+4.41)+(4.41+2.68)+(2.68+1.62)=42.36$ mg·h/L. Los cocientes sucesivos son casi constantes ($\approx1.65$, es decir, $k\approx0.25$ h⁻¹), así que la eliminación es exponencial y el log-trapezoidal es el apropiado: cada tramo es $\frac{C_i-C_{i+1}}{0.5}\cdot2$ aproximadamente, y el total es $\frac{12-1.62}{0.25}\approx41.5$ mg·h/L. El lineal sobrestima un 2 %.
     :::
 
-3.  Calcule con el método logarítmico el AUC entre dos muestras de 8 y 4 mg/L tomadas a las 2 y 6 h, y compárelo con el trapecio.
+3.  Un espirómetro registra un flujo espiratorio de 0, 4.2, 3.1, 1.8, 0.9 y 0.3 L/s a los 0, 0.5, 1, 1.5, 2 y 2.5 s. Estime el volumen espirado.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{8-4}{\ln2}\cdot4\approx23.1$ mg·h/L; el trapecio da $\frac{8+4}2\cdot4=24$.
+    $\frac{0.5}2\left[0+2(4.2+3.1+1.8+0.9)+0.3\right]=0.25(20.3)\approx5.1$ L.
+    :::
+
+4.  Demuestre que la regla del trapecio es exacta para cualquier función lineal.
+
+    ::: {.desplegable titulo="Solución"}
+    Si $f(x)=mx+b$, en cada subintervalo el segmento que une los puntos coincide con la gráfica, y el trapecio es exactamente la región bajo la recta. Algebraicamente: $\int_a^c(mx+b)\,dx=\frac m2(c^2-a^2)+b(c-a)=(c-a)\frac{f(a)+f(c)}2$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Con datos en lugar de fórmulas, la integral se aproxima con trapecios o parábolas. En la eliminación exponencial, el método log-trapezoidal corrige la sobrestimación del trapecio lineal.
+Con datos medidos, el AUC se calcula con la regla del trapecio: ancho por promedio de alturas, con intervalos iguales o no. Su error disminuye como $h^2$, y su signo depende de la concavidad. En la fase de eliminación, la regla log-trapezoidal es exacta para una exponencial. Las mismas sumas dan el gasto cardiaco, el área de un pico cromatográfico o la exposición a un antibiótico.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
