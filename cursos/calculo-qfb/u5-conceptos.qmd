@@ -1,36 +1,186 @@
 ---
 title: "5.2. Ecuaciones diferenciales: conceptos básicos"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
-description: "Qué es una ecuación diferencial, qué es una solución, problemas de valor inicial, campos de pendientes y soluciones de equilibrio."
+description: "Qué es una ecuación diferencial, cómo se clasifica (orden, lineal, separable, autónoma), qué significa resolverla, cómo se verifica una solución y cómo se plantea un modelo con el balance de entradas y salidas."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-En la entrada anterior, la cantidad de lidocaína se describió por cómo cambia: lo que entra menos lo que sale. Una ecuación que relaciona una función con sus derivadas es una **ecuación diferencial**, y es el lenguaje natural de la cinética, la farmacocinética y el crecimiento de poblaciones.
+En la entrada anterior, la cantidad de lidocaína se describió por cómo cambia: lo que entra menos lo que sale. Muchas leyes de la naturaleza no describen directamente una cantidad, sino la rapidez con que cambia. La velocidad de una reacción depende de la concentración de los reactivos; la velocidad de eliminación de un fármaco es proporcional a la cantidad presente; un cultivo bacteriano crece en proporción a su tamaño mientras hay nutrientes; una muestra se enfría más rápido cuanto mayor es la diferencia con la temperatura del cuarto. **Cada una de esas frases es una ecuación diferencial escrita con palabras.** Esta entrada fija el vocabulario: qué es una ecuación diferencial, cómo se clasifica, qué significa resolverla y cómo se traduce una descripción verbal en una ecuación.
 
 ::: {#def-ed}
-## Ecuación diferencial y solución
-Una **ecuación diferencial ordinaria** relaciona una función $y(t)$ con una o más de sus derivadas. Su **orden** es el de la derivada más alta. Una **solución** es una función que, sustituida en la ecuación, la satisface en un intervalo. Un **problema de valor inicial** añade una condición $y(t_0)=y_0$.
+## Ecuación diferencial
+Una **ecuación diferencial** es una ecuación que contiene una función desconocida y una o más de sus derivadas. Es **ordinaria** si la función depende de una sola variable, y **en derivadas parciales** si depende de varias. El **orden** de la ecuación es el de la derivada más alta que aparece en ella.
 :::
 
-Por ejemplo, $y=Ce^{-kt}$ es solución de $y'=-ky$ para cualquier constante $C$: al sustituir, $-kCe^{-kt}=-k\cdot Ce^{-kt}$. Esta familia es la **solución general**; la condición $y(0)=y_0$ selecciona $C=y_0$.
+En este curso sólo se estudian ecuaciones ordinarias, casi todas de primer orden. Las ecuaciones en derivadas parciales, como la de difusión de un fármaco en un tejido, quedan para cursos posteriores.
 
-## Construir un modelo
+## Clasificación
 
-El principio de casi todos los modelos es un balance:
-$$\frac{d(\text{cantidad})}{dt}=(\text{rapidez de entrada})-(\text{rapidez de salida}).$$
+Una ecuación de primer orden se escribe, si es posible, despejando la derivada: $y'=F(x,y)$. Tres formas especiales de $F$ deciden qué método de solución conviene, y por eso es lo primero que se examina.
 
-- Eliminación de primer orden: $\frac{dC}{dt}=-kC$.
-- Infusión con eliminación: $\frac{dA}{dt}=R-kA$.
-- Crecimiento logístico: $\frac{dN}{dt}=rN\left(1-\frac NK\right)$, donde el factor $1-\frac NK$ frena el crecimiento cerca de la capacidad de carga.
+::: {#def-clasificacion}
+## Ecuaciones lineales, separables y autónomas
+Una ecuación de primer orden es
+
+1. **lineal** si puede escribirse como $y'+p(x)\,y=q(x)$: la función y su derivada aparecen sólo multiplicadas por funciones de $x$, sin multiplicarse entre sí ni dentro de otras funciones;
+2. **separable** si puede escribirse como $y'=g(x)\,h(y)$: el lado derecho es un producto de una función de $x$ por una función de $y$;
+3. **autónoma** si $y'=F(y)$: la variable independiente no aparece explícitamente.
+:::
+
+### Ejemplo resuelto: clasificar seis ecuaciones
+
+**Problema.** Clasifique según su orden las ecuaciones siguientes, y diga si son lineales y si son separables:
+$$\text{(a) }\frac{dA}{dt}=-kA\qquad\text{(b) }\frac{dN}{dt}=rN\left(1-\frac NK\right)\qquad\text{(c) }y'+2xy=x$$
+$$\text{(d) }y'+y=e^x\qquad\text{(e) }y''+4y=0\qquad\text{(f) }y'=x^2+y^2$$
+
+**Paso 1. Orden: ¿cuál es la derivada más alta?** Sólo (e) contiene una segunda derivada; las otras cinco son de orden 1. El orden no depende de las potencias: $(y')^3=y$ sigue siendo de primer orden.
+
+**Paso 2. Linealidad: ¿aparece la función desconocida «sola»?** Se desarrolla el lado derecho y se revisa término a término.
+
+- (a) $-kA$: la incógnita multiplicada por una constante. Lineal.
+- (b) $rN-\frac rKN^2$: aparece $N^2$. No es lineal.
+- (c) y (d): ya tienen la forma $y'+p(x)y=q(x)$, con $p=2x$, $q=x$ en (c) y $p=1$, $q=e^x$ en (d). Lineales. Que $x$ aparezca con potencias o dentro de una exponencial no importa: las restricciones son para $y$.
+- (f) $y^2$: no es lineal.
+
+**Paso 3. Separabilidad: ¿se puede escribir $y'$ como un producto $g(x)h(y)$?** Hay que despejar y *factorizar*.
+
+- (a) $-kA$ es $(-k)\cdot A$. Separable (y autónoma).
+- (b) $rN\left(1-\frac NK\right)$ sólo depende de $N$. Separable (y autónoma).
+- (c) Despejando, $y'=x-2xy=x(1-2y)$. Separable, aunque no lo parecía.
+- (d) $y'=e^x-y$ es una suma que no se puede convertir en producto. No es separable.
+- (f) $x^2+y^2$ tampoco se factoriza. No es separable.
+
+| | Orden | ¿Lineal? | ¿Separable? |
+|:--|:--:|:--:|:--:|
+| (a) | 1 | sí | sí |
+| (b) | 1 | no ($N^2$) | sí |
+| (c) | 1 | sí | sí: $x(1-2y)$ |
+| (d) | 1 | sí | no |
+| (e) | 2 | sí | — |
+| (f) | 1 | no ($y^2$) | no |
+
+Las dos propiedades son independientes: (b) es separable sin ser lineal, y (d) es lineal sin ser separable. La (a), la de la eliminación de un fármaco, tiene las dos y además es autónoma: es la más sencilla de todas. **La clasificación decide el método**: las separables se resuelven en la sección 5.3, las lineales en la 5.7, y para las que no son ni una cosa ni otra, como (f), quedan los métodos gráficos y numéricos de la 5.6.
+
+## Soluciones y problemas de valor inicial
+
+::: {#def-solucion}
+## Solución y problema de valor inicial
+Una **solución** de una ecuación diferencial en un intervalo $I$ es una función que, junto con sus derivadas, satisface la ecuación para todo $x$ de $I$. La **solución general** de una ecuación de primer orden contiene una constante arbitraria $C$; una **solución particular** se obtiene al dar un valor a $C$, casi siempre mediante una **condición inicial** $y(x_0)=y_0$. La ecuación junto con la condición inicial forman un **problema de valor inicial**.
+:::
+
+Una ecuación de primer orden tiene, en general, una infinidad de soluciones, una por cada valor de la constante. Gráficamente forman una **familia de curvas que no se cruzan entre sí**. La condición inicial elige, de toda la familia, la única curva que pasa por el punto $(x_0,y_0)$. En las aplicaciones, la condición inicial tiene siempre un significado concreto: la dosis administrada, la concentración al iniciar la reacción, el número de células sembradas en el cultivo.
+
+**Comprobar si una función es solución es siempre posible, aunque no se sepa resolver la ecuación**: basta derivarla y sustituirla. Conviene hacerlo con cada solución que se obtenga en esta unidad.
+
+### Ejemplo resuelto: verificar una solución
+
+**Problema.** Verifique que $y=Ce^{-2x}+\frac12$ es solución de $y'+2y=1$ para cualquier $C$, y encuentre la solución con $y(0)=3$.
+
+**Paso 1. Derivar.** $y'=-2Ce^{-2x}$; la constante $\frac12$ desaparece.
+
+**Paso 2. Sustituir en el lado izquierdo.**
+$$y'+2y=-2Ce^{-2x}+2\left(Ce^{-2x}+\frac12\right)=-2Ce^{-2x}+2Ce^{-2x}+1=1.$$
+Se cumple para cualquier $C$: es la solución general.
+
+**Paso 3. Condición inicial.** $y(0)=C+\frac12=3$, de modo que $C=\frac52$ y $y=\frac52e^{-2x}+\frac12$.
+
+**Interpretación.** Cuando $x\to\infty$, $y\to\frac12$ para cualquier $C$: todas las soluciones se acercan a la solución constante $y=\frac12$ (la de $C=0$), que se llama **solución de equilibrio**.
+
+## Explore 1. Una familia de soluciones
+
+Las rayitas forman el campo de pendientes de $y'=1-2y$; la curva es la solución que pasa por $(0,y_0)$.
+
+::: {.grafica f="(y0-0.5)*exp(-2*x)+0.5" campo="1-2*y" controles="y0: -2, 3, 4, 0.05" etiquetas="y0: Valor inicial, y₀" x="-0.3,3" y="-2.2,4.2" desde="0" ejes="x, y"}
+:::
+
+1. ¿Por qué ninguna curva cruza la recta $y=\frac12$?
+2. ¿Dónde son más empinadas las rayitas? ¿Qué dice eso sobre la rapidez con que se acercan las soluciones al equilibrio?
+
+::: {.desplegable titulo="Respuestas"}
+1. La recta $y=\frac12$ es ella misma una solución. Si otra solución la cruzara, por el punto de cruce pasarían dos soluciones distintas del mismo problema de valor inicial, y eso no puede ocurrir (es el teorema de existencia y unicidad, sección 5.3).
+2. Lejos del equilibrio: la pendiente $1-2y$ es proporcional a la distancia a $\frac12$. Por eso las soluciones se acercan rápido al principio y cada vez más despacio después.
+:::
+
+### Ejemplo resuelto: una condición inicial en otro instante
+
+**Problema.** Las funciones $y=Ce^{0.3t}$ son soluciones de $y'=0.3y$. Encuentre la que cumple $y(2)=10$.
+
+**Paso 1. Sustituir.** $10=Ce^{0.6}$.
+
+**Paso 2. Despejar.** $C=10e^{-0.6}\approx5.49$, así que $y=5.49\,e^{0.3t}$.
+
+La condición inicial no tiene que darse en $t=0$: basta un punto por el que pase la curva. En un cultivo, por ejemplo, el primer recuento puede hacerse horas después de la siembra, y el valor de $C$ es entonces el inóculo que se *deduce*, no el que se midió.
+
+### Ejemplo resuelto: el modelo de una infusión
+
+**Problema.** Verifique que $A(t)=\frac Rk\left(1-e^{-kt}\right)$ es la solución del problema $A'=R-kA$, $A(0)=0$, con $R$ y $k$ constantes positivas.
+
+**Paso 1. Lado izquierdo.** $A'=\frac Rk\cdot ke^{-kt}=Re^{-kt}$.
+
+**Paso 2. Lado derecho.** $R-kA=R-R\left(1-e^{-kt}\right)=Re^{-kt}$. Coinciden.
+
+**Paso 3. Condición inicial.** $A(0)=\frac Rk(1-1)=0$.
+
+**Interpretación.** La gráfica tiene dos rasgos que se leen directamente en la ecuación: en $t=0$, cuando todavía no hay fármaco, la pendiente es $A'(0)=R$, toda la entrada; y la curva se aplana al acercarse a $\frac Rk$, donde la salida $kA$ iguala a la entrada. El número $\frac1k$, que tiene unidades de tiempo, es el **tiempo característico** del proceso: en $t=\frac1k$ se alcanza el $1-e^{-1}\approx63\ \%$ del valor final.
+
+Las ecuaciones de segundo orden se verifican igual, derivando dos veces. Su solución general contiene *dos* constantes, y para fijarlas se necesitan dos condiciones, por ejemplo $y(0)$ y $y'(0)$. Por ejemplo, $y=C_1\operatorname{sen}2x+C_2\cos2x$ cumple $y''=-4y$, es decir, $y''+4y=0$, para cualesquiera $C_1$ y $C_2$.
+
+## Cómo plantear un modelo
+
+Verificar una solución es un ejercicio mecánico. El paso verdaderamente difícil en las aplicaciones es el inverso: **traducir una descripción verbal en una ecuación diferencial**. Casi siempre se resuelve con una sola pregunta: ¿qué hace que la cantidad aumente y qué hace que disminuya? La respuesta se escribe como
+$$\text{rapidez de cambio}=\text{lo que entra}-\text{lo que sale},$$
+con cada término expresado en las mismas unidades: cantidad por unidad de tiempo. Es el **balance de materia** de la ingeniería química, con el que se diseñan reactores, biorreactores y sistemas de liberación controlada.
+
+::: {.callout-tip icon=false}
+## Reglas de traducción
+- Dibuje un **diagrama de compartimento**: una caja por cada cantidad que cambia y una flecha por cada proceso que la alimenta o la vacía.
+- Cada flujo es **constante** (una bomba de infusión), **proporcional a la cantidad** (la eliminación hepática) o **dependiente de otra variable** (la absorción desde el intestino).
+- «Es proporcional a» se traduce con una constante, que por costumbre se escribe positiva y con el signo explícito delante: $-kA$, no $kA$ con $k<0$.
+- Revise las **unidades** de cada término: es la manera más rápida de detectar un error de planteamiento, igual que en una ecuación química se revisa el balance de átomos.
+:::
+
+### Ejemplo resuelto: revisar las unidades
+
+**Problema.** Para la concentración de un fármaco en un medio de disolución, un estudiante propone $\frac{dC}{dt}=k(C_s-C)$, con $C$ en mg/mL y $t$ en minutos. ¿Qué unidades debe tener $k$? ¿Es aceptable el modelo $\frac{dC}{dt}=k-C$?
+
+**Paso 1.** El lado izquierdo tiene unidades de $\frac{\text{mg/mL}}{\text{min}}$.
+
+**Paso 2.** En el primer modelo, $C_s-C$ está en mg/mL, así que $k$ debe estar en min⁻¹.
+
+**Paso 3.** En $k-C$ se restan $k$ y $C$, que deben tener las mismas unidades, mg/mL; pero entonces el lado derecho está en mg/mL, no en mg/(mL·min). El segundo modelo está mal planteado: falta una constante en min⁻¹ que multiplique a la diferencia, que es precisamente el primer modelo.
+
+### Aplicación: cuatro modelos con un mismo principio
+
+**Problema.** Escriba una ecuación diferencial para cada situación.
+
+(a) Un fármaco se elimina a una velocidad proporcional a la cantidad $A$ presente.
+
+(b) Una muestra se enfría a una velocidad proporcional a la diferencia entre su temperatura $T$ y la del cuarto, $T_a$.
+
+(c) Un fármaco se infunde a velocidad constante $R$ y se elimina como en (a).
+
+(d) Un principio activo se disuelve a una velocidad proporcional a lo que falta para llegar a su solubilidad $C_s$ (ley de Noyes-Whitney).
+
+**Solución.**
+
+(a) Sólo hay salida: $\dfrac{dA}{dt}=-kA$.
+
+(b) La temperatura baja si $T>T_a$ y sube si $T<T_a$; el signo menos se encarga de ambos casos: $\dfrac{dT}{dt}=-k(T-T_a)$.
+
+(c) Una entrada constante y una salida proporcional: $\dfrac{dA}{dt}=R-kA$.
+
+(d) Lo que falta para la saturación es $C_s-C$: $\dfrac{dC}{dt}=k(C_s-C)$.
+
+**Interpretación.** En los cuatro casos $k>0$. Los modelos (b), (c) y (d) tienen la misma forma, $y'=a-by$: describen una cantidad que se acerca a un valor fijo, la temperatura del cuarto, la cantidad estacionaria $\frac Rk$ o la solubilidad. La ecuación de la lidocaína del problema 5.1 es el modelo (c), con $R=120$ y $k=0.4$. Se resuelven todos a la vez en la sección 5.5.
 
 ## Campos de pendientes y equilibrios
 
-Una ecuación $y'=F(t,y)$ dice la pendiente de la solución en cada punto del plano. Si se dibuja un segmento corto con esa pendiente en muchos puntos, se obtiene un **campo de pendientes**, y las soluciones son curvas que siguen los segmentos.
+Una ecuación $y'=F(t,y)$ dice la pendiente de la solución en cada punto del plano. Si se dibuja un segmento corto con esa pendiente en muchos puntos, se obtiene un **campo de pendientes**, y las soluciones son curvas que siguen los segmentos. El campo muestra la forma de todas las soluciones **sin resolver la ecuación**.
 
 Una **solución de equilibrio** es una constante $y=c$ con $F(t,c)=0$ para todo $t$. Es **estable** si las soluciones cercanas se acercan a ella, e **inestable** si se alejan.
 
-## Explore. El campo de la ecuación logística
+## Explore 2. El campo de la ecuación logística
 
 $\frac{dN}{dt}=0.5N\left(1-\frac N{10}\right)$, en miles de células. Mueva la condición inicial.
 
@@ -42,9 +192,13 @@ $\frac{dN}{dt}=0.5N\left(1-\frac N{10}\right)$, en miles de células. Mueva la c
 3. ¿A qué altura crece más rápido la población?
 
 ::: {.desplegable titulo="Respuestas"}
-1. $N=0$ y $N=10$, donde la derivada se anula. $N=10$ es estable (las soluciones se acercan) y $N=0$ es inestable.
+1. $N=0$ y $N=10$, donde la derivada se anula. $N=10$ es estable (las soluciones se acercan) y $N=0$ es inestable: cualquier inóculo positivo, por pequeño que sea, se aleja de cero.
 2. La población decrece hacia 10: el campo apunta hacia abajo por encima del equilibrio.
-3. En $N=5$, la mitad de la capacidad de carga, donde $0.5N(1-N/10)$ es máximo.
+3. En $N=5$, la mitad de la capacidad de carga, donde $0.5N(1-N/10)$ es máximo. Ahí la curva tiene su punto de inflexión.
+:::
+
+::: {.desplegable titulo="Nota histórica: el nacimiento de las ecuaciones diferenciales"}
+Las ecuaciones diferenciales nacieron con el cálculo. En su *Método de las fluxiones* (1671), Isaac Newton clasificó las ecuaciones de primer orden en tres tipos y las resolvió con series infinitas. Gottfried W. Leibniz, que inventó la notación $\frac{dy}{dx}$, descubrió entre 1691 y 1694 la separación de variables y la solución de la ecuación lineal; la expresión *aequatio differentialis* es suya (1676). Durante el siglo XVIII los hermanos Bernoulli y Leonhard Euler convirtieron estos hallazgos en una teoría, motivada por la mecánica, la astronomía y, más tarde, la química.
 :::
 
 ## Ejercicios
@@ -52,24 +206,36 @@ $\frac{dN}{dt}=0.5N\left(1-\frac N{10}\right)$, en miles de células. Mueva la c
 1.  Verifique que $y=e^{2t}$ y $y=e^{-t}$ son soluciones de $y''-y'-2y=0$.
 
     ::: {.desplegable titulo="Solución"}
-    Para $e^{2t}$: $4e^{2t}-2e^{2t}-2e^{2t}=0$. Para $e^{-t}$: $e^{-t}+e^{-t}-2e^{-t}=0$.
+    Para $e^{2t}$: $y'=2e^{2t}$, $y''=4e^{2t}$, y $4e^{2t}-2e^{2t}-2e^{2t}=0$. Para $e^{-t}$: $y'=-e^{-t}$, $y''=e^{-t}$, y $e^{-t}+e^{-t}-2e^{-t}=0$.
     :::
 
 2.  Encuentre las soluciones de equilibrio de $y'=y^2-4y+3$ y su estabilidad.
 
     ::: {.desplegable titulo="Solución"}
-    $y'=(y-1)(y-3)$: equilibrios $y=1$ y $y=3$. Entre ellos $y'<0$; fuera, $y'>0$. Así, $y=1$ es estable y $y=3$ inestable.
+    $y'=(y-1)(y-3)$: equilibrios $y=1$ y $y=3$. Entre ellos $y'<0$; fuera, $y'>0$. Por debajo de 1 las soluciones suben hacia 1; entre 1 y 3 bajan hacia 1; por encima de 3 suben y se alejan. Así, $y=1$ es estable y $y=3$ inestable.
     :::
 
 3.  Un fármaco se infunde a 50 mg/h y se elimina al 10 % por hora. Escriba la ecuación para la cantidad en el cuerpo y su equilibrio.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{dA}{dt}=50-0.1A$. El equilibrio es $A=500$ mg.
+    $\frac{dA}{dt}=50-0.1A$. El equilibrio es $A=500$ mg, donde la eliminación, $0.1A$, iguala a la infusión.
+    :::
+
+4.  Clasifique $y'=\frac{y\cos x}{1+y^2}$ y $y'=\operatorname{sen}(x+y)$.
+
+    ::: {.desplegable titulo="Solución"}
+    La primera es separable, $\cos x\cdot\frac y{1+y^2}$, pero no lineal. La segunda no es lineal ($y$ está dentro del seno) ni separable: $\operatorname{sen}(x+y)=\operatorname{sen}x\cos y+\cos x\operatorname{sen}y$ es una suma que no se factoriza.
+    :::
+
+5.  Un cultivo crece a una velocidad proporcional a su tamaño, y además se le retiran 200 células por hora para análisis. Escriba la ecuación.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{dN}{dt}=rN-200$, con $r>0$ en h⁻¹. El equilibrio $N=\frac{200}r$ es inestable: por encima crece sin límite y por debajo el cultivo se agota.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Una ecuación diferencial describe cómo cambia una cantidad. El campo de pendientes muestra la forma de las soluciones sin resolverla, y los equilibrios dicen hacia dónde tiende el sistema.
+Una ecuación diferencial describe cómo cambia una cantidad. Se clasifica por su orden y por si es lineal, separable o autónoma, y esa clasificación decide el método. Una solución se verifica derivando y sustituyendo; la condición inicial elige una curva de la familia. Los modelos se plantean con el balance «lo que entra menos lo que sale», revisando unidades.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

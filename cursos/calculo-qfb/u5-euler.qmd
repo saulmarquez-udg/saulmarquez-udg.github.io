@@ -1,42 +1,79 @@
 ---
 title: "5.6. Métodos numéricos: Euler y Euler mejorado"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
-description: "Cómo aproximar la solución de una ecuación diferencial siguiendo el campo de pendientes paso a paso, y cómo depende el error del tamaño del paso."
+description: "Campos de pendientes, el método de Euler paso a paso, cómo depende el error del tamaño del paso, la inestabilidad numérica y el método de Euler mejorado, con un simulador de los dos métodos para un cultivo logístico."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-La mayoría de las ecuaciones diferenciales de interés práctico no se pueden resolver con fórmulas. Los programas de farmacocinética, de cinética química o de epidemiología las resuelven numéricamente, con ideas que parten de un método muy sencillo.
+La mayoría de las ecuaciones diferenciales de interés práctico no se pueden resolver con fórmulas. Los programas de farmacocinética, de cinética química o de epidemiología las resuelven numéricamente, con ideas que parten de un método muy sencillo. Pero una ecuación $y'=F(x,y)$ siempre dice algo muy concreto: la pendiente que tiene la solución en cada punto del plano. Esa información basta para dibujar la forma de las soluciones y para calcularlas con la precisión que se desee.
+
+## Campos de pendientes
+
+Si en muchos puntos del plano se dibuja un segmento corto con la pendiente $F(x,y)$, se obtiene un **campo de pendientes**. Las soluciones son las curvas que, en cada punto, siguen la dirección de los segmentos, como las limaduras de hierro siguen las líneas de un imán. Para leer un campo conviene fijarse en tres cosas:
+
+- **Dónde son horizontales los segmentos.** Ahí $F=0$. Si eso ocurre a lo largo de una recta horizontal $y=c$, esa recta es una solución de equilibrio.
+- **Si la pendiente depende sólo de $x$**, los segmentos son paralelos en cada recta vertical, y las soluciones son traslaciones verticales unas de otras (es una antiderivada, sección 4.2).
+- **Si depende sólo de $y$** (ecuación autónoma), los segmentos son paralelos en cada recta horizontal, y las soluciones son traslaciones horizontales unas de otras.
+
+### Ejemplo resuelto: reconocer un campo
+
+**Problema.** Sin resolver, describa los campos de (i) $y'=x$, (ii) $y'=y(1-y)$ y (iii) $y'=-y$.
+
+**(i)** La pendiente depende sólo de $x$: es igual en cada recta vertical, nula sobre el eje $y$, negativa a la izquierda y positiva a la derecha. Las soluciones son las parábolas $y=\frac{x^2}2+C$.
+
+**(ii)** Depende sólo de $y$; hay dos rectas horizontales de pendiente nula, $y=0$ y $y=1$. Entre ellas la pendiente es positiva; fuera, negativa. Las soluciones entre 0 y 1 suben hacia 1.
+
+**(iii)** Depende sólo de $y$, se anula sobre el eje $x$ y es negativa arriba de él y positiva abajo: todas las soluciones se acercan al eje. Es la eliminación de primer orden.
 
 ## El método de Euler
 
-Para $y'=F(t,y)$ con $y(t_0)=y_0$, se avanza un paso $h$ siguiendo la pendiente del punto actual, es decir, la recta tangente:
-$$t_{n+1}=t_n+h,\qquad y_{n+1}=y_n+h\,F(t_n,y_n).$$
-El resultado es una poligonal que sigue al campo de pendientes. Su error al final de un intervalo fijo es proporcional a $h$: al reducir el paso a la mitad, el error se reduce, aproximadamente, a la mitad.
+La idea del campo de pendientes da un método numérico. Desde el punto inicial se avanza un pequeño paso $h$ siguiendo la recta tangente, que es la linealización de la sección 3.10; en el nuevo punto se calcula la nueva pendiente y se repite el proceso. La solución se aproxima con una **poligonal**, y cada lado tiene la pendiente que indica el campo en su punto de partida.
 
-::: {.desplegable titulo="Ejemplo: un paso de Euler en la ecuación logística"}
-Para $y'=0.5y\left(1-\frac y{10}\right)$, $y(0)=1$ y $h=1$:
-$$y_1=1+1\cdot0.5\cdot1\cdot0.9=1.45,\quad y_2=1.45+0.5\cdot1.45\cdot0.855\approx2.07,\quad y_3\approx2.89.$$
-El valor exacto en $t=3$ es $\frac{10}{1+9e^{-1.5}}\approx3.32$: Euler se queda corto porque la solución es cóncava hacia arriba y las tangentes quedan por debajo.
+::: {#def-euler}
+## Método de Euler
+Para el problema $y'=F(x,y)$, $y(x_0)=y_0$, con tamaño de paso $h$, el **método de Euler** genera los puntos
+$$x_{n+1}=x_n+h,\qquad y_{n+1}=y_n+h\,F(x_n,y_n),\qquad n=0,1,2,\dots$$
 :::
 
-## Euler mejorado
+### Ejemplo resuelto: Euler a mano
 
-Se calcula una pendiente de prueba al inicio, se da un paso tentativo con ella, se calcula la pendiente en el punto de llegada y se avanza con el **promedio** de ambas:
-$$m_1=F(t_n,y_n),\qquad m_2=F(t_n+h,\ y_n+hm_1),\qquad y_{n+1}=y_n+\frac h2(m_1+m_2).$$
-Es la regla del trapecio aplicada a la ecuación diferencial, y su error es proporcional a $h^2$. Los métodos de Runge–Kutta, que usan los programas profesionales, refinan la misma idea con más pendientes.
+**Problema.** Use el método de Euler con $h=0.1$ para aproximar $y(0.3)$ si $y'=x+y$, $y(0)=1$.
 
-## Comparación con la eliminación de primer orden
+**Paso 1. Fórmula del paso.** Con $F(x,y)=x+y$: $y_{n+1}=y_n+0.1\,(x_n+y_n)$.
 
-Para $y'=-0.5y$, $y(0)=10$ y $h=1$, Euler multiplica cada paso por $1-kh=0.5$ y Euler mejorado por $1-kh+\frac{(kh)^2}2=0.625$:
+**Paso 2. Organizar los pasos en una tabla.**
 
-| $t$ | Euler | Euler mejorado | Exacta |
-|---|---|---|---|
-| 1 | 5.000 | 6.250 | 6.065 |
-| 2 | 2.500 | 3.906 | 3.679 |
-| 3 | 1.250 | 2.441 | 2.231 |
+| $n$ | $x_n$ | $y_n$ | $F(x_n,y_n)$ | $y_{n+1}=y_n+0.1F$ |
+|:--:|:--:|:--:|:--:|:--:|
+| 0 | 0.0 | 1.0000 | 1.0000 | 1.1000 |
+| 1 | 0.1 | 1.1000 | 1.2000 | 1.2200 |
+| 2 | 0.2 | 1.2200 | 1.4200 | 1.3620 |
+| 3 | 0.3 | 1.3620 | | |
 
-## Explore. El tamaño del paso
+**Paso 3. Resultado.** $y(0.3)\approx1.362$.
+
+**Comparación.** La solución exacta, que se obtendrá en la sección 5.7, es $y=2e^x-x-1$ y da $y(0.3)=1.3997$: el error es del 2.7 %. Como la solución es cóncava hacia arriba, cada tangente queda por debajo de la curva y Euler subestima.
+
+En una hoja de cálculo cada paso de Euler es un renglón: si $x$ está en la columna A y $y$ en la B, la celda B3 contiene `=B2+h*F(A2,B2)`, y basta copiarla hacia abajo. Escriba $h$ en una celda aparte y refiérala como referencia absoluta, con el signo de pesos antes de la columna y antes de la fila: así puede repetir el cálculo con un paso menor y comprobar cómo se reduce el error.
+
+## El error y el tamaño del paso
+
+El método es sencillo y transparente, pero en cada paso la recta tangente se separa un poco de la curva, y los errores se acumulan. **En el método de Euler, el error al final de un intervalo fijo es aproximadamente proporcional a $h$**: si el paso se reduce a la mitad, el error también. Se dice que es un método de *primer orden*.
+
+### Aplicación: Euler en un modelo de eliminación
+
+**Problema.** La cantidad de fármaco cumple $A'=-0.2A$, con $A(0)=100$ mg. Aproxime $A(2)$ con $h=0.5$ y con $h=0.25$, y compare con la solución exacta $A=100e^{-0.2t}$.
+
+**Paso 1. Con $h=0.5$.** Cada paso es $A_{n+1}=A_n-0.5(0.2)A_n=0.9A_n$: multiplica por un factor fijo. Son 4 pasos: $A_4=100(0.9)^4=65.61$ mg.
+
+**Paso 2. Con $h=0.25$.** El factor es $0.95$ y son 8 pasos: $A_8=100(0.95)^8\approx66.34$ mg.
+
+**Paso 3. Errores.** El valor exacto es $100e^{-0.4}\approx67.03$ mg; los errores son 1.42 y 0.69 mg. Al reducir el paso a la mitad, el error se reduce aproximadamente a la mitad.
+
+**Una observación.** En este modelo Euler da $A_n=A_0(1-kh)^n$. Si $h\to0$ con $nh=t$ fijo, $(1-kh)^{t/h}\to e^{-kt}$: el método de Euler con pasos cada vez más pequeños **reconstruye la exponencial**, igual que el interés compuesto continuo.
+
+## Explore 1. El tamaño del paso y la inestabilidad
 
 La curva oscura es la poligonal de Euler para $y'=-ky$, $y(0)=10$; la clara, la solución exacta.
 
@@ -51,29 +88,117 @@ La curva oscura es la poligonal de Euler para $y'=-ky$, $y(0)=10$; la clara, la 
 2. Con $kh>1$, el factor $1-kh$ es negativo y la poligonal oscila con signos alternos; con $kh>2$, las oscilaciones crecen. Es una **inestabilidad numérica**: el método da una concentración negativa, que no tiene sentido. El paso debe ser pequeño frente a la escala de tiempo $\frac1k$.
 :::
 
+## El método de Euler mejorado
+
+El error de Euler proviene de usar, durante todo el paso, la pendiente del punto de partida. Si la solución se curva, esa pendiente se vuelve inadecuada antes de llegar al final del paso. El **método de Euler mejorado**, también llamado método de Heun, corrige esto con dos evaluaciones por paso. Primero da un paso de Euler de prueba para estimar a dónde se llega; luego calcula la pendiente en ese punto y avanza con el **promedio** de las dos pendientes:
+$$m_1=F(x_n,y_n),\qquad m_2=F(x_n+h,\ y_n+hm_1),\qquad y_{n+1}=y_n+\frac h2(m_1+m_2).$$
+
+Es la misma idea de la regla del trapecio de la sección 4.8, aplicada a la pendiente. **El error al final de un intervalo fijo resulta proporcional a $h^2$**: si el paso se reduce a la mitad, el error se divide entre cuatro. Es un método de *segundo orden*. Los métodos de Runge-Kutta, que usan los programas profesionales, refinan la misma idea con más pendientes por paso.
+
+### Ejemplo resuelto: Euler mejorado contra Euler
+
+**Problema.** Aproxime $y(1)$ para $y'=y$, $y(0)=1$, con $h=0.5$, por los dos métodos, y compare con $e\approx2.718$.
+
+**Paso 1. Euler.** Cada paso multiplica por $1+h=1.5$; con dos pasos, $1.5^2=2.25$. Error: 0.468.
+
+**Paso 2. Pendientes de Euler mejorado.** Con $F(x,y)=y$: $m_1=y_n$ y $m_2=y_n+hy_n=(1+h)y_n$.
+
+**Paso 3. Un paso.** $y_{n+1}=y_n+\frac h2(2+h)y_n=\left(1+h+\frac{h^2}2\right)y_n=1.625\,y_n$.
+
+**Paso 4. Dos pasos.** $1.625^2\approx2.641$. Error: 0.078, seis veces menor que el de Euler con el mismo paso.
+
+El factor $1+h+\frac{h^2}2$ son los tres primeros términos del polinomio de Taylor de $e^h$ (sección 3.10); el de Euler, $1+h$, sólo los dos primeros. De ahí la diferencia de precisión.
+
+### Comparación con la eliminación de primer orden
+
+Para $y'=-0.5y$, $y(0)=10$ y $h=1$, Euler multiplica cada paso por $1-kh=0.5$ y Euler mejorado por $1-kh+\frac{(kh)^2}2=0.625$:
+
+| $t$ | Euler | Euler mejorado | Exacta |
+|:--:|:--:|:--:|:--:|
+| 1 | 5.000 | 6.250 | 6.065 |
+| 2 | 2.500 | 3.906 | 3.679 |
+| 3 | 1.250 | 2.441 | 2.231 |
+
+## Explore 2. Simulador de un cultivo logístico
+
+El simulador resuelve $N'=0.8N\left(1-\frac N{10}\right)$, $N(0)=1$ (en miles de células por mL), con el método y el paso que se elijan, y lo compara con la solución exacta $N=\frac{10}{1+9e^{-0.8t}}$. Para ecuaciones sin solución con fórmulas, como los modelos de epidemias o de varios compartimentos, éste es el único camino.
+
+```{=html}
+<div class="widget simeuler">
+  <canvas id="se-lienzo" width="760" height="320" role="img" aria-label="Solución numérica de una ecuación logística con el método de Euler o de Euler mejorado"></canvas>
+  <div class="controles">
+    <label>Método
+      <select id="se-m" aria-label="Método numérico"><option value="e">Euler</option><option value="h">Euler mejorado</option><option value="a">Los dos</option></select>
+    </label>
+    <label class="larga"><span id="se-et">Tamaño del paso, h = 1.00 h</span><input id="se-h" type="range" min="0.05" max="2.5" step="0.05" value="1" aria-label="Tamaño del paso"></label>
+  </div>
+  <p class="lectura" id="se-lectura" aria-live="polite"></p>
+</div>
+<style>.simeuler canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('se-lienzo'),cx=c.getContext('2d'),sm=document.getElementById('se-m'),rh=document.getElementById('se-h'),et=document.getElementById('se-et'),le=document.getElementById('se-lectura');
+  var W=c.width,H=c.height,t1=10,ymax=13,izq=40,der=16,arr=14,aba=34;
+  function F(N){return 0.8*N*(1-N/10);} function ex(t){return 10/(1+9*Math.exp(-0.8*t));}
+  function X(t){return izq+t/t1*(W-izq-der);} function Y(v){return arr+(1-v/ymax)*(H-arr-aba);}
+  function resolver(h,mej){var t=0,N=1,P=[[0,1]],err=0;while(t<t1-1e-9){var m1=F(N);if(mej){var m2=F(N+h*m1);N=N+h/2*(m1+m2);}else N=N+h*m1;t+=h;P.push([t,N]);err=Math.max(err,Math.abs(N-ex(t)));}return{P:P,err:err};}
+  function poligonal(P,col){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=2;cx.beginPath();P.forEach(function(p,i){var yy=Math.max(Math.min(p[1],ymax*1.5),-2);i?cx.lineTo(X(p[0]),Y(yy)):cx.moveTo(X(p[0]),Y(yy));});cx.stroke();if(P.length<=60)P.forEach(function(p){if(p[1]<=ymax&&p[1]>=-1){cx.beginPath();cx.arc(X(p[0]),Y(p[1]),3,0,6.3);cx.fill();}});}
+  function valor(P,t){for(var i=0;i<P.length;i++)if(Math.abs(P[i][0]-t)<1e-6)return P[i][1];return null;}
+  function dibujar(){
+    var h=+rh.value,m=sm.value;et.textContent='Tamaño del paso, h = '+h.toFixed(2)+' h';
+    cx.clearRect(0,0,W,H);cx.strokeStyle='#e4ddd0';cx.lineWidth=1;cx.fillStyle='#555';cx.font='12px sans-serif';
+    for(var k=0;k<=12;k+=2){cx.beginPath();cx.moveTo(X(0),Y(k));cx.lineTo(X(t1),Y(k));cx.stroke();cx.fillText(k,izq-20,Y(k)+4);}
+    for(var t=0;t<=10;t+=2){cx.fillText(t,X(t)-3,H-aba+16);} cx.fillText('t (h)',W-der-30,H-6);
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(var j=0;j<=300;j++){var tt=t1*j/300;j?cx.lineTo(X(tt),Y(ex(tt))):cx.moveTo(X(tt),Y(ex(tt)));}cx.stroke();
+    var s='';
+    if(m!=='h'){var E=resolver(h,false);poligonal(E.P,'#c0801a');s+='Euler (ocre): error máximo '+E.err.toFixed(3)+'. ';var v=valor(E.P,4);if(v!==null)s+='En t = 4 h: '+v.toFixed(3)+'. ';}
+    if(m!=='e'){var M=resolver(h,true);poligonal(M.P,'#2f6b5b');s+='Euler mejorado (verde): error máximo '+M.err.toFixed(3)+'. ';var w=valor(M.P,4);if(w!==null)s+='En t = 4 h: '+w.toFixed(3)+'. ';}
+    s+='Valor exacto en t = 4 h: '+ex(4).toFixed(3)+' mil células/mL.';
+    cx.strokeStyle='#8b9296';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(t1),Y(0));cx.moveTo(X(0),Y(0));cx.lineTo(X(0),Y(ymax));cx.stroke();
+    le.textContent=s;
+  }
+  sm.addEventListener('change',dibujar);rh.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con Euler y $h=1$, compare los valores con la tabla exacta: $N(3)=5.51$. ¿En qué fase del crecimiento es mayor el error?
+2. Elija «Los dos» y reduzca $h$ de 1 a 0.5. ¿Por qué factor se reduce el error máximo de cada método?
+3. Con $h=2.5$, ¿qué le pasa a Euler? ¿Y a Euler mejorado?
+
+::: {.desplegable titulo="Respuestas"}
+1. Euler da $N_3=4.49$ contra 5.51: va retrasado durante la fase de crecimiento rápido, entre las 2 y las 5 h, donde la curva es más empinada y cambia de concavidad. Aun así reproduce la forma de la curva y el valor límite.
+2. El de Euler, aproximadamente a la mitad (de 1.01 a 0.51); el de Euler mejorado, a menos de la tercera parte (de 0.22 a 0.06), y al seguir reduciendo $h$ se acerca a la cuarta parte. Por eso, para la misma precisión, el método mejorado necesita muchos menos pasos, aunque cada paso cueste dos evaluaciones.
+3. Euler rebasa la capacidad de carga y oscila alrededor de 10: el paso es demasiado grande frente a la escala de tiempo del modelo ($\frac1{0.8}=1.25$ h). Euler mejorado tampoco se salva: con un paso tan grande su error máximo es incluso un poco mayor. Ningún método numérico es confiable con un paso mayor que la escala de tiempo del problema.
+:::
+
+::: {.desplegable titulo="Nota histórica: Euler y las poligonales"}
+Leonhard Euler (1707–1783) describió el método en sus *Institutiones calculi integralis* (1768) como una manera de obtener soluciones aproximadas «cuando la integración exacta no es posible». Lo veía como un procedimiento de cálculo, no como una demostración; fue Cauchy quien, medio siglo después, usó las mismas poligonales para probar que la solución existe. Euler escribió más de 800 trabajos, muchos de ellos después de quedar ciego.
+:::
+
 ## Ejercicios
 
-1.  Aplique dos pasos de Euler con $h=0.5$ a $y'=t+y$, $y(0)=1$.
+1.  Para $y'=0.5y\left(1-\frac y{10}\right)$, $y(0)=1$, dé tres pasos de Euler con $h=1$ y compare con el valor exacto en $t=3$.
 
     ::: {.desplegable titulo="Solución"}
-    $y_1=1+0.5(0+1)=1.5$, $y_2=1.5+0.5(0.5+1.5)=2.5$. (La solución exacta, $2e^t-t-1$, vale $3.44$ en $t=1$: con pasos tan grandes, el error es notable.)
+    $y_1=1+0.5(1)(0.9)=1.45$, $y_2=1.45+0.5(1.45)(0.855)\approx2.07$, $y_3\approx2.07+0.5(2.07)(0.793)\approx2.89$. El valor exacto es $\frac{10}{1+9e^{-1.5}}\approx3.32$: Euler se queda corto porque, en esta parte, la solución es cóncava hacia arriba y las tangentes quedan por debajo.
     :::
 
-2.  Repita con un paso de Euler mejorado con $h=1$.
+2.  Dé un paso de Euler mejorado con $h=0.1$ para $y'=x+y$, $y(0)=1$.
 
     ::: {.desplegable titulo="Solución"}
-    $m_1=1$, el punto tentativo es $(1,2)$, $m_2=3$, y $y_1=1+\frac12(1+3)=3$. (Valor exacto: $2e-2\approx3.44$.)
+    $m_1=0+1=1$; el paso de prueba llega a $y=1.1$ en $x=0.1$, donde $m_2=0.1+1.1=1.2$. Así, $y_1=1+0.05(1+1.2)=1.11$. El valor exacto es $2e^{0.1}-1.1\approx1.1103$: error de 0.0003, contra 0.0103 de Euler.
     :::
 
-3.  Para $y'=-ky$ con $k=4$ h$^{-1}$, ¿qué paso máximo evita que Euler produzca valores negativos?
+3.  Para $A'=-kA$, ¿qué tamaño de paso máximo evita que Euler dé valores negativos?
 
     ::: {.desplegable titulo="Solución"}
-    Se necesita $1-kh\geq0$, es decir, $h\leq0.25$ h.
+    Cada paso multiplica por $1-kh$, que debe ser positivo: $h<\frac1k$. Con $k=0.2$ h⁻¹, el paso debe ser menor que 5 h; para precisión razonable conviene bastante menos, por ejemplo $h\leq0.1\cdot\frac1k$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Euler sigue la tangente un paso a la vez: es simple y su error es proporcional al paso. Promediar pendientes, como en Euler mejorado, reduce mucho el error. Un paso demasiado grande puede volver inestable el cálculo.
+El campo de pendientes muestra la forma de las soluciones sin resolver la ecuación. El método de Euler sigue la tangente paso a paso; su error es proporcional a $h$, y un paso demasiado grande lo vuelve inestable. Euler mejorado promedia dos pendientes y su error es proporcional a $h^2$.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

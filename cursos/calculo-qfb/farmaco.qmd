@@ -1,19 +1,93 @@
 ---
 title: "5.4. Farmacocinética de primer orden"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
-description: "El modelo de un compartimento con bolo intravenoso: volumen de distribución, aclaramiento, constante de eliminación, vida media y AUC."
+description: "Crecimiento y decaimiento exponencial, vida media y tiempo de duplicación, radiofármacos, cultivos, la ley de Lambert-Beer y el modelo de un compartimento con bolo intravenoso: volumen de distribución, aclaramiento, vida media, AUC y estimación de parámetros con datos."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-El modelo más sencillo de farmacocinética trata al organismo como un solo compartimento bien mezclado, de volumen $V$. Un bolo intravenoso de dosis $D$ se distribuye de inmediato, y el fármaco se elimina a una rapidez proporcional a su concentración.
+La ecuación $\frac{dy}{dt}=ky$ es el modelo más importante de esta unidad. Dice que la rapidez de cambio **relativa**, $\frac{y'}y=k$, es constante, y su solución, $y=y_0e^{kt}$ (sección 5.3), describe un crecimiento si $k>0$ y un decaimiento si $k<0$. Con ella se describen la eliminación de casi todos los fármacos, la desintegración de un radiofármaco, la fase exponencial de un cultivo y la absorción de la luz en una celda de espectrofotómetro. Esta entrada recorre esos modelos y termina con el modelo farmacocinético de un compartimento.
 
-## El modelo
+## Vida media y tiempo de duplicación
 
-La rapidez de eliminación es $\mathrm{CL}\cdot C$, donde el **aclaramiento** $\mathrm{CL}$ (en L/h) es el volumen de plasma que queda libre de fármaco por unidad de tiempo. El balance para la cantidad $A=VC$ es
+Ambos casos tienen un tiempo característico que **no depende de la cantidad inicial**. En el decaimiento, la **vida media** es el tiempo en que la cantidad se reduce a la mitad: de $\frac12=e^{-|k|t_{1/2}}$ se obtiene
+$$t_{1/2}=\frac{\ln2}{|k|}\approx\frac{0.693}{|k|}.$$
+En el crecimiento, el **tiempo de duplicación** es, por la misma cuenta, $t_d=\frac{\ln2}k$.
+
+Como cada vida media divide la cantidad entre dos, después de $n$ vidas medias queda la fracción $\left(\frac12\right)^n$:
+
+| Vidas medias | 1 | 2 | 3 | 3.3 | 4 | 5 | 7 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Fracción que queda | 50 % | 25 % | 12.5 % | 10 % | 6.25 % | 3.1 % | 0.8 % |
+
+Tras cinco vidas medias queda el 3 %, y por eso se considera que un fármaco se ha eliminado casi por completo en ese tiempo.
+
+### Aplicación: la dosis de un radiofármaco
+
+**Problema.** La fluorodesoxiglucosa marcada con flúor-18, que se usa en tomografía por emisión de positrones, tiene una vida media de 109.8 min. Una dosis de 15 mCi se calibra a las 6:30 en el ciclotrón. (a) ¿Qué actividad tiene al aplicarse a las 8:00? (b) ¿Qué actividad debe tener a las 6:30 una dosis que se aplicará a las 9:15 con 10 mCi?
+
+**Paso 1. Constante de decaimiento.** $k=\frac{\ln2}{109.8}\approx0.00631$ min⁻¹.
+
+**Paso 2. Inciso (a).** Han pasado 90 min: $A=15\,e^{-0.00631\cdot90}\approx15(0.567)\approx8.5$ mCi.
+
+**Paso 3. Inciso (b).** Han de pasar 165 min, y ahora se busca la actividad inicial: $10=A_0e^{-0.00631\cdot165}$, de donde $A_0=10\,e^{0.00631\cdot165}\approx28.3$ mCi.
+
+**Interpretación.** En hora y media la dosis pierde casi la mitad de su actividad. Por eso los servicios de medicina nuclear calculan la actividad de cada dosis según la hora exacta de aplicación, y los centros sin ciclotrón deben estar a pocas horas de uno.
+
+### Ejemplo resuelto: la vida media a partir de dos mediciones
+
+**Problema.** Tras un bolo, la concentración de un fármaco es de 8 mg/L a las 2 h y de 2 mg/L a las 6 h. Encuentre $k$, la vida media y la concentración inicial.
+
+**Paso 1. Dividir las mediciones.** $\frac{C(2)}{C(6)}=\frac{C_0e^{-2k}}{C_0e^{-6k}}=e^{4k}=4$; la incógnita $C_0$ se cancela. Así, $k=\frac{\ln4}4=\frac{\ln2}2\approx0.347$ h⁻¹.
+
+**Paso 2. Vida media.** $t_{1/2}=\frac{\ln2}k=2$ h. Entre las 2 y las 6 h pasan dos vidas medias, y la concentración se divide entre $2^2=4$.
+
+**Paso 3. Concentración inicial.** Se retrocede una vida media desde la primera medición: $C_0=8e^{2k}=16$ mg/L.
+
+El cociente de dos mediciones elimina la incógnita $C_0$: es la manera más rápida de obtener $k$. En microbiología el problema es el mismo con crecimiento: si un cultivo tiene 400 UFC/mL a las 2 h y 3600 a las 6 h, $e^{4k}=9$ da $k\approx0.549$ h⁻¹, el inóculo es $N_0=400e^{-2k}\approx133$ UFC/mL y el tiempo de duplicación, $\frac{\ln2}{0.549}\approx1.26$ h.
+
+## Gráficas semilogarítmicas
+
+Si $y=y_0e^{kt}$, entonces $\ln y=\ln y_0+kt$: **el logaritmo de una exponencial es una función lineal del tiempo**. Por eso en microbiología, en radioquímica y en farmacocinética los datos se grafican con el eje vertical en escala logarítmica: si quedan sobre una recta, el proceso es exponencial, y la pendiente da $k$. Una curva que se aparta de la recta, como la que se dobla al final de la fase logarítmica de un cultivo, indica que el modelo exponencial ha dejado de valer.
+
+## Explore 1. Crecimiento en escala lineal y logarítmica
+
+La curva oscura es un cultivo con crecimiento logístico (capacidad de carga de $10^6$ UFC/mL) y la clara, la exponencial con la misma tasa inicial. El control cambia la escala vertical: con 0, la escala es lineal (en millones); con 1, se grafica $\log_{10}N$.
+
+::: {.grafica f="(1-s)*1/(1+(1e6/133-1)*exp(-0.549*x))+s*log(1e6/(1+(1e6/133-1)*exp(-0.549*x)))/log(10)/6*1" g="(1-s)*133*exp(0.549*x)/1e6+s*log(133*exp(0.549*x))/log(10)/6*1" controles="s: 0, 0, 1, 1" etiquetas="s: Escala logarítmica, sí con 1" x="-0.5,24" y="-0.05,1.2" ejes="t (h), N (millones) o log₁₀N / 6"}
+:::
+
+1. En escala lineal, ¿cuándo empieza a notarse el crecimiento? ¿Se puede leer ahí el tiempo de duplicación?
+2. En escala logarítmica (la altura 1 corresponde a $10^6$), ¿durante cuánto tiempo es recta la curva oscura? ¿Qué indica el momento en que se dobla?
+
+::: {.desplegable titulo="Respuestas"}
+1. Hasta unas 10 h la curva parece pegada al eje: los primeros miles de células no se ven en una escala de millones. El tiempo de duplicación no se puede leer.
+2. Hasta unas 12 o 14 h la curva logística coincide con la recta de la exponencial: es la fase logarítmica, con pendiente $\frac{0.549}{\ln10}\approx0.24$ décadas por hora. Cuando se dobla, los nutrientes empiezan a escasear y el modelo exponencial deja de valer.
+:::
+
+## Decaimiento en el espacio: la ley de Lambert-Beer
+
+El decaimiento exponencial no ocurre sólo en el tiempo. Cuando un haz de luz monocromática atraviesa una disolución, cada capa delgada absorbe una fracción de la luz que le llega: $\frac{dI}{dx}=-\alpha c\,I$, donde $x$ es la distancia recorrida, $c$ la concentración y $\alpha$ una constante de la sustancia.
+
+**Paso 1. Resolver.** Es $y'=ky$ con $k=-\alpha c$: $I(x)=I_0e^{-\alpha cx}$.
+
+**Paso 2. Absorbancia.** Al salir de una celda de ancho $b$,
+$$A=\log_{10}\frac{I_0}{I(b)}=\log_{10}e^{\alpha cb}=\frac\alpha{\ln10}\,b\,c=\varepsilon\,b\,c.$$
+
+**Paso 3. Un dato.** Una disolución $2.0\times10^{-5}$ M transmite el 40 % de la luz en una celda de 1 cm: $A=-\log_{10}0.40=0.398$, y $\varepsilon=\frac{0.398}{2.0\times10^{-5}}\approx1.99\times10^4$ M⁻¹cm⁻¹. Una muestra con $A=0.25$ tiene entonces $c=\frac{0.25}{1.99\times10^4}\approx1.26\times10^{-5}$ M.
+
+La intensidad decae exponencialmente, pero la absorbancia, que es su logaritmo, crece **linealmente** con la concentración. Ésa es la razón por la que en el laboratorio se mide la absorbancia y no la intensidad: la curva de calibración es una recta.
+
+## El modelo de un compartimento
+
+El modelo más sencillo de farmacocinética trata al organismo como un solo compartimento bien mezclado, de volumen $V$. Un bolo intravenoso de dosis $D$ se distribuye de inmediato, y el fármaco se elimina a una rapidez proporcional a su concentración, porque las enzimas y los transportadores que lo eliminan están lejos de saturarse.
+
+La rapidez de eliminación es $\mathrm{CL}\cdot C$, donde el **aclaramiento** o **depuración** $\mathrm{CL}$ (en L/h) es el volumen de plasma que queda libre de fármaco por unidad de tiempo. El balance para la cantidad $A=VC$ es
 $$V\frac{dC}{dt}=-\mathrm{CL}\cdot C,\qquad C(0)=\frac DV.$$
-Con la **constante de eliminación** $k=\frac{\mathrm{CL}}V$, la solución (entrada 5.3) es
+Con la **constante de eliminación** $k=\frac{\mathrm{CL}}V$, la solución es
 $$C(t)=\frac DVe^{-kt}.$$
+
+El **volumen de distribución** es *aparente*: se define como el cociente entre la cantidad de fármaco en el organismo y su concentración en el plasma, y puede ser mucho mayor que el volumen del cuerpo si el fármaco se acumula en los tejidos. El de la digoxina es de unos 500 L.
 
 ::: {#thm-parametros}
 ## Parámetros del modelo de un compartimento
@@ -22,33 +96,62 @@ $$C_0=\frac DV,\qquad k=\frac{\mathrm{CL}}V,\qquad t_{1/2}=\frac{\ln2}k=\frac{0.
 
 Dos consecuencias importantes: la vida media depende **a la vez** del volumen y del aclaramiento (un fármaco que se distribuye mucho en los tejidos tarda más en eliminarse aunque el riñón funcione igual), y la exposición total depende sólo de la dosis y del aclaramiento.
 
-::: {.desplegable titulo="Ejemplo: un antibiótico intravenoso"}
-Dosis de 500 mg, $V=40$ L, $\mathrm{CL}=5$ L/h. Entonces $C_0=12.5$ mg/L, $k=0.125$ h$^{-1}$, $t_{1/2}=5.5$ h y $\mathrm{AUC}=100$ mg·h/L. Si la concentración mínima eficaz es de 2 mg/L, el efecto dura
-$$t=\frac{\ln(C_0/2)}k=\frac{\ln6.25}{0.125}\approx14.7\ \text{h}.$$
-:::
+### Aplicación: un antibiótico en bolo
 
-## Explore 1. Volumen y aclaramiento
+**Problema.** Un fármaco se administra en bolo intravenoso, $D=500$ mg, y se elimina con cinética de primer orden, con $t_{1/2}=6$ h y $V=40$ L. (a) Encuentre $C(t)$. (b) ¿Cuándo baja de 2 mg/L? (c) Calcule el aclaramiento y el AUC.
+
+**Paso 1. Constante de eliminación.** $k=\frac{\ln2}6\approx0.1155$ h⁻¹.
+
+**Paso 2. Concentración.** $C_0=\frac{500}{40}=12.5$ mg/L, y $C(t)=12.5\,e^{-0.1155t}$ mg/L.
+
+**Paso 3. Tiempo hasta 2 mg/L.** $12.5e^{-0.1155t}=2$ da $t=\frac{\ln(12.5/2)}{0.1155}=\frac{\ln6.25}{0.1155}\approx15.9$ h.
+
+**Paso 4. Aclaramiento y AUC.** $\mathrm{CL}=kV=0.1155(40)\approx4.6$ L/h y $\mathrm{AUC}=\frac D{\mathrm{CL}}=\frac{500}{4.62}\approx108$ mg·h/L.
+
+**Interpretación.** La concentración se reduce a la mitad cada 6 h y tarda casi 16 h, unas 2.6 vidas medias, en bajar de 2 mg/L. El organismo limpia de fármaco 4.6 L de plasma por hora.
+
+## Explore 2. Volumen y aclaramiento
 
 La franja marca el intervalo terapéutico, de 2 a 10 mg/L.
 
 ::: {.grafica f="D/V*exp(-L/V*x)" controles="D: 100, 500, 1000, 10; V: 10, 40, 100, 1; L: 1, 5, 20, 0.5" etiquetas="D: Dosis en mg, D; V: Volumen de distribución en L, V; L: Aclaramiento en L/h, CL" x="-1,36" y="-1,22" desde="0" franja="2,10" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
 :::
 
-1. Con los valores iniciales, ¿cuánto tiempo pasa la concentración dentro del intervalo?
+1. Con los valores iniciales ($\mathrm{CL}=5$ L/h, $k=0.125$ h⁻¹), ¿cuánto tiempo pasa la concentración dentro del intervalo?
 2. Duplique $V$ dejando $\mathrm{CL}$ fijo. ¿Qué pasa con el pico y con la duración?
 3. Reduzca el aclaramiento a la mitad, como en una insuficiencia renal. ¿Qué dosis daría la misma exposición?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Entra al bajar de 10 mg/L, en $t=\frac{\ln1.25}{0.125}\approx1.8$ h, y sale a las 14.7 h: unas 12.9 h, con un tiempo previo por encima.
-2. El pico baja a la mitad y la curva se alarga: la vida media se duplica.
+1. Entra al bajar de 10 mg/L, en $t=\frac{\ln1.25}{0.125}\approx1.8$ h, y sale al bajar de 2 mg/L, a las $\frac{\ln6.25}{0.125}\approx14.7$ h: unas 12.9 h dentro, con 1.8 h previas por encima.
+2. El pico baja a la mitad y la curva se alarga: la vida media se duplica. El AUC no cambia, porque $\mathrm{AUC}=\frac D{\mathrm{CL}}$.
 3. La mitad de la dosis: $\mathrm{AUC}=\frac D{\mathrm{CL}}$. Por eso se ajustan las dosis según la función renal.
 :::
 
 ## Estimar los parámetros con datos
 
-En papel semilogarítmico, $\ln C=\ln C_0-kt$ es una recta. Con dos muestras, $k=\frac{\ln(C_1/C_2)}{t_2-t_1}$; con más, se ajusta una recta por mínimos cuadrados. La ordenada al origen da $C_0$ y, con ella, $V=\frac D{C_0}$.
+En la práctica, $k$ y $C_0$ no se conocen de antemano: se estiman con las concentraciones medidas en el paciente. Como $\ln C=\ln C_0-kt$, los puntos $(t,\ln C)$ deben quedar sobre una recta, y la recta de mínimos cuadrados da los parámetros.
 
-## Explore 2. La escala logarítmica
+### Aplicación: la eliminación a partir de datos
+
+**Problema.** Tras un bolo intravenoso se midieron estas concentraciones. Estime $k$, $t_{1/2}$ y $C_0$.
+
+| $t$ (h) | 1 | 2 | 4 | 6 | 8 |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| $C$ (mg/L) | 9.2 | 7.6 | 5.4 | 3.7 | 2.6 |
+| $y=\ln C$ | 2.219 | 2.028 | 1.686 | 1.308 | 0.956 |
+
+**Paso 1. Sumas,** con $n=5$: $\sum t=21$, $\sum t^2=121$, $\sum y=8.198$, $\sum ty=28.515$.
+
+**Paso 2. Pendiente de mínimos cuadrados.**
+$$m=\frac{n\sum ty-\sum t\sum y}{n\sum t^2-\left(\sum t\right)^2}=\frac{5(28.515)-21(8.198)}{5(121)-21^2}=\frac{-29.58}{164}\approx-0.180.$$
+
+**Paso 3. Ordenada al origen.** $b=\frac{\sum y-m\sum t}5=\frac{8.198+0.180(21)}5\approx2.397$.
+
+**Paso 4. Parámetros.** $k=0.180$ h⁻¹, $C_0=e^{2.397}\approx11.0$ mg/L y $t_{1/2}=\frac{0.693}{0.180}\approx3.8$ h.
+
+**Interpretación.** El modelo ajustado es $C=11.0\,e^{-0.180t}$ mg/L. Con él se calculan la depuración, el AUC y el régimen de dosis del paciente. Si los puntos no quedaran alineados, eso mismo sería un dato: indicaría eliminación saturable (sección 5.8) o un modelo de dos compartimentos.
+
+## Explore 3. Ajustar la recta a mano
 
 Ésta es la gráfica de $\ln C(t)=\ln\frac DV-kt$ con los datos de una paciente: 500 mg, muestras de 7.6, 4.7 y 1.8 mg/L a las 2, 6 y 14 h.
 
@@ -59,7 +162,7 @@ En papel semilogarítmico, $\ln C=\ln C_0-kt$ es una recta. Con dos muestras, $k
 2. Calcule $V$ y $\mathrm{CL}$.
 
 ::: {.desplegable titulo="Respuestas"}
-1. $k\approx0.12$ h$^{-1}$ y $\ln C_0\approx2.27$, es decir, $C_0\approx9.7$ mg/L.
+1. La recta de mínimos cuadrados tiene $k\approx0.120$ h⁻¹ y $\ln C_0\approx2.27$, es decir, $C_0\approx9.7$ mg/L.
 2. $V=\frac{500}{9.7}\approx52$ L y $\mathrm{CL}=kV\approx6.2$ L/h.
 :::
 
@@ -68,24 +171,30 @@ En papel semilogarítmico, $\ln C=\ln C_0-kt$ es una recta. Con dos muestras, $k
 1.  Un fármaco tiene $V=70$ L y $t_{1/2}=10$ h. Calcule su aclaramiento.
 
     ::: {.desplegable titulo="Solución"}
-    $k=\frac{0.693}{10}=0.0693$ h$^{-1}$ y $\mathrm{CL}=kV\approx4.85$ L/h.
+    $k=\frac{0.693}{10}=0.0693$ h⁻¹ y $\mathrm{CL}=kV\approx4.85$ L/h.
     :::
 
 2.  Tras un bolo de 300 mg, la concentración a las 3 h es de 6 mg/L y a las 9 h de 1.5 mg/L. Encuentre $k$, $t_{1/2}$, $C_0$ y $V$.
 
     ::: {.desplegable titulo="Solución"}
-    $k=\frac{\ln4}6\approx0.231$ h$^{-1}$, $t_{1/2}=3$ h. $C_0=6\cdot2=12$ mg/L (una vida media antes de las 3 h) y $V=25$ L.
+    $\frac6{1.5}=4=e^{6k}$, así que $k=\frac{\ln4}6\approx0.231$ h⁻¹ y $t_{1/2}=3$ h. $C_0=6\cdot2=12$ mg/L (una vida media antes de las 3 h) y $V=\frac{300}{12}=25$ L.
     :::
 
-3.  ¿Qué dosis se necesita para que, con $V=40$ L y $k=0.125$ h$^{-1}$, la concentración siga por encima de 2 mg/L a las 24 h?
+3.  ¿Qué dosis se necesita para que, con $V=40$ L y $k=0.125$ h⁻¹, la concentración siga por encima de 2 mg/L a las 24 h?
 
     ::: {.desplegable titulo="Solución"}
-    $C_0=2e^{3}\approx40.2$ mg/L, así que $D=C_0V\approx1\,607$ mg. Una dosis tan alta podría ser tóxica al principio: conviene dividirla en varias tomas (entrada 2.6).
+    $C_0=2e^{0.125\cdot24}=2e^3\approx40.2$ mg/L, así que $D=C_0V\approx1607$ mg. Una dosis tan alta podría ser tóxica al principio: conviene dividirla en varias tomas.
+    :::
+
+4.  El carbono-14 tiene una vida media de 5730 años. Una muestra conserva el 30 % del carbono-14 original. ¿Qué edad tiene?
+
+    ::: {.desplegable titulo="Solución"}
+    $k=\frac{\ln2}{5730}$; $e^{-kt}=0.30$ da $t=\frac{\ln(1/0.3)}k=5730\cdot\frac{\ln3.33}{\ln2}\approx9950$ años.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-En el modelo de un compartimento, la concentración decae exponencialmente con $k=\frac{\mathrm{CL}}V$. El volumen fija el pico, el aclaramiento la exposición total, y ambos la vida media.
+Una cantidad cuya rapidez de cambio es proporcional a ella misma cambia exponencialmente, con una vida media o un tiempo de duplicación que no depende de la cantidad inicial. En el modelo de un compartimento, la concentración decae con $k=\frac{\mathrm{CL}}V$: el volumen fija el pico, el aclaramiento la exposición total, y ambos la vida media. En escala logarítmica, los datos quedan sobre una recta cuya pendiente es $-k$.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

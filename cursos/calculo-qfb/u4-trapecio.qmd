@@ -110,7 +110,7 @@ Escriba los tiempos de muestreo y las concentraciones, separados por comas; los 
   </div>
   <p class="lectura" id="au-lectura" aria-live="polite"></p>
 </div>
-<style>.calcauc canvas{width:100%;height:auto;display:block}.calcauc input[type=text]{width:100%;font:inherit;padding:.25rem .4rem;border:1px solid #c9bfae;border-radius:3px;background:#fffdf9}.calcauc select{font:inherit;margin-left:.4rem;max-width:100%}</style>
+<style>.calcauc canvas{width:100%;height:auto;display:block}.calcauc input[type=text]{width:100%;font:inherit;padding:.25rem .4rem;border:1px solid #c9bfae;border-radius:3px;background:#fffdf9}</style>
 <script>
 (function(){
   var c=document.getElementById('au-lienzo'),cx=c.getContext('2d'),it=document.getElementById('au-t'),ic=document.getElementById('au-c'),im=document.getElementById('au-m'),le=document.getElementById('au-lectura');

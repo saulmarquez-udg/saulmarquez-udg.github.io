@@ -128,6 +128,7 @@ div.callout.callout-important > .callout-header { color: $verde; padding-bottom:
 :is(.grafica, .widget) label { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
 :is(.grafica, .widget) label.larga { grid-template-columns: 1fr; gap: 0; }
 :is(.grafica, .widget) input[type=range] { width: 100%; accent-color: $marino; min-height: 28px; }
+:is(.grafica, .widget) select { font: inherit; width: 100%; min-width: 0; margin: 0; padding: .2rem .3rem; }
 :is(.grafica, .widget) .eje { font-size: .8rem; color: #4d5660; }
 :is(.grafica, .widget) .eje-x { text-align: right; }
 :is(.grafica, .widget) .lectura { margin: .75rem 0 0; padding-left: .75rem; border-left: 3px solid $verde; font-variant-numeric: tabular-nums; }

@@ -1,28 +1,200 @@
 ---
 title: "5.3. Ecuaciones separables"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
-description: "Cómo resolver ecuaciones de la forma dy/dt = g(t)h(y): cinética de primer y segundo orden y el modelo logístico."
+description: "Separación de variables paso a paso, soluciones explícitas e implícitas, existencia y unicidad, leyes de velocidad integradas de orden cero, uno y dos, cómo identificar el orden de una reacción con datos, vida útil de un medicamento y la ecuación logística."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Una ecuación es **separable** si se puede escribir como
-$$\frac{dy}{dt}=g(t)\,h(y).$$
-Se separan las variables y se integra cada lado:
-$$\int\frac{dy}{h(y)}=\int g(t)\,dt.$$
-Las soluciones constantes $y=c$ con $h(c)=0$ (los equilibrios) se pierden al dividir y hay que añadirlas aparte.
+Las ecuaciones separables son las más sencillas de resolver y abarcan casi todos los modelos de esta unidad: el crecimiento y el decaimiento exponencial, la eliminación de fármacos, la ley de enfriamiento, la cinética química de cualquier orden y el crecimiento logístico. La idea es reunir todo lo que depende de $y$ de un lado de la ecuación y todo lo que depende de $x$ del otro, y después integrar cada lado.
 
-## Primer orden
+## El método
 
-$\frac{dC}{dt}=-kC$: $\int\frac{dC}C=-\int k\,dt$, así que $\ln|C|=-kt+c$ y $C=C_0e^{-kt}$.
+::: {#thm-separacion}
+## Separación de variables
+Sea $y'=g(x)\,h(y)$, con $g$ y $h$ continuas. Si $H$ es una antiderivada de $\frac1h$ y $G$ una de $g$, toda solución con $h(y)\neq0$ cumple
+$$\int\frac{dy}{h(y)}=\int g(x)\,dx,\qquad\text{es decir,}\qquad H(y)=G(x)+C.$$
+Además, cada raíz $y^*$ de $h(y)=0$ da una solución constante, $y=y^*$.
+:::
 
-## Segundo orden
+::: {.desplegable titulo="¿Por qué funciona?"}
+Si $y(x)$ es solución y $h(y(x))\neq0$, se puede dividir: $\frac{y'(x)}{h(y(x))}=g(x)$. Por la regla de la cadena, el lado izquierdo es la derivada de $H(y(x))$, porque $\frac d{dx}H(y(x))=H'(y)\,y'=\frac{y'}{h(y)}$. Así, $\frac d{dx}H(y(x))=G'(x)$, y dos funciones con la misma derivada difieren en una constante: $H(y)=G(x)+C$. La manipulación «pasar $dx$ a multiplicar» es sólo una abreviatura de este argumento.
+:::
 
-En una reacción $2A\to$ productos, $\frac{d[A]}{dt}=-k[A]^2$. Separando:
-$$\int\frac{d[A]}{[A]^2}=-\int k\,dt\quad\Longrightarrow\quad\frac1{[A]}=\frac1{[A]_0}+kt.$$
-Ahora es $\frac1{[A]}$ la que es lineal en $t$, y la vida media, $t_{1/2}=\frac1{k[A]_0}$, sí depende de la concentración inicial. Graficar $\ln[A]$ o $\frac1{[A]}$ contra $t$ permite decidir el orden de una reacción.
+En la práctica, el método se aplica escribiendo $y'=\frac{dy}{dx}$ y tratando $dy$ y $dx$ como si fueran números.
 
-## Explore. Primer orden frente a segundo orden
+::: {.callout-tip icon=false}
+## Cinco pasos
+1. **Separar**: $h(y)$ a dividir junto a $dy$; $g(x)$ a multiplicar junto a $dx$.
+2. **Integrar** los dos lados. Basta una sola constante, porque dos constantes se juntan en una.
+3. **Despejar** $y$, si es posible.
+4. **Recuperar** las soluciones constantes, raíces de $h(y)=0$, que se perdieron al dividir.
+5. **Aplicar** la condición inicial.
+:::
+
+Para decidir si una ecuación es separable, intente escribir el lado derecho como un **producto**: una función de $x$ por una de $y$. Una suma como $x+y$ no se puede separar. Factorizar ayuda: $y'=xy+x$ parece no separable, pero es $x(y+1)$.
+
+### Ejemplo resuelto: crecimiento y decaimiento exponencial
+
+**Problema.** Resuelva $\dfrac{dy}{dt}=ky$ con $y(0)=y_0$.
+
+**Paso 1. Separar** (si $y\neq0$): $\dfrac{dy}y=k\,dt$.
+
+**Paso 2. Integrar:** $\ln|y|=kt+C_1$.
+
+**Paso 3. Despejar.** Al exponenciar, $|y|=e^{kt+C_1}=e^{C_1}e^{kt}$, así que $y=\pm e^{C_1}e^{kt}$. La constante $\pm e^{C_1}$ puede ser cualquier número distinto de cero; se le llama $C$: $y=Ce^{kt}$.
+
+**Paso 4. Soluciones constantes.** $h(y)=y$ se anula en $y=0$, que es solución y corresponde a $C=0$. Así, la solución general es $y=Ce^{kt}$ con $C$ cualquier número real.
+
+**Paso 5. Condición inicial.** $y(0)=C=y_0$, y $y=y_0e^{kt}$.
+
+Si $k>0$ la cantidad crece exponencialmente, y si $k<0$ decae. Es la primera vez en el curso que la exponencial no se *supone*, sino que se *deduce*: **es la única función cuya rapidez de cambio es proporcional a ella misma**.
+
+::: {.callout-warning icon=false}
+## Error frecuente
+Integrar $\frac{dy}y=k\,dt$ y escribir $\ln|y|=kt+C\Rightarrow y=e^{kt}+C$. Al exponenciar, la constante pasa a **multiplicar**: $e^{kt+C}=e^Ce^{kt}$. Con $y=e^{kt}+C$ la condición inicial daría $C=y_0-1$, y esa función ni siquiera cumple la ecuación.
+:::
+
+### Ejemplo resuelto: con $x$ y $y$ a la vez
+
+**Problema.** Resuelva $\dfrac{dy}{dx}=\dfrac{x^2}{y^2}$, $y(0)=2$.
+
+**Paso 1. Separar:** $y^2\,dy=x^2\,dx$.
+
+**Paso 2. Integrar:** $\dfrac{y^3}3=\dfrac{x^3}3+C$.
+
+**Paso 3. Condición inicial** (puede aplicarse en cuanto aparece la constante): con $x=0$, $y=2$, $C=\frac83$.
+
+**Paso 4. Despejar:** $y^3=x^3+8$, y $y=\sqrt[3]{x^3+8}$.
+
+**Comprobación.** $y'=\frac13(x^3+8)^{-2/3}\cdot3x^2=\frac{x^2}{y^2}$. La fórmula tiene sentido en todo $\mathbb R$, pero en $x=-2$ se tiene $y=0$ y la ecuación no está definida. La solución del problema de valor inicial es la rama que contiene a $x=0$: el intervalo $(-2,\infty)$.
+
+### Soluciones implícitas
+
+No siempre es posible despejar $y$ al final. Por ejemplo, $\frac{dy}{dx}=\frac{6x^2}{2y+\cos y}$ con $y(0)=0$ se separa como $(2y+\cos y)\,dy=6x^2\,dx$ y da $y^2+\operatorname{sen}y=2x^3$. Ninguna función elemental despeja $y$, pero la ecuación implícita **es** la solución: con ella se calculan valores numéricamente (para $x=1$, se resuelve $y^2+\operatorname{sen}y=2$) y se obtienen pendientes por derivación implícita, como en la sección 3.5.
+
+## Existencia, unicidad e intervalo de validez
+
+Dos preguntas parecen ociosas, pero no lo son: ¿tiene siempre solución un problema de valor inicial? y ¿es única?
+
+::: {#thm-existencia}
+## Existencia y unicidad
+Si $F(x,y)$ y $\frac{\partial F}{\partial y}$ son continuas cerca de $(x_0,y_0)$, el problema $y'=F(x,y)$, $y(x_0)=y_0$ tiene una única solución en algún intervalo alrededor de $x_0$.
+:::
+
+Gracias a este resultado, **las curvas de una familia de soluciones nunca se cruzan**. El intervalo, sin embargo, puede ser corto aunque la ecuación sea muy sencilla: $y'=y^2$ con $y(0)=1$ se separa como $\frac{dy}{y^2}=dx$, da $-\frac1y=x-1$ y $y=\frac1{1-x}$, que crece sin cota al acercarse a $x=1$. La solución es válida en el mayor intervalo que contiene a $x_0$ y en el que la fórmula está definida: $(-\infty,1)$. La rama con $x>1$ no proviene de la condición inicial, porque la solución no puede «saltar» la asíntota.
+
+## Explore 1. Una solución que explota
+
+La curva es la solución de $y'=y^2$ con $y(0)=y_0$, es decir, $y=\frac{y_0}{1-y_0x}$, trazada sólo en su intervalo de validez.
+
+::: {.grafica f="y0/(1-y0*x)*sqrt(1/y0-x)/sqrt(1/y0-x)" campo="y^2" controles="y0: 0.2, 1, 3, 0.05" etiquetas="y0: Valor inicial, y₀" x="-2,4" y="-0.5,6" ejes="x, y"}
+:::
+
+1. ¿En qué valor de $x$ explota la solución para $y_0=1$, 2 y 0.25?
+2. El lado derecho, $y^2$, es una función muy tranquila. ¿Por qué la solución llega a infinito en un tiempo finito, mientras que la de $y'=y$ no?
+
+::: {.desplegable titulo="Respuestas"}
+1. En $x=\frac1{y_0}$: en 1, 0.5 y 4. Cuanto mayor es el valor inicial, antes explota.
+2. Con $y'=y$, al duplicarse $y$ se duplica la rapidez, y cada duplicación tarda lo mismo: hay infinitas duplicaciones, y tardan un tiempo infinito. Con $y'=y^2$, al duplicarse $y$ la rapidez se cuadruplica, y cada duplicación tarda la mitad que la anterior: la suma de esos tiempos es finita.
+:::
+
+Cuando la hipótesis de continuidad falla, la unicidad puede perderse. El caso típico en el laboratorio es el vaciado de un tanque por un orificio. Según la ley de Torricelli, si un tanque de 1 m² de sección se vacía por un orificio de 10 cm², la altura cumple $\frac{dh}{dt}=-0.00443\sqrt h$ ($h$ en metros, $t$ en segundos). Separando, $h^{-1/2}\,dh=-0.00443\,dt$, de donde $2\sqrt h=-0.00443\,t+C$. Con $h(0)=2$ m, $\sqrt h=\sqrt2-0.002215\,t$, y el tanque se vacía en $t=\frac{\sqrt2}{0.002215}\approx639$ s, unos 10.6 min. A diferencia del decaimiento exponencial, **el vaciado termina en un tiempo finito**. A partir de ese instante también $h=0$ es solución, de modo que por el punto $(639,0)$ pasan dos soluciones: la unicidad falla porque $\sqrt h$ no es derivable en $h=0$.
+
+## Cinética química
+
+Para una reacción $\mathrm A\to$ productos con ley de velocidad $-\frac{d[\mathrm A]}{dt}=k[\mathrm A]^n$, la ecuación es separable para cualquier orden $n$, y su solución, la **ley de velocidad integrada**, permite reconocer el orden con los datos: para cada orden hay una función de $[\mathrm A]$ que es lineal en el tiempo.
+
+### Ejemplo resuelto: la ley integrada de segundo orden
+
+**Problema.** Deduzca la ley integrada de $\frac{d[\mathrm A]}{dt}=-k[\mathrm A]^2$ y calcule $[\mathrm A]$ a los 50 s si $[\mathrm A]_0=0.5$ M y $k=0.04$ M⁻¹s⁻¹.
+
+**Paso 1. Separar e integrar.** $\displaystyle\int\frac{d[\mathrm A]}{[\mathrm A]^2}=-\int k\,dt$ da $-\frac1{[\mathrm A]}=-kt+C$.
+
+**Paso 2. Constante.** En $t=0$, $C=-\frac1{[\mathrm A]_0}$, de modo que
+$$\frac1{[\mathrm A]}=\frac1{[\mathrm A]_0}+kt.$$
+
+**Paso 3. Datos.** $\frac1{[\mathrm A]}=2+0.04(50)=4$, así que $[\mathrm A]=0.25$ M.
+
+**Interpretación.** A los 50 s queda justo la mitad: es la vida media, $t_{1/2}=\frac1{k[\mathrm A]_0}=\frac1{0.02}=50$ s. Si se partiera de 0.25 M, la siguiente mitad tardaría el doble, 100 s: **en segundo orden, la vida media aumenta al bajar la concentración**.
+
+| Orden | Ecuación | Solución | Gráfica lineal | $t_{1/2}$ | Unidades de $k$ |
+|:--:|:--|:--|:--|:--|:--|
+| 0 | $[\mathrm A]'=-k$ | $[\mathrm A]=[\mathrm A]_0-kt$ | $[\mathrm A]$ contra $t$ | $\frac{[\mathrm A]_0}{2k}$ | M·s⁻¹ |
+| 1 | $[\mathrm A]'=-k[\mathrm A]$ | $[\mathrm A]=[\mathrm A]_0e^{-kt}$ | $\ln[\mathrm A]$ contra $t$ | $\frac{\ln2}k$ | s⁻¹ |
+| 2 | $[\mathrm A]'=-k[\mathrm A]^2$ | $\frac1{[\mathrm A]}=\frac1{[\mathrm A]_0}+kt$ | $\frac1{[\mathrm A]}$ contra $t$ | $\frac1{k[\mathrm A]_0}$ | M⁻¹s⁻¹ |
+
+El orden cero describe reacciones limitadas por algo distinto de la concentración, como la degradación de un fármaco en suspensión, en la que sólo reacciona la parte disuelta, cuya concentración se mantiene constante mientras quede sólido. El primer orden es el de la mayoría de las degradaciones en disolución, y el segundo, el de las reacciones entre dos moléculas iguales. **Sólo en primer orden la vida media no depende de la concentración inicial.**
+
+## Explore 2. ¿De qué orden es la reacción?
+
+Para decidir el orden con datos experimentales se grafican las tres funciones de la tabla y se busca la que queda sobre una recta. El simulador genera mediciones de una reacción del orden elegido, con un poco de error experimental, y las presenta en las tres escalas, con el coeficiente de determinación $R^2$ de la recta de ajuste en cada una.
+
+```{=html}
+<div class="widget ordenes">
+  <canvas id="or-lienzo" width="760" height="260" role="img" aria-label="Datos de una reacción graficados en tres escalas para identificar su orden"></canvas>
+  <div class="controles">
+    <label>Orden verdadero
+      <select id="or-n" aria-label="Orden verdadero de la reacción"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option></select>
+    </label>
+    <label class="larga"><span id="or-et">Duración del experimento: 40 min</span><input id="or-d" type="range" min="5" max="80" step="1" value="40" aria-label="Duración del experimento"></label>
+    <label class="larga"><span id="or-et-r">Error experimental: 1.0 %</span><input id="or-r" type="range" min="0" max="5" step="0.1" value="1" aria-label="Error experimental"></label>
+  </div>
+  <p class="lectura" id="or-lectura" aria-live="polite"></p>
+</div>
+<style>.ordenes canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('or-lienzo'),cx=c.getContext('2d'),sn=document.getElementById('or-n'),rd=document.getElementById('or-d'),rr=document.getElementById('or-r');
+  var et=document.getElementById('or-et'),er=document.getElementById('or-et-r'),le=document.getElementById('or-lectura');
+  var W=c.width,H=c.height,M=12,P=(W-4*M)/3,arr=28,aba=26,ruido=[];
+  for(var i=0;i<9;i++){var s=Math.sin(12.9898*(i+1))*43758.5453;ruido.push(2*(s-Math.floor(s))-1);}
+  function conc(n,t){var A0=1;if(n===0)return Math.max(A0-0.012*t,0.02);if(n===1)return A0*Math.exp(-0.035*t);return A0/(1+0.05*A0*t);}
+  function ajuste(x,y){var n=x.length,mx=0,my=0;for(var i=0;i<n;i++){mx+=x[i];my+=y[i];}mx/=n;my/=n;var sxy=0,sxx=0,syy=0;for(i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)*(x[i]-mx);syy+=(y[i]-my)*(y[i]-my);}var m=sxy/sxx;return{m:m,b:my-m*mx,r2:syy?sxy*sxy/(sxx*syy):1};}
+  function panel(k,tit,x,y){
+    var ox=M+k*(P+M),xm=Math.max.apply(null,x),ymin=Math.min.apply(null,y),ymax=Math.max.apply(null,y),pad=(ymax-ymin)*0.12||0.1;ymin-=pad;ymax+=pad;
+    var X=function(t){return ox+22+t/xm*(P-30);},Y=function(v){return arr+(1-(v-ymin)/(ymax-ymin))*(H-arr-aba);};
+    var a=ajuste(x,y);
+    cx.strokeStyle='#8b9296';cx.lineWidth=1;cx.strokeRect(ox+22,arr,P-30,H-arr-aba);
+    cx.strokeStyle='#2f6b5b';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(X(0),Y(a.b));cx.lineTo(X(xm),Y(a.b+a.m*xm));cx.stroke();
+    cx.fillStyle='#5a2a1e';for(var i=0;i<x.length;i++){cx.beginPath();cx.arc(X(x[i]),Y(y[i]),3.5,0,6.3);cx.fill();}
+    cx.fillStyle='#333';cx.font='14px sans-serif';cx.fillText(tit,ox+22,18);cx.font='12px sans-serif';cx.fillText('R² = '+a.r2.toFixed(4),ox+P-92,H-8);cx.fillText('t',ox+22,H-8);
+    return a;
+  }
+  function dibujar(){
+    var n=+sn.value,d=+rd.value,r=+rr.value/100;et.textContent='Duración del experimento: '+d+' min';er.textContent='Error experimental: '+(+rr.value).toFixed(1)+' %';
+    var T=[],A=[];for(var i=0;i<9;i++){var t=d*i/8;T.push(t);A.push(conc(n,t)*(1+r*ruido[i]));}
+    cx.clearRect(0,0,W,H);
+    var a0=panel(0,'[A] contra t',T,A),a1=panel(1,'ln[A] contra t',T,A.map(Math.log)),a2=panel(2,'1/[A] contra t',T,A.map(function(v){return 1/v;}));
+    var rs=[a0.r2,a1.r2,a2.r2],mej=rs.indexOf(Math.max.apply(null,rs)),ks=[-a0.m,-a1.m,a2.m],u=['M/min','min⁻¹','M⁻¹min⁻¹'];
+    le.textContent='La escala más recta es la de orden '+mej+' (R² = '+rs[mej].toFixed(4)+'). Constante estimada con esa recta: k = '+ks[mej].toFixed(4)+' '+u[mej]+'. Valores verdaderos: 0.012 M/min, 0.035 min⁻¹ o 0.05 M⁻¹min⁻¹.';
+  }
+  sn.addEventListener('change',dibujar);rd.addEventListener('input',dibujar);rr.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con el orden verdadero 2 y 40 min de experimento, ¿qué escala da la recta? ¿Qué tan rectas se ven las otras dos?
+2. Reduzca la duración a 5 min. ¿Puede distinguir el orden? ¿Por qué?
+3. Con orden 1 y error de 5 %, ¿cuánto debe durar el experimento para identificar el orden con seguridad?
+
+::: {.desplegable titulo="Respuestas"}
+1. La de $\frac1{[\mathrm A]}$, con $R^2$ cercano a 1 y pendiente cercana a 0.05 M⁻¹min⁻¹. Las otras dos se curvan: $[\mathrm A]$ hacia arriba y $\ln[\mathrm A]$ también, aunque menos.
+2. No: en 5 min sólo reacciona un 20 % y, en un intervalo corto, las tres funciones se parecen a rectas (son derivables, y cerca de un punto toda curva se parece a su tangente). Con error experimental, cualquiera puede ganar. Para identificar el orden hay que seguir la reacción durante al menos dos o tres vidas medias.
+3. Hace falta que reaccione una fracción grande: con unos 60 a 80 min (dos o tres vidas medias de 20 min) el primer orden gana con claridad aun con 5 % de error.
+:::
+
+### Aplicación: vida útil de una suspensión
+
+**Problema.** Una suspensión oral contiene 50 mg/mL de un fármaco que se degrada con cinética de orden cero, con $k_0=0.25$ mg/(mL·mes). Otra formulación del mismo fármaco, en disolución, se degrada con primer orden, con $k=0.0050$ mes⁻¹. La vida útil, $t_{90}$, es el tiempo en que se conserva el 90 % del contenido declarado. Calcule $t_{90}$ para las dos formulaciones.
+
+**Paso 1. Orden cero.** La concentración baja linealmente: $50-0.25t=45$, así que $t_{90}=\frac5{0.25}=20$ meses.
+
+**Paso 2. Primer orden.** La fracción remanente es $e^{-kt}$: $e^{-0.005t}=0.9$, de donde $t_{90}=\frac{\ln(10/9)}{0.005}\approx21.1$ meses.
+
+**Interpretación.** En orden cero, $t_{90}=\frac{0.1\,C_0}{k_0}$ depende de la concentración inicial; en primer orden, $t_{90}=\frac{0.105}k$ no depende de ella. Por eso, en una suspensión, aumentar la concentración del fármaco prolonga la vida útil, y en una disolución no.
+
+## Explore 3. Primer orden frente a segundo orden
 
 Las dos reacciones empiezan en $[A]_0$ con la misma rapidez inicial. La oscura es de primer orden y la clara de segundo.
 
@@ -37,35 +209,72 @@ Las dos reacciones empiezan en $[A]_0$ con la misma rapidez inicial. La oscura e
 2. Se reduce a la mitad, porque $t_{1/2}=\frac1{k[A]_0}$. (Como aquí la reacción de primer orden se escogió con constante $k[A]_0$, su vida media también cambia.)
 :::
 
-## El modelo logístico
+## La ecuación logística
 
-$\frac{dN}{dt}=rN\left(1-\frac NK\right)$. Con fracciones parciales, $\frac{K}{N(K-N)}=\frac1N+\frac1{K-N}$, y
-$$\ln\left|\frac N{K-N}\right|=rt+c\quad\Longrightarrow\quad N(t)=\frac K{1+Ae^{-rt}},\qquad A=\frac{K-N_0}{N_0},$$
-la curva logística de la entrada 1.10, que ahora se deduce del mecanismo de crecimiento.
+El crecimiento exponencial no puede durar indefinidamente: los nutrientes de un cultivo se agotan y los desechos se acumulan. El modelo logístico supone que la tasa de crecimiento relativa disminuye linealmente con el tamaño de la población:
+$$\frac{dN}{dt}=rN\left(1-\frac NK\right),$$
+donde $r$ es la tasa intrínseca de crecimiento y $K$ la **capacidad de carga**. Cuando $N$ es pequeña comparada con $K$, el paréntesis vale casi 1 y el crecimiento es exponencial; cuando $N$ se acerca a $K$, el paréntesis se acerca a 0 y el crecimiento se detiene.
+
+### Ejemplo resuelto: la solución logística
+
+**Paso 1. Separar.** $\displaystyle\frac{dN}{N\left(1-\frac NK\right)}=r\,dt$, es decir, $\displaystyle\frac{K\,dN}{N(K-N)}=r\,dt$.
+
+**Paso 2. Fracciones parciales.** $\displaystyle\frac K{N(K-N)}=\frac1N+\frac1{K-N}$, como se comprueba sumando.
+
+**Paso 3. Integrar.** $\ln|N|-\ln|K-N|=rt+C$, es decir, $\ln\left|\frac N{K-N}\right|=rt+C$.
+
+**Paso 4. Exponenciar y usar $N(0)=N_0$.** $\frac N{K-N}=Be^{rt}$, con $B=\frac{N_0}{K-N_0}$.
+
+**Paso 5. Despejar $N$.** $N=Be^{rt}(K-N)$, de donde $N(1+Be^{rt})=KBe^{rt}$ y
+$$N(t)=\frac K{1+Ae^{-rt}},\qquad A=\frac1B=\frac{K-N_0}{N_0}.$$
+
+Es la curva logística de la unidad 1, que ahora se deduce del mecanismo de crecimiento. Los equilibrios son $N=0$ y $N=K$, las raíces de $h(N)=rN\left(1-\frac NK\right)$.
+
+### Aplicación: un cultivo de levadura en un biorreactor
+
+**Problema.** Un cultivo tiene $K=12$ g/L de biomasa, $r=0.5$ h⁻¹ y $N_0=0.4$ g/L. ¿Cuándo alcanza la mitad de la capacidad de carga? ¿Y el 90 %?
+
+**Paso 1.** $A=\frac{12-0.4}{0.4}=29$, y $N(t)=\frac{12}{1+29e^{-0.5t}}$.
+
+**Paso 2. Mitad.** $N=6$ exige $1+29e^{-0.5t}=2$, es decir, $e^{-0.5t}=\frac1{29}$ y $t=2\ln29\approx6.7$ h.
+
+**Paso 3. Noventa por ciento.** $N=10.8$ exige $29e^{-0.5t}=\frac19$, y $t=2\ln261\approx11.1$ h.
+
+**Interpretación.** La biomasa crece más rápido hacia las 6.7 h, cuando el cultivo está a la mitad de su capacidad. Después de unas 11 h está cerca de la saturación, y prolongarlo apenas aumenta la biomasa: es el momento de cosechar.
+
+::: {.desplegable titulo="Nota histórica"}
+En 1691 Leibniz escribió a Christiaan Huygens que había encontrado un método general para las ecuaciones en que «las indeterminadas pueden separarse». En 1850, Ludwig Wilhelmy siguió con un polarímetro la inversión de la sacarosa y escribió $-\frac{dZ}{dt}=kZ$: la primera ecuación diferencial de la cinética química. Pierre-François Verhulst propuso la ecuación logística en 1838 para responder a Malthus; el modelo fue olvidado y redescubierto en 1920 por Raymond Pearl, que lo aplicó a cultivos de levadura.
+:::
 
 ## Ejercicios
 
-1.  Resuelva $y'=ty$, $y(0)=2$.
+1.  Resuelva $y'=ty$, $y(0)=2$, y $y'=xe^{-y}$, $y(0)=0$.
 
     ::: {.desplegable titulo="Solución"}
-    $\ln|y|=\frac{t^2}2+c$, así que $y=2e^{t^2/2}$.
+    Primera: $\frac{dy}y=t\,dt$, $\ln|y|=\frac{t^2}2+c$, y con la condición inicial $y=2e^{t^2/2}$. Segunda: $e^y\,dy=x\,dx$, $e^y=\frac{x^2}2+C$; con $y(0)=0$, $C=1$ y $y=\ln\left(\frac{x^2}2+1\right)$.
     :::
 
-2.  Resuelva $y'=\dfrac{t^2}{y}$, $y(0)=1$.
+2.  Resuelva $y'=4-y^2$, $y(0)=0$.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{y^2}2=\frac{t^3}3+\frac12$, así que $y=\sqrt{\frac23t^3+1}$ (la raíz positiva, porque $y(0)=1$).
+    $\frac{dy}{4-y^2}=dt$, con $\frac1{4-y^2}=\frac14\left(\frac1{2-y}+\frac1{2+y}\right)$. Integrando: $\frac14\ln\frac{2+y}{2-y}=t$ (la constante es cero). Despejando, $y=2\frac{e^{4t}-1}{e^{4t}+1}=2\tanh2t$, que tiende al equilibrio $y=2$.
     :::
 
 3.  En una reacción de segundo orden con $k=0.02$ L/(mol·s) y $[A]_0=0.5$ mol/L, ¿cuánto tarda en reducirse a la cuarta parte?
 
     ::: {.desplegable titulo="Solución"}
-    $\frac1{0.125}=\frac1{0.5}+0.02t$, es decir, $8=2+0.02t$ y $t=300$ s. (Es el triple de la primera vida media, 100 s.)
+    $\frac1{0.125}=\frac1{0.5}+0.02t$, es decir, $8=2+0.02t$ y $t=300$ s. Es el triple de la primera vida media, 100 s: la segunda vida media dura 200 s.
+    :::
+
+4.  En la reacción $\mathrm A+\mathrm B\to\mathrm P$, con $[\mathrm A]_0=0.5$ M, $[\mathrm B]_0=0.3$ M y $k=0.4$ M⁻¹min⁻¹, el producto cumple $x'=k(0.5-x)(0.3-x)$, $x(0)=0$. Encuentre $x$ a los 10 min.
+
+    ::: {.desplegable titulo="Solución"}
+    Con fracciones parciales, $\frac1{(0.5-x)(0.3-x)}=\frac1{0.2}\left(\frac1{0.3-x}-\frac1{0.5-x}\right)$. Integrando y con $x(0)=0$: $\frac1{0.2}\ln\frac{0.3(0.5-x)}{0.5(0.3-x)}=0.4t$. Con $t=10$, el logaritmo vale 0.8, y despejando, $x\approx0.226$ M. Cuando $t\to\infty$, $x\to0.3$: la reacción se detiene al agotarse B, el reactivo limitante.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Si las variables se pueden separar, la ecuación se resuelve integrando cada lado. Así se obtienen las leyes de velocidad integradas y la curva logística.
+Si las variables se pueden separar, la ecuación se resuelve integrando cada lado, sin olvidar las soluciones constantes. Las curvas solución no se cruzan, pero pueden dejar de existir en un tiempo finito. Así se obtienen las leyes de velocidad integradas, con las que se identifica el orden de una reacción, y la curva logística.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

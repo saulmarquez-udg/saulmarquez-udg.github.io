@@ -1,74 +1,249 @@
 ---
 title: "5.8. Eliminación saturable y ecuaciones autónomas"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
-description: "Cuando la eliminación se satura: cinética de Michaelis–Menten, el paso del orden cero al primer orden, la línea de fase y la estabilidad de los equilibrios."
+description: "Ecuaciones autónomas, equilibrios, línea de fase y criterio de la derivada, la extracción continua de un cultivo y la bifurcación, y la eliminación de Michaelis-Menten: el etanol y la dosis de fenitoína."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Las enzimas que metabolizan un fármaco son limitadas. Con concentraciones bajas trabajan holgadas y la eliminación es de primer orden; con concentraciones altas se saturan y eliminan a rapidez constante. Es el caso del etanol, la fenitoína o el ácido acetilsalicílico en dosis altas.
+En una ecuación autónoma, $y'=f(y)$, la pendiente depende sólo del valor de $y$, no del instante. Mucha información se obtiene sin resolverla, y a menudo es la que más interesa: no tanto cuánto vale la concentración a las 37 h, sino **si se estabilizará o crecerá sin control, y en qué valor**. Este enfoque cualitativo permite analizar modelos que no se pueden resolver con fórmulas, como los de la eliminación saturable de fármacos, con la que termina el curso.
 
-## El modelo
+## Equilibrios y estabilidad
 
+::: {#def-equilibrio}
+## Equilibrio y estabilidad
+Un **equilibrio** de $y'=f(y)$ es un valor $y^*$ con $f(y^*)=0$; la función constante $y=y^*$ es una solución. El equilibrio es **estable** si las soluciones que empiezan cerca de él se acercan a él, e **inestable** si se alejan.
+:::
+
+El signo de $f$ entre dos equilibrios consecutivos dice si $y$ crece o decrece ahí. Esa información se resume en la **línea de fase**: una recta vertical con los equilibrios marcados y, entre ellos, una flecha hacia arriba donde $f>0$ y hacia abajo donde $f<0$. Un equilibrio al que llegan las flechas de ambos lados es estable; uno del que salen, inestable. La derivada de $f$ en el equilibrio da el mismo criterio de un solo golpe.
+
+::: {#thm-criterio-derivada}
+## Criterio de la derivada
+Sea $y^*$ un equilibrio de $y'=f(y)$, con $f'$ continua. Si $f'(y^*)<0$, el equilibrio es estable, y si $f'(y^*)>0$, es inestable. Cerca de un equilibrio estable, la distancia $|y-y^*|$ decae aproximadamente como $e^{-|f'(y^*)|\,t}$.
+:::
+
+::: {.desplegable titulo="¿Por qué?"}
+Cerca de $y^*$, la linealización (sección 3.10) da $f(y)\approx f(y^*)+f'(y^*)(y-y^*)=f'(y^*)(y-y^*)$. Con $u=y-y^*$, la ecuación es aproximadamente $u'=f'(y^*)\,u$, cuya solución es $u_0e^{f'(y^*)t}$: decae si $f'(y^*)<0$ y crece si $f'(y^*)>0$. El número $\frac1{|f'(y^*)|}$ es el tiempo característico de la aproximación al equilibrio.
+:::
+
+### Ejemplo resuelto: la línea de fase de la logística
+
+**Problema.** Analice $N'=0.5N\left(1-\frac N{100}\right)$.
+
+**Paso 1. Equilibrios.** $f(N)=0$ si $N=0$ o $N=100$.
+
+**Paso 2. Tabla de signos.**
+
+| | $(-\infty,0)$ | $0$ | $(0,100)$ | $100$ | $(100,\infty)$ |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| $0.5N$ | $-$ | 0 | $+$ | | $+$ |
+| $1-\frac N{100}$ | $+$ | | $+$ | 0 | $-$ |
+| $f(N)$ | $-$ | 0 | $+$ | 0 | $-$ |
+| $N$ | baja | | sube | | baja |
+
+**Paso 3. Criterio de la derivada.** $f'(N)=0.5-0.01N$: $f'(0)=0.5>0$, inestable; $f'(100)=-0.5<0$, estable.
+
+**Interpretación.** Cualquier población positiva tiende a la capacidad de carga, desde abajo o desde arriba, sin necesidad de resolver la ecuación. El tiempo característico de la aproximación es $\frac1{0.5}=2$ unidades de tiempo.
+
+### Ejemplo resuelto: tres equilibrios
+
+**Problema.** Encuentre y clasifique los equilibrios de $y'=y(y-1)(y-3)$, y diga qué ocurre con la solución que empieza en $y(0)=2$.
+
+**Paso 1. Equilibrios y derivada.** $y^*=0,1,3$, y $f(y)=y^3-4y^2+3y$ tiene $f'(y)=3y^2-8y+3$.
+
+**Paso 2. Criterio.** $f'(0)=3$, $f'(1)=-2$, $f'(3)=6$: el 1 es estable y el 0 y el 3 son inestables.
+
+**Paso 3. La solución que empieza en 2.** Está entre 1 y 3, donde $f<0$ (por ejemplo, $f(2)=2(1)(-1)=-2$): decrece y tiende al equilibrio estable $y=1$.
+
+Si $f'(y^*)=0$, el criterio no decide y hay que estudiar el signo de $f$ directamente. Por ejemplo, $y'=(y-2)^2$ tiene un único equilibrio, $y=2$, con $f'(2)=0$. Como $f>0$ a ambos lados, las soluciones que empiezan abajo suben hacia 2 y las que empiezan arriba suben y se alejan: es un equilibrio **semiestable**.
+
+## Bifurcación: un cultivo con extracción continua
+
+De un biorreactor se extrae biomasa a velocidad constante $H$, en g/(L·h), de modo que
+$$N'=0.5N\left(1-\frac N{10}\right)-H.$$
+
+### Aplicación: la máxima extracción sostenible
+
+**Problema.** Encuentre los equilibrios para $H=0.9$ y clasifíquelos. ¿Cuál es la máxima extracción sostenible?
+
+**Paso 1. Equilibrios.** $0.5N-0.05N^2-0.9=0$, es decir, $0.05N^2-0.5N+0.9=0$. Con la fórmula general, $N=5\pm\sqrt7\approx2.35$ y $7.65$.
+
+**Paso 2. Signo de $f$.** $f(N)=0.5N-0.05N^2-0.9$ es una parábola que abre hacia abajo: positiva entre las raíces y negativa fuera de ellas.
+
+**Paso 3. Clasificación.** Las flechas llegan a 7.65 desde ambos lados: estable. Salen de 2.35: inestable.
+
+**Paso 4. Extracción máxima.** El crecimiento $0.5N-0.05N^2$ es máximo en $N=5$, donde vale $2.5-1.25=1.25$ g/(L·h). Si $H>1.25$, $f<0$ para toda $N$.
+
+**Interpretación.** Con $H=0.9$ el cultivo se estabiliza en 7.65 g/L, pero si por un accidente la biomasa baja de 2.35 g/L, el cultivo se lava por completo. Si la extracción supera 1.25 g/(L·h), el cultivo colapsa aunque la extracción parezca moderada. Al aumentar $H$, los dos equilibrios se acercan, se funden en $N=5$ cuando $H=1.25$ y desaparecen: un cambio pequeño del parámetro produce un cambio cualitativo del comportamiento. Ese fenómeno se llama **bifurcación**, y explica por qué los sistemas biológicos sometidos a explotación, de un biorreactor a una pesquería, pueden fallar de golpe y sin aviso previo aparente.
+
+## Explore 1. Línea de fase y bifurcación
+
+A la izquierda, la función $f(N)=0.5N\left(1-\frac N{10}\right)-H$ con sus ceros (los equilibrios) y la línea de fase. A la derecha, soluciones que empiezan en distintos valores, calculadas numéricamente.
+
+```{=html}
+<div class="widget bifurca">
+  <canvas id="bi-lienzo" width="760" height="320" role="img" aria-label="Línea de fase de un cultivo con extracción y soluciones para distintas condiciones iniciales"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="bi-et">Extracción, H = 0.90 g/(L·h)</span><input id="bi-h" type="range" min="0" max="1.6" step="0.01" value="0.9" aria-label="Extracción"></label>
+  </div>
+  <p class="lectura" id="bi-lectura" aria-live="polite"></p>
+</div>
+<style>.bifurca canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('bi-lienzo'),cx=c.getContext('2d'),rh=document.getElementById('bi-h'),et=document.getElementById('bi-et'),le=document.getElementById('bi-lectura');
+  var W=c.width,H=c.height,M=14,P1=300,P2=W-3*M-P1,arr=24,aba=30,Nmax=12;
+  function dibujar(){
+    var h=+rh.value;et.textContent='Extracción, H = '+h.toFixed(2)+' g/(L·h)';cx.clearRect(0,0,W,H);
+    var f=function(N){return 0.5*N*(1-N/10)-h;};
+    // panel izquierdo: f(N) contra N (N horizontal)
+    var ox=M,fy0=-1.8,fy1=1.4,X=function(N){return ox+28+N/Nmax*(P1-36);},Y=function(v){return arr+(1-(v-fy0)/(fy1-fy0))*(H-arr-aba);};
+    cx.strokeStyle='#e4ddd0';cx.lineWidth=1;cx.strokeRect(ox+28,arr,P1-36,H-arr-aba);
+    cx.strokeStyle='#8b9296';cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(Nmax),Y(0));cx.stroke();
+    cx.save();cx.beginPath();cx.rect(ox+28,arr,P1-36,H-arr-aba);cx.clip();cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(var i=0;i<=200;i++){var N=Nmax*i/200;i?cx.lineTo(X(N),Y(f(N))):cx.moveTo(X(N),Y(f(N)));}cx.stroke();cx.restore();cx.lineWidth=1;
+    var d=25-20*h,eq=[];if(d>=0){var s=Math.sqrt(d);eq=d>1e-9?[5-s,5+s]:[5];}
+    // flechas sobre el eje
+    cx.fillStyle='#2f6b5b';for(var N=0.5;N<Nmax;N+=1){if(eq.some(function(q){return Math.abs(q-N)<0.25;}))continue;var dir=f(N)>0?1:-1;var xx=X(N),yy=Y(0);cx.beginPath();cx.moveTo(xx+7*dir,yy);cx.lineTo(xx-5*dir,yy-5);cx.lineTo(xx-5*dir,yy+5);cx.closePath();cx.fill();}
+    eq.forEach(function(q,k){var est=(eq.length===2&&k===1);cx.beginPath();cx.arc(X(q),Y(0),6,0,6.3);if(est||eq.length===1){cx.fillStyle=eq.length===1?'#c0801a':'#5a2a1e';cx.fill();}else{cx.fillStyle='#fff';cx.fill();cx.strokeStyle='#5a2a1e';cx.lineWidth=2;cx.stroke();cx.lineWidth=1;}});
+    cx.fillStyle='#333';cx.font='14px sans-serif';cx.fillText('f(N) contra N',ox+28,16);cx.font='12px sans-serif';
+    for(var k=0;k<=12;k+=2)cx.fillText(k,X(k)-4,H-aba+15);cx.fillText('N',X(Nmax)-8,H-6);
+    // panel derecho: soluciones
+    var ox2=2*M+P1,T=20,X2=function(t){return ox2+28+t/T*(P2-36);},Y2=function(N){return arr+(1-N/Nmax)*(H-arr-aba);};
+    cx.strokeStyle='#e4ddd0';cx.strokeRect(ox2+28,arr,P2-36,H-arr-aba);
+    [0.5,1.5,2.2,2.6,3.5,5,8,11.5].forEach(function(N0){var N=N0,t=0,dt=0.02;cx.strokeStyle='#c0801a';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(X2(0),Y2(N));
+      while(t<T&&N>0){var k1=f(N),k2=f(N+dt/2*k1),k3=f(N+dt/2*k2),k4=f(N+dt*k3);N+=dt/6*(k1+2*k2+2*k3+k4);t+=dt;cx.lineTo(X2(t),Y2(Math.max(N,0)));}cx.stroke();});
+    eq.forEach(function(q){cx.strokeStyle='#5a2a1e';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X2(0),Y2(q));cx.lineTo(X2(T),Y2(q));cx.stroke();cx.setLineDash([]);});
+    cx.fillStyle='#333';cx.font='14px sans-serif';cx.fillText('N contra t',ox2+28,16);cx.font='12px sans-serif';
+    for(var t=0;t<=20;t+=5)cx.fillText(t,X2(t)-4,H-aba+15);for(var k=0;k<=12;k+=4)cx.fillText(k,ox2+10,Y2(k)+4);cx.fillText('t (h)',X2(T)-24,H-6);
+    le.textContent=eq.length===2?'Dos equilibrios: '+eq[0].toFixed(2)+' g/L (inestable, círculo hueco) y '+eq[1].toFixed(2)+' g/L (estable, círculo lleno). Las soluciones que empiezan por debajo de '+eq[0].toFixed(2)+' se extinguen.':(eq.length===1?'Un solo equilibrio semiestable, N = 5 g/L: es el punto de bifurcación.':'No hay equilibrios: f(N) < 0 para toda N, y el cultivo colapsa desde cualquier valor inicial.');
+  }
+  rh.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con $H=0$, ¿cuáles son los equilibrios? Compare con la logística sin extracción.
+2. Aumente $H$ poco a poco. ¿Qué les pasa a los equilibrios? ¿Qué ocurre exactamente en $H=1.25$?
+3. Con $H=1.3$, ¿cuánto tarda en colapsar un cultivo que empieza en 11.5 g/L? ¿Por qué tarda tanto cerca de $N=5$?
+
+::: {.desplegable titulo="Respuestas"}
+1. $N=0$ (inestable) y $N=10$ (estable): la logística de siempre.
+2. El equilibrio inestable sube y el estable baja; se acercan, se funden en $N=5$ cuando $H=1.25$ (un equilibrio semiestable) y para $H>1.25$ desaparecen.
+3. En las 20 h de la gráfica ni siquiera colapsa: se queda casi detenida cerca de $N=5$. El cálculo numérico da unas 56 h hasta la extinción, y la mayor parte de ese tiempo transcurre cerca de $N=5$, donde $f$ es casi cero (su máximo es $1.25-1.3=-0.05$): la población se mueve muy despacio, como si el equilibrio desaparecido todavía la retuviera. Ese «cuello de botella» es una señal de alarma: un sistema que se recupera cada vez más lentamente puede estar cerca de una bifurcación.
+:::
+
+## Eliminación saturable: la cinética de Michaelis-Menten
+
+La eliminación de primer orden supone que las enzimas que metabolizan un fármaco están lejos de la saturación. Para algunos fármacos, como la fenitoína o el ácido acetilsalicílico en dosis altas, y para el etanol, las enzimas se saturan a concentraciones terapéuticas, y la velocidad de eliminación sigue la ecuación de Michaelis-Menten:
 $$\frac{dC}{dt}=-\frac{V_{\max}\,C}{K_m+C}.$$
 
-- Si $C\gg K_m$: $\frac{dC}{dt}\approx-V_{\max}$, **orden cero**. La concentración baja linealmente.
-- Si $C\ll K_m$: $\frac{dC}{dt}\approx-\frac{V_{\max}}{K_m}C$, **primer orden** con $k=\frac{V_{\max}}{K_m}$.
+- Si $C\gg K_m$: el cociente vale casi $V_{\max}$ y $\frac{dC}{dt}\approx-V_{\max}$, **orden cero**: se elimina una cantidad fija por hora y la concentración baja linealmente.
+- Si $C\ll K_m$: el denominador vale casi $K_m$ y $\frac{dC}{dt}\approx-\frac{V_{\max}}{K_m}C$, **primer orden** con $k=\frac{V_{\max}}{K_m}$.
 
-La ecuación es separable: $\left(\frac{K_m}C+1\right)dC=-V_{\max}\,dt$, y su solución, en forma implícita, es
+La ecuación es separable: $\left(\frac{K_m}C+1\right)dC=-V_{\max}\,dt$. Integrando de $C_0$ a $C$ y de 0 a $t$, su solución en forma implícita es
 $$K_m\ln\frac{C_0}C+(C_0-C)=V_{\max}\,t.$$
 No se puede despejar $C$ con funciones elementales, pero sí el tiempo para llegar a cualquier concentración.
 
-::: {.desplegable titulo="Ejemplo: la saturación alarga la eliminación"}
-Con $V_{\max}=2$ mg/L/h, $K_m=1$ mg/L y $C_0=20$ mg/L, bajar a 1 mg/L toma
-$$t=\frac{\ln20+19}2\approx11.0\ \text{h}.$$
-Un fármaco de primer orden con la misma constante a baja concentración, $k=2$ h$^{-1}$, tardaría $\frac{\ln20}2\approx1.5$ h. Por eso, en una intoxicación con un fármaco de eliminación saturable, la concentración baja mucho más despacio de lo que haría suponer su vida media habitual, y pequeños aumentos de la dosis elevan desproporcionadamente las concentraciones.
-:::
+### Aplicación: ¿cuánto tarda en eliminarse el alcohol?
 
-## Explore. Del orden cero al primer orden
+**Problema.** El etanol en sangre se elimina con $V_{\max}=0.15$ g/(L·h) y $K_m=0.08$ g/L. Una persona tiene 1.0 g/L. ¿Cuánto tarda en bajar a 0.2 g/L?
 
-La curva oscura es la solución de Michaelis–Menten, dibujada a partir de su ecuación implícita; la clara, una eliminación de primer orden con $k=\frac{V_{\max}}{K_m}$.
+**Paso 1. Despejar el tiempo** de la solución implícita: $t=\dfrac{K_m\ln(C_0/C)+(C_0-C)}{V_{\max}}$.
+
+**Paso 2. Sustituir.** $t=\dfrac{0.08\ln5+0.8}{0.15}=\dfrac{0.129+0.8}{0.15}\approx6.2$ h.
+
+**Interpretación.** Tarda más de 6 h. Si la eliminación fuera de orden cero se calcularían $\frac{0.8}{0.15}=5.3$ h; la diferencia aparece al final, cuando $C$ se acerca a $K_m$ y la eliminación se vuelve de primer orden. Y si fuera de primer orden con $k=\frac{V_{\max}}{K_m}=1.9$ h⁻¹, bastarían $\frac{\ln5}{1.9}\approx0.9$ h: con un modelo de primer orden se subestimaría gravemente el tiempo de eliminación.
+
+## Explore 2. Del orden cero al primer orden
+
+La curva oscura es la solución de Michaelis-Menten, dibujada a partir de su ecuación implícita; la clara, una eliminación de primer orden con $k=\frac{V_{\max}}{K_m}$.
 
 ::: {.grafica implicita="K*log(C/y)+(C-y)-V*x" iguales="no" g="C*exp(-V/K*x)" controles="C: 2, 20, 30, 0.5; V: 0.5, 2, 5, 0.1; K: 0.5, 1, 20, 0.5" etiquetas="C: Concentración inicial en mg/L, C₀; V: Velocidad máxima en mg/L/h, Vmáx; K: Constante de Michaelis en mg/L, Km" x="-0.5,24" y="-1,32" ejes="t (h), C (mg/L)"}
 :::
 
-1. Con los valores iniciales, ¿qué forma tiene la curva oscura al principio? ¿Y al final?
+1. Con los valores iniciales, ¿qué forma tiene la curva oscura al principio? ¿Y al final? ¿Cuánto tarda en bajar a 1 mg/L?
 2. Aumente $K_m$ hasta 20. ¿Qué pasa con la diferencia entre las curvas?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Al principio es casi una recta de pendiente $-V_{\max}$ (orden cero); cuando $C$ baja de unos pocos $K_m$, se curva y decae exponencialmente (primer orden).
+1. Al principio es casi una recta de pendiente $-V_{\max}$ (orden cero); cuando $C$ baja de unos pocos $K_m$, se curva y decae exponencialmente (primer orden). Bajar a 1 mg/L toma $t=\frac{\ln20+19}2\approx11.0$ h, contra $\frac{\ln20}2\approx1.5$ h con primer orden. Por eso, en una intoxicación con un fármaco de eliminación saturable, la concentración baja mucho más despacio de lo que haría suponer su vida media habitual.
 2. Se reduce: si $K_m$ es grande frente a las concentraciones, la enzima nunca se satura y el modelo es prácticamente de primer orden.
 :::
 
-## Ecuaciones autónomas y línea de fase
+## La dosis de fenitoína
 
-Una ecuación es **autónoma** si no depende explícitamente de $t$: $y'=f(y)$. Su comportamiento se lee en la **línea de fase**: los ceros de $f$ son los equilibrios; donde $f>0$ la solución sube y donde $f<0$ baja. Un equilibrio $c$ es estable si $f$ pasa de positiva a negativa en $c$ (en particular, si $f'(c)<0$) e inestable si pasa de negativa a positiva.
+Cuando un fármaco saturable se administra de manera continua, a una velocidad $R$, la ecuación
+$$V\frac{dC}{dt}=R-\frac{V_{\max}C}{K_m+C}$$
+es autónoma, y su equilibrio es la concentración en estado estacionario. Ahí aparece la consecuencia clínica más importante de la saturación.
 
-Para la eliminación saturable con una infusión $R<V_{\max}$, $f(C)=R-\frac{V_{\max}C}{K_m+C}$ tiene un único equilibrio estable, $C_{ss}=\frac{RK_m}{V_{\max}-R}$. Cuando $R$ se acerca a $V_{\max}$, $C_{ss}$ se dispara; si $R\geq V_{\max}$, no hay equilibrio y el fármaco se acumula sin límite.
+### Aplicación: la concentración estacionaria
+
+**Problema.** La fenitoína tiene, en un paciente, $V_{\max}=500$ mg/día y $K_m=4$ mg/L. Encuentre la concentración estacionaria para dosis diarias $R=300$, 400 y 450 mg/día, y clasifique el equilibrio.
+
+**Paso 1. Equilibrio.** Lo que entra iguala a lo que se elimina: $R=\dfrac{V_{\max}C^*}{K_m+C^*}$. Despejando, $R(K_m+C^*)=V_{\max}C^*$ y
+$$C^*=\frac{K_mR}{V_{\max}-R}.$$
+
+**Paso 2. Sustituir.** $C^*=\frac{4(300)}{200}=6$, $\frac{4(400)}{100}=16$ y $\frac{4(450)}{50}=36$ mg/L.
+
+**Paso 3. Estabilidad.** El lado derecho, $R-\frac{V_{\max}C}{K_m+C}$, es decreciente en $C$, así que su derivada en el equilibrio es negativa: el equilibrio es estable.
+
+**Interpretación.** Aumentar la dosis un 33 %, de 300 a 400 mg/día, multiplica la concentración por 2.7, y un aumento adicional del 12 % la vuelve tóxica (la franja terapéutica es de 10 a 20 mg/L). Si $R\geq V_{\max}$, no hay equilibrio y el fármaco se acumula sin límite. Por eso la fenitoína se ajusta en pasos pequeños y con mediciones de su concentración en sangre.
+
+## Explore 3. Dosis y concentración estacionaria
+
+La curva es $C^*=\frac{K_mR}{V_{\max}-R}$ como función de la dosis diaria $R$; las rectas horizontales marcan la franja terapéutica, de 10 a 20 mg/L. La tangente muestra la pendiente: cuántos mg/L sube la concentración por cada mg/día de dosis adicional.
+
+::: {.grafica f="K*x/(W-x)*sqrt(W-x)/sqrt(W-x)" g="10" h="20" tangente="R" controles="R: 100, 400, 590, 1; W: 300, 500, 700, 10; K: 1, 4, 10, 0.5" etiquetas="R: Dosis diaria en mg/día, R; W: Velocidad máxima en mg/día, Vmáx; K: Constante de Michaelis en mg/L, Km" nombre="C*" unidades="mg/día, mg/L" x="0,720" y="-2,45" iguales="no" ejes="R (mg/día), C* (mg/L)"}
+:::
+
+1. Con $V_{\max}=500$ y $K_m=4$, ¿qué intervalo de dosis mantiene la concentración en la franja? ¿Qué tan ancho es?
+2. Compare la pendiente en $R=300$ y en $R=450$. ¿Qué significa clínicamente?
+3. Un paciente con $V_{\max}=400$ mg/día recibe 350 mg/día. ¿Qué concentración alcanza?
+
+::: {.desplegable titulo="Respuestas"}
+1. $C^*=10$ en $R=\frac{10(500)}{14}\approx357$ mg/día y $C^*=20$ en $R=\frac{20(500)}{24}\approx417$ mg/día: un intervalo de sólo 60 mg/día, una sexta parte de la dosis. En un fármaco de primer orden, la franja de 10 a 20 corresponde a duplicar la dosis.
+2. En 300 mg/día la pendiente es de 0.05 mg/L por mg/día; en 450, de 0.8: dieciséis veces mayor. Cerca de $V_{\max}$, cualquier error o cambio pequeño de dosis (una tableta extra, una interacción que reduce $V_{\max}$) produce un gran cambio de concentración.
+3. $C^*=\frac{4(350)}{50}=28$ mg/L, en rango tóxico, con una dosis que en otro paciente sería apenas terapéutica.
+:::
+
+::: {.desplegable titulo="Nota histórica: Michaelis y Menten"}
+En 1913 el bioquímico alemán Leonor Michaelis y la médica canadiense Maud Menten, que trabajaba con él en Berlín, midieron la velocidad con que la invertasa hidroliza la sacarosa y propusieron la ecuación $v=\frac{V_{\max}[S]}{K_m+[S]}$. Menten fue una de las primeras mujeres en Canadá con un doctorado en medicina, y además hizo aportes a la histoquímica y a la electroforesis. La aplicación de su ecuación a la eliminación de fármacos llegó en los años sesenta, con los estudios del etanol y la fenitoína. Hacia 1880, Henri Poincaré había propuesto el enfoque cualitativo de esta entrada: en lugar de buscar la solución, describir su comportamiento a largo plazo a partir de la ecuación misma.
+:::
 
 ## Ejercicios
 
 1.  Con $V_{\max}=10$ mg/L/h, $K_m=4$ mg/L y una infusión que aporta 6 mg/L por hora, calcule $C_{ss}$. ¿Qué pasa si la infusión sube a 8 mg/L por hora?
 
     ::: {.desplegable titulo="Solución"}
-    $C_{ss}=\frac{6\cdot4}{4}=6$ mg/L. Con 8 mg/L por hora: $C_{ss}=\frac{32}2=16$ mg/L. Un aumento de 33 % en la infusión casi triplica la concentración.
+    $C_{ss}=\frac{6\cdot4}{10-6}=6$ mg/L. Con 8 mg/L por hora: $C_{ss}=\frac{32}2=16$ mg/L. Un aumento de 33 % en la infusión casi triplica la concentración.
     :::
 
 2.  Dibuje la línea de fase de $y'=y(y-2)(y-5)$ y clasifique los equilibrios.
 
     ::: {.desplegable titulo="Solución"}
-    Equilibrios $0$, $2$ y $5$. El signo de $f$ es negativo en $(-\infty,0)$, positivo en $(0,2)$, negativo en $(2,5)$ y positivo en $(5,\infty)$. Son inestable, estable e inestable, respectivamente.
+    Equilibrios 0, 2 y 5. El signo de $f$ es negativo en $(-\infty,0)$, positivo en $(0,2)$, negativo en $(2,5)$ y positivo en $(5,\infty)$. Las flechas: hacia abajo, arriba, abajo, arriba. Así, 0 es inestable, 2 estable y 5 inestable.
     :::
 
-3.  El etanol se elimina a unos 0.15 g/L por hora mientras la enzima está saturada. ¿Cuánto tarda en bajar de 1.2 a 0.3 g/L, suponiendo orden cero?
+3.  Una reacción reversible $\mathrm A\rightleftharpoons\mathrm B$ cumple $x'=k_1(a-x)-k_2x$, donde $x$ es la concentración de B. Encuentre el equilibrio, clasifíquelo y dé su tiempo característico.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{0.9}{0.15}=6$ h. (Cerca del final la eliminación pasa a primer orden y tarda un poco más.)
+    $f(x)=k_1a-(k_1+k_2)x$ se anula en $x^*=\frac{k_1a}{k_1+k_2}$. Como $f'(x)=-(k_1+k_2)<0$, es estable, con tiempo característico $\frac1{k_1+k_2}$. La constante de equilibrio es $\frac{x^*}{a-x^*}=\frac{k_1}{k_2}$.
+    :::
+
+4.  Para la fenitoína del texto, ¿qué dosis diaria produce una concentración estacionaria de 15 mg/L?
+
+    ::: {.desplegable titulo="Solución"}
+    De $R=\frac{V_{\max}C^*}{K_m+C^*}$: $R=\frac{500(15)}{19}\approx395$ mg/día.
+    :::
+
+5.  El etanol se elimina a unos 0.15 g/L por hora mientras la enzima está saturada. ¿Cuánto tarda en bajar de 2.0 a 0.5 g/L? Compare con la estimación de orden cero.
+
+    ::: {.desplegable titulo="Solución"}
+    Con Michaelis-Menten ($K_m=0.08$): $t=\frac{0.08\ln4+1.5}{0.15}\approx10.7$ h. Con orden cero, $\frac{1.5}{0.15}=10$ h. A concentraciones tan altas la enzima está casi siempre saturada y la diferencia es pequeña.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Con eliminación saturable, la concentración baja linealmente mientras la enzima está saturada y exponencialmente después. Las ecuaciones autónomas se entienden con su línea de fase: los equilibrios y su estabilidad dicen a dónde va el sistema.
+En una ecuación autónoma, los equilibrios y su estabilidad se leen en la línea de fase o con el signo de $f'$, sin resolver la ecuación; un cambio pequeño de un parámetro puede hacer desaparecer un equilibrio. Con eliminación saturable, la concentración baja linealmente mientras la enzima está saturada, y la concentración estacionaria crece desproporcionadamente con la dosis.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

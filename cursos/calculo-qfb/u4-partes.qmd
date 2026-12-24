@@ -56,7 +56,7 @@ La curva describe a $v$ como función de $u$ entre los puntos $(u_1,v_1)$ y $(u_
     // rectángulo pequeño u1 v1
     cx.fillStyle='rgba(139,146,150,0.18)';cx.fillRect(X(0),Y(v1),X(u1)-X(0),Y(0)-Y(v1));
     cx.strokeStyle='#8b9296';cx.setLineDash([4,4]);cx.strokeRect(X(0),Y(v2),X(u2)-X(0),Y(0)-Y(v2));cx.strokeRect(X(0),Y(v1),X(u1)-X(0),Y(0)-Y(v1));cx.setLineDash([]);
-    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(i=0;i<=300;i++){var u=0.62+(um-0.67)*i/300;i?cx.lineTo(X(u),Y(v(u))):cx.moveTo(X(u),Y(v(u)));}cx.stroke();cx.lineWidth=1;
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(i=0;i<=300;i++){var u=0.75+(um-0.8)*i/300;i?cx.lineTo(X(u),Y(v(u))):cx.moveTo(X(u),Y(v(u)));}cx.stroke();cx.lineWidth=1;
     cx.strokeStyle='#555';cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(um),Y(0));cx.moveTo(X(0),Y(0));cx.lineTo(X(0),Y(vm));cx.stroke();
     cx.fillStyle='#333';cx.font='13px sans-serif';cx.fillText('u',X(um)-12,Y(0)+18);cx.fillText('v',X(0)-18,Y(vm)+12);
     cx.fillText('u₁',X(u1)-6,Y(0)+18);cx.fillText('u₂',X(u2)-6,Y(0)+18);cx.fillText('v₁',X(0)-24,Y(v1)+4);cx.fillText('v₂',X(0)-24,Y(v2)+4);

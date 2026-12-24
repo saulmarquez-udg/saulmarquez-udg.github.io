@@ -1,78 +1,241 @@
 ---
-title: "5.7. Ecuaciones lineales: absorción oral y mezclas"
+title: "5.7. Ecuaciones lineales: absorción oral, dosis múltiples y mezclas"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
-description: "El factor integrante para ecuaciones lineales de primer orden y su uso en la absorción oral (modelo de Bateman) y en problemas de mezclas."
+description: "El método del factor integrante, respuesta transitoria y estacionaria, el modelo de Bateman para una dosis oral, los regímenes de dosis múltiples con el factor de acumulación, los problemas de mezclas y el calentamiento de un baño."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Cuando un fármaco se toma por vía oral, no llega a la sangre de golpe: se absorbe desde el tubo digestivo mientras se elimina. La ecuación resultante no es separable, pero es **lineal**.
+Las ecuaciones lineales aparecen cada vez que una cantidad recibe un **aporte externo, que puede cambiar con el tiempo**, y se pierde a una velocidad proporcional a ella misma: un fármaco que se absorbe desde el intestino, un reactor que se llena y se vacía, una muestra que se calienta en un baño. Con coeficientes y aporte constantes son separables, como en la sección 5.5; en general no lo son, y se resuelven con un método propio.
 
 ::: {#def-lineal}
 ## Ecuación lineal de primer orden
-Es una ecuación de la forma
-$$y'+P(t)\,y=Q(t).$$
+Una ecuación lineal de primer orden en **forma estándar** es
+$$\frac{dy}{dx}+P(x)\,y=Q(x),$$
+con $P$ y $Q$ continuas en un intervalo $I$. Si $Q=0$, la ecuación es **homogénea**, y es separable.
 :::
 
 ## El factor integrante
 
-Se multiplica por $\mu(t)=e^{\int P(t)\,dt}$. Como $\mu'=P\mu$, el lado izquierdo es la derivada de un producto:
-$$(\mu y)'=\mu y'+\mu Py=\mu Q\quad\Longrightarrow\quad y=\frac1\mu\left(\int\mu Q\,dt+C\right).$$
+La idea es multiplicar la ecuación por una función $\mu(x)$ escogida de modo que el lado izquierdo se convierta en la **derivada de un producto**. Por la regla del producto, $(\mu y)'=\mu y'+\mu'y$, y eso coincide con $\mu y'+\mu Py$ si $\mu'=\mu P$. Esta última ecuación es separable y tiene la solución $\mu=e^{\int P\,dx}$, que se llama **factor integrante**. Una vez multiplicada, la ecuación dice que la derivada de $\mu y$ es la función conocida $\mu Q$, y basta integrar.
 
-## Absorción oral: el modelo de Bateman
-
-Sea $A_g$ la cantidad en el tubo digestivo y $A$ la cantidad en el cuerpo. Con absorción y eliminación de primer orden,
-$$\frac{dA_g}{dt}=-k_aA_g,\qquad\frac{dA}{dt}=k_aA_g-kA.$$
-La primera da $A_g=FDe^{-k_at}$, donde $F$ es la fracción biodisponible. La segunda es lineal: $A'+kA=k_aFDe^{-k_at}$. Con $\mu=e^{kt}$,
-$$(e^{kt}A)'=k_aFDe^{(k-k_a)t}\quad\Longrightarrow\quad A(t)=\frac{k_aFD}{k_a-k}\left(e^{-kt}-e^{-k_at}\right),$$
-usando $A(0)=0$. Dividiendo entre $V$ se obtiene la concentración: es la curva de la teofilina de la unidad 1, ahora deducida del mecanismo.
-
-## Explore. Absorción y eliminación
-
-Una dosis de 300 mg con $F=1$ y $V=30$ L.
-
-::: {.grafica f="10*a/(a-k)*(exp(-k*x)-exp(-a*x))" g="10*exp(-k*x)" controles="a: 0.3, 1.5, 5, 0.05; k: 0.05, 0.2, 0.28, 0.01" etiquetas="a: Constante de absorción en 1/h, ka; k: Constante de eliminación en 1/h, k" x="-0.5,24" y="-0.4,10.5" desde="0" ejes="t (h), C (mg/L)"}
+::: {#thm-factor-integrante}
+## Método del factor integrante
+Si $\mu(x)=e^{\int P(x)\,dx}$, la solución general de $y'+P(x)y=Q(x)$ en $I$ es
+$$y=\frac1{\mu(x)}\left[\int\mu(x)\,Q(x)\,dx+C\right].$$
 :::
 
-La curva clara es la de un bolo intravenoso con la misma dosis.
+No hace falta agregar constante al calcular $\mu$: cualquier factor integrante sirve, y la constante de la solución aparece en la integración final.
+
+::: {.callout-tip icon=false}
+## Procedimiento
+1. Escriba la ecuación en forma estándar (el coeficiente de $y'$ debe ser 1).
+2. Calcule $\mu=e^{\int P\,dx}$.
+3. Multiplique: el lado izquierdo es $(\mu y)'$.
+4. Integre los dos lados y despeje $y$.
+5. Aplique la condición inicial.
+:::
+
+::: {.callout-warning icon=false}
+## Error frecuente
+Calcular el factor integrante sin escribir antes la forma estándar. En $xy'+2y=x^2$, el factor no es $e^{\int2\,dx}$: primero hay que dividir entre $x$, y entonces $P=\frac2x$.
+:::
+
+### Ejemplo resuelto: coeficientes constantes
+
+**Problema.** Resuelva $y'+2y=6$, $y(0)=1$.
+
+**Paso 1. Factor integrante.** $P=2$, así que $\mu=e^{2x}$.
+
+**Paso 2. Multiplicar.** $e^{2x}y'+2e^{2x}y=6e^{2x}$, y el lado izquierdo es $(e^{2x}y)'$.
+
+**Paso 3. Integrar.** $e^{2x}y=3e^{2x}+C$, de donde $y=3+Ce^{-2x}$.
+
+**Paso 4. Condición inicial.** $3+C=1$, $C=-2$: $y=3-2e^{-2x}$.
+
+**Interpretación.** Cuando $x\to\infty$, $y\to3$, el valor que anula el lado derecho de $y'=6-2y$. En general, **la solución de $y'+ay=b$ es $y=\frac ba+Ce^{-ax}$**: el término $\frac ba$ es el equilibrio y $Ce^{-ax}$ describe cómo se llega a él, con $C=y(0)-\frac ba$.
+
+### Respuesta transitoria y respuesta estacionaria
+
+Al repartir el factor $\frac1\mu$, la solución general queda como una suma:
+$$y=\underbrace{\frac1\mu\int\mu Q\,dx}_{y_p}+\underbrace{\frac C\mu}_{y_h}.$$
+Aquí $y_h=Ce^{-\int P\,dx}$ es la solución general de la ecuación homogénea y $y_p$ es *una* solución particular de la completa. Cuando $P$ es una constante positiva, $y_h$ decae exponencialmente y se llama **respuesta transitoria**: depende de la condición inicial y desaparece con el tiempo. Lo que queda, $y_p$, es la **respuesta estacionaria**, impuesta por el aporte externo. En una infusión, la transitoria describe cómo se llega al estado estacionario y la estacionaria es la concentración final.
+
+### Ejemplo resuelto: coeficientes variables
+
+**Problema.** Resuelva $xy'+2y=x^2$, $x>0$, $y(1)=1$.
+
+**Paso 1. Forma estándar.** Dividiendo entre $x$: $y'+\frac2xy=x$.
+
+**Paso 2. Factor integrante.** $\mu=e^{\int\frac2x\,dx}=e^{2\ln x}=x^2$, gracias a la identidad $e^{\ln u}=u$.
+
+**Paso 3. Multiplicar e integrar.** $(x^2y)'=x^3$, de modo que $x^2y=\frac{x^4}4+C$.
+
+**Paso 4. Despejar y aplicar $y(1)=1$.** $y=\frac{x^2}4+\frac C{x^2}$; $\frac14+C=1$, $C=\frac34$: $y=\frac{x^2}4+\frac3{4x^2}$.
+
+El término $\frac3{4x^2}$ sólo importa cerca de $x=0$; para $x$ grande, la solución se confunde con $\frac{x^2}4$.
+
+### Ejemplo resuelto: la solución exacta del ejemplo de Euler
+
+**Problema.** Resuelva $y'=x+y$, $y(0)=1$, el ejemplo que en la sección 5.6 se aproximó con Euler.
+
+**Paso 1. Forma estándar.** $y'-y=x$, con $P=-1$ y $\mu=e^{-x}$.
+
+**Paso 2. Multiplicar.** $(e^{-x}y)'=xe^{-x}$.
+
+**Paso 3. Integrar por partes** (sección 4.6): $\int xe^{-x}\,dx=-xe^{-x}-e^{-x}+C$, así que $e^{-x}y=-xe^{-x}-e^{-x}+C$ y $y=-x-1+Ce^x$.
+
+**Paso 4. Condición inicial.** $-1+C=1$, $C=2$: $y=2e^x-x-1$. En $x=0.3$, $y\approx1.3997$; Euler con $h=0.1$ había dado 1.362.
+
+Esta ecuación no es separable: el lado derecho $x+y$ es una suma. Sin el factor integrante, sólo quedarían los métodos numéricos.
+
+## Absorción y eliminación: el modelo de Bateman
+
+Tras una dosis oral, el fármaco pasa del intestino a la sangre con cinética de primer orden, con constante de absorción $k_a$: la cantidad que queda en el intestino es $A_g=FDe^{-k_at}$, donde $F$ es la fracción biodisponible, y la velocidad con que entra a la sangre es $k_aA_g$. En la sangre, a su vez, se elimina con constante $k$. El balance de entradas y salidas da
+$$\frac{dA}{dt}=\underbrace{k_aFDe^{-k_at}}_{\text{entra}}-\underbrace{kA}_{\text{sale}},\qquad A(0)=0.$$
+El aporte cambia con el tiempo y el lado derecho mezcla $t$ y $A$ en una suma: la ecuación no es separable, pero sí lineal.
+
+### Ejemplo resuelto: la curva de una dosis oral
+
+**Paso 1. Forma estándar.** $A'+kA=k_aFDe^{-k_at}$, con $\mu=e^{kt}$.
+
+**Paso 2. Multiplicar.** $(e^{kt}A)'=k_aFDe^{(k-k_a)t}$.
+
+**Paso 3. Integrar** (si $k_a\neq k$): $e^{kt}A=\dfrac{k_aFD}{k-k_a}e^{(k-k_a)t}+C$.
+
+**Paso 4. Condición inicial.** Con $A(0)=0$, $C=-\dfrac{k_aFD}{k-k_a}$. Multiplicando por $e^{-kt}$:
+$$A(t)=\frac{k_aFD}{k_a-k}\left(e^{-kt}-e^{-k_at}\right).$$
+
+**Interpretación.** Es la diferencia de dos exponenciales: la curva de concentración que se usó en las unidades 3 y 4 para estudiar el máximo, el tiempo al máximo y el área bajo la curva, ahora deducida del mecanismo. Con $k_a=1.8$ h⁻¹, $k=0.35$ h⁻¹ y $\frac{k_aFD}{V(k_a-k)}=60$ mg/L se obtiene la curva de la tableta de referencia de ibuprofeno, cuyo máximo ocurre en $t_{\max}=\frac{\ln(k_a/k)}{k_a-k}\approx1.13$ h. Si $k_a=k$, el exponente $(k-k_a)t$ se anula y la integración da $A=kFD\,t\,e^{-kt}$: aparece el factor $t$.
+
+## Explore 1. Dos compartimentos
+
+Una dosis de 300 mg con $F=1$ y $V=30$ L. La curva oscura es la concentración en el plasma; la clara es la de un bolo intravenoso con la misma dosis. La tercera curva es la cantidad que queda en el intestino, expresada como «concentración equivalente» $\frac{A_g}V$.
+
+::: {.grafica f="10*a/(a-k)*(exp(-k*x)-exp(-a*x))" g="10*exp(-k*x)" h="10*exp(-a*x)" controles="a: 0.3, 1.5, 5, 0.05; k: 0.05, 0.2, 0.28, 0.01" etiquetas="a: Constante de absorción en 1/h, ka; k: Constante de eliminación en 1/h, k" x="-0.5,24" y="-0.4,10.5" desde="0" ejes="t (h), C (mg/L)"}
+:::
 
 1. ¿Qué ocurre con la curva oral cuando $k_a$ es muy grande?
-2. Al final, ¿qué curva queda por encima? ¿Con qué pendiente decaen en escala logarítmica?
+2. ¿En qué instante es máxima la concentración oral? Compruebe que en ese momento lo que entra desde el intestino ($k_aA_g$) es igual a lo que se elimina ($kA$).
+3. Al final, ¿qué curva queda por encima? ¿Con qué rapidez decaen?
 
 ::: {.desplegable titulo="Respuestas"}
 1. Se parece cada vez más al bolo intravenoso: la absorción es casi instantánea.
-2. La oral queda ligeramente por encima, porque parte del fármaco seguía en el tubo digestivo. A largo plazo, $e^{-k_at}$ desaparece y ambas decaen con la misma constante $k$: la fase terminal refleja la eliminación (si $k_a>k$).
+2. Con $k_a=1.5$ y $k=0.2$, $t_{\max}=\frac{\ln7.5}{1.3}\approx1.55$ h. En el máximo, $A'=0$: la entrada iguala a la salida. Antes, entra más de lo que sale; después, al revés.
+3. La oral queda ligeramente por encima, porque parte del fármaco seguía en el intestino. A largo plazo, $e^{-k_at}$ desaparece y ambas decaen con la misma constante $k$: la fase terminal refleja la eliminación (si $k_a>k$). Si se elige $k_a<k$, ocurre lo contrario: la fase terminal refleja la absorción, el llamado fenómeno *flip-flop*.
+:::
+
+## Dosis múltiples
+
+En la práctica, los fármacos rara vez se dan en una sola dosis: se administran dosis iguales a intervalos regulares $\tau$. Entre dos dosis, la cantidad cumple la ecuación de eliminación $A'=-kA$, y en cada dosis aumenta de golpe en $D$. Si $r=e^{-k\tau}$ es la fracción que queda al cabo de un intervalo, la cantidad justo después de la dosis $n$ es una suma geométrica:
+$$A_{n,\max}=D\left(1+r+\cdots+r^{n-1}\right)=D\,\frac{1-r^n}{1-r}\ \longrightarrow\ \frac D{1-r},$$
+y la cantidad justo antes de la dosis siguiente es $A_{n,\min}=r\,A_{n,\max}\to\frac{Dr}{1-r}$. El factor $\frac1{1-r}$ es el **factor de acumulación**: dice cuántas veces la cantidad máxima estacionaria supera a una sola dosis. Si el intervalo es igual a la vida media, $r=\frac12$ y el factor vale 2.
+
+### Aplicación: diseño de un régimen de dosis repetidas
+
+**Problema.** Un antibiótico con $t_{1/2}=6$ h y $V=40$ L debe mantenerse entre 10 y 25 mg/L. Con dosis intravenosas cada 6 h, ¿qué dosis hace que el mínimo estacionario sea 10 mg/L? ¿Queda el máximo dentro de la ventana?
+
+**Paso 1. Fracción remanente.** $r=e^{-k\tau}=e^{-\ln2}=\frac12$.
+
+**Paso 2. Mínimo estacionario.** $\frac DV\cdot\frac r{1-r}=\frac DV\cdot1=10$, así que $D=400$ mg.
+
+**Paso 3. Máximo estacionario.** $\frac DV\cdot\frac1{1-r}=10\cdot2=20$ mg/L, dentro de la ventana.
+
+**Paso 4. La acumulación.** Tras la primera dosis el máximo es 10 mg/L; tras la tercera, $10(1+0.5+0.25)=17.5$ mg/L.
+
+**Interpretación.** El régimen es de 400 mg cada 6 h. Las primeras dosis dejan al paciente por debajo de 10 mg/L durante parte del intervalo; para evitarlo se da una **dosis de carga** de $\frac D{1-r}=800$ mg. Si la ventana fuera más estrecha, habría que acortar el intervalo, con dosis menores, para reducir la oscilación.
+
+## Explore 2. El régimen de dosis
+
+La curva es la concentración con bolos de $D$ mg cada $\tau$ horas ($V=40$ L, $t_{1/2}=6$ h). La franja es la ventana terapéutica de 10 a 25 mg/L.
+
+::: {.grafica f="(D/40)*exp(-0.1155*(x-u*floor(x/u)))*(1-exp(-0.1155*u*(floor(x/u)+1)))/(1-exp(-0.1155*u))" controles="D: 100, 400, 1000, 10; u: 2, 6, 24, 0.5" etiquetas="D: Dosis en mg, D; u: Intervalo entre dosis en horas, τ" x="-1,72" y="-1,40" desde="0" franja="10,25" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con 400 mg cada 6 h, ¿en qué dosis empieza el paciente a mantenerse dentro de la ventana todo el intervalo?
+2. Cambie a 800 mg cada 12 h, la misma cantidad diaria. ¿Qué pasa con el máximo y el mínimo estacionarios?
+3. ¿Qué régimen con dosis cada 4 h mantiene la concentración entre 15 y 20 mg/L?
+
+::: {.desplegable titulo="Respuestas"}
+1. El mínimo después de la dosis $n$ es $10(1-0.5^n)$: nunca llega exactamente a 10, aunque se acerca (9.4 tras la cuarta). En la práctica, a partir de la cuarta o quinta dosis se considera alcanzado el estado estacionario; con la dosis de carga de 800 mg se está en la ventana desde el principio.
+2. Con $\tau=12$ h, $r=\frac14$: el máximo es $\frac{20}{0.75}\approx26.7$ mg/L y el mínimo $6.7$ mg/L. La concentración promedio es la misma, pero la oscilación es mucho mayor y se sale de la ventana por los dos lados.
+3. Con $\tau=4$ h, $r=e^{-0.462}=0.63$; el cociente máximo/mínimo es $\frac1r=1.59$, demasiado para 15 a 20 (cociente 1.33). Hace falta un intervalo de unas 2.5 h ($\frac{\ln(4/3)}{0.1155}\approx2.5$), o una infusión continua.
 :::
 
 ## Problemas de mezclas
 
-Un tanque con 100 L de agua pura recibe salmuera con 0.2 kg/L a 5 L/min y la mezcla sale a la misma velocidad. La sal $S(t)$ cumple
-$$\frac{dS}{dt}=\underbrace{0.2\cdot5}_{\text{entra}}-\underbrace{\frac{S}{100}\cdot5}_{\text{sale}}=1-0.05S,$$
-lineal con $\mu=e^{0.05t}$: $S(t)=20\left(1-e^{-0.05t}\right)$. A los 20 minutos hay $12.6$ kg, y a largo plazo, 20 kg (la concentración de entrada por el volumen). El mismo razonamiento describe un reactor continuo o la depuración de un fármaco en un dializador.
+Si un tanque bien agitado contiene $Q(t)$ gramos de un soluto disueltos en un volumen $V(t)$, el soluto entra con la corriente de alimentación y sale con la de descarga, cuya concentración es la del tanque, $\frac QV$:
+$$\frac{dQ}{dt}=c_{\text{ent}}\,F_{\text{ent}}-\frac Q{V(t)}\,F_{\text{sal}}.$$
+Revise las unidades: (g/L)·(L/min) da g/min. El error más común es olvidar dividir la cantidad entre el volumen: lo que sale es $\frac QV\,F_{\text{sal}}$, no $Q\,F_{\text{sal}}$. El mismo modelo describe un reactor continuo de tanque agitado, la dilución de un medio de cultivo y la depuración de un fármaco en un dializador.
+
+### Ejemplo resuelto: volumen constante
+
+**Problema.** Un tanque contiene 200 L de agua con 10 g de sal. Entra disolución con 0.5 g/L a 4 L/min, y la mezcla sale a 4 L/min. Encuentre $Q(t)$ y la cantidad de sal a largo plazo.
+
+**Paso 1. Balance.** $Q'=0.5(4)-\frac Q{200}(4)=2-0.02Q$.
+
+**Paso 2. Resolver** con el atajo de coeficientes constantes: $Q=\frac2{0.02}+Ce^{-0.02t}=100+Ce^{-0.02t}$.
+
+**Paso 3. Condición inicial.** $Q(0)=10$ da $C=-90$: $Q=100-90e^{-0.02t}$.
+
+**Interpretación.** A largo plazo $Q\to100$ g, es decir, la concentración del tanque tiende a 0.5 g/L, la de entrada. El tiempo característico es $\frac VF=50$ min, el tiempo que tarda en pasar por el tanque un volumen de líquido igual al suyo: en ingeniería química se llama **tiempo de residencia**.
+
+### Aplicación: un reactor con volumen variable
+
+**Problema.** Un reactor contiene 100 L de agua pura. Entra una disolución con 2 g/L de reactivo a 3 L/min y sale mezcla a 2 L/min. Encuentre la cantidad de reactivo y su concentración a los 50 min.
+
+**Paso 1. Volumen.** Aumenta 1 L/min: $V=100+t$.
+
+**Paso 2. Balance en forma estándar.** $Q'+\frac2{100+t}Q=6$.
+
+**Paso 3. Factor integrante.** $\mu=e^{2\ln(100+t)}=(100+t)^2$.
+
+**Paso 4. Integrar.** $\left[(100+t)^2Q\right]'=6(100+t)^2$, de modo que $(100+t)^2Q=2(100+t)^3+C$.
+
+**Paso 5. Condición inicial y evaluación.** Con $Q(0)=0$, $C=-2\times10^6$:
+$$Q=2(100+t)-\frac{2\times10^6}{(100+t)^2},\qquad Q(50)=300-88.9\approx211\ \text{g}.$$
+
+**Interpretación.** A los 50 min hay 211 g en 150 L: 1.41 g/L. La concentración, $\frac QV=2-\frac{2\times10^6}{(100+t)^3}$, se acerca a la de entrada, 2 g/L, pero el reactor se desbordará antes de llegar a ella si su capacidad es limitada.
+
+### Aplicación: el calentamiento de un baño
+
+El balance de entradas y salidas es también la primera ley de la termodinámica. Un baño con 5 kg de agua ($c=4186$ J/(kg·K)) a 20 °C, la temperatura ambiente, recibe 1000 W de una resistencia y pierde $25(T-20)$ W. Entonces $mc\,T'=1000-25(T-20)$, con $mc=20\,930$ J/K. Es lineal con coeficientes constantes: el equilibrio está donde la potencia iguala a las pérdidas, $T^*=20+\frac{1000}{25}=60$ °C, y el tiempo característico es $\frac{mc}{25}\approx837$ s. Con $T(0)=20$, $T=60-40e^{-t/837}$, y el baño llega a 37 °C en $t=837\ln\frac{40}{23}\approx463$ s, unos 8 min. Un termostato apaga la resistencia al llegar a la temperatura deseada; sin él, la temperatura final la decide el equilibrio entre la potencia y las pérdidas.
 
 ## Ejercicios
 
-1.  Resuelva $y'+2y=6$, $y(0)=0$.
+1.  Resuelva $ty'+y=t^2$ para $t>0$.
 
     ::: {.desplegable titulo="Solución"}
-    $\mu=e^{2t}$: $(e^{2t}y)'=6e^{2t}$, así que $y=3+Ce^{-2t}$ y, con $y(0)=0$, $y=3(1-e^{-2t})$.
+    El lado izquierdo ya es $(ty)'$, por la regla del producto: $ty=\frac{t^3}3+C$ y $y=\frac{t^2}3+\frac Ct$. Dividir entre $t$ y calcular $\mu=t$ conduce a lo mismo.
     :::
 
-2.  Resuelva $ty'+y=t^2$ para $t>0$.
+2.  Resuelva $y'+2xy=x$.
 
     ::: {.desplegable titulo="Solución"}
-    El lado izquierdo ya es $(ty)'$: $ty=\frac{t^3}3+C$ y $y=\frac{t^2}3+\frac Ct$.
+    $\mu=e^{x^2}$; $(e^{x^2}y)'=xe^{x^2}$, y con la sustitución $u=x^2$, $e^{x^2}y=\frac12e^{x^2}+C$. Así, $y=\frac12+Ce^{-x^2}$: todas las soluciones se pegan a $y=\frac12$ lejos del origen.
     :::
 
-3.  En el modelo de Bateman con $k_a=1$ h$^{-1}$, $k=0.2$ h$^{-1}$, $F=0.8$, $D=250$ mg y $V=20$ L, calcule el AUC total.
+3.  En el modelo de Bateman con $k_a=1$ h⁻¹, $k=0.2$ h⁻¹, $F=0.8$, $D=250$ mg y $V=20$ L, calcule $t_{\max}$ y el AUC total.
 
     ::: {.desplegable titulo="Solución"}
-    $\mathrm{AUC}=\frac{FD}{Vk}=\frac{200}{4}=50$ mg·h/L: no depende de $k_a$.
+    $t_{\max}=\frac{\ln(1/0.2)}{0.8}\approx2.0$ h. $\mathrm{AUC}=\frac{FD}{Vk}=\frac{200}{20(0.2)}=50$ mg·h/L: no depende de $k_a$.
+    :::
+
+4.  Un fármaco con $t_{1/2}=8$ h y $V=50$ L se da cada 12 h. ¿Qué dosis da un mínimo estacionario de 4 mg/L? ¿Cuál es el máximo estacionario?
+
+    ::: {.desplegable titulo="Solución"}
+    $r=e^{-\ln2\cdot12/8}=2^{-1.5}\approx0.354$. El mínimo es $\frac DV\cdot\frac r{1-r}=\frac D{50}(0.547)=4$, de donde $D\approx366$ mg. El máximo es el mínimo dividido entre $r$: $\frac4{0.354}\approx11.3$ mg/L.
+    :::
+
+5.  Un parche transdérmico libera 2 mg/h de fármaco, que se elimina con $k=0.25$ h⁻¹. Encuentre la cantidad a las 24 h y, si el parche se retira entonces, cuándo baja a la mitad.
+
+    ::: {.desplegable titulo="Solución"}
+    $A'=2-0.25A$, $A(0)=0$: $A=8\left(1-e^{-0.25t}\right)$, y $A(24)=8(1-e^{-6})\approx7.98$ mg. Al retirar el parche, $A'=-0.25A$ y la cantidad baja a la mitad en una vida media, $\frac{\ln2}{0.25}\approx2.8$ h.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Una ecuación lineal se resuelve multiplicando por un factor integrante que convierte el lado izquierdo en la derivada de un producto. Así se deduce la curva de absorción oral y se resuelven los problemas de mezclas.
+Una ecuación lineal se resuelve multiplicando por el factor integrante $\mu=e^{\int P}$, que convierte el lado izquierdo en la derivada de un producto. La solución es una respuesta estacionaria más una transitoria que se desvanece. Así se deducen la curva de una dosis oral, la acumulación con dosis repetidas y la evolución de un tanque de mezcla.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
