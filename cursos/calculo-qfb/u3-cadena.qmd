@@ -1,83 +1,235 @@
 ---
 title: "3.4. Regla de la cadena, derivación implícita y razones relacionadas"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "Cómo derivar composiciones, curvas definidas por ecuaciones y magnitudes que cambian juntas, como el radio y el volumen de una partícula que se disuelve."
+description: "Cómo derivar composiciones, curvas definidas por ecuaciones y magnitudes ligadas que cambian con el tiempo: el volumen de una célula, la velocidad de una enzima mientras se consume el sustrato, la compresibilidad de un gas, un embudo que drena y una jeringa que se comprime."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Muchas funciones son composiciones: $e^{-kt}$ es la exponencial evaluada en $-kt$, y $\sqrt{1+x^2}$ es la raíz evaluada en $1+x^2$. La regla de la cadena dice cómo se combinan sus rapideces de cambio.
+Muchas funciones de las ciencias son composiciones: la velocidad de una enzima depende de la concentración de sustrato, que a su vez depende del tiempo; el volumen de una célula depende de su radio, que crece con el tiempo; la constante de velocidad de una reacción depende de la temperatura, que cambia durante un proceso. Si se conoce cómo cambia cada eslabón, ¿cómo cambia el resultado final? La regla de la cadena responde: **las razones de cambio se multiplican**.
+
+## La regla de la cadena
 
 ::: {#thm-cadena}
 ## Regla de la cadena
-Si $g$ es derivable en $x$ y $f$ es derivable en $g(x)$, entonces
-$$\big(f(g(x))\big)'=f'(g(x))\,g'(x),\qquad\text{o bien}\qquad\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.$$
+Si $g$ es derivable en $x$ y $f$ es derivable en $g(x)$, entonces $f\circ g$ es derivable en $x$ y
+$$\big(f(g(x))\big)'=f'\big(g(x)\big)\,g'(x).$$
+En la notación de Leibniz, si $y=f(u)$ y $u=g(x)$, entonces
+$$\frac{dy}{dx}=\frac{dy}{du}\cdot\frac{du}{dx}.$$
 :::
 
-La idea: si $u$ cambia 3 veces más rápido que $x$ y $y$ cambia 2 veces más rápido que $u$, entonces $y$ cambia $2\cdot3=6$ veces más rápido que $x$.
+La forma de Leibniz, que aparece en un manuscrito suyo de 1676, explica el nombre y hace la regla fácil de recordar: parece que los $du$ se cancelan, aunque no son números. Su contenido intuitivo es sencillo: si $u$ cambia tres veces más rápido que $x$, y $y$ cambia dos veces más rápido que $u$, entonces $y$ cambia seis veces más rápido que $x$.
 
-::: {.desplegable titulo="Ejemplo: la cinética de primer orden"}
-Si $C(t)=C_0e^{-kt}$, con $u=-kt$ se obtiene
-$$C'(t)=C_0e^{-kt}\cdot(-k)=-k\,C(t).$$
-La rapidez de eliminación es proporcional a la concentración presente: ésa es la definición misma de cinética de primer orden, que en la unidad 5 se escribirá como ecuación diferencial.
-:::
+En la práctica se deriva **de afuera hacia adentro**: se deriva la función exterior evaluada en la interior, sin tocar ésta, y se multiplica por la derivada de la interior. Un caso particular que se usa constantemente es la **regla de la potencia generalizada**:
+$$\frac d{dx}[g(x)]^n=n[g(x)]^{n-1}g'(x).$$
 
-Otros ejemplos: $\left((3x^2+1)^5\right)'=5(3x^2+1)^4\cdot6x$ y $\left(\sqrt{1+x^2}\right)'=\dfrac{x}{\sqrt{1+x^2}}$.
+### Ejemplo resuelto: tres derivadas con la cadena
 
-## Derivación implícita
+**(a)** $f(x)=\left(3x^2+1\right)^5$. Exterior: $u^5$; interior: $u=3x^2+1$.
+$$f'(x)=5\left(3x^2+1\right)^4\cdot\frac d{dx}\left(3x^2+1\right)=5\left(3x^2+1\right)^4\cdot6x=30x\left(3x^2+1\right)^4.$$
 
-Algunas curvas se describen con una ecuación en $x$ y $y$ sin despejar $y$. Se derivan ambos lados respecto de $x$, tratando $y$ como función de $x$ y aplicando la regla de la cadena.
+**(b)** $g(x)=\sqrt{1+x^2}=\left(1+x^2\right)^{1/2}$. Por la potencia generalizada:
+$$g'(x)=\tfrac12\left(1+x^2\right)^{-1/2}\cdot2x=\frac x{\sqrt{1+x^2}}.$$
 
-Para el círculo $x^2+y^2=25$: $2x+2y\,y'=0$, así que $y'=-\dfrac xy$. En $(3,4)$, la pendiente es $-\frac34$.
+**(c)** $h(x)=\dfrac1{(1+2x)^3}=(1+2x)^{-3}$. En lugar de la regla del cociente:
+$$h'(x)=-3(1+2x)^{-4}\cdot2=-\frac6{(1+2x)^4}.$$
 
-## Razones relacionadas
+**El error más frecuente** es olvidar la derivada de la función interior. La derivada de $\left(3x^2+1\right)^5$ **no** es $5\left(3x^2+1\right)^4$: falta el factor $6x$. Una comprobación rápida: si la función interior fuera $x$, el factor sería 1; en cualquier otro caso, hay que multiplicar por su derivada.
 
-Si dos magnitudes están ligadas por una ecuación y ambas dependen del tiempo, al derivar respecto de $t$ se relacionan sus rapideces.
+### Ejemplo resuelto: una composición de tres capas
 
-::: {.desplegable titulo="Ejemplo: una partícula esférica que se disuelve"}
-El volumen es $V=\frac43\pi r^3$. Derivando respecto de $t$:
-$$\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}.$$
-Si el radio disminuye 0.01 mm/min cuando $r=0.5$ mm, el volumen disminuye $4\pi(0.25)(0.01)\approx0.031$ mm³/min. La rapidez depende del área $4\pi r^2$: por eso moler un polvo, que aumenta el área total, acelera la disolución.
-:::
+**Problema.** Derive $y=e^{\operatorname{sen}2x}$ (se usa que $(e^u)'=e^u$ y $(\operatorname{sen}u)'=\cos u$, que se justificarán en la entrada siguiente).
 
-## Explore. La cadena en acción
+**Paso 1. Identificar las capas.** $y=e^u$, $u=\operatorname{sen}v$, $v=2x$.
 
-La curva oscura es $f(x)=\operatorname{sen}(wx)$. Su derivada, por la regla de la cadena, es $w\cos(wx)$, en la curva clara.
+**Paso 2. Derivar cada capa.** $\frac{dy}{du}=e^u$, $\frac{du}{dv}=\cos v$, $\frac{dv}{dx}=2$.
+
+**Paso 3. Multiplicar y regresar a $x$.**
+$$y'=e^{\operatorname{sen}2x}\cdot\cos2x\cdot2=2\cos2x\,e^{\operatorname{sen}2x}.$$
+
+Con la práctica no hace falta nombrar las capas: se deriva de afuera hacia adentro, dejando intacto lo de adentro en cada paso.
+
+## Explore 1. La cadena en acción
+
+La curva oscura es $f(x)=\operatorname{sen}(wx)$. Por la regla de la cadena, su derivada es $w\cos(wx)$, en la curva clara.
 
 ::: {.grafica f="sin(w*x)" g="w*cos(w*x)" tangente="a" controles="w: 0.5, 1, 3, 0.1; a: -3, 0.5, 3, 0.01" etiquetas="w: Frecuencia, w; a: Punto de tangencia, a" x="-3.2,3.2" y="-3.3,3.3" ejes="x, y"}
 :::
 
 1. ¿Cuál es la pendiente máxima de $f$ cuando $w=2$?
-2. Explique con la regla de la cadena por qué la derivada se hace más alta al aumentar $w$.
+2. Explique con la regla de la cadena por qué la curva clara se hace más alta al aumentar $w$.
 
 ::: {.desplegable titulo="Respuestas"}
-1. $2$, que es la amplitud de $2\cos(2x)$.
-2. La función interior $u=wx$ cambia $w$ veces más rápido que $x$; ese factor multiplica la derivada del seno.
+1. $2$: la amplitud de $2\cos(2x)$. Se alcanza donde $f$ cruza el eje subiendo.
+2. La función interior $u=wx$ cambia $w$ veces más rápido que $x$; ese factor multiplica la derivada del seno. Una oscilación más rápida tiene pendientes más grandes.
+:::
+
+### Aplicación: el crecimiento del volumen de una célula
+
+**Problema.** Durante la fase G1 del ciclo celular, el radio de una célula esférica crece de forma casi lineal: $r(t)=5+0.2t$ µm, con $t$ en horas. ¿Con qué rapidez crece su volumen a las 10 h?
+
+**Paso 1. Los eslabones.** El volumen depende del radio, $V=\frac43\pi r^3$, y el radio del tiempo. Por la regla de la cadena:
+$$\frac{dV}{dt}=\frac{dV}{dr}\cdot\frac{dr}{dt}=4\pi r^2\cdot0.2.$$
+
+**Paso 2. Evaluar.** A las 10 h, $r=7$ µm:
+$$\frac{dV}{dt}=4\pi(49)(0.2)\approx123\ \mu\text{m}^3/\text{h}.$$
+
+**Interpretación.** Aunque el radio crece a ritmo constante, el volumen crece cada vez más rápido, porque $\frac{dV}{dr}=4\pi r^2$ (el área de la superficie) aumenta con el tamaño. Las unidades confirman el planteamiento: $\mu\text{m}^2\cdot\frac{\mu\text{m}}{\text{h}}=\frac{\mu\text{m}^3}{\text{h}}$.
+
+::: {.grafica f="4.18879*(5+0.2*x)^3" tangente="t" controles="t: 0, 10, 30, 0.1" etiquetas="t: Tiempo en horas, t" nombre="V" unidades="h, µm³" x="-1,31" y="-100,3300" desde="0" ejes="t (h), V (µm³)"}
+:::
+
+La lectura da $V(t)$ y $V'(t)$. Compare $V'(0)$, $V'(10)$ y $V'(20)$. ¿Por qué no crecen en proporción al tiempo?
+
+::: {.desplegable titulo="Respuesta"}
+$V'(0)=4\pi(25)(0.2)\approx62.8$, $V'(10)\approx123$ y $V'(20)=4\pi(81)(0.2)\approx204$ µm³/h. Crecen como $r^2$, es decir, como el cuadrado de $5+0.2t$, no linealmente.
+:::
+
+### Aplicación: la velocidad enzimática durante el consumo del sustrato
+
+**Problema.** En un ensayo, el sustrato se consume según $S(t)=10-0.5t$ mM, con $t$ en minutos, y la velocidad de la enzima es $v(S)=\dfrac{12S}{3+S}$ µmol/min. ¿Con qué rapidez cambia la velocidad de la enzima a los 4 min?
+
+**Paso 1. Los eslabones.** $v$ depende de $S$, que depende de $t$:
+$$\frac{dv}{dt}=\frac{dv}{dS}\cdot\frac{dS}{dt}.$$
+De la entrada anterior, $\frac{dv}{dS}=\frac{V_{\max}K_m}{(K_m+S)^2}=\frac{36}{(3+S)^2}$; y $\frac{dS}{dt}=-0.5$ mM/min.
+
+**Paso 2. Evaluar.** A los 4 min, $S=10-2=8$ mM:
+$$\frac{dv}{dt}=\frac{36}{121}(-0.5)\approx-0.15\ \frac{\mu\text{mol/min}}{\text{min}}.$$
+
+**Interpretación.** La velocidad de la enzima disminuye unos 0.15 µmol/min cada minuto. Mientras el sustrato abunda, $\frac{dv}{dS}$ es pequeña y la velocidad casi no cambia; el descenso se acelera cuando $S$ se acerca a $K_m$.
+
+::: {.grafica f="12*(10-0.5*x)/(13-0.5*x)" tangente="t" controles="t: 0, 4, 19.9, 0.1" etiquetas="t: Tiempo en minutos, t" nombre="v" unidades="min, µmol/min" x="-0.5,21" y="-0.5,10.5" desde="0" hasta="20" ejes="t (min), v (µmol/min)"}
+:::
+
+Mueva $t$ y observe la pendiente: es pequeña al principio y se hace cada vez más negativa. ¿Cuánto vale a los 14 min, cuando $S=3$ mM $=K_m$?
+
+::: {.desplegable titulo="Respuesta"}
+$\frac{dv}{dt}=\frac{36}{36}(-0.5)=-0.5$ µmol/min por minuto: más de tres veces más rápido que a los 4 min.
+:::
+
+## Derivación implícita
+
+Hasta ahora las funciones se han dado en forma explícita, $y=f(x)$. Muchas relaciones de las ciencias se expresan con una ecuación que liga dos variables y que no siempre puede despejarse: la ecuación de van der Waals relaciona presión y volumen de un gas real, y la ecuación de una curva cerrada no define una sola función. Aun así, cerca de cada punto la ecuación suele definir a $y$ como una función de $x$, y su derivada puede calcularse sin despejar.
+
+El método de la **derivación implícita** consiste en derivar ambos lados de la ecuación respecto a $x$, recordando que $y$ es una función de $x$: **cada vez que se deriva una expresión en $y$, la regla de la cadena agrega un factor $\frac{dy}{dx}$**. Después se despeja $\frac{dy}{dx}$, que siempre aparece de forma lineal.
+
+### Ejemplo resuelto: la tangente al folio de Descartes
+
+**Problema.** Encuentre $\frac{dy}{dx}$ si $x^3+y^3=6xy$ y la tangente en el punto $(3,3)$.
+
+**Paso 1. Derivar ambos lados.** Con la cadena, $\left(y^3\right)'=3y^2y'$; con el producto, $(xy)'=y+xy'$:
+$$3x^2+3y^2y'=6y+6xy'.$$
+
+**Paso 2. Agrupar los términos con $y'$ y despejar.**
+$$3y^2y'-6xy'=6y-3x^2\ \Longrightarrow\ y'\left(y^2-2x\right)=2y-x^2\ \Longrightarrow\ y'=\frac{2y-x^2}{y^2-2x}.$$
+
+**Paso 3. Evaluar en $(3,3)$.** Primero se verifica que el punto está en la curva: $27+27=54=6\cdot9$ ✓. Entonces
+$$y'=\frac{6-9}{9-6}=-1,\qquad y-3=-(x-3)\ \Longrightarrow\ y=-x+6.$$
+
+**Observación.** La derivada implícita depende de $x$ **y** de $y$: para evaluarla hay que conocer el punto de la curva, no sólo la abscisa.
+
+::: {.grafica implicita="x^3+y^3-6*x*y" f="6-x" x="-4,5" y="-4,5" ejes="x, y"}
+:::
+
+La curva no pasa la prueba de la recta vertical (no es la gráfica de una función), y aun así tiene tangente en $(3,3)$. ¿En qué punto de la curva, aparte del origen, la tangente es horizontal?
+
+::: {.desplegable titulo="Respuesta"}
+Donde el numerador se anula: $2y=x^2$. Sustituyendo $y=\frac{x^2}2$ en la ecuación, $x^3+\frac{x^6}8=3x^3$, es decir, $x^6=16x^3$, con $x^3=16$: $x=2^{4/3}\approx2.52$ y $y\approx3.17$.
+:::
+
+La derivación implícita permite, además, extender la regla de la potencia a los exponentes racionales. Si $y=x^{p/q}$, entonces $y^q=x^p$; derivando implícitamente, $qy^{q-1}y'=px^{p-1}$, y despejando se obtiene $y'=\frac pq\,x^{p/q-1}$.
+
+### Aplicación: la compresibilidad de un gas
+
+La **compresibilidad isotérmica**, $\kappa=-\frac1V\frac{dV}{dP}$, mide cuánto disminuye el volumen relativo de un gas al aumentar la presión a temperatura constante.
+
+**Problema.** Calcule $\kappa$ para un gas ideal, $PV=nRT$, y para 1 mol de CO$_2$ a 300 K y 10 atm con la ecuación de van der Waals, $\left(P+\frac a{V^2}\right)(V-b)=RT$, donde $V\approx2.355$ L (entrada 2.5).
+
+**Paso 1. Gas ideal.** Se deriva $PV=nRT$ respecto a $P$, con $T$ constante; $V$ depende de $P$:
+$$V+P\frac{dV}{dP}=0\ \Longrightarrow\ \frac{dV}{dP}=-\frac VP,\qquad\kappa=\frac1P=0.1\ \text{atm}^{-1}.$$
+
+**Paso 2. Van der Waals.** Se deriva con la regla del producto. La derivada de $\frac a{V^2}=aV^{-2}$ respecto a $P$ es $-\frac{2a}{V^3}\frac{dV}{dP}$:
+$$\left(1-\frac{2a}{V^3}\frac{dV}{dP}\right)(V-b)+\left(P+\frac a{V^2}\right)\frac{dV}{dP}=0.$$
+
+**Paso 3. Despejar y evaluar** con $a=3.59$, $b=0.0427$:
+$$\frac{dV}{dP}=-\frac{V-b}{P+\frac a{V^2}-\frac{2a(V-b)}{V^3}}\approx-0.246\ \text{L/atm},\qquad\kappa\approx\frac{0.246}{2.355}\approx0.105\ \text{atm}^{-1}.$$
+
+**Interpretación.** El CO$_2$ real es un 5 % más compresible que el ideal en estas condiciones, porque las atracciones entre moléculas ayudan a la compresión. La derivación implícita dio el resultado sin despejar $V$ de una ecuación cúbica.
+
+## Razones relacionadas
+
+Cuando varias cantidades están ligadas por una ecuación y todas cambian con el tiempo, sus rapideces de cambio también quedan ligadas. Si se conoce la rapidez de unas, se puede calcular la de otras, sin conocer las funciones completas. El método es siempre el mismo:
+
+1. escribir la ecuación que relaciona las cantidades;
+2. derivarla implícitamente respecto al tiempo;
+3. sustituir los valores del instante que interesa.
+
+**El error más frecuente** consiste en sustituir los valores numéricos antes de derivar: una cantidad que cambia debe permanecer como variable hasta después de la derivación.
+
+### Ejemplo resuelto: un embudo que drena
+
+**Problema.** Un embudo de filtración cónico tiene una altura igual al doble de su radio. El filtrado sale a razón de 2 cm³/s. ¿Con qué rapidez baja el nivel del líquido cuando tiene 6 cm de altura?
+
+**Paso 1. La relación.** El líquido forma un cono de altura $h$ y radio $r$; por semejanza de triángulos, $r=\frac h2$ siempre. Así,
+$$V=\tfrac13\pi r^2h=\tfrac13\pi\left(\frac h2\right)^2h=\frac{\pi h^3}{12}.$$
+
+**Paso 2. Derivar respecto a $t$.** Por la cadena:
+$$\frac{dV}{dt}=\frac{\pi\cdot3h^2}{12}\frac{dh}{dt}=\frac{\pi h^2}4\frac{dh}{dt}.$$
+
+**Paso 3. Sustituir.** El volumen disminuye: $\frac{dV}{dt}=-2$. Con $h=6$:
+$$-2=\frac{36\pi}4\frac{dh}{dt}=9\pi\frac{dh}{dt}\ \Longrightarrow\ \frac{dh}{dt}=-\frac2{9\pi}\approx-0.071\ \text{cm/s}.$$
+
+**Interpretación.** El nivel baja unos 0.7 mm por segundo. Conforme el embudo se vacía, el nivel baja **cada vez más rápido**, porque la sección transversal, $\pi r^2=\frac{\pi h^2}4$, se hace más pequeña.
+
+::: {.grafica f="(12*(261.8-2*x)/3.14159)^(1/3)" tangente="t" controles="t: 0, 102.6, 130, 0.1" etiquetas="t: Tiempo en segundos, t" nombre="h" unidades="s, cm" x="-3,135" y="-0.5,11" desde="0" hasta="130.8" ejes="t (s), h (cm)"}
+:::
+
+La curva es la altura del líquido si el embudo empieza lleno hasta 10 cm. Con $t=102.6$ s, la altura es 6 cm y la pendiente es $-0.071$ cm/s. ¿Qué le pasa a la pendiente al final?
+
+::: {.desplegable titulo="Respuesta"}
+Se hace cada vez más negativa: $\frac{dh}{dt}=-\frac8{\pi h^2}$ crece sin cota en valor absoluto cuando $h\to0$. En un embudo real, el modelo deja de valer cerca del vértice, donde el flujo ya no es constante.
+:::
+
+### Aplicación: la compresión de un gas en una jeringa
+
+**Problema.** Una jeringa sellada contiene aire a temperatura constante. Cuando el volumen es de 10 mL y la presión de 1 atm, el émbolo comprime el gas a razón de 2 mL/s. ¿Con qué rapidez aumenta la presión?
+
+**Paso 1. La relación.** A temperatura constante, $PV=c$ (ley de Boyle).
+
+**Paso 2. Derivar respecto a $t$** con la regla del producto:
+$$\frac{dP}{dt}V+P\frac{dV}{dt}=0\ \Longrightarrow\ \frac{dP}{dt}=-\frac PV\frac{dV}{dt}.$$
+
+**Paso 3. Sustituir** $\frac{dV}{dt}=-2$, $P=1$, $V=10$:
+$$\frac{dP}{dt}=-\frac1{10}(-2)=0.2\ \text{atm/s}.$$
+
+**Interpretación.** La presión sube 0.2 atm por segundo en ese instante. Como $\frac{dP}{dt}$ es proporcional a $\frac PV$, la presión sube cada vez más rápido a medida que la compresión avanza.
+
+::: {.grafica f="10/(10-2*x)" tangente="t" controles="t: 0, 0, 4, 0.01" etiquetas="t: Tiempo en segundos, t" nombre="P" unidades="s, atm" x="-0.2,4.3" y="-0.3,6" desde="0" hasta="4.2" ejes="t (s), P (atm)"}
 :::
 
 ## Ejercicios
 
-1.  Derive $f(x)=e^{-x^2/2}$ y $g(t)=\dfrac1{(1+2t)^3}$.
+1.  Derive $f(x)=\left(x^2+1\right)^3\sqrt{2x-1}$.
 
     ::: {.desplegable titulo="Solución"}
-    $f'(x)=-xe^{-x^2/2}$. $g'(t)=-3(1+2t)^{-4}\cdot2=-\dfrac6{(1+2t)^4}$.
+    Producto y cadena: $f'(x)=3\left(x^2+1\right)^2(2x)\sqrt{2x-1}+\left(x^2+1\right)^3\cdot\frac{2}{2\sqrt{2x-1}}=6x\left(x^2+1\right)^2\sqrt{2x-1}+\frac{\left(x^2+1\right)^3}{\sqrt{2x-1}}$. Con denominador común: $\frac{\left(x^2+1\right)^2\left[6x(2x-1)+x^2+1\right]}{\sqrt{2x-1}}=\frac{\left(x^2+1\right)^2\left(13x^2-6x+1\right)}{\sqrt{2x-1}}$.
     :::
 
-2.  Encuentre $y'$ si $x^3+y^3=6xy$.
+2.  Encuentre la pendiente de la tangente a la elipse $4x^2+9y^2=36$ en el punto $\left(\frac32,\sqrt3\right)$.
 
     ::: {.desplegable titulo="Solución"}
-    $3x^2+3y^2y'=6y+6xy'$, así que $y'=\dfrac{2y-x^2}{y^2-2x}$.
+    $8x+18yy'=0$, así que $y'=-\frac{4x}{9y}$. En el punto: $y'=-\frac{6}{9\sqrt3}=-\frac2{3\sqrt3}\approx-0.385$.
     :::
 
-3.  Se infla un globo esférico a razón de 100 cm³/s. ¿Con qué rapidez crece el radio cuando mide 5 cm?
+3.  Se infla un globo esférico a razón de 100 cm³/s. ¿Con qué rapidez crece el radio cuando mide 5 cm? ¿Y cuando mide 10 cm?
 
     ::: {.desplegable titulo="Solución"}
-    $100=4\pi(25)\frac{dr}{dt}$, así que $\frac{dr}{dt}=\frac1\pi\approx0.32$ cm/s.
+    $\frac{dV}{dt}=4\pi r^2\frac{dr}{dt}$. Con $r=5$: $100=100\pi\frac{dr}{dt}$, así que $\frac{dr}{dt}=\frac1\pi\approx0.32$ cm/s. Con $r=10$: $\frac{dr}{dt}=\frac{100}{400\pi}\approx0.08$ cm/s, cuatro veces menos: el mismo volumen se reparte sobre una superficie cuatro veces mayor.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-En una composición, las rapideces de cambio se multiplican. La misma idea permite derivar ecuaciones sin despejar y relacionar las rapideces de magnitudes ligadas.
+En una composición, las rapideces de cambio se multiplican: se deriva de afuera hacia adentro, multiplicando por la derivada de cada capa. La misma idea permite derivar ecuaciones sin despejar (cada derivada de $y$ trae un factor $y'$) y relacionar las rapideces de magnitudes ligadas, derivando la ecuación que las une antes de sustituir valores.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

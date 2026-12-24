@@ -1,88 +1,212 @@
 ---
 title: "3.2. La derivada como función"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "De la derivada en un punto a la función derivada: notación, unidades, derivabilidad y cómo leer la gráfica de f' a partir de la de f."
+description: "Definición y notaciones de la derivada, cálculo con la definición, interpretación con unidades, derivabilidad y continuidad, y cómo leer la gráfica de f' a partir de la de f en una curva de concentración."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-En la entrada anterior se calculó la rapidez de cambio en un instante. Si se hace en cada instante, se obtiene una nueva función: la **derivada**.
+El límite de la entrada anterior aparece cada vez que se pregunta por una pendiente o por una rapidez instantánea, sea de una concentración, de una población, de una temperatura o de una absorbancia. Merece, por lo tanto, un nombre y una notación que no dependan de la interpretación, para que todo lo que se demuestre sobre él valga a la vez para tangentes, velocidades de reacción y tasas de crecimiento.
 
-::: {#def-derivada-funcion}
-## Función derivada
-La derivada de $f$ es la función
-$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h,$$
-definida en los puntos donde el límite existe. También se escribe $\dfrac{df}{dx}$, $\dfrac{dy}{dx}$ o $Df(x)$.
+## Definición y notaciones
+
+::: {#def-derivada}
+## Derivada
+La **derivada** de $f$ en el número $a$ es
+$$f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h,$$
+si el límite existe. En ese caso se dice que $f$ es **derivable** en $a$. La función $f'$, que asigna a cada $x$ el número $f'(x)$, se llama **función derivada** de $f$.
 :::
 
-::: {.desplegable titulo="Ejemplo: la derivada de x² con la definición"}
-$$\frac{(x+h)^2-x^2}h=\frac{2xh+h^2}h=2x+h\xrightarrow[h\to0]{}2x.$$
-Por lo tanto, $f'(x)=2x$: la pendiente de la parábola en cada punto es el doble de la abscisa.
-:::
+Si se escribe $x=a+h$, la definición toma la forma equivalente
+$$f'(a)=\lim_{x\to a}\frac{f(x)-f(a)}{x-a},$$
+que a veces simplifica los cálculos. Para la derivada se usan varias notaciones, y conviene reconocerlas todas, porque cada área de la ciencia prefiere una. Si $y=f(x)$,
+$$f'(x)=y'=\frac{dy}{dx}=\frac d{dx}f(x)=Df(x).$$
 
-## Unidades
+La notación de Leibniz, $\frac{dy}{dx}$, recuerda que la derivada es el límite de cocientes $\frac{\Delta y}{\Delta x}$ y deja a la vista las variables y sus unidades; por eso es la preferida en química, donde una velocidad de reacción se escribe $\frac{d[\mathrm A]}{dt}$. El valor de la derivada en un número se indica $f'(a)$ o $\left.\frac{dy}{dx}\right|_{x=a}$.
 
-La derivada tiene las unidades de $f$ divididas entre las de $x$. Si $C(t)$ está en mg/L y $t$ en horas, $C'(t)$ está en mg/L por hora. Para $C(t)=20te^{-0.5t}$ se tiene (con las reglas de la siguiente entrada)
-$$C'(t)=20e^{-0.5t}(1-0.5t),$$
-así que $C'(1)\approx6.07$ mg/L/h, porque la concentración aún sube, y $C'(4)\approx-2.71$ mg/L/h, porque ya baja.
+La historia de esta notación tiene una lección. Leibniz introdujo $\frac{dy}{dx}$ en 1675. Tras la disputa con Newton sobre quién había inventado el cálculo, los matemáticos británicos rechazaron por lealtad la notación de Leibniz y siguieron con los "puntos" de Newton, $\dot y$, que no indican respecto a qué variable se deriva. Mientras tanto, en el continente, los Bernoulli, Euler y Lagrange desarrollaron con la notación de Leibniz el análisis y la mecánica, y Gran Bretaña se rezagó casi un siglo. **Una buena notación no es un detalle: ayuda a pensar.**
 
-## Explore. La gráfica de f'
+## Cálculo con la definición
 
-La curva oscura es $f(x)=x^3-3x$ y la clara, $f'(x)=3x^2-3$. Mueva el punto de tangencia.
+Calcular una derivada con la definición sigue siempre los mismos pasos de la unidad 2: escribir el cociente de diferencias, simplificarlo hasta eliminar $h$ del denominador y tomar el límite. En la entrada siguiente se obtendrán reglas que evitan repetir este proceso, pero esas reglas se demuestran precisamente así.
 
-::: {.grafica f="x^3-3*x" g="3*x^2-3" tangente="a" controles="a: -2.2, -1.5, 2.2, 0.01" etiquetas="a: Punto de tangencia, a" x="-2.5,2.5" y="-4,6" ejes="x, y"}
+### Ejemplo resuelto: la derivada de la raíz cuadrada
+
+**Problema.** Encuentre $f'(x)$ para $f(x)=\sqrt x$ e indique su dominio.
+
+**Paso 1. Cociente de diferencias.**
+$$\frac{f(x+h)-f(x)}h=\frac{\sqrt{x+h}-\sqrt x}h.$$
+Al sustituir $h=0$ se obtiene $\frac00$.
+
+**Paso 2. Racionalizar con el conjugado.**
+$$\frac{\sqrt{x+h}-\sqrt x}h\cdot\frac{\sqrt{x+h}+\sqrt x}{\sqrt{x+h}+\sqrt x}=\frac{(x+h)-x}{h\left(\sqrt{x+h}+\sqrt x\right)}=\frac1{\sqrt{x+h}+\sqrt x}.$$
+
+**Paso 3. Tomar el límite.** Ahora la sustitución funciona:
+$$f'(x)=\frac1{\sqrt x+\sqrt x}=\frac1{2\sqrt x},\qquad x>0.$$
+
+**Observación.** $\sqrt x$ está definida en $x=0$, pero su derivada no: en el origen la tangente es vertical, y una recta vertical no tiene pendiente. **El dominio de $f'$ puede ser más pequeño que el de $f$.**
+
+## Explore 1. La raíz y su derivada
+
+La curva oscura es $\sqrt x$ y la clara, su derivada $\frac1{2\sqrt x}$. Mueva el punto de tangencia.
+
+::: {.grafica f="sqrt(x)" g="1/(2*sqrt(x))" tangente="a" controles="a: 0.01, 1, 4, 0.01" etiquetas="a: Punto de tangencia, a" x="-0.3,4.3" y="-0.3,2.8" ejes="x, y"}
 :::
 
 1. Compare la pendiente de la tangente con la altura de la curva clara en el mismo $x$.
-2. ¿Dónde es $f'$ negativa? ¿Qué hace $f$ ahí?
-3. ¿Qué pasa con $f$ donde $f'$ corta el eje $x$?
+2. ¿Qué pasa con la tangente cuando $a$ se acerca a 0?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Coinciden: la altura de $f'$ en $a$ es la pendiente de $f$ en $a$.
-2. En $(-1,1)$; ahí $f$ decrece.
-3. En $x=\pm1$ la tangente es horizontal: $f$ tiene un máximo local en $-1$ y un mínimo local en $1$.
+1. Coinciden: la altura de $f'$ en $a$ es la pendiente de $f$ en $a$. Con $a=1$, ambas valen $\frac12$; con $a=4$, $\frac14$.
+2. Se vuelve cada vez más empinada, casi vertical, y la curva clara crece sin cota: en $x=0$ la derivada no existe.
 :::
 
-## Derivabilidad
+### Ejemplo resuelto: la derivada de un recíproco y su tangente
 
-$f$ es **derivable en $a$** si $f'(a)$ existe. Una función deja de ser derivable en:
+**Problema.** Encuentre $f'(x)$ para $f(x)=\dfrac1x$ y la ecuación de la tangente en $x=2$.
 
-- una **esquina**, como $|x|$ en $0$, donde las pendientes laterales son $-1$ y $1$;
-- una **tangente vertical**, como $\sqrt[3]x$ en $0$;
-- una **discontinuidad**.
+**Paso 1. Denominador común en el numerador.**
+$$\frac{\frac1{x+h}-\frac1x}h=\frac{\frac{x-(x+h)}{x(x+h)}}h=\frac{-h}{h\,x(x+h)}=\frac{-1}{x(x+h)}.$$
+
+**Paso 2. Tomar el límite.** $f'(x)=-\dfrac1{x^2}$, así que $f'(2)=-\frac14$.
+
+**Paso 3. La tangente.** Pasa por $\left(2,\frac12\right)$ con pendiente $-\frac14$. En forma punto-pendiente:
+$$y-\tfrac12=-\tfrac14(x-2)\ \Longrightarrow\ y=-\tfrac14x+1.$$
+La pendiente negativa refleja que $\frac1x$ decrece; la tangente corta los ejes en $(4,0)$ y $(0,1)$.
+
+## Interpretaciones y unidades
+
+La derivada $\frac{dy}{dx}$ es la **razón de cambio instantánea** de $y$ respecto a $x$, y **sus unidades son las de $y$ entre las de $x$**. Si $f'(a)>0$, la cantidad aumenta cerca de $a$; si $f'(a)<0$, disminuye, y $|f'(a)|$ indica qué tan rápido. Además, para un cambio pequeño $\Delta x$,
+$$\Delta y\approx f'(a)\,\Delta x:$$
+la derivada dice cuánto cambia la salida por cada unidad que cambia la entrada, cerca de $a$.
+
+| Función | Derivada (unidades) | Nombre en las ciencias |
+|:---|:---|:---|
+| concentración $[\mathrm A](t)$ | $\frac{d[\mathrm A]}{dt}$ (M/s) | velocidad de reacción (con signo) |
+| cantidad de fármaco $Q(t)$ | $\frac{dQ}{dt}$ (mg/h) | velocidad de absorción o eliminación |
+| concentración plasmática $C(t)$ | $\frac{dC}{dt}$ (mg/(L·h)) | pendiente de la curva; nula en $t_{\max}$ |
+| población $N(t)$ | $\frac{dN}{dt}$ (células/h) | tasa de crecimiento |
+| producto formado $P(t)$ | $\left.\frac{dP}{dt}\right\vert_{t=0}$ (µmol/min) | velocidad inicial; actividad enzimática |
+| concentración $c(x)$ en una membrana | $\frac{dc}{dx}$ (mol/m⁴) | gradiente (ley de Fick) |
+| pH en una titulación | $\frac{d\,\mathrm{pH}}{dV}$ (mL⁻¹) | máxima en la equivalencia |
+| absorbancia $A(c)$ | $\frac{dA}{dc}$ (L/mg) | sensibilidad del método |
+| entalpía $H(T)$ | $\frac{dH}{dT}$ (J/K) | capacidad calorífica |
+
+Las actividades enzimáticas del laboratorio clínico (ALT, AST, fosfatasa alcalina, creatina cinasa) se informan en unidades internacionales: 1 U es la cantidad de enzima que transforma 1 µmol de sustrato por minuto. **Es una derivada**: la velocidad inicial de la reacción. Y la variable no tiene por qué ser el tiempo: la pendiente de una curva de calibración respecto a la concentración mide la **sensibilidad** del método.
+
+### Aplicación: leer una derivada con sus unidades
+
+**Problema.** El número de bacterias de un cultivo es $N(t)$, en células por mililitro, con $t$ en horas. Se sabe que $N(4)=8.0\times10^5$ y $N'(4)=5.5\times10^5$. Interprete ambos números y estime $N(4.2)$.
+
+**Paso 1. Leer las unidades.** $N(4)$ está en células/mL: a las 4 h hay $8\times10^5$ células/mL. $N'(4)$ está en células/mL **por hora**: a las 4 h, la población aumenta a razón de $5.5\times10^5$ células/mL cada hora.
+
+**Paso 2. Estimar.** Para un cambio pequeño, $\Delta N\approx N'(4)\,\Delta t=5.5\times10^5\cdot0.2=1.1\times10^5$:
+$$N(4.2)\approx8.0\times10^5+1.1\times10^5=9.1\times10^5\ \text{células/mL}.$$
+
+**Interpretación.** La estimación avanza 0.2 h sobre la **tangente** en lugar de sobre la curva. Es buena sólo para intervalos cortos, porque la tasa de crecimiento también cambia: en un crecimiento exponencial la curva queda por encima de la tangente, y la estimación se queda un poco corta.
+
+::: {.grafica f="8*exp(0.6875*(x-4))" tangente="t" controles="t: 2.5, 4, 5, 0.01" etiquetas="t: Tiempo en horas, t" nombre="N" unidades="h, ×10⁵ células/mL" x="2.4,5.1" y="2,17" ejes="t (h), N (×10⁵ células/mL)"}
+:::
+
+Con la tangente en $t=4$, compare la recta y la curva en $t=4.2$ y en $t=5$. ¿Dónde es buena la estimación?
+
+::: {.desplegable titulo="Respuesta"}
+En $t=4.2$, la tangente da 9.1 y la curva, $8e^{0.1375}\approx9.18$: un error de menos del 1 %. En $t=5$, la tangente da 13.5 y la curva, $8e^{0.6875}\approx15.9$: un error del 15 %. La aproximación con la tangente sólo sirve cerca del punto.
+:::
+
+## Derivabilidad y continuidad
+
+Si una función es derivable en un punto, su gráfica tiene allí una tangente bien definida, y en particular no puede tener un salto ni un hueco.
 
 ::: {#thm-derivable-continua}
 ## Derivable implica continua
-Si $f$ es derivable en $a$, entonces es continua en $a$. El recíproco es falso: $|x|$ es continua en $0$ pero no derivable.
+Si $f$ es derivable en $a$, entonces $f$ es continua en $a$.
 :::
 
-## Derivadas de orden superior
+::: {.desplegable titulo="Demostración"}
+Para $x\neq a$ se puede escribir
+$$f(x)-f(a)=\frac{f(x)-f(a)}{x-a}\cdot(x-a).$$
+Cuando $x\to a$, el primer factor tiende a $f'(a)$ (que existe) y el segundo a $0$. Por la ley del producto, $f(x)-f(a)\to f'(a)\cdot0=0$, es decir, $\lim_{x\to a}f(x)=f(a)$.
+:::
 
-La derivada de $f'$ es la **segunda derivada**, $f''$. Si $s(t)$ es una posición, $s'$ es la velocidad y $s''$ la aceleración. Para una concentración, $C''$ dice si la rapidez de cambio aumenta o disminuye; su signo da la concavidad, como se verá en la entrada 3.8.
+El recíproco es falso: una función puede ser continua en un punto sin ser derivable en él. Hay tres situaciones típicas:
+
+- una **esquina**, como la de $|x|$ en el origen: la pendiente es $-1$ a la izquierda y $1$ a la derecha, y el cociente de diferencias no tiene límite;
+- una **tangente vertical**, como la de $\sqrt[3]x$ en el origen, donde las pendientes de las secantes crecen sin cota;
+- una **discontinuidad**: por el teorema, una función discontinua en $a$ no puede ser derivable en $a$.
+
+En los modelos científicos las esquinas aparecen donde se unen dos regímenes, como en la curva de calentamiento del agua o en una infusión que se inicia o se suspende: ahí la cantidad es continua, pero su rapidez de cambio salta.
+
+## Explore 2. Una esquina
+
+La curva es $|x|$ y la recta punteada, la secante entre $0$ y $h$.
+
+::: {.grafica f="abs(x)" secante="0, h" controles="h: -2, 1, 2, 0.01" etiquetas="h: Incremento, h" x="-2.5,2.5" y="-0.5,2.5" ejes="x, y"}
+:::
+
+Mueva $h$ de valores positivos a negativos. ¿Qué pendiente tiene la secante en cada caso? ¿Por qué no existe $f'(0)$?
+
+::: {.desplegable titulo="Respuesta"}
+Con $h>0$ la pendiente es $\frac{|h|-0}h=1$; con $h<0$ es $\frac{-h}h=-1$. Los dos límites laterales del cociente de diferencias son distintos, así que el límite no existe: no hay una sola recta tangente en la esquina. (La recta verde que dibuja la gráfica en $x=0$ es un promedio numérico de las dos pendientes, que no corresponde a ninguna tangente.)
+:::
+
+## La gráfica de la derivada
+
+Como $f'(x)$ es la pendiente de la tangente a la gráfica de $f$ en $x$, **la gráfica de $f'$ puede bosquejarse a partir de la de $f$ sin ninguna fórmula**:
+
+- donde $f$ sube, $f'$ es positiva; donde $f$ baja, $f'$ es negativa;
+- donde $f$ tiene una tangente horizontal, $f'$ vale cero;
+- donde $f$ es más empinada, $|f'|$ es mayor.
+
+La lectura inversa, de la gráfica de $f'$ a la de $f$, también es posible y será la base de la unidad 4.
+
+### Aplicación: la derivada de una curva de concentración
+
+Considere la concentración tras una dosis oral, $C(t)=10\left(e^{-0.2t}-e^{-t}\right)$, y su derivada (que se calculará con las reglas de las entradas siguientes)
+$$C'(t)=10\left(-0.2e^{-0.2t}+e^{-t}\right).$$
+
+- **Al principio** la concentración sube muy rápido, porque el fármaco se absorbe y casi no se ha eliminado nada: la derivada es grande y positiva, con su mayor valor en $t=0$, $C'(0)=8$ mg/(L·h).
+- **Después** la subida se frena, y la derivada disminuye hasta **anularse en el instante de concentración máxima**, $t_{\max}$, donde la absorción y la eliminación se equilibran.
+- **A partir de ahí** la concentración baja y la derivada es negativa: primero baja cada vez más rápido y luego cada vez más despacio, de modo que $C'$ alcanza un mínimo y regresa lentamente hacia cero.
+
+## Explore 3. La curva y su derivada
+
+La curva oscura es $C(t)$ y la clara, $C'(t)$. La recta verde es la tangente a $C$ en el instante elegido.
+
+::: {.grafica f="10*(exp(-0.2*x)-exp(-x))" g="10*(-0.2*exp(-0.2*x)+exp(-x))" tangente="t" controles="t: 0, 1, 20, 0.01" etiquetas="t: Tiempo en horas, t" nombre="C" unidades="h, mg/L" x="-0.5,20" y="-2.5,9" desde="0" ejes="t (h), C (mg/L) y C′ (mg/(L·h))"}
+:::
+
+1. Encuentre el instante en que la curva clara corta el eje horizontal. ¿Qué le pasa a la tangente de la curva oscura en ese instante?
+2. ¿En qué instante baja más rápido la concentración? ¿Cómo se reconoce en la curva clara?
+
+::: {.desplegable titulo="Respuestas"}
+1. Hacia $t\approx2.01$ h: la tangente a $C$ es horizontal, porque es el máximo de la concentración ($C_{\max}\approx5.35$ mg/L).
+2. Hacia $t\approx4.0$ h, donde la curva clara tiene su mínimo (unos $-0.72$ mg/(L·h)). En la curva oscura es el punto de inflexión: ahí deja de bajar cada vez más rápido y empieza a bajar cada vez más despacio. Se estudiará en la entrada 3.8.
+:::
 
 ## Ejercicios
 
-1.  Con la definición, encuentre la derivada de $f(x)=\dfrac1x$.
+1.  Use la definición para encontrar la derivada de $f(x)=x^2-4x$ y la ecuación de la tangente en $x=3$.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{\frac1{x+h}-\frac1x}h=\frac{-1}{x(x+h)}\to-\frac1{x^2}$.
+    $f(x+h)-f(x)=(x+h)^2-4(x+h)-x^2+4x=2xh+h^2-4h$. Dividiendo entre $h$: $2x+h-4\to2x-4$. Así, $f'(x)=2x-4$ y $f'(3)=2$. Con $f(3)=-3$, la tangente es $y+3=2(x-3)$, es decir, $y=2x-9$.
     :::
 
-2.  $V(T)$ es el volumen de un gas en mL y $T$ la temperatura en °C. ¿Qué significa $V'(25)=0.37$?
+2.  $V(T)$ es el volumen de un gas en mL y $T$ la temperatura en °C. ¿Qué significa $V'(25)=0.37$? Estime $V(27)$ si $V(25)=110$.
 
     ::: {.desplegable titulo="Solución"}
-    Que a 25 °C el volumen aumenta a razón de 0.37 mL por grado: un grado más eleva el volumen aproximadamente 0.37 mL.
+    A 25 °C, el volumen aumenta a razón de 0.37 mL por grado. Para un cambio de 2 grados, $\Delta V\approx0.37\cdot2=0.74$ mL, así que $V(27)\approx110.74$ mL.
     :::
 
-3.  ¿Dónde no es derivable $f(x)=|x^2-4|$?
+3.  ¿Dónde no es derivable $f(x)=|x^2-4|$? Explique con la gráfica.
 
     ::: {.desplegable titulo="Solución"}
-    En $x=\pm2$, donde la gráfica forma esquinas (las pendientes laterales son $\mp4$ y $\pm4$).
+    $f$ es continua en todo $\mathbb R$. Donde $x^2-4\neq0$ coincide con $\pm(x^2-4)$, que es derivable. En $x=\pm2$ la parte negativa de la parábola se refleja hacia arriba y se forma una esquina: por la izquierda de $x=2$ la pendiente tiende a $-4$ y por la derecha, a $4$. No es derivable en $x=2$ ni en $x=-2$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-La derivada es una función cuyo valor en cada punto es la pendiente de $f$ ahí. Su signo dice si $f$ sube o baja, y sus unidades son las de $f$ por unidad de $x$.
+La derivada es una función cuyo valor en cada punto es la pendiente de $f$ ahí, o su rapidez de cambio instantánea, con las unidades de $f$ entre las de la variable. Derivable implica continua, pero no al revés: en esquinas y tangentes verticales la derivada no existe. La gráfica de $f'$ se lee de la de $f$: positiva donde $f$ sube, cero donde $f$ tiene tangente horizontal.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

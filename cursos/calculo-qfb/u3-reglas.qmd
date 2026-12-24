@@ -1,75 +1,182 @@
 ---
 title: "3.3. Reglas de derivación"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "Potencias, sumas, productos y cocientes: las reglas que evitan calcular límites cada vez."
+description: "Potencias, múltiplos y sumas; las reglas del producto y del cociente; derivadas de orden superior. Velocidad de una reacción a partir de un ajuste y sensibilidad de una enzima al sustrato."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Calcular cada derivada con la definición sería agotador. Unas cuantas reglas, demostradas una vez con límites, bastan para derivar cualquier función algebraica.
+Calcular cada derivada con la definición sería tan lento como multiplicar sumando. Afortunadamente, unas pocas reglas permiten derivar cualquier combinación de funciones a partir de las derivadas de unas cuantas funciones básicas. **Cada regla se demuestra una sola vez con la definición, y después se usa sin volver a ella.** Esta entrada obtiene las reglas para las potencias y para la suma, el producto y el cociente; las siguientes completan el catálogo con la composición y con las familias trascendentes.
 
-::: {#thm-reglas}
+## Potencias, múltiplos y sumas
+
+::: {#thm-reglas-basicas}
 ## Reglas básicas
-Si $f$ y $g$ son derivables y $c$ es constante:
+Si $c$ es una constante y $f$, $g$ son derivables:
 
-- Constante: $(c)'=0$.
-- Potencia: $(x^n)'=nx^{n-1}$, para todo $n$ real.
-- Múltiplo y suma: $(cf)'=cf'$ y $(f\pm g)'=f'\pm g'$.
-- Producto: $(fg)'=f'g+fg'$.
-- Cociente: $\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$, donde $g\neq0$.
-- Exponencial natural: $(e^x)'=e^x$.
+1. $\dfrac d{dx}(c)=0$ (constante);
+2. $\dfrac d{dx}\left(x^n\right)=nx^{n-1}$, para todo $n$ real (potencia);
+3. $\dfrac d{dx}\big(cf(x)\big)=cf'(x)$ (múltiplo constante);
+4. $\dfrac d{dx}\big(f(x)\pm g(x)\big)=f'(x)\pm g'(x)$ (suma y diferencia).
+:::
+
+::: {.desplegable titulo="Demostración de la regla de la potencia para n entero positivo"}
+Por el binomio de Newton,
+$$(x+h)^n=x^n+nx^{n-1}h+\binom n2x^{n-2}h^2+\cdots+h^n.$$
+Al restar $x^n$ y dividir entre $h$, cada término restante conserva al menos un factor $h$, salvo el primero:
+$$\frac{(x+h)^n-x^n}h=nx^{n-1}+\binom n2x^{n-2}h+\cdots+h^{n-1}\ \xrightarrow[h\to0]{}\ nx^{n-1}.$$
+La regla se extenderá a exponentes racionales con la derivación implícita y a todos los reales con la derivación logarítmica.
+:::
+
+La regla de la potencia ya se comprobó en dos casos en la entrada anterior: con $n=\frac12$ da $\frac12x^{-1/2}=\frac1{2\sqrt x}$, y con $n=-1$ da $-x^{-2}$. Las reglas 3 y 4 dicen que la derivación es una operación **lineal**: respeta los múltiplos y las sumas. Con ellas, cualquier polinomio se deriva término por término.
+
+**Regla de trabajo.** Antes de derivar, escriba las raíces y los recíprocos como potencias: $\sqrt x=x^{1/2}$, $\frac1{x^3}=x^{-3}$, $\frac1{\sqrt[3]{x^2}}=x^{-2/3}$. Así la regla de la potencia resuelve todo sin necesidad de la regla del cociente.
+
+### Ejemplo resuelto: derivar término por término
+
+**(a)** $f(x)=3x^4-5x^2+7x-2$. Se aplica la regla de la potencia a cada término, conservando el coeficiente:
+$$f'(x)=3(4x^3)-5(2x)+7(1)-0=12x^3-10x+7.$$
+
+**(b)** $g(x)=\dfrac4{x^2}+6\sqrt x$. Primero se reescribe con potencias, $g(x)=4x^{-2}+6x^{1/2}$, y después se deriva:
+$$g'(x)=4(-2)x^{-3}+6\cdot\tfrac12x^{-1/2}=-\frac8{x^3}+\frac3{\sqrt x}.$$
+
+**(c) La tangente a $f$ en $x=1$.** $f(1)=3-5+7-2=3$ y $f'(1)=12-10+7=9$. En forma punto-pendiente:
+$$y-3=9(x-1)\ \Longrightarrow\ y=9x-6.$$
+
+## Explore 1. La pendiente de un polinomio
+
+La curva oscura es $f(x)=3x^4-5x^2+7x-2$ y la clara, su derivada $f'(x)=12x^3-10x+7$.
+
+::: {.grafica f="3*x^4-5*x^2+7*x-2" g="12*x^3-10*x+7" tangente="a" controles="a: -1.7, 1, 1.5, 0.01" etiquetas="a: Punto de tangencia, a" x="-1.9,1.9" y="-14,12" ejes="x, y"}
+:::
+
+1. Compruebe que en $a=1$ la tangente tiene pendiente 9.
+2. Encuentre, moviendo $a$, el punto donde la tangente es horizontal. ¿Qué valor tiene ahí la curva clara?
+
+::: {.desplegable titulo="Respuestas"}
+1. La lectura da $f'(1)=9$, que coincide con la altura de la curva clara en $x=1$.
+2. Cerca de $a\approx-1.16$, donde la curva clara cruza el eje: $f'(a)=0$. Ahí $f$ tiene su mínimo. Es la única tangente horizontal, porque $12x^3-10x+7$ sólo tiene una raíz real.
+:::
+
+### Aplicación: la velocidad de una reacción a partir de un ajuste
+
+**Problema.** En una reacción, la concentración de producto se ajustó durante los primeros 15 min a $[\mathrm P](t)=0.8t-0.02t^2$ mM. Encuentre la velocidad de formación de producto en cualquier instante, y en particular al inicio y a los 5 min.
+
+**Paso 1. Derivar término por término.**
+$$\frac{d[\mathrm P]}{dt}=0.8-0.04t\ \ \text{mM/min}.$$
+
+**Paso 2. Evaluar.**
+$$\left.\frac{d[\mathrm P]}{dt}\right|_{t=0}=0.8\ \text{mM/min},\qquad\left.\frac{d[\mathrm P]}{dt}\right|_{t=5}=0.8-0.2=0.6\ \text{mM/min}.$$
+
+**Interpretación.** La reacción empieza formando 0.8 mM de producto por minuto y a los 5 min ha bajado a 0.6 mM/min, porque el reactivo se va consumiendo. En este ajuste la velocidad disminuye linealmente; el modelo sólo es válido mientras la velocidad sea positiva, es decir, para $t<20$ min.
+
+## Producto y cociente
+
+La derivada de un producto **no** es el producto de las derivadas: con $f(x)=x$ y $g(x)=x$, el producto de las derivadas es $1$, pero la derivada de $x^2$ es $2x$. La regla correcta, que descubrió Leibniz, tiene un término por cada factor.
+
+::: {#thm-producto-cociente}
+## Reglas del producto y del cociente
+Si $f$ y $g$ son derivables:
+$$(fg)'=f'g+fg',\qquad\left(\frac fg\right)'=\frac{f'g-fg'}{g^2}\quad(g\neq0).$$
 :::
 
 ::: {.desplegable titulo="Demostración de la regla del producto"}
-Sumando y restando $f(x+h)g(x)$:
-$$\frac{f(x+h)g(x+h)-f(x)g(x)}h=f(x+h)\frac{g(x+h)-g(x)}h+g(x)\frac{f(x+h)-f(x)}h.$$
-Al hacer $h\to0$, como $f$ es continua, $f(x+h)\to f(x)$ y se obtiene $fg'+gf'$.
+Sumando y restando $f(x+h)g(x)$ en el numerador del cociente de diferencias:
+$$\frac{f(x+h)g(x+h)-f(x)g(x)}h=f(x+h)\,\frac{g(x+h)-g(x)}h+g(x)\,\frac{f(x+h)-f(x)}h.$$
+Cuando $h\to0$, $f(x+h)\to f(x)$ (porque $f$ es derivable y, por lo tanto, continua), y los cocientes tienden a $g'(x)$ y $f'(x)$. El resultado es $f(x)g'(x)+g(x)f'(x)$.
 :::
 
-La regla de la potencia vale con exponentes negativos y fraccionarios: $\left(\sqrt x\right)'=\left(x^{1/2}\right)'=\frac1{2\sqrt x}$ y $\left(\frac1{x^2}\right)'=-\frac2{x^3}$.
+La regla del producto tiene una lectura intuitiva. Si un rectángulo tiene lados $f$ y $g$ que cambian, el área cambia por dos motivos: porque crece $f$ mientras $g$ se mantiene ($f'g$), y porque crece $g$ mientras $f$ se mantiene ($fg'$). Cada término de la regla es una de esas contribuciones.
 
-## Ejemplo: la sensibilidad de una enzima
+En la regla del cociente **el orden del numerador importa**, porque hay una resta: "la derivada del de arriba por el de abajo, menos el de arriba por la derivada del de abajo, todo entre el de abajo al cuadrado". Antes de usarla conviene preguntarse si hace falta: $\frac{x^2}5$ o $\frac{x^2+1}x=x+x^{-1}$ se derivan más fácilmente con las reglas básicas.
 
-Con Michaelis–Menten, $v(S)=\dfrac{V_{\max}S}{K_m+S}$. Por la regla del cociente,
-$$v'(S)=\frac{V_{\max}(K_m+S)-V_{\max}S}{(K_m+S)^2}=\frac{V_{\max}K_m}{(K_m+S)^2}.$$
-Es siempre positiva (más sustrato, más velocidad) y decrece con $S$: cerca de la saturación, añadir sustrato apenas acelera la reacción. En $S=0$ vale $\frac{V_{\max}}{K_m}$, la pendiente inicial.
+### Ejemplo resuelto: producto y cociente
 
-## Explore. Sensibilidad decreciente
+**(a)** $f(x)=\left(x^2+1\right)\left(x^3-2x\right)$. Con la regla del producto, $u=x^2+1$ y $v=x^3-2x$:
+$$f'(x)=\underbrace{2x}_{u'}\left(x^3-2x\right)+\left(x^2+1\right)\underbrace{\left(3x^2-2\right)}_{v'}=2x^4-4x^2+3x^4+x^2-2=5x^4-3x^2-2.$$
+Comprobación: al desarrollar primero, $f(x)=x^5-x^3-2x$ y $f'(x)=5x^4-3x^2-2$. ✓
 
-::: {.grafica f="V*x/(K+x)" tangente="S" controles="V: 5, 10, 20, 0.5; K: 0.5, 2, 10, 0.1; S: 0, 1, 30, 0.1" etiquetas="V: Velocidad máxima, Vmáx; K: Constante de Michaelis, Km; S: Concentración de sustrato, S" x="-1,30" y="-1,21" desde="0" unidades="mM, µmol/min" ejes="S (mM), v (µmol/min)"}
+**(b)** $g(x)=\dfrac{2x+1}{x^2+3}$. Con la regla del cociente, arriba $2x+1$ (derivada 2) y abajo $x^2+3$ (derivada $2x$):
+$$g'(x)=\frac{2\left(x^2+3\right)-(2x+1)(2x)}{\left(x^2+3\right)^2}=\frac{2x^2+6-4x^2-2x}{\left(x^2+3\right)^2}=\frac{-2x^2-2x+6}{\left(x^2+3\right)^2}.$$
+
+**Una anticipación.** $g'$ se anula donde $x^2+x-3=0$, es decir, en $x=\frac{-1\pm\sqrt{13}}2$: $x\approx1.30$ y $x\approx-2.30$. Ahí están el máximo y el mínimo de $g$, como se verá en la entrada 3.7.
+
+## Explore 2. Los ceros de la derivada
+
+La curva oscura es $g(x)=\frac{2x+1}{x^2+3}$ y la clara, su derivada (multiplicada por 3 para que se vea mejor).
+
+::: {.grafica f="(2*x+1)/(x^2+3)" g="3*(-2*x^2-2*x+6)/(x^2+3)^2" tangente="a" controles="a: -6, 1.3, 6, 0.01" etiquetas="a: Punto de tangencia, a" x="-7,7" y="-1,2.2" ejes="x, y"}
 :::
 
-1. Con $V_{\max}=10$ y $K_m=2$, compare la pendiente en $S=0$ con la pendiente en $S=K_m$.
-2. ¿Qué pasa con la pendiente cuando $S$ es grande?
+Mueva $a$ a $1.30$ y a $-2.30$. ¿Qué tienen de especial esos puntos en la curva oscura y en la clara?
 
-::: {.desplegable titulo="Respuestas"}
-1. En $S=0$ es $\frac{10}2=5$; en $S=2$ es $\frac{20}{16}=1.25$: la cuarta parte.
-2. Tiende a cero: la curva se aplana hacia la asíntota $v=V_{\max}$.
+::: {.desplegable titulo="Respuesta"}
+En ambos la tangente a $g$ es horizontal y la curva clara cruza el eje. En $x\approx1.30$ la función alcanza su máximo, $g\approx0.77$; en $x\approx-2.30$, su mínimo, $g\approx-0.43$. Entre ellos $g'>0$ y $g$ crece; fuera, $g'<0$ y $g$ decrece.
 :::
+
+### Aplicación: la sensibilidad de una enzima al sustrato
+
+**Problema.** Para la ecuación de Michaelis–Menten, $v(S)=\dfrac{V_{\max}S}{K_m+S}$, calcule $\frac{dv}{dS}$ y evalúela con $V_{\max}=12$ µmol/min y $K_m=3$ mM en $S=0$, $S=K_m$ y $S=10K_m$.
+
+**Paso 1. Regla del cociente**, recordando que $V_{\max}$ y $K_m$ son constantes:
+$$\frac{dv}{dS}=\frac{V_{\max}(K_m+S)-V_{\max}S\cdot1}{(K_m+S)^2}=\frac{V_{\max}K_m}{(K_m+S)^2}.$$
+
+**Paso 2. Evaluar.**
+$$S=0:\ \frac{V_{\max}}{K_m}=4;\qquad S=K_m:\ \frac{V_{\max}K_m}{4K_m^2}=\frac{V_{\max}}{4K_m}=1;\qquad S=30:\ \frac{12\cdot3}{33^2}\approx0.033\ \ \frac{\mu\text{mol/min}}{\text{mM}}.$$
+
+**Interpretación.** La derivada es siempre positiva, pero decrece: con poco sustrato, cada milimolar adicional aumenta la velocidad en 4 µmol/min; con $S=10K_m$, apenas en $0.033$. Es la forma cuantitativa de decir que **la enzima se satura**. Por eso, para medir actividades enzimáticas en el laboratorio clínico se usa sustrato en exceso: así la velocidad casi no depende de pequeñas variaciones en su concentración.
+
+## Explore 3. Sensibilidad decreciente
+
+::: {.grafica f="V*x/(K+x)" g="V*K/(K+x)^2" tangente="S" controles="V: 5, 12, 20, 0.5; K: 0.5, 3, 10, 0.1; S: 0, 3, 30, 0.1" etiquetas="V: Velocidad máxima, Vmáx; K: Constante de Michaelis, Km; S: Concentración de sustrato, S" nombre="v" unidades="mM, µmol/min" x="-1,31" y="-0.5,13" desde="0" ejes="S (mM), v y dv/dS"}
+:::
+
+La curva oscura es $v(S)$ y la clara, $\frac{dv}{dS}$. ¿Por qué la curva clara empieza en $\frac{V_{\max}}{K_m}$ y decrece hacia cero? ¿Qué enzima es más sensible a bajas concentraciones: una con $K_m$ pequeño o una con $K_m$ grande?
+
+::: {.desplegable titulo="Respuesta"}
+En $S=0$ la derivada es $\frac{V_{\max}K_m}{K_m^2}=\frac{V_{\max}}{K_m}$, la eficiencia catalítica; al crecer $S$, el denominador $(K_m+S)^2$ crece y la derivada tiende a 0. Con $K_m$ pequeño, $\frac{V_{\max}}{K_m}$ es grande: la enzima responde mucho a bajas concentraciones, pero se satura pronto.
+:::
+
+## Derivadas de orden superior
+
+La derivada de una función es otra función, que a su vez puede derivarse. La **segunda derivada** $f''=(f')'$ mide la rapidez con que cambia la rapidez de cambio; la tercera, $f'''$, la rapidez con que cambia la segunda, y así sucesivamente. En la notación de Leibniz se escriben $\frac{d^2y}{dx^2}$, $\frac{d^3y}{dx^3}$, y para órdenes altos se usa $f^{(n)}$.
+
+La segunda derivada tiene una interpretación muy útil: **si $f''>0$, la pendiente aumenta y la gráfica se curva hacia arriba; si $f''<0$, la pendiente disminuye y se curva hacia abajo.** En la reacción del ejemplo, $\frac{d^2[\mathrm P]}{dt^2}=-0.04$ mM/min$^2$: la reacción se frena a un ritmo constante. En la entrada 3.8 la segunda derivada servirá para localizar los puntos de inflexión, como el punto de equivalencia de una titulación o el instante de crecimiento más rápido de un cultivo.
+
+### Ejemplo resuelto: derivadas sucesivas
+
+**(a)** $f(x)=x^4-2x^3+5x$. Se deriva una y otra vez:
+$$f'=4x^3-6x^2+5,\quad f''=12x^2-12x,\quad f'''=24x-12,\quad f^{(4)}=24,\quad f^{(5)}=0.$$
+Cada derivada baja el grado en uno; la derivada de orden 5 de un polinomio de grado 4 es cero.
+
+**(b)** La $n$-ésima derivada de $g(x)=\frac1x=x^{-1}$:
+$$g'=-x^{-2},\quad g''=2x^{-3},\quad g'''=-6x^{-4},\quad g^{(4)}=24x^{-5}.$$
+Los coeficientes son $1,2,6,24,\dots$ (factoriales) con signos alternos:
+$$g^{(n)}(x)=\frac{(-1)^nn!}{x^{n+1}}.$$
 
 ## Ejercicios
 
-1.  Derive $f(x)=3x^4-\dfrac2{\sqrt x}+5$.
+1.  Derive $f(x)=\dfrac{x^3-2\sqrt x+5}{x}$ de dos maneras: simplificando primero y con la regla del cociente.
 
     ::: {.desplegable titulo="Solución"}
-    $f(x)=3x^4-2x^{-1/2}+5$, así que $f'(x)=12x^3+x^{-3/2}=12x^3+\dfrac1{x\sqrt x}$.
+    Simplificando: $f(x)=x^2-2x^{-1/2}+5x^{-1}$, así que $f'(x)=2x+x^{-3/2}-5x^{-2}$. Con el cociente, $f'=\frac{\left(3x^2-x^{-1/2}\right)x-\left(x^3-2x^{1/2}+5\right)}{x^2}=\frac{2x^3+x^{1/2}-5}{x^2}$, que es lo mismo al dividir cada término entre $x^2$. Simplificar primero es mucho más rápido.
     :::
 
-2.  Derive $g(t)=t^2e^t$ y $h(x)=\dfrac{x^2}{x+1}$.
+2.  Una población de bacterias es $N(t)=\dfrac{2000t}{4+t}$ (miles de células, $t$ en horas). Calcule la tasa de crecimiento a las 1 y a las 10 h.
 
     ::: {.desplegable titulo="Solución"}
-    $g'(t)=2te^t+t^2e^t=te^t(2+t)$. $h'(x)=\dfrac{2x(x+1)-x^2}{(x+1)^2}=\dfrac{x^2+2x}{(x+1)^2}$.
+    Por la regla del cociente (o como en Michaelis–Menten), $N'(t)=\frac{2000\cdot4}{(4+t)^2}=\frac{8000}{(4+t)^2}$. $N'(1)=\frac{8000}{25}=320$ miles de células por hora; $N'(10)=\frac{8000}{196}\approx40.8$. El crecimiento se frena conforme la población se acerca a 2000.
     :::
 
-3.  Encuentre la recta tangente a $y=x^3-2x$ en $x=1$.
+3.  Encuentre los puntos de la curva $y=x^3-3x^2-9x+5$ en los que la tangente es horizontal.
 
     ::: {.desplegable titulo="Solución"}
-    $y(1)=-1$ y $y'=3x^2-2$, con $y'(1)=1$. La tangente es $y=x-2$.
+    $y'=3x^2-6x-9=3(x-3)(x+1)=0$ en $x=3$ y $x=-1$. Los puntos son $(3,-22)$ y $(-1,10)$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Con la regla de la potencia, la linealidad, el producto y el cociente se deriva cualquier función algebraica sin volver a la definición. La derivada de un modelo mide su sensibilidad.
+Con la regla de la potencia, la linealidad y las reglas del producto y del cociente se deriva cualquier función algebraica sin volver a la definición. La derivada de un modelo mide su sensibilidad, y la segunda derivada, cómo cambia esa sensibilidad.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

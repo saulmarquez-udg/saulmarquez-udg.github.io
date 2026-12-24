@@ -1,69 +1,200 @@
 ---
 title: "3.9. Problemas de optimización"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "Un método en cinco pasos para encontrar el mejor valor posible: envases con el mínimo de material, dosis y rendimiento."
+description: "Una estrategia para encontrar la mejor opción, con problemas desarrollados paso a paso: el vial de menor superficie, la absorbancia con menor error, la caja de mayor volumen, el frasco más barato, el centro de distribución y la productividad de un quimiostato."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Optimizar es encontrar el mejor valor posible de una magnitud: el menor costo, el mayor rendimiento, el menor material. La derivada convierte esa búsqueda en resolver una ecuación.
+Los métodos de las entradas anteriores resuelven problemas prácticos en que hay que elegir la mejor opción: el envase que usa menos material, la condición que hace más productivo un proceso o la lectura con la que un análisis tiene menor error. **La parte difícil suele ser el planteamiento**, no la derivada.
 
-## Método
+## Estrategia
 
-1. **Entender el problema**: qué se quiere maximizar o minimizar y qué está dado.
-2. **Dibujar y nombrar** las variables.
-3. **Escribir la función objetivo** y, con las restricciones, dejarla en una sola variable.
-4. **Determinar el dominio** con sentido físico.
-5. **Encontrar los puntos críticos** y justificar que se trata del máximo o mínimo absoluto, con el método del intervalo cerrado o con el criterio de la primera o segunda derivada.
+1. **Entender y dibujar.** Hacer un dibujo y nombrar en él las variables: muchas veces la restricción se lee directamente en la figura.
+2. **Escribir la cantidad por optimizar** y las relaciones (restricciones) entre las variables.
+3. **Reducir a una sola variable** usando las restricciones.
+4. **Determinar el intervalo con sentido físico.**
+5. **Encontrar el extremo absoluto**: si el intervalo es cerrado, comparar los puntos críticos con los extremos; si es abierto, usar el criterio de la primera o de la segunda derivada y justificar que el extremo local es absoluto.
+6. **Responder la pregunta**, con unidades, y revisar que la respuesta tenga sentido.
 
-## Ejemplo: un envase con el mínimo de material
+## Ejemplo resuelto: el vial de menor superficie
 
-Un frasco cilíndrico debe contener $V=500$ cm³. ¿Qué dimensiones minimizan el material?
+**Problema.** Un vial cilíndrico debe contener 10 mL. ¿Qué dimensiones minimizan el vidrio, es decir, el área total?
 
-El área es $A=2\pi r^2+2\pi rh$ y la restricción $\pi r^2h=500$ da $h=\frac{500}{\pi r^2}$. Así,
-$$A(r)=2\pi r^2+\frac{1000}r,\qquad r>0.$$
-$A'(r)=4\pi r-\frac{1000}{r^2}=0$ da $r=\sqrt[3]{\frac{250}\pi}\approx4.30$ cm, y entonces $h=2r\approx8.60$ cm. Como $A''(r)=4\pi+\frac{2000}{r^3}>0$, es un mínimo, y es absoluto porque es el único punto crítico. **El envase óptimo tiene la altura igual al diámetro.**
+**Paso 1. Variables.** Radio $r$ y altura $h$, en centímetros (1 mL = 1 cm³).
 
-## Explore. El material en función del radio
+**Paso 2. Cantidad y restricción.** El área total es la de las dos tapas más la de la pared lateral; el volumen está fijo:
+$$A=2\pi r^2+2\pi rh,\qquad\pi r^2h=10.$$
 
-::: {.grafica f="6.283185*x^2+2*V/x" tangente="r" controles="V: 100, 500, 1000, 10; r: 1, 3, 10, 0.01" etiquetas="V: Volumen en cm³, V; r: Radio en cm, r" x="-0.6,10" y="-60,1200" desde="0.3" unidades="cm, cm²" ejes="r (cm), A (cm²)"}
+**Paso 3. Una sola variable.** De la restricción, $h=\frac{10}{\pi r^2}$, y al sustituir:
+$$A(r)=2\pi r^2+2\pi r\cdot\frac{10}{\pi r^2}=2\pi r^2+\frac{20}r.$$
+
+**Paso 4. Intervalo.** $r>0$ (cualquier radio positivo da un vial, más o menos alto).
+
+**Paso 5. Punto crítico.**
+$$A'(r)=4\pi r-\frac{20}{r^2}=0\ \Longrightarrow\ r^3=\frac5\pi\ \Longrightarrow\ r=\sqrt[3]{\frac5\pi}\approx1.17\ \text{cm}.$$
+Como $A''(r)=4\pi+\frac{40}{r^3}>0$ para todo $r>0$, la curva es cóncava hacia arriba: el único punto crítico es el mínimo absoluto.
+
+**Paso 6. Responder.** $h=\frac{10}{\pi(1.17)^2}\approx2.34$ cm $=2r$. **El vial óptimo tiene una altura igual a su diámetro.**
+
+**Interpretación.** Con radios pequeños el vial es muy alto y domina la pared lateral, $\frac{20}r$; con radios grandes dominan las tapas, $2\pi r^2$. Los viales reales son más altos, porque intervienen otros criterios (manejo, etiquetado), pero el cálculo muestra cuánto material cuesta alejarse del óptimo.
+
+## Explore 1. El área del vial
+
+::: {.grafica f="6.283185*x^2+2*V/x" g="6.283185*x^2" h="2*V/x" tangente="r" controles="V: 2, 10, 50, 1; r: 0.3, 2, 4, 0.01" etiquetas="V: Volumen en mL, V; r: Radio en cm, r" nombre="A" unidades="cm, cm²" x="-0.2,4.2" y="-5,110" desde="0.2" ejes="r (cm), A (cm²)"}
 :::
 
-1. Con $V=500$, ¿dónde se anula la pendiente? ¿Cuánto material se usa?
-2. Si se duplica el volumen, ¿se duplica el radio óptimo?
+La curva oscura es el área total; las otras dos, las tapas ($2\pi r^2$) y la pared ($\frac{2V}r$).
+
+1. Con $V=10$, encuentre el radio donde la tangente es horizontal. ¿Cuánto vidrio se usa?
+2. ¿Cuánto vidrio adicional se usa si el radio es de 0.8 cm en lugar del óptimo?
+3. Cambie el volumen. ¿Se mantiene la relación $h=2r$?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Cerca de $r=4.30$ cm, con unos 349 cm² de material.
-2. No: $r=\sqrt[3]{V/(2\pi)}$ se multiplica por $\sqrt[3]2\approx1.26$.
+1. $r\approx1.17$ cm, con unos 25.7 cm² de vidrio. En el óptimo, la pared usa exactamente el doble que las tapas.
+2. $A(0.8)=2\pi(0.64)+25\approx29.0$ cm²: un 13 % más.
+3. Sí: $r=\sqrt[3]{V/(2\pi)}$ y $h=\frac V{\pi r^2}=2r$ para cualquier volumen.
 :::
 
-## Ejemplo: rendimiento con un costo
+## Aplicación: el frasco más barato
 
-Una reacción da un rendimiento $R(T)=-0.02(T-60)^2+90$ (en %) a la temperatura $T$ (°C), pero calentar cuesta: la ganancia neta por lote es $G(T)=10R(T)-2T$. Entonces $G'(T)=-0.4(T-60)-2=0$ da $T=55$ °C: el costo de la energía desplaza el óptimo por debajo de la temperatura de máximo rendimiento.
+**Problema.** Un frasco cilíndrico de 500 mL lleva fondo y tapa metálicos, que cuestan por centímetro cuadrado el triple que el vidrio de la pared. ¿Qué proporción entre la altura y el radio minimiza el costo del material?
+
+**Paso 1. Costo y restricción.** Sea $k$ el costo del vidrio por cm². Las tapas cuestan $3k$ por cm²:
+$$C=3k\left(2\pi r^2\right)+k(2\pi rh),\qquad\pi r^2h=500.$$
+
+**Paso 2. Una variable.** Con $h=\frac{500}{\pi r^2}$:
+$$C(r)=k\left(6\pi r^2+\frac{1000}r\right),\qquad r>0.$$
+
+**Paso 3. Punto crítico.**
+$$C'(r)=k\left(12\pi r-\frac{1000}{r^2}\right)=0\ \Longrightarrow\ r^3=\frac{1000}{12\pi}\ \Longrightarrow\ r\approx2.98\ \text{cm}.$$
+$C''(r)=k\left(12\pi+\frac{2000}{r^3}\right)>0$: mínimo absoluto.
+
+**Paso 4. Altura y proporción.** $h=\frac{500}{\pi(2.98)^2}\approx17.9$ cm, así que $\frac hr=6$.
+
+**Interpretación.** El frasco más barato es alto y delgado: su altura es seis veces su radio, el triple de la proporción del vial de área mínima. Como el metal es caro, conviene reducir el fondo y la tapa aunque eso exija más vidrio. En general, **si las tapas cuestan $m$ veces lo que la pared, el óptimo es $h=2mr$**.
+
+::: {.grafica f="2*3.14159*m*x^2+1000/x" tenue="2*3.14159*x^2+1000/x" tangente="r" controles="m: 1, 3, 6, 0.1; r: 1, 3, 7, 0.01" etiquetas="m: Precio relativo de las tapas, m; r: Radio en cm, r" nombre="C/k" unidades="cm, cm²" x="0.5,7.5" y="0,1300" desde="0.8" ejes="r (cm), costo / k"}
+:::
+
+La curva gris es el costo con un solo precio ($m=1$). Aumente $m$: ¿hacia dónde se mueve el mínimo?
+
+## Aplicación: la absorbancia con menor error relativo
+
+**Problema.** En espectrofotometría, la concentración se calcula con $c=-\frac{\log_{10}T}{\varepsilon b}$, donde $T$ es la transmitancia, que se lee con un error absoluto constante $dT$. ¿Con qué transmitancia es mínimo el error relativo de la concentración?
+
+**Paso 1. Propagar el error.** Con $\log_{10}T=\frac{\ln T}{\ln10}$, la derivada de $c$ respecto a $T$ es
+$$\frac{dc}{dT}=-\frac1{\varepsilon b\,T\ln10},\qquad\text{así que}\qquad dc=-\frac{dT}{\varepsilon bT\ln10}.$$
+
+**Paso 2. Error relativo.** Al dividir entre $c=-\frac{\ln T}{\varepsilon b\ln10}$, los factores $\varepsilon b\ln10$ se cancelan:
+$$\frac{dc}c=\frac{dT}{T\ln T}.$$
+
+**Paso 3. Optimizar.** Minimizar $\left|\frac{dc}c\right|=\frac{dT}{T|\ln T|}$ equivale a maximizar $g(T)=-T\ln T$ en $(0,1)$ (donde $\ln T<0$):
+$$g'(T)=-\ln T-1=0\ \Longrightarrow\ T=e^{-1}\approx0.368.$$
+$g''(T)=-\frac1T<0$: es un máximo de $g$, es decir, un mínimo del error.
+
+**Paso 4. Absorbancia.** $A=-\log_{10}e^{-1}=\log_{10}e\approx0.434$.
+
+**Interpretación.** El error relativo es mínimo con una absorbancia de 0.434, y crece mucho con absorbancias muy bajas (casi toda la luz pasa y la diferencia es difícil de medir) o muy altas (casi no pasa luz). Por eso los métodos espectrofotométricos se diseñan, diluyendo o concentrando las muestras, para que las lecturas caigan entre 0.2 y 0.8.
+
+::: {.grafica f="100*d/(10^(-x)*x*2.302585)" tangente="A" controles="d: 0.001, 0.005, 0.01, 0.001; A: 0.05, 0.434, 2, 0.001" etiquetas="d: Error de lectura de la transmitancia, dT; A: Absorbancia, A" nombre="error" unidades=", %" x="-0.05,2.1" y="0,10" desde="0.02" ejes="A, error relativo de c (%)"}
+:::
+
+Con un error de lectura de 0.005, ¿qué error relativo tiene la concentración en $A=0.434$? ¿Y en $A=0.1$ y $A=1.5$?
+
+::: {.desplegable titulo="Respuesta"}
+En $A=0.434$, un 1.36 %; en $A=0.1$, un 2.7 %; en $A=1.5$, un 4.6 %. Fuera del intervalo de 0.2 a 0.8 el error crece rápidamente.
+:::
+
+## Ejemplo resuelto: la caja de mayor volumen
+
+**Problema.** Una caja sin tapa para empacar ampolletas se hace con una lámina de cartón de 30 × 20 cm, recortando un cuadrado de lado $x$ en cada esquina y doblando los lados hacia arriba. ¿Qué valor de $x$ da el mayor volumen?
+
+**Paso 1. Dimensiones.** Al recortar $x$ de cada lado, el largo queda en $30-2x$, el ancho en $20-2x$ y la altura es $x$.
+
+**Paso 2. Volumen e intervalo.** $V(x)=x(30-2x)(20-2x)$, con $0\leq x\leq10$ (el ancho no puede ser negativo).
+
+**Paso 3. Derivar.** Al desarrollar, $V(x)=4x^3-100x^2+600x$, así que
+$$V'(x)=12x^2-200x+600.$$
+
+**Paso 4. Puntos críticos.** Con la fórmula general:
+$$x=\frac{200\pm\sqrt{40\,000-28\,800}}{24}=\frac{200\pm\sqrt{11\,200}}{24}.$$
+Las raíces son $x\approx3.92$ y $x\approx12.7$; sólo la primera está en $[0,10]$.
+
+**Paso 5. Comparar con los extremos.** $V(0)=V(10)=0$ y $V(3.92)=3.92(22.16)(12.16)\approx1056$ cm³: es el máximo absoluto.
+
+**Interpretación.** La caja óptima mide unos 22.2 × 12.2 × 3.9 cm. El volumen cambia poco cerca del óptimo: un corte de 3.5 o de 4.5 cm da todavía más de 1030 cm³, de modo que en la práctica basta un corte aproximado.
+
+::: {.grafica f="x*(30-2*x)*(20-2*x)" tangente="c" controles="c: 0, 3, 10, 0.01" etiquetas="c: Lado del corte en cm, x" nombre="V" unidades="cm, cm³" x="-0.5,10.5" y="-50,1150" desde="0" hasta="10" ejes="x (cm), V (cm³)"}
+:::
+
+## Aplicación: ¿dónde construir el centro de distribución?
+
+**Problema.** Dos farmacias, $A$ y $B$, están a 3 y 5 km de una carretera recta, y sus proyecciones sobre la carretera distan 12 km. Se construirá sobre la carretera un centro de distribución $P$ del que saldrán caminos rectos a cada farmacia. ¿Dónde debe estar $P$ para que la longitud total de los caminos sea mínima?
+
+**Paso 1. Variable y longitud.** Sea $x$ la distancia de $P$ a la proyección de $A$. Por Pitágoras, los caminos miden $\sqrt{9+x^2}$ y $\sqrt{25+(12-x)^2}$:
+$$L(x)=\sqrt{9+x^2}+\sqrt{25+(12-x)^2},\qquad0\leq x\leq12.$$
+
+**Paso 2. Derivar e igualar a cero.**
+$$L'(x)=\frac x{\sqrt{9+x^2}}-\frac{12-x}{\sqrt{25+(12-x)^2}}=0.$$
+
+**Paso 3. Interpretar y resolver.** Cada cociente es el coseno del ángulo que forma un camino con la carretera: los dos ángulos deben ser iguales, y los triángulos rectángulos son semejantes. Por eso
+$$\frac x3=\frac{12-x}5\ \Longrightarrow\ 5x=36-3x\ \Longrightarrow\ x=4.5.$$
+
+**Paso 4. Comparar con los extremos.** $L(4.5)\approx5.41+9.01=14.42$, $L(0)=3+13=16.0$ y $L(12)\approx12.37+5=17.4$ km.
+
+**Interpretación.** El centro debe estar a 4.5 km de la proyección de la farmacia más cercana, y los caminos miden en total 14.4 km. La condición de ángulos iguales es **la ley de la reflexión de la luz**: el camino más corto de $A$ a la carretera y luego a $B$ es el de un rayo que se refleja en ella. Por eso basta reflejar $A$ respecto a la carretera y trazar la recta de su reflejo a $B$.
+
+::: {.grafica f="sqrt(9+x^2)+sqrt(25+(12-x)^2)" tangente="p" controles="p: 0, 2, 12, 0.01" etiquetas="p: Posición del centro en km, x" nombre="L" unidades="km, km" x="-0.5,12.5" y="13,18.5" desde="0" hasta="12" ejes="x (km), L (km)"}
+:::
+
+## Ejemplo resuelto: la productividad máxima de un quimiostato
+
+En un **quimiostato** se alimenta medio fresco y se retira cultivo al mismo flujo; la **tasa de dilución** $D$ (h$^{-1}$) es el flujo entre el volumen. Con cinética de Monod ($\mu_{\max}=0.5$ h$^{-1}$, $K_s=2$ g/L), sustrato de alimentación $S_0=20$ g/L y rendimiento $Y=0.5$, la biomasa en estado estacionario es
+$$X(D)=0.5\left(20-\frac{2D}{0.5-D}\right)\ \text{g/L}.$$
+
+**Problema.** ¿Qué tasa de dilución maximiza la productividad $P=D\,X$?
+
+**Paso 1. La función y su intervalo.** $P(D)=10D-\frac{D^2}{0.5-D}$, con $0\leq D<0.4545$ (para $D$ mayores, $X<0$: las células salen más rápido de lo que crecen, y el cultivo se "lava").
+
+**Paso 2. Derivar.** Con la regla del cociente para el segundo término:
+$$\frac d{dD}\frac{D^2}{0.5-D}=\frac{2D(0.5-D)+D^2}{(0.5-D)^2}=\frac{D-D^2}{(0.5-D)^2},\qquad P'(D)=10-\frac{D-D^2}{(0.5-D)^2}.$$
+
+**Paso 3. Igualar a cero.** $10(0.5-D)^2=D-D^2$, es decir, $10\left(0.25-D+D^2\right)=D-D^2$, que se simplifica a
+$$11D^2-11D+2.5=0\ \Longrightarrow\ D=\frac{11\pm\sqrt{121-110}}{22}=\frac{11\pm3.317}{22}.$$
+
+**Paso 4. Elegir la raíz del intervalo.** $D\approx0.349$ h$^{-1}$ (la otra, $0.651$, está fuera). La productividad es $P(0.349)\approx2.68$ g/(L·h), y es el máximo absoluto, porque $P(0)=0$ y $P\to-\infty$ al acercarse al lavado.
+
+**Interpretación.** Con $D$ pequeña hay mucha biomasa, pero se cosecha despacio; cerca del lavado se cosecha rápido, pero casi no hay células. El óptimo está cerca del lavado, y por eso en la práctica se trabaja un poco por debajo de él, para no perder el cultivo si $\mu_{\max}$ baja.
+
+::: {.grafica f="10*x-x^2/(0.5-x)" g="0.5*(20-2*x/(0.5-x))/4" tangente="D" controles="D: 0, 0.2, 0.45, 0.001" etiquetas="D: Tasa de dilución por hora, D" nombre="P" unidades="1/h, g/(L·h)" x="-0.01,0.48" y="-0.2,3.2" desde="0" hasta="0.4545" ejes="D (1/h), P (g/(L·h)) y X/4 (g/L)"}
+:::
+
+La curva oscura es la productividad y la clara, la biomasa (dividida entre 4). Observe que la biomasa decrece desde el principio, pero el producto $D\cdot X$ crece hasta el óptimo.
 
 ## Ejercicios
 
-1.  Con 120 m de malla se quiere cercar un terreno rectangular junto a un muro (que no necesita malla). ¿Qué dimensiones dan el área máxima?
+1.  Se quiere cercar un terreno rectangular de 600 m² junto a un río (ese lado no necesita cerca). ¿Qué dimensiones minimizan la cerca?
 
     ::: {.desplegable titulo="Solución"}
-    Con dos lados $x$ perpendiculares al muro, el otro mide $120-2x$ y $A=x(120-2x)$. $A'=120-4x=0$ da $x=30$: 30 m por 60 m, con 1 800 m².
+    Con $x$ los lados perpendiculares al río y $y$ el paralelo: $xy=600$ y la cerca mide $L=2x+y=2x+\frac{600}x$, con $x>0$. $L'=2-\frac{600}{x^2}=0$ da $x=\sqrt{300}\approx17.3$ m, y $y=\frac{600}{17.3}\approx34.6$ m. $L''=\frac{1200}{x^3}>0$: mínimo. El lado paralelo al río mide el doble que los otros.
     :::
 
-2.  Una caja abierta se hace con una lámina de 30 cm × 30 cm, cortando cuadrados de lado $x$ en las esquinas. ¿Qué $x$ da el volumen máximo?
+2.  El efecto de un fármaco es $E(C)=\frac{100C}{4+C}$ y su toxicidad, $T(C)=2C$. ¿Qué concentración maximiza el beneficio neto $E-T$?
 
     ::: {.desplegable titulo="Solución"}
-    $V=x(30-2x)^2$ en $[0,15]$. $V'=(30-2x)(30-6x)=0$ da $x=5$ (y $x=15$, con volumen cero). Volumen máximo: $5\cdot20^2=2\,000$ cm³.
+    $\frac d{dC}(E-T)=\frac{400}{(4+C)^2}-2=0$ da $(4+C)^2=200$, $C=10\sqrt2-4\approx10.1$ mg/L. La segunda derivada, $-\frac{800}{(4+C)^3}<0$, confirma el máximo. Más allá, cada mg/L adicional aporta menos efecto del que cuesta en toxicidad.
     :::
 
-3.  El efecto de un fármaco es $E(C)=\frac{100C}{4+C}$ y su toxicidad $T(C)=2C$. ¿Qué concentración maximiza $E-T$?
+3.  Encuentre el punto de la parábola $y=x^2$ más cercano al punto $(3,0)$.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{d}{dC}(E-T)=\frac{400}{(4+C)^2}-2=0$ da $(4+C)^2=200$, $C=10\sqrt2-4\approx10.1$. Es máximo porque la derivada pasa de positiva a negativa.
+    Conviene minimizar el cuadrado de la distancia, que tiene el mismo mínimo: $d^2=(x-3)^2+x^4$. Su derivada, $2(x-3)+4x^3=0$, es decir, $2x^3+x-3=0$, tiene la raíz $x=1$ (y ninguna otra real, porque $2x^3+x-3=(x-1)(2x^2+2x+3)$). El punto es $(1,1)$, a distancia $\sqrt5$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Optimizar es escribir la magnitud de interés como función de una variable, con un dominio realista, y buscar dónde su derivada se anula, sin olvidar justificar que se trata del máximo o mínimo absoluto.
+Optimizar es escribir la magnitud de interés como función de una sola variable, con un dominio realista, y buscar dónde su derivada se anula, sin olvidar los extremos del intervalo y la justificación de que el extremo encontrado es absoluto. El planteamiento, con un buen dibujo, es la parte difícil.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

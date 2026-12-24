@@ -1,77 +1,175 @@
 ---
 title: "3.6. La regla de L'Hôpital"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "Cómo resolver formas indeterminadas con derivadas, y qué pasa en el modelo de Bateman cuando la absorción y la eliminación tienen la misma constante."
+description: "Cómo resolver formas indeterminadas con derivadas: 0/0, infinito sobre infinito, productos y potencias; la jerarquía de crecimientos y el número e, y los casos límite de los modelos de infusión y de Bateman."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-En la unidad 2, las formas $\frac00$ se resolvían con álgebra. Hay casos, como $\frac{1-e^{-x}}x$, en los que el álgebra no basta. La derivada ofrece una herramienta general.
+En la unidad 2 las formas indeterminadas $\frac00$ se resolvieron con álgebra: factorizando, racionalizando o simplificando fracciones. Esas técnicas no sirven para límites como $\lim_{x\to0}\frac{e^{3x}-1}{\operatorname{sen}x}$ o $\lim_{x\to\infty}\frac{x^2}{e^x}$, en los que se mezclan funciones de familias distintas. La derivada ofrece una herramienta general: **cerca del punto, cada función se parece a su recta tangente, y el cociente de dos funciones que se anulan se parece al cociente de sus pendientes**.
 
 ::: {#thm-lhopital}
 ## Regla de L'Hôpital
-Si $\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0$, o ambos son $\pm\infty$, y $\lim_{x\to a}\frac{f'(x)}{g'(x)}$ existe, entonces
-$$\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}.$$
-Vale también para $a=\pm\infty$ y para límites laterales.
+Sean $f$ y $g$ derivables cerca de $a$, con $g'(x)\neq0$ cerca de $a$ (excepto quizá en $a$). Si $\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0$, o si ambos límites son $\pm\infty$, entonces
+$$\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)},$$
+siempre que el límite de la derecha exista o sea $\pm\infty$. Lo mismo vale para límites laterales y para $x\to\pm\infty$.
 :::
 
-La razón es la aproximación lineal: cerca de $a$, $f(x)\approx f'(a)(x-a)$ y $g(x)\approx g'(a)(x-a)$, de modo que el cociente se parece a $\frac{f'(a)}{g'(a)}$.
+::: {.desplegable titulo="¿Por qué funciona? Una justificación en el caso más simple"}
+Suponga que $f(a)=g(a)=0$, que $f'$ y $g'$ son continuas y que $g'(a)\neq0$. Entonces
+$$\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{\dfrac{f(x)-f(a)}{x-a}}{\dfrac{g(x)-g(a)}{x-a}}\ \xrightarrow[x\to a]{}\ \frac{f'(a)}{g'(a)}.$$
+Cerca de $a$, el numerador se comporta como su tangente $f'(a)(x-a)$ y el denominador como $g'(a)(x-a)$; el factor $(x-a)$ se cancela. La demostración general usa el teorema del valor medio de la entrada siguiente.
+:::
 
-Hay que verificar siempre que la forma sea indeterminada: aplicar la regla a $\lim_{x\to0}\frac{x+1}{x+2}=\frac12$ daría un resultado falso.
+La regla apareció en 1696 en *Analyse des infiniment petits*, el primer libro de texto de cálculo, firmado por el marqués de L'Hôpital. Pero la había descubierto Johann Bernoulli, que desde 1694 recibía del marqués una pensión a cambio de enviarle sus resultados y de no comunicarlos a nadie más. El acuerdo salió a la luz en 1955, cuando se publicó su correspondencia.
 
-## Ejemplos
+**Dos advertencias.**
 
-- $\displaystyle\lim_{x\to0}\frac{1-e^{-kx}}x=\lim_{x\to0}\frac{ke^{-kx}}1=k$: al inicio, la fracción eliminada crece a razón $k$.
-- $\displaystyle\lim_{x\to\infty}\frac{x^2}{e^x}=\lim_{x\to\infty}\frac{2x}{e^x}=\lim_{x\to\infty}\frac2{e^x}=0$: la exponencial domina a la potencia.
-- Formas $0\cdot\infty$: $\displaystyle\lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{\ln x}{1/x}=\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0$.
-- Formas $1^\infty$: para $\lim_{n\to\infty}\left(1+\frac rn\right)^n$ se toma el logaritmo, $n\ln\left(1+\frac rn\right)\to r$, así que el límite es $e^r$.
+- Se derivan el numerador y el denominador **por separado**, no con la regla del cociente.
+- Hay que **verificar primero** que la forma es $\frac00$ o $\frac\infty\infty$; si no, la regla da resultados falsos. Por ejemplo, $\lim_{x\to0}\frac{x+1}{x+2}=\frac12$ por sustitución directa, pero derivar arriba y abajo daría $1$.
 
-## El modelo de Bateman cuando $k_a=k$
+Si después de aplicarla se obtiene otra vez una forma indeterminada, se puede aplicar de nuevo.
 
-Tras una dosis oral, la concentración sigue (salvo una constante)
-$$C(t)=\frac{k_a}{k_a-k}\left(e^{-kt}-e^{-k_at}\right),$$
-donde $k_a$ es la constante de absorción y $k$ la de eliminación. La fórmula no sirve si $k_a=k$. Pero, con $t$ fijo y viendo $k_a$ como variable, L'Hôpital da
-$$\lim_{k_a\to k}\frac{e^{-kt}-e^{-k_at}}{k_a-k}=\lim_{k_a\to k}\frac{te^{-k_at}}1=te^{-kt},$$
-de modo que $C(t)\to k\,te^{-kt}$. El modelo tiene un caso límite bien definido.
+## Ejemplo resuelto: tres formas indeterminadas
 
-## Explore. Acercar $k_a$ a $k$
+**(a)** $\displaystyle\lim_{x\to0}\frac{e^{3x}-1}{\operatorname{sen}x}$. Al sustituir, $\frac{1-1}0=\frac00$. Derivando arriba y abajo:
+$$\lim_{x\to0}\frac{3e^{3x}}{\cos x}=\frac31=3.$$
 
-Con $k=0.3$ h$^{-1}$, la curva oscura es el modelo de Bateman y la clara su límite $0.3\,te^{-0.3t}$.
+**(b)** $\displaystyle\lim_{x\to\infty}\frac{x^2}{e^x}$. Forma $\frac\infty\infty$. Se aplica dos veces:
+$$\lim_{x\to\infty}\frac{2x}{e^x}=\lim_{x\to\infty}\frac2{e^x}=0.$$
 
-::: {.grafica f="a/(a-0.3)*(exp(-0.3*x)-exp(-a*x))" g="0.3*x*exp(-0.3*x)" controles="a: 0.32, 1.5, 3, 0.01" etiquetas="a: Constante de absorción, ka" x="-1,24" y="-0.05,0.8" desde="0" ejes="t (h), C (relativa)"}
+**(c)** $\displaystyle\lim_{x\to\infty}\frac{\ln x}{\sqrt x}$. Forma $\frac\infty\infty$:
+$$\lim_{x\to\infty}\frac{1/x}{1/(2\sqrt x)}=\lim_{x\to\infty}\frac{2\sqrt x}x=\lim_{x\to\infty}\frac2{\sqrt x}=0.$$
+
+Los incisos (b) y (c) **demuestran la jerarquía de crecimientos** que se anunció en la unidad 2: aplicando la regla $n$ veces, $\lim_{x\to\infty}\frac{x^n}{e^x}=0$ para cualquier $n$, y de modo parecido $\lim_{x\to\infty}\frac{\ln x}{x^r}=0$ para cualquier $r>0$.
+
+## Explore 1. El cociente de las pendientes
+
+La curva oscura es el numerador, $e^{3x}-1$, y la clara, el denominador, $\operatorname{sen}x$. Las dos se anulan en $x=0$. La tercera es su cociente.
+
+::: {.grafica f="exp(3*x)-1" g="sin(x)" h="(exp(3*x)-1)/sin(x)" tangente="a" controles="a: -0.8, 0.3, 0.8, 0.001" etiquetas="a: Punto de observación, x" x="-1,1" y="-1.5,7" ejes="x, y"}
+:::
+
+1. Acerque $a$ a cero. ¿A qué se acerca la pendiente de la tangente al numerador? ¿Y la del denominador (que es $\cos a$)?
+2. ¿A qué altura se acerca la tercera curva? Relaciónelo con la pregunta anterior.
+
+::: {.desplegable titulo="Respuestas"}
+1. La pendiente del numerador, $3e^{3a}$, se acerca a 3; la del denominador, a 1.
+2. A $\frac31=3$. Cerca de 0, el numerador se parece a la recta $3x$ y el denominador a la recta $x$: su cociente se parece a 3.
+:::
+
+## Productos, diferencias y potencias
+
+Las formas $0\cdot\infty$ e $\infty-\infty$ se convierten en un cociente antes de aplicar la regla: un producto $fg$ se escribe como $\frac f{1/g}$, y una diferencia se lleva a un denominador común. Las formas con potencias, $1^\infty$, $0^0$ e $\infty^0$, se resuelven **tomando logaritmos**: si $y=f^g$, entonces $\ln y=g\ln f$, que es una forma $0\cdot\infty$; al final se exponencia el resultado.
+
+### Ejemplo resuelto: formas 0·∞ y 1^∞
+
+**(a)** $\displaystyle\lim_{x\to0^+}x\ln x$. Forma $0\cdot(-\infty)$. Se escribe como cociente $\frac\infty\infty$:
+$$\lim_{x\to0^+}\frac{\ln x}{1/x}=\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0.$$
+El factor $x$ "gana": tiende a cero más rápido de lo que $\ln x$ tiende a $-\infty$.
+
+**(b)** $\displaystyle\lim_{x\to\infty}\left(1+\frac rx\right)^x$. Forma $1^\infty$.
+
+**Paso 1. Logaritmo.** Sea $y=\left(1+\frac rx\right)^x$; entonces $\ln y=x\ln\left(1+\frac rx\right)$, de la forma $\infty\cdot0$.
+
+**Paso 2. Cociente y L'Hôpital.**
+$$\lim_{x\to\infty}\frac{\ln(1+r/x)}{1/x}=\lim_{x\to\infty}\frac{\dfrac{-r/x^2}{1+r/x}}{-1/x^2}=\lim_{x\to\infty}\frac r{1+r/x}=r.$$
+
+**Paso 3. Exponenciar.** Como $\ln y\to r$ y la exponencial es continua, $y\to e^r$:
+$$\lim_{x\to\infty}\left(1+\frac rx\right)^x=e^r.$$
+
+El inciso (b) **demuestra** el límite que define al número $e$, que en la unidad 2 sólo se estimó con una tabla.
+
+## Explore 2. La forma 1^∞ no vale 1
+
+::: {.grafica f="(1+r/x)^x" g="exp(r)" controles="r: -1, 1, 2, 0.05" etiquetas="r: Tasa, r" x="-1,60" y="-0.2,8" desde="0.5" ejes="x, y"}
+:::
+
+La curva oscura es $\left(1+\frac rx\right)^x$ y la recta clara, $e^r$. Cambie $r$, incluso a valores negativos: ¿la curva siempre tiende a la recta? ¿Por qué un razonamiento como "la base tiende a 1, y 1 elevado a cualquier cosa es 1" es incorrecto?
+
+::: {.desplegable titulo="Respuesta"}
+Sí: con $r=-1$, la curva tiende a $e^{-1}\approx0.37$, que es la fracción que queda tras una "vida" continua de decaimiento. El razonamiento falla porque la base se acerca a 1 mientras el exponente crece sin cota: las dos tendencias compiten, y el resultado depende de qué tan rápido ocurre cada una. Por eso $1^\infty$ es indeterminada.
+:::
+
+## Los casos límite de los modelos
+
+La regla de L'Hôpital sirve también para entender casos límite de los modelos científicos, en los que un parámetro tiende a un valor especial y la fórmula general deja de tener sentido. Ahí **la variable del límite es el parámetro**, no el tiempo.
+
+### Aplicación: una infusión sin eliminación
+
+**Problema.** La concentración durante una infusión es $C(t)=\frac R{kV}\left(1-e^{-kt}\right)$. ¿Qué ocurre si la constante de eliminación es muy pequeña? Calcule $\lim_{k\to0^+}C(t)$, con $t$ fijo.
+
+**Paso 1. La forma.** Con $t$ fijo, al hacer $k\to0$ el numerador $R\left(1-e^{-kt}\right)\to0$ y el denominador $kV\to0$: forma $\frac00$ **en la variable $k$**.
+
+**Paso 2. Derivar respecto a $k$.** La derivada de $1-e^{-kt}$ respecto a $k$ es $te^{-kt}$ (cadena, con $t$ constante); la de $kV$ es $V$:
+$$\lim_{k\to0^+}\frac{R\,t\,e^{-kt}}V=\frac{Rt}V.$$
+
+**Interpretación.** Sin eliminación, la concentración crece linealmente: todo lo que entra se queda, y al cabo de $t$ horas hay $Rt$ miligramos repartidos en el volumen $V$. El modelo general contiene este caso como un límite, lo que es una buena prueba de su coherencia.
+
+::: {.grafica f="R/(k*V)*(1-exp(-k*x))" g="R*x/V" controles="R: 50, 100, 200, 5; V: 20, 50, 100, 1; k: 0.005, 0.2, 1, 0.005" etiquetas="R: Velocidad de infusión en mg/h, R; V: Volumen de distribución en L, V; k: Constante de eliminación por hora, k" x="-1,48" y="-1,40" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+Reduzca $k$ hacia cero: la curva oscura (la infusión con eliminación) se pega cada vez más a la recta clara, $\frac{Rt}V$. ¿Durante cuánto tiempo se parecen las dos curvas con $k=0.05$?
+
+::: {.desplegable titulo="Respuesta"}
+Mientras $kt$ sea pequeño, porque $1-e^{-kt}\approx kt$. Con $k=0.05$, la diferencia es menor que el 10 % mientras $kt\lesssim0.2$, es decir, unas 4 horas. Al principio de cualquier infusión, la eliminación todavía no se nota.
+:::
+
+### Aplicación: la ecuación de Bateman cuando las constantes coinciden
+
+**Problema.** Tras una dosis oral,
+$$C(t)=\frac{Dk_a}{V(k_a-k)}\left(e^{-kt}-e^{-k_at}\right),$$
+donde $k_a$ es la constante de absorción y $k$ la de eliminación. La fórmula no tiene sentido si $k_a=k$. Calcule el límite de $C(t)$ cuando $k_a\to k$.
+
+**Paso 1. La forma.** Con $t$ fijo, $e^{-kt}-e^{-k_at}\to0$ y $k_a-k\to0$: forma $\frac00$ en la variable $k_a$.
+
+**Paso 2. Derivar respecto a $k_a$.** El numerador es $Dk_a\left(e^{-kt}-e^{-k_at}\right)$; por la regla del producto, su derivada respecto a $k_a$ es
+$$D\left(e^{-kt}-e^{-k_at}\right)+Dk_a\cdot te^{-k_at}.$$
+La derivada del denominador, $V(k_a-k)$, es $V$.
+
+**Paso 3. Sustituir $k_a=k$.** El primer término se anula y queda
+$$\lim_{k_a\to k}C(t)=\frac{Dk}V\,t\,e^{-kt}.$$
+
+**Interpretación.** Cuando la absorción y la eliminación tienen la misma constante, la concentración sigue la curva $\frac{Dk}V\,te^{-kt}$, que también sube y luego baja. Es el modelo que se usa en ese caso especial, y se obtuvo sin resolver ninguna ecuación nueva.
+
+## Explore 3. Acercar k_a a k
+
+Con $k=0.3$ h$^{-1}$ y $\frac DV=1$, la curva oscura es el modelo de Bateman y la clara, su límite $0.3\,te^{-0.3t}$.
+
+::: {.grafica f="a/(a-0.3)*(exp(-0.3*x)-exp(-a*x))" g="0.3*x*exp(-0.3*x)" controles="a: 0.32, 1.5, 3, 0.01" etiquetas="a: Constante de absorción por hora, ka" x="-1,24" y="-0.05,0.8" desde="0" ejes="t (h), C (relativa)"}
 :::
 
 1. ¿Qué le pasa a la curva oscura cuando $k_a$ se acerca a $0.3$?
 2. ¿Cómo cambian el pico y el momento en que ocurre al aumentar $k_a$?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Se confunde con la curva clara: ése es el límite calculado con L'Hôpital.
-2. Con absorción más rápida, el pico es más alto y llega antes.
+1. Se confunde con la curva clara: ése es el límite calculado con L'Hôpital. Para $k_a=0.3$ exactamente, la calculadora no podría evaluar la fórmula de Bateman, pero la curva límite existe.
+2. Con absorción más rápida, el pico es más alto y llega antes. En el límite $k_a\to\infty$ (absorción instantánea), la curva se convierte en la de un bolo intravenoso, $e^{-0.3t}$.
 :::
 
 ## Ejercicios
 
-1.  Calcule $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}3x}{\tan 5x}$.
+1.  Calcule $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}3x}{\tan5x}$.
 
     ::: {.desplegable titulo="Solución"}
-    $\dfrac{3\cos3x}{5\sec^25x}\to\dfrac35$.
+    Forma $\frac00$. Derivando: $\frac{3\cos3x}{5\sec^25x}\to\frac{3\cdot1}{5\cdot1}=\frac35$.
     :::
 
-2.  Calcule $\displaystyle\lim_{x\to\infty}\frac{\ln x}{\sqrt x}$.
+2.  Calcule $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}$.
 
     ::: {.desplegable titulo="Solución"}
-    $\dfrac{1/x}{1/(2\sqrt x)}=\dfrac2{\sqrt x}\to0$.
+    Forma $\frac00$. Primera aplicación: $\frac{e^x-1}{2x}$, otra vez $\frac00$. Segunda: $\frac{e^x}2\to\frac12$. Este límite dice que $e^x\approx1+x+\frac{x^2}2$ cerca de 0: es el comienzo del polinomio de Taylor de la entrada 3.10.
     :::
 
-3.  Calcule $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}$.
+3.  Calcule $\displaystyle\lim_{x\to0^+}x^x$.
 
     ::: {.desplegable titulo="Solución"}
-    Aplicando la regla dos veces: $\dfrac{e^x-1}{2x}\to\dfrac{e^x}2\to\dfrac12$.
+    Forma $0^0$. Con $y=x^x$, $\ln y=x\ln x\to0$ (inciso (a) del ejemplo). Así, $y\to e^0=1$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Ante una forma $\frac00$ o $\frac\infty\infty$, el límite del cociente es el límite del cociente de las derivadas. Otras formas indeterminadas se reducen a éstas con álgebra o logaritmos.
+Ante una forma $\frac00$ o $\frac\infty\infty$, el límite del cociente es el límite del cociente de las derivadas, calculadas por separado. Las demás formas indeterminadas se reducen a éstas con álgebra o logaritmos. La regla demuestra la jerarquía de crecimientos, define el número $e$ y revela los casos límite de los modelos.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

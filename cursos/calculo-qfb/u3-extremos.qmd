@@ -1,87 +1,242 @@
 ---
 title: "3.7. Extremos, valor medio y criterio de la primera derivada"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "Máximos y mínimos, puntos críticos, el teorema del valor medio y el tiempo en que se alcanza la concentración máxima."
+description: "Máximos y mínimos, puntos críticos y el método del intervalo cerrado; la concentración máxima tras una dosis oral; el teorema del valor medio; el criterio de crecimiento y de la primera derivada, y el intermediario de dos reacciones consecutivas."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-¿Cuándo alcanza un fármaco su concentración máxima? ¿Cuál es la mayor? Las preguntas de máximos y mínimos se responden con la derivada.
+Muchos problemas de las ciencias piden el valor más grande o más pequeño de una cantidad: la concentración máxima que alcanza un fármaco, el instante en que un intermediario de reacción es más abundante, el pH en que una enzima es más activa. La derivada permite encontrar esos valores sin tabular la función, porque **en un máximo o un mínimo suave la tangente es horizontal**.
+
+## Máximos y mínimos
 
 ::: {#def-extremos}
 ## Extremos
-$f$ tiene un **máximo absoluto** en $c$ si $f(c)\geq f(x)$ para todo $x$ del dominio, y un **máximo local** si eso ocurre para los $x$ cercanos a $c$. Los mínimos se definen igual. Un **punto crítico** es un $c$ del dominio con $f'(c)=0$ o donde $f'(c)$ no existe.
+Una función $f$ tiene un **máximo absoluto** en $c$ si $f(c)\geq f(x)$ para todo $x$ del dominio, y un **máximo local** en $c$ si $f(c)\geq f(x)$ para todo $x$ cercano a $c$. Los mínimos se definen de manera análoga. Los máximos y mínimos se llaman **extremos**.
 :::
 
-::: {#thm-fermat}
-## Teorema de Fermat
-Si $f$ tiene un extremo local en $c$ y $f'(c)$ existe, entonces $f'(c)=0$.
+Un máximo local es la cima de una colina, y el absoluto es la más alta de todas, que puede estar en un extremo del intervalo.
+
+::: {#thm-valor-extremo-fermat}
+## Teorema del valor extremo y teorema de Fermat
+1. **(Valor extremo)** Si $f$ es continua en un intervalo cerrado $[a,b]$, entonces alcanza en él un máximo absoluto y un mínimo absoluto.
+2. **(Fermat)** Si $f$ tiene un extremo local en un punto interior $c$ y $f'(c)$ existe, entonces $f'(c)=0$.
 :::
 
-El recíproco es falso: $x^3$ tiene derivada cero en $0$ y no tiene extremo ahí.
+::: {.desplegable titulo="¿Por qué vale el teorema de Fermat?"}
+Suponga que $f$ tiene un máximo local en $c$. Para $h>0$ pequeño, $f(c+h)\leq f(c)$, así que $\frac{f(c+h)-f(c)}h\leq0$, y al tomar el límite, $f'(c)\leq0$. Para $h<0$, el numerador sigue siendo $\leq0$ pero el denominador es negativo, así que el cociente es $\geq0$ y $f'(c)\geq0$. Las dos desigualdades obligan a $f'(c)=0$.
+:::
 
-## El método del intervalo cerrado
+La parte 2 dice que los extremos locales sólo pueden estar donde la derivada es cero o no existe. Esos puntos se llaman **puntos críticos**. El recíproco es falso: $f(x)=x^3$ tiene $f'(0)=0$ y no tiene extremo en $0$. Los puntos críticos son, por lo tanto, **candidatos** que hay que examinar.
 
-Una función continua en $[a,b]$ siempre alcanza un máximo y un mínimo absolutos (teorema del valor extremo). Para encontrarlos, se evalúa $f$ en los puntos críticos dentro de $(a,b)$ y en los extremos $a$ y $b$; el mayor valor es el máximo y el menor, el mínimo.
+### El método del intervalo cerrado
+
+Para encontrar los extremos absolutos de una función continua en $[a,b]$:
+
+1. encontrar los puntos críticos que están dentro de $(a,b)$;
+2. evaluar $f$ en esos puntos y en los extremos $a$ y $b$;
+3. el mayor valor es el máximo absoluto y el menor, el mínimo absoluto.
+
+### Aplicación: la concentración máxima tras una dosis oral
+
+**Problema.** Para $C(t)=10\left(e^{-0.2t}-e^{-t}\right)$ mg/L, encuentre el tiempo $t_{\max}$ y la concentración máxima $C_{\max}$, y los extremos absolutos en el periodo de muestreo $[0,8]$ h.
+
+**Paso 1. Derivar e igualar a cero.**
+$$C'(t)=10\left(-0.2e^{-0.2t}+e^{-t}\right)=0\iff e^{-t}=0.2e^{-0.2t}\iff e^{-0.8t}=0.2.$$
+
+**Paso 2. Despejar el punto crítico.** Con logaritmos, $-0.8t=\ln0.2=-\ln5$:
+$$t_{\max}=\frac{\ln5}{0.8}\approx2.01\ \text{h}.$$
+
+**Paso 3. Evaluar en el punto crítico y en los extremos.**
+$$C(0)=0,\qquad C(2.01)=10\left(e^{-0.402}-e^{-2.01}\right)\approx5.35,\qquad C(8)=10\left(e^{-1.6}-e^{-8}\right)\approx2.02.$$
+
+**Paso 4. Comparar.** El máximo absoluto es $C_{\max}\approx5.35$ mg/L en $t\approx2$ h; el mínimo absoluto es $0$, en $t=0$.
+
+**Interpretación.** La concentración máxima se alcanza cuando la velocidad de absorción iguala a la de eliminación. En general, para $C=A\left(e^{-kt}-e^{-k_at}\right)$ el mismo cálculo da
+$$t_{\max}=\frac{\ln(k_a/k)}{k_a-k}.$$
+$C_{\max}$ y $t_{\max}$ son dos de los parámetros que se comparan en los estudios de bioequivalencia.
+
+## Explore 1. Busque la tangente horizontal
+
+::: {.grafica f="10*(exp(-k*x)-exp(-a*x))" tangente="t" controles="k: 0.05, 0.2, 0.5, 0.01; a: 0.6, 1, 3, 0.05; t: 0, 3, 16, 0.01" etiquetas="k: Constante de eliminación por hora, k; a: Constante de absorción por hora, ka; t: Tiempo en horas, t" nombre="C" unidades="h, mg/L" x="-0.5,16" y="-0.5,9" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $k=0.2$ y $k_a=1$, mueva $t$ hasta que la pendiente sea cero. ¿Coincide con $2.01$ h?
+2. Cambie $k_a$ a 2 y calcule $t_{\max}$ con la fórmula. ¿Lo confirma la gráfica?
+3. ¿Qué signo tiene la pendiente antes y después del máximo?
+
+::: {.desplegable titulo="Respuestas"}
+1. Sí: la pendiente se anula cerca de $t=2.01$ h, con $C\approx5.35$ mg/L.
+2. $t_{\max}=\frac{\ln10}{1.8}\approx1.28$ h, y la gráfica lo confirma: con absorción más rápida el máximo llega antes y es más alto ($\approx7.0$ mg/L).
+3. Positiva antes (domina la absorción) y negativa después (domina la eliminación): es un máximo.
+:::
+
+### Ejemplo resuelto: el máximo en un extremo del intervalo
+
+**Problema.** Encuentre los extremos absolutos de $f(x)=x^3-3x+1$ en $[0,2]$.
+
+**Paso 1. Puntos críticos.** $f'(x)=3x^2-3=3(x-1)(x+1)=0$ en $x=\pm1$; sólo $x=1$ está en $[0,2]$.
+
+**Paso 2. Evaluar.** $f(0)=1$, $f(1)=1-3+1=-1$ y $f(2)=8-6+1=3$.
+
+**Paso 3. Comparar.** Máximo absoluto $3$ en $x=2$; mínimo absoluto $-1$ en $x=1$.
+
+El máximo está en un extremo del intervalo, donde la derivada **no** es cero ($f'(2)=9$). Por eso, en un intervalo cerrado, siempre hay que evaluar también los extremos.
+
+::: {.grafica f="x^3-3*x+1" tangente="c" controles="c: 0, 0.5, 2, 0.01" etiquetas="c: Punto, x" desde="0" hasta="2" x="-0.3,2.3" y="-1.6,3.6" ejes="x, y"}
+:::
 
 ## El teorema del valor medio
 
-::: {#thm-tvm}
+El siguiente teorema conecta la derivada en un punto con el comportamiento de la función en todo un intervalo, y es la herramienta con que se demuestran los criterios de esta entrada y de las siguientes. Michel Rolle enunció en 1691 el caso $f(a)=f(b)$, y Lagrange dio en 1797 la forma general.
+
+::: {#thm-valor-medio}
 ## Teorema del valor medio
-Si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, existe $c\in(a,b)$ con
+Si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, entonces existe al menos un $c\in(a,b)$ tal que
 $$f'(c)=\frac{f(b)-f(a)}{b-a}.$$
 :::
 
-En algún instante, la rapidez instantánea es igual a la rapidez promedio. Si un fármaco pasa de 12 a 4 mg/L en 4 horas, en algún momento se eliminaba exactamente a 2 mg/L por hora. Una consecuencia clave: **si $f'>0$ en un intervalo, $f$ es creciente ahí; si $f'<0$, es decreciente.**
+Geométricamente, en algún punto **la tangente es paralela a la secante** que une los extremos de la gráfica. En términos de rapideces dice algo muy concreto: **la rapidez instantánea es igual a la rapidez promedio en algún momento**.
 
+### Ejemplo resuelto: el valor medio en una eliminación
+
+**Problema.** La concentración de un fármaco bajó de 12 a 3 mg/L entre las 2 y las 6 h. Demuestre que en algún instante disminuía exactamente a 2.25 mg/(L·h) y, si $C(t)=24\left(\frac12\right)^{t/2}$, encuentre ese instante.
+
+**Paso 1. La rapidez promedio.** $\frac{3-12}{6-2}=-2.25$ mg/(L·h).
+
+**Paso 2. El teorema.** La concentración es continua y derivable, así que existe $c\in(2,6)$ con $C'(c)=-2.25$. No hace falta conocer la fórmula para saberlo.
+
+**Paso 3. Con la fórmula.** $C(t)=24e^{-kt}$ con $k=\frac{\ln2}2\approx0.347$, y $C'(t)=-kC(t)$. La condición $C'(c)=-2.25$ da $C(c)=\frac{2.25}{0.347}\approx6.49$ mg/L, es decir,
+$$24e^{-0.347c}=6.49\ \Longrightarrow\ c=\frac{\ln(24/6.49)}{0.347}\approx3.77\ \text{h}.$$
+
+## Explore 2. La tangente paralela a la secante
+
+La curva es $C(t)=24\left(\frac12\right)^{t/2}$ y la recta clara, la secante entre $t=2$ y $t=6$. Busque el punto donde la tangente es paralela a ella.
+
+::: {.grafica f="24*0.5^(x/2)" g="12-2.25*(x-2)" puntos="2,12; 6,3" tangente="c" controles="c: 2, 3, 6, 0.01" etiquetas="c: Instante, c" nombre="C" unidades="h, mg/L" x="-0.3,8" y="-1,26" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+Mueva $c$ hasta que la pendiente de la tangente sea $-2.25$. ¿Coincide con $3.77$ h? ¿Por qué el instante no es el punto medio del intervalo, $t=4$?
+
+::: {.desplegable titulo="Respuesta"}
+Sí. No es el punto medio porque la curva no es simétrica: al principio baja más rápido que al final, así que la pendiente promedio se alcanza antes de la mitad del intervalo.
+:::
+
+## Crecimiento y criterio de la primera derivada
+
+Con el teorema del valor medio, la observación de que una función sube donde su derivada es positiva se convierte en un criterio preciso.
+
+::: {#thm-criterio-crecimiento}
+## Criterio de crecimiento
+Si $f'(x)>0$ en todo un intervalo, $f$ es creciente en ese intervalo; si $f'(x)<0$, es decreciente. Si $f'(x)=0$ en todo el intervalo, $f$ es constante.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sean $x_1<x_2$ en el intervalo. Por el teorema del valor medio, existe $c$ entre ellos con $f(x_2)-f(x_1)=f'(c)(x_2-x_1)$. Si $f'>0$, el lado derecho es positivo y $f(x_2)>f(x_1)$: la función crece. Los otros casos son análogos.
+:::
+
+El criterio reduce el estudio del crecimiento a un **problema de signos**. Los puntos críticos separan la recta en intervalos; en cada uno, la derivada continua conserva su signo, y basta evaluarla en un punto de prueba. De ahí sale una manera de clasificar los puntos críticos sin calcular valores de la función:
+
+::: {#thm-primera-derivada}
 ## Criterio de la primera derivada
-
-En un punto crítico $c$: si $f'$ pasa de positiva a negativa, hay un máximo local; si pasa de negativa a positiva, un mínimo local; si no cambia de signo, no hay extremo.
-
-::: {.desplegable titulo="Ejemplo: el tiempo de concentración máxima"}
-Con el modelo de Bateman, $C(t)=A\left(e^{-kt}-e^{-k_at}\right)$ con $k_a>k$,
-$$C'(t)=A\left(-ke^{-kt}+k_ae^{-k_at}\right)=0\iff e^{(k_a-k)t}=\frac{k_a}k\iff t_{\max}=\frac{\ln(k_a/k)}{k_a-k}.$$
-Antes de $t_{\max}$, $C'>0$ (domina la absorción) y después $C'<0$ (domina la eliminación): es un máximo. Con $k_a=1.2$ y $k=0.2$ h$^{-1}$, $t_{\max}=\ln6\approx1.79$ h.
+Sea $c$ un punto crítico de una función continua $f$.
+1. Si $f'$ pasa de positiva a negativa en $c$, hay un máximo local.
+2. Si $f'$ pasa de negativa a positiva en $c$, hay un mínimo local.
+3. Si $f'$ no cambia de signo en $c$, no hay extremo.
 :::
 
-## Explore. Busque la tangente horizontal
+**Sugerencia.** Para estudiar el signo de $f'$, factorícela y haga una tabla de signos. Los factores que nunca se anulan, como $e^{-kt}$ o $1+x^2$, tienen signo constante y pueden omitirse de la tabla.
 
-::: {.grafica f="10*(exp(-0.2*x)-exp(-a*x))" tangente="t" controles="a: 0.4, 1.2, 3, 0.05; t: 0, 3, 16, 0.01" etiquetas="a: Constante de absorción, ka; t: Tiempo, t" x="-0.5,16" y="-0.5,9" desde="0" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+### Ejemplo resuelto: intervalos de crecimiento y extremos
+
+**Problema.** Para $f(x)=x^3-3x^2-9x+5$, encuentre los intervalos de crecimiento y los extremos locales.
+
+**Paso 1. Derivar y factorizar.** $f'(x)=3x^2-6x-9=3\left(x^2-2x-3\right)=3(x+1)(x-3)$.
+
+**Paso 2. Tabla de signos de $f'$.**
+
+| | $(-\infty,-1)$ | $-1$ | $(-1,3)$ | $3$ | $(3,\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $x+1$ | $-$ | $0$ | $+$ | | $+$ |
+| $x-3$ | $-$ | | $-$ | $0$ | $+$ |
+| $f'(x)$ | $+$ | $0$ | $-$ | $0$ | $+$ |
+| $f$ | crece | máx. | decrece | mín. | crece |
+
+**Paso 3. Aplicar el criterio.** En $x=-1$, $f'$ pasa de $+$ a $-$: máximo local $f(-1)=-1-3+9+5=10$. En $x=3$, pasa de $-$ a $+$: mínimo local $f(3)=27-27-27+5=-22$.
+
+**Observación.** Los extremos son locales, no absolutos: como $f(x)\to\pm\infty$ cuando $x\to\pm\infty$, la función no tiene máximo ni mínimo absoluto en $\mathbb R$.
+
+## Explore 3. El signo de la derivada
+
+La curva oscura es $f(x)=x^3-3x^2-9x+5$ y la clara, su derivada (dividida entre 3 para que quepa).
+
+::: {.grafica f="x^3-3*x^2-9*x+5" g="(3*x^2-6*x-9)/3" tangente="a" controles="a: -2.8, -2, 5.3, 0.01" etiquetas="a: Punto de tangencia, a" x="-3.2,5.6" y="-27,17" ejes="x, y"}
 :::
 
-1. Con $k_a=1.2$, mueva $t$ hasta que la tangente quede horizontal. ¿Coincide con $1.79$ h?
-2. ¿Qué signo tiene la pendiente antes y después de ese instante?
-3. ¿Cómo cambia $t_{\max}$ si la absorción es más lenta?
+Recorra la curva con la tangente. ¿Dónde está la curva clara por encima del eje? ¿Qué hace ahí la curva oscura? ¿En qué punto entre $-1$ y $3$ es más negativa la pendiente?
+
+::: {.desplegable titulo="Respuesta"}
+La curva clara es positiva en $(-\infty,-1)$ y $(3,\infty)$, donde $f$ crece, y negativa en $(-1,3)$, donde decrece. La pendiente más negativa está en $x=1$, el vértice de la parábola $f'$, donde $f'(1)=-12$: es el punto de inflexión de $f$, que se estudia en la entrada siguiente.
+:::
+
+### Aplicación: el intermediario de dos reacciones consecutivas
+
+En el esquema $\mathrm A\to\mathrm B\to\mathrm C$, el producto de la primera reacción es el reactivo de la segunda. El intermediario B se forma y se consume al mismo tiempo, así que su concentración pasa por un máximo.
+
+**Problema.** Con $[\mathrm A]_0=1$ M, $k_1=0.5$ min$^{-1}$ y $k_2=0.2$ min$^{-1}$, el intermediario sigue
+$$[\mathrm B](t)=\frac{k_1}{k_2-k_1}\left(e^{-k_1t}-e^{-k_2t}\right)=\frac{0.5}{-0.3}\left(e^{-0.5t}-e^{-0.2t}\right).$$
+Encuentre en qué intervalos aumenta y disminuye $[\mathrm B]$, y su valor máximo.
+
+**Paso 1. Derivar.**
+$$[\mathrm B]'(t)=\frac{0.5}{-0.3}\left(-0.5e^{-0.5t}+0.2e^{-0.2t}\right).$$
+
+**Paso 2. Punto crítico.** Se anula cuando $0.5e^{-0.5t}=0.2e^{-0.2t}$, es decir, $e^{0.3t}=2.5$:
+$$t^*=\frac{\ln2.5}{0.3}\approx3.05\ \text{min}.$$
+
+**Paso 3. Signo.** En $t=0$, $[\mathrm B]'(0)=\frac{0.5}{-0.3}(-0.3)=0.5>0$; para $t$ grande domina $0.2e^{-0.2t}$ y la derivada es negativa. Así, $[\mathrm B]$ crece en $(0,t^*)$ y decrece en $(t^*,\infty)$: el máximo local es absoluto en $[0,\infty)$.
+
+**Paso 4. Evaluar.** $[\mathrm B](3.05)=\frac{0.5}{-0.3}\left(e^{-1.525}-e^{-0.61}\right)\approx0.543$ M.
+
+**Interpretación.** El intermediario se acumula durante los primeros 3 min, mientras se forma más rápido de lo que se transforma, y después se consume. Si B es el producto deseado de una síntesis, la reacción debe detenerse hacia los 3 min, cuando hay 0.54 M; esperar más reduce el rendimiento. Es el mismo modelo matemático que la dosis oral: A es el fármaco en el intestino y B, el fármaco en la sangre.
+
+## Explore 4. Reacciones consecutivas
+
+La curva oscura es $[\mathrm B]$; las otras dos, $[\mathrm A]=e^{-k_1t}$ y $[\mathrm C]=1-[\mathrm A]-[\mathrm B]$.
+
+::: {.grafica f="p/(q-p)*(exp(-p*x)-exp(-q*x))" g="exp(-p*x)" h="1-exp(-p*x)-p/(q-p)*(exp(-p*x)-exp(-q*x))" tangente="t" controles="p: 0.1, 0.5, 2, 0.05; q: 0.05, 0.2, 1.95, 0.05; t: 0, 3.05, 20, 0.01" etiquetas="p: Constante de la primera reacción, k₁; q: Constante de la segunda reacción, k₂; t: Tiempo en minutos, t" nombre="[B]" unidades="min, M" x="-0.5,20" y="-0.05,1.1" desde="0" ejes="t (min), concentración (M)"}
+:::
+
+1. ¿Cuánto vale $[\mathrm C]$ en el instante en que $[\mathrm B]$ es máxima?
+2. ¿Qué pasa con el máximo de B si la segunda reacción es mucho más rápida que la primera ($k_2=1.5$, $k_1=0.5$)?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Sí: la pendiente se anula cerca de $t=1.79$ h.
-2. Positiva antes, negativa después: es un máximo.
-3. Aumenta: con $k_a=0.4$, $t_{\max}=\frac{\ln2}{0.2}\approx3.47$ h, y el pico es más bajo.
+1. En $t^*=3.05$ min, $[\mathrm A]=e^{-1.525}\approx0.22$ y $[\mathrm B]\approx0.54$, así que $[\mathrm C]\approx0.24$ M.
+2. El máximo de B es mucho menor (unos 0.19 M) y llega antes: el intermediario se consume casi tan pronto como se forma. Es la base de la aproximación del estado estacionario que se usa en cinética química.
 :::
 
 ## Ejercicios
 
-1.  Encuentre los extremos absolutos de $f(x)=x^3-3x^2+1$ en $[-1,4]$.
+1.  Encuentre los extremos absolutos de $f(x)=x^4-2x^2+3$ en $[-2,1]$.
 
     ::: {.desplegable titulo="Solución"}
-    $f'(x)=3x(x-2)=0$ en $x=0,2$. Valores: $f(-1)=-3$, $f(0)=1$, $f(2)=-3$, $f(4)=17$. Máximo 17 en $x=4$; mínimo $-3$ en $x=-1$ y en $x=2$.
+    $f'(x)=4x^3-4x=4x(x-1)(x+1)=0$ en $x=0,\pm1$; los tres están en $[-2,1]$ ($x=1$ es un extremo del intervalo). Valores: $f(-2)=16-8+3=11$, $f(-1)=2$, $f(0)=3$, $f(1)=2$. Máximo absoluto 11 en $x=-2$; mínimo absoluto 2 en $x=\pm1$.
     :::
 
-2.  Determine dónde crece y dónde decrece $C(t)=20te^{-0.5t}$, y su máximo.
+2.  Determine dónde crece y dónde decrece $C(t)=20te^{-0.5t}$ ($t\geq0$) y su máximo.
 
     ::: {.desplegable titulo="Solución"}
-    $C'(t)=20e^{-0.5t}(1-0.5t)$: crece en $(0,2)$ y decrece en $(2,\infty)$. El máximo es $C(2)=40e^{-1}\approx14.7$.
+    $C'(t)=20e^{-0.5t}+20t\left(-0.5e^{-0.5t}\right)=20e^{-0.5t}(1-0.5t)$. Como $e^{-0.5t}>0$, el signo es el de $1-0.5t$: positivo en $[0,2)$ y negativo en $(2,\infty)$. Crece hasta $t=2$ y decrece después; el máximo es $C(2)=40e^{-1}\approx14.7$.
     :::
 
-3.  Verifique el teorema del valor medio para $f(x)=\sqrt x$ en $[0,4]$.
+3.  Un auto recorre 120 km en una hora y media. Demuestre que en algún momento su velocímetro marcó exactamente 80 km/h.
 
     ::: {.desplegable titulo="Solución"}
-    La pendiente promedio es $\frac{2-0}4=\frac12$; $f'(c)=\frac1{2\sqrt c}=\frac12$ da $c=1\in(0,4)$.
+    La posición es una función continua y derivable del tiempo. Por el teorema del valor medio, existe un instante $c$ con $s'(c)=\frac{120}{1.5}=80$ km/h. Así funcionan los sistemas de "velocidad promedio por tramo" en las autopistas: si el promedio supera el límite, en algún momento la velocidad instantánea también lo superó.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Los extremos de una función derivable están donde la tangente es horizontal o en los bordes del intervalo. El signo de la derivada dice dónde sube y dónde baja la función, y con él se distingue un máximo de un mínimo.
+Los extremos de una función derivable están donde la tangente es horizontal o en los bordes del intervalo; en un intervalo cerrado se comparan todos los candidatos. El teorema del valor medio garantiza que la rapidez instantánea iguala a la promedio en algún momento, y de él sale el criterio de la primera derivada: el signo de $f'$ dice dónde sube y dónde baja la función, y su cambio de signo distingue un máximo de un mínimo.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

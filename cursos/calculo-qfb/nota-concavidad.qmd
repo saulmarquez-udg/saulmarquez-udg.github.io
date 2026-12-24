@@ -1,8 +1,8 @@
 ---
-title: "3.8. Concavidad y el criterio de la segunda derivada"
+title: "3.8. Concavidad, criterio de la segunda derivada y trazado de curvas"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "Cómo se curva una gráfica, qué mide la segunda derivada y por qué importan los puntos de inflexión."
-date: 2026-12-20
+description: "Cómo se curva una gráfica, qué mide la segunda derivada y por qué importan los puntos de inflexión: el instante en que baja más rápido una concentración, el crecimiento más rápido de un cultivo y el análisis completo de la curva normal."
+date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
@@ -22,7 +22,13 @@ Si $f''>0$, la pendiente $f'$ es creciente y la gráfica se curva hacia arriba; 
 (ii) Si $f'(c)=0$ y $f''(c)<0$, $f$ tiene un máximo local en $c$; si $f'(c)=0$ y $f''(c)>0$, un mínimo local.
 :::
 
-Si $f''(c)=0$, el criterio no decide: $x^4$, $-x^4$ y $x^3$ cumplen $f'(0)=f''(0)=0$ y tienen en $0$ un mínimo, un máximo y ninguno de los dos.
+Si $f''(c)=0$, el criterio no decide: $x^4$, $-x^4$ y $x^3$ cumplen $f'(0)=f''(0)=0$ y tienen en $0$ un mínimo, un máximo y ninguno de los dos. En ese caso hay que regresar al criterio de la primera derivada, que siempre decide.
+
+::: {.desplegable titulo="¿Por qué funciona el criterio de la segunda derivada?"}
+Si $f'(c)=0$ y $f''(c)<0$, entonces $f'$ es decreciente cerca de $c$ (su derivada es negativa). Como vale 0 en $c$, la derivada es positiva justo antes de $c$ y negativa justo después: por el criterio de la primera derivada, hay un máximo. El caso $f''(c)>0$ es análogo. Gráficamente, en un máximo la curva es una colina, cóncava hacia abajo, y en un mínimo un valle, cóncava hacia arriba.
+:::
+
+Para localizar los puntos de inflexión se buscan los valores donde $f''$ es cero o no existe y **se comprueba que el signo de $f''$ cambia en ellos**. El criterio de la segunda derivada tiene dos limitaciones: cuando $f''(c)=0$ no decide, y hay que volver al de la primera derivada; y no dice nada sobre extremos absolutos.
 
 ## Explore 1. La tangente que recorre la curva
 
@@ -56,9 +62,100 @@ Esta es la gráfica de $C''(t)=25\left(0.01e^{-0.1t}-1.44e^{-1.2t}\right)$.
 2. Negativo, así que $t\approx2.26$ h es un máximo local.
 :::
 
+## Ejemplo resuelto: concavidad, extremos e inflexión
+
+**Problema.** Analice $f(x)=xe^{-x}$.
+
+**Paso 1. Primera derivada.** Con la regla del producto:
+$$f'(x)=e^{-x}+x\left(-e^{-x}\right)=(1-x)e^{-x}.$$
+Se anula sólo en $x=1$, porque $e^{-x}>0$.
+
+**Paso 2. Segunda derivada.** Otra vez con el producto:
+$$f''(x)=-e^{-x}+(1-x)\left(-e^{-x}\right)=(x-2)e^{-x}.$$
+Se anula en $x=2$.
+
+**Paso 3. Tabla de signos.** Como $e^{-x}>0$, los signos de $f'$ y $f''$ son los de $1-x$ y $x-2$:
+
+| | $(-\infty,1)$ | $1$ | $(1,2)$ | $2$ | $(2,\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $f'(x)$ | $+$ | $0$ | $-$ | | $-$ |
+| $f''(x)$ | $-$ | | $-$ | $0$ | $+$ |
+| $f$ | crece, cóncava abajo | máx. | decrece, cóncava abajo | infl. | decrece, cóncava arriba |
+
+**Paso 4. Leer la tabla.** Máximo $f(1)=e^{-1}\approx0.368$; inflexión en $\left(2,2e^{-2}\right)\approx(2,0.271)$. Además, $f''(1)=-e^{-1}<0$ confirma el máximo con el criterio de la segunda derivada.
+
+**Interpretación.** En la inflexión la tangente atraviesa la curva, y es el punto donde la función decrece más rápido. La forma $te^{-kt}$ es la del modelo de Bateman cuando $k_a=k$ (entrada 3.6).
+
+## Aplicación: ¿cuándo baja más rápido la concentración?
+
+**Problema.** Para la dosis oral $C(t)=10\left(e^{-0.2t}-e^{-t}\right)$, cuyo máximo está en $t_{\max}\approx2.01$ h, encuentre el punto de inflexión e interprételo.
+
+**Paso 1. Segunda derivada.** Derivando dos veces, $C'(t)=10\left(-0.2e^{-0.2t}+e^{-t}\right)$ y
+$$C''(t)=10\left(0.04e^{-0.2t}-e^{-t}\right).$$
+
+**Paso 2. Igualar a cero.** $0.04e^{-0.2t}=e^{-t}$, es decir, $e^{-0.8t}=0.04$:
+$$t=\frac{\ln25}{0.8}\approx4.02\ \text{h}.$$
+
+**Paso 3. Signo.** Antes de 4.02 h domina $-e^{-t}$ y $C''<0$; después domina $0.04e^{-0.2t}$ y $C''>0$. Hay inflexión en $(4.02,\,4.29)$.
+
+**Interpretación.** A las 4 h la concentración baja más rápido que en cualquier otro momento; después sigue bajando, pero cada vez más despacio, porque la absorción ya terminó y domina la eliminación exponencial. Que la inflexión ocurra exactamente en $2t_{\max}$ es una propiedad de este modelo: como $\ln25=2\ln5$, el tiempo de inflexión es el doble del tiempo del máximo.
+
+El mismo análisis aplicado a la logística $N(t)=\frac{2000}{1+39e^{-0.6t}}$ da su inflexión en $t=\frac{\ln39}{0.6}\approx6.1$ h, cuando $N=\frac K2=1000$: es el instante en que la población crece más rápido. Antes, la curva es cóncava hacia arriba y el cultivo se comporta casi como en crecimiento exponencial; después, es cóncava hacia abajo, y se frena por el agotamiento del medio.
+
+## Explore 3. Inflexión de una logística
+
+La curva oscura es un crecimiento logístico y la clara, su tasa de crecimiento $N'(t)$, escalada para que quepa.
+
+::: {.grafica f="K/(1+39*exp(-r*x))" g="4*r*K*39*exp(-r*x)/(1+39*exp(-r*x))^2" tangente="t" controles="K: 1000, 2000, 3000, 50; r: 0.3, 0.6, 1.2, 0.05; t: 0, 6.1, 20, 0.01" etiquetas="K: Capacidad de carga, K; r: Tasa de crecimiento, r; t: Tiempo en horas, t" nombre="N" unidades="h, células/µL" x="-0.5,20" y="-100,3300" desde="0" ejes="t (h), N"}
+:::
+
+La curva clara es $4N'(t)$. ¿Dónde tiene su máximo? ¿Qué valor tiene ahí $N$? ¿Cambia la altura del punto de inflexión al cambiar $r$?
+
+::: {.desplegable titulo="Respuesta"}
+El máximo de la tasa está en $t=\frac{\ln39}r$ (6.1 h con $r=0.6$), y ahí $N=\frac K2$. La altura de la inflexión siempre es $\frac K2$, sin importar $r$; lo que cambia es el instante y el valor de la tasa máxima, $\frac{rK}4$.
+:::
+
+## Análisis completo de una función
+
+Con todo lo anterior se puede trazar la gráfica de una función a partir de su fórmula, con todos sus rasgos importantes y sin tabular. El procedimiento reúne las herramientas de las tres primeras unidades:
+
+1. **Dominio**, intersecciones con los ejes y simetría.
+2. **Asíntotas** verticales y horizontales (límites).
+3. **Primera derivada**: puntos críticos, intervalos de crecimiento, extremos locales.
+4. **Segunda derivada**: intervalos de concavidad y puntos de inflexión.
+5. **Trazo**: se colocan los puntos notables y se unen respetando el crecimiento y la concavidad.
+
+### Ejemplo resuelto: la curva normal
+
+**Problema.** Analice $f(x)=e^{-x^2/2}$, la forma de la distribución normal estándar, y trace su gráfica.
+
+**Paso 1. Dominio y simetría.** Dominio $\mathbb R$; $f(-x)=f(x)$, así que es par. Corta el eje $y$ en $f(0)=1$ y nunca toca el eje $x$, porque $f(x)>0$.
+
+**Paso 2. Asíntota.** $\lim_{x\to\pm\infty}e^{-x^2/2}=0$: asíntota horizontal $y=0$.
+
+**Paso 3. Primera derivada.** Por la cadena, $f'(x)=-xe^{-x^2/2}$. Es positiva para $x<0$ y negativa para $x>0$: crece en $(-\infty,0)$, decrece en $(0,\infty)$ y tiene un máximo $f(0)=1$.
+
+**Paso 4. Segunda derivada.** Con el producto:
+$$f''(x)=-e^{-x^2/2}+(-x)\left(-xe^{-x^2/2}\right)=\left(x^2-1\right)e^{-x^2/2}.$$
+Se anula en $x=\pm1$ y cambia de signo: es negativa en $(-1,1)$ y positiva fuera. Inflexiones en $\left(\pm1,e^{-1/2}\right)\approx(\pm1,0.61)$.
+
+**Paso 5. Trazo.** La campana: cóncava hacia abajo entre $-1$ y $1$ y cóncava hacia arriba fuera.
+
+**Significado estadístico.** Para la normal de media $\mu$ y desviación estándar $\sigma$, el mismo cálculo coloca las inflexiones en $\mu\pm\sigma$: **la desviación estándar es la distancia de la media al punto donde la campana cambia de curvatura**. Por eso, al ver un histograma de pesos de tabletas, la desviación estándar puede estimarse a ojo como la semianchura de la campana a unas tres quintas partes de su altura máxima, porque $e^{-1/2}\approx0.61$.
+
+## Explore 4. Las inflexiones de la campana
+
+La curva oscura es la campana $e^{-(x-\mu)^2/(2\sigma^2)}$ (sin normalizar) y la clara, su segunda derivada (multiplicada por $\sigma^2$).
+
+::: {.grafica f="exp(-(x-m)^2/(2*s^2))" g="((x-m)^2/s^2-1)*exp(-(x-m)^2/(2*s^2))" h="0.6065" tangente="a" controles="m: -2, 0, 2, 0.1; s: 0.5, 1, 2.5, 0.05; a: -6, 1, 6, 0.01" etiquetas="m: Media, μ; s: Desviación estándar, σ; a: Punto de tangencia, x" x="-6,6" y="-1.2,1.3" ejes="x, y"}
+:::
+
+Coloque la tangente en $x=\mu+\sigma$: ¿de qué lado de la curva queda antes y después? Compruebe que ahí la curva clara cruza el eje y que la campana está a la altura $0.61$ (la recta horizontal).
+
+
 ::: {.callout-important icon=false}
 ## Idea clave
-La primera derivada dice si una cantidad sube o baja; la segunda dice si lo hace cada vez más rápido o más despacio. Un punto de inflexión marca el instante de cambio más rápido.
+La primera derivada dice si una cantidad sube o baja; la segunda dice si lo hace cada vez más rápido o más despacio. Un punto de inflexión marca el instante de cambio más rápido. Con las dos derivadas, los límites y la simetría se traza cualquier gráfica sin tabular.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

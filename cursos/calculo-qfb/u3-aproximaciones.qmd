@@ -1,83 +1,180 @@
 ---
-title: "3.10. Aproximaciones: linealización, Newton y Taylor"
+title: "3.10. Aproximaciones: linealización, errores, Newton y Taylor"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "La recta tangente como aproximación, la propagación del error de medición, el método de Newton y los polinomios de Taylor."
+description: "La recta tangente como aproximación, las diferenciales y la propagación del error de medición (del pH a la concentración, del radio al volumen), el método de Newton y los polinomios de Taylor."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Cerca del punto de tangencia, una curva y su tangente casi no se distinguen. Esta observación tiene consecuencias prácticas: calcular sin calculadora, estimar errores de medición y resolver ecuaciones.
+Cerca del punto de tangencia, una curva y su recta tangente casi se confunden. Esa observación permite aproximar una función complicada por una lineal y, sobre todo, estimar cómo se propagan los errores de las mediciones a los resultados que se calculan con ellas: cuánto afecta al resultado de una valoración un error en una pesada, en un volumen o en una lectura. También da un método rapidísimo para resolver ecuaciones y, con más derivadas, aproximaciones cada vez mejores.
 
-## Linealización
+## Linealización y diferenciales
 
 ::: {#def-linealizacion}
-## Aproximación lineal
-La **linealización** de $f$ en $a$ es $L(x)=f(a)+f'(a)(x-a)$, y para $x$ cerca de $a$,
-$$f(x)\approx f(a)+f'(a)(x-a).$$
+## Linealización y diferenciales
+La **linealización** de $f$ en $a$ es $L(x)=f(a)+f'(a)(x-a)$, y la aproximación $f(x)\approx L(x)$ para $x$ cercano a $a$ se llama **aproximación lineal**. Si $y=f(x)$, la **diferencial** de $y$ es $dy=f'(x)\,dx$, donde $dx$ es un cambio cualquiera de $x$.
 :::
 
-Por ejemplo, $\sqrt{4.1}\approx2+\frac1{2\sqrt4}(0.1)=2.025$; el valor real es $2.02485$.
+La diferencial $dy$ es el cambio que tendría $y$ si siguiera la recta tangente, y aproxima el cambio real $\Delta y$ cuando $dx$ es pequeño. Así se le da sentido a la notación de Leibniz: $\frac{dy}{dx}$ es, ahora sí, un cociente de diferenciales.
 
-## Diferenciales y propagación del error
+### Ejemplo resuelto: una raíz sin calculadora
 
-Si $x$ se mide con un error $dx$, el error en $y=f(x)$ es aproximadamente $dy=f'(x)\,dx$. El **error relativo** es $\frac{dy}y$.
+**Problema.** Use la linealización de $\sqrt x$ en $a=4$ para estimar $\sqrt{4.1}$.
 
-::: {.desplegable titulo="Ejemplo: el volumen de una esfera"}
-Se mide el radio de una esfera, $r=3$ cm, con un error de $\pm0.05$ cm. Como $V=\frac43\pi r^3$,
-$$dV=4\pi r^2\,dr=4\pi(9)(0.05)\approx5.65\ \text{cm}^3,$$
-sobre un volumen de $113.1$ cm³: un error relativo de $5\,\%$. El error relativo del radio era de $1.7\,\%$: **al elevar al cubo, el error relativo se triplica**, porque $\frac{dV}V=3\frac{dr}r$.
+**Paso 1. Valores en el punto.** $f(4)=2$ y $f'(x)=\frac1{2\sqrt x}$, de modo que $f'(4)=\frac14$.
+
+**Paso 2. Linealización.** $L(x)=2+\frac14(x-4)$.
+
+**Paso 3. Evaluar.** $\sqrt{4.1}\approx L(4.1)=2+\frac14(0.1)=2.025$.
+
+**Comparación.** El valor con calculadora es $2.02485$: el error es de dos diezmilésimas. La aproximación es excelente cerca de 4 y empeora al alejarse, porque la curva se separa de su tangente. Como $\sqrt x$ es cóncava hacia abajo, la tangente queda por encima y la aproximación siempre se pasa un poco.
+
+## Explore 1. ¿Hasta dónde sirve la tangente?
+
+La curva oscura es $\sqrt x$ y la recta, su linealización en $a$. La lectura da el valor de la función y la pendiente en el punto elegido.
+
+::: {.grafica f="sqrt(x)" g="sqrt(a)+(x-a)/(2*sqrt(a))" controles="a: 0.5, 4, 9, 0.1" etiquetas="a: Punto de linealización, a" x="-0.3,10" y="-0.3,3.5" desde="0" ejes="x, y"}
+:::
+
+1. Con $a=4$, ¿qué tan lejos de 4 puede estar $x$ para que el error sea menor que 0.01?
+2. ¿Por qué la tangente queda siempre por encima de la curva?
+
+::: {.desplegable titulo="Respuestas"}
+1. El error de la linealización es aproximadamente $\frac{|f''(4)|}2(x-4)^2=\frac1{64}(x-4)^2$, que es menor que 0.01 si $|x-4|<0.8$. Así, para $x$ entre 3.2 y 4.8.
+2. Porque $\sqrt x$ es cóncava hacia abajo: la gráfica queda por debajo de todas sus tangentes.
+:::
+
+## Propagación de errores
+
+Para la propagación de errores, $dx$ representa el error de una medición y $dy$ el error que produce en el resultado. Más útil aún es el **error relativo**, $\frac{dy}y$, porque no depende de las unidades y se compara directamente con las tolerancias de los métodos. Dos reglas muy simples:
+
+- **Potencias.** Si $y=kx^n$, entonces $\frac{dy}y=\frac{knx^{n-1}dx}{kx^n}=n\frac{dx}x$: **el error relativo se multiplica por el exponente**.
+- **Cocientes.** Para $c=\frac mV$, los errores relativos de $m$ y de $V$ se suman en el peor caso.
+
+### Ejemplo resuelto: el volumen de una esfera
+
+**Problema.** Se mide el radio de una microesfera de liberación prolongada, $r=30$ µm, con un error de $\pm0.5$ µm. Estime el error en el volumen y el error relativo.
+
+**Paso 1. Diferencial.** $V=\frac43\pi r^3$, así que $dV=4\pi r^2\,dr$.
+
+**Paso 2. Evaluar.** $dV=4\pi(900)(0.5)\approx5655$ µm³, sobre un volumen de $\frac43\pi(27\,000)\approx113\,100$ µm³.
+
+**Paso 3. Error relativo.** $\frac{dV}V=\frac{5655}{113\,100}=0.05=5\ \%$. Con la regla de las potencias: el error relativo del radio es $\frac{0.5}{30}\approx1.7\ \%$, y al elevar al cubo se triplica.
+
+**Interpretación.** Un error modesto en el radio se convierte en un error tres veces mayor en el volumen, y por lo tanto en la cantidad de fármaco que contiene la microesfera. Por eso el tamaño de partícula se controla con tanto cuidado.
+
+### Aplicación: el error del pH en la concentración de iones hidrógeno
+
+**Problema.** Un potenciómetro mide el pH con una incertidumbre de $\pm0.02$. ¿Qué error relativo produce en $[\mathrm H^+]=10^{-\mathrm{pH}}$?
+
+**Paso 1. Derivar.** Escribiendo $[\mathrm H^+]=e^{-\ln10\cdot\mathrm{pH}}$:
+$$d[\mathrm H^+]=-\ln10\,[\mathrm H^+]\,d\,\mathrm{pH}.$$
+
+**Paso 2. Error relativo.**
+$$\frac{|d[\mathrm H^+]|}{[\mathrm H^+]}=\ln10\cdot(0.02)\approx0.046=4.6\ \%.$$
+
+**Interpretación.** Un error que parece pequeño en el pH, dos centésimas, equivale a casi un 5 % de error en la concentración de iones hidrógeno, **sea cual sea el pH**. Las escalas logarítmicas comprimen los números, y también los errores; al volver a la escala lineal, los errores se expanden.
+
+::: {.grafica f="10^(7-x)" tangente="p" controles="p: 6.5, 7, 7.5, 0.01" etiquetas="p: pH medido, pH" nombre="[H⁺]" unidades=", ×10⁻⁷ M" x="6.4,7.6" y="-0.1,4" ejes="pH, [H⁺] (×10⁻⁷ M)"}
+:::
+
+La curva es $[\mathrm H^+]$ (en unidades de $10^{-7}$ M) como función del pH. Compare la pendiente con el valor en distintos puntos: ¿qué relación hay entre ellos? ¿Por qué eso hace que el error relativo sea el mismo en cualquier pH?
+
+::: {.desplegable titulo="Respuesta"}
+La pendiente es siempre $-\ln10\approx-2.303$ veces el valor de la función. Así, un error $d\,\mathrm{pH}$ produce un error absoluto proporcional a $[\mathrm H^+]$, y el error relativo $\frac{d[\mathrm H^+]}{[\mathrm H^+]}=-2.303\,d\,\mathrm{pH}$ no depende del pH.
 :::
 
 ## El método de Newton
 
-Para resolver $f(x)=0$, se parte de una estimación $x_0$, se sigue la tangente hasta el eje $x$ y se repite:
+El método de bisección de la unidad 2 encuentra raíces de ecuaciones, pero lentamente: cada paso gana sólo un dígito binario. El **método de Newton** usa la recta tangente para avanzar mucho más rápido. Si $x_n$ es una aproximación de una raíz de $f$, la tangente en $(x_n,f(x_n))$ corta el eje $x$ en un punto que suele estar mucho más cerca de la raíz:
 $$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.$$
-Para $e^{-x}=x$, con $f(x)=e^{-x}-x$ y $x_0=0.5$: $x_1=0.56631$, $x_2=0.5671432$, $x_3=0.5671433$. Cada paso duplica, aproximadamente, el número de cifras correctas, mucho más rápido que la bisección de la entrada 2.5.
+
+::: {.desplegable titulo="¿De dónde sale la fórmula?"}
+La tangente en $x_n$ es $y=f(x_n)+f'(x_n)(x-x_n)$. Corta el eje $x$ cuando $y=0$: $f(x_n)+f'(x_n)(x-x_n)=0$, de donde $x=x_n-\frac{f(x_n)}{f'(x_n)}$. Ese punto es la siguiente aproximación.
+:::
+
+Newton describió el método hacia 1669 y Joseph Raphson lo publicó en 1690 en la forma iterativa que hoy se usa. Las calculadoras y los programas lo usan, por ejemplo, para obtener raíces cuadradas o el pH de mezclas complicadas. **Cuando funciona, el número de cifras correctas se duplica aproximadamente en cada paso.** Puede fallar si la derivada se anula cerca de la raíz o si la aproximación inicial está lejos, y por eso los programas lo combinan con la bisección.
+
+### Ejemplo resuelto: una ecuación trascendente
+
+**Problema.** Resuelva $e^{-x}=x$ con el método de Newton desde $x_0=0.5$.
+
+**Paso 1. Escribir $f(x)=0$ y derivar.** $f(x)=x-e^{-x}$, $f'(x)=1+e^{-x}$.
+
+**Paso 2. Primer paso.** $f(0.5)=0.5-0.6065=-0.1065$ y $f'(0.5)=1.6065$:
+$$x_1=0.5-\frac{-0.1065}{1.6065}\approx0.56631.$$
+
+**Paso 3. Segundo paso.** $f(0.56631)\approx-0.00131$ y $f'(0.56631)\approx1.56762$:
+$$x_2=0.56631-\frac{-0.00131}{1.56762}\approx0.567143.$$
+
+**Paso 4. Tercer paso.** $x_3=0.567143290$, con nueve cifras correctas.
+
+**Comparación.** La bisección necesitaría unos treinta pasos para la misma precisión. Ninguna fórmula algebraica resuelve esta ecuación, que mezcla una exponencial con un polinomio; ecuaciones de este tipo aparecen al buscar el tiempo en que dos curvas de concentración se cruzan.
+
+## Explore 2. Newton paso a paso
+
+La curva es $f(x)=x-e^{-x}$. La recta verde es la tangente en $x_n$; el punto donde corta el eje es la siguiente aproximación. Mueva $x_n$ a ese punto y repita.
+
+::: {.grafica f="x-exp(-x)" tangente="c" controles="c: -1, -0.5, 2, 0.000001" etiquetas="c: Aproximación actual, xₙ" nombre="f" x="-1.2,2.2" y="-2.5,2" ejes="x, y"}
+:::
+
+Empiece con $x_0=-0.5$. La lectura da $f(x_n)$ y $f'(x_n)$; calcule $x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}$ y mueva el control. ¿Cuántos pasos necesita para cuatro cifras correctas?
+
+::: {.desplegable titulo="Respuesta"}
+Desde $-0.5$: con $f(-0.5)=-2.149$ y $f'(-0.5)=2.649$, $x_1=-0.5+0.811\approx0.3112$; después $x_2\approx0.5544$ y $x_3\approx0.56711$. Tres pasos bastan para cuatro cifras, aunque el punto inicial estaba lejos.
+:::
 
 ## Polinomios de Taylor
 
-La tangente iguala el valor y la pendiente. Un polinomio de grado $n$ puede igualar además las derivadas hasta orden $n$:
-$$T_n(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n.$$
-Para $e^{-x}$ en $a=0$: $T_3(x)=1-x+\frac{x^2}2-\frac{x^3}6$. Para tiempos cortos, $e^{-kt}\approx1-kt$: la fracción eliminada al principio es aproximadamente $kt$.
+La linealización es el polinomio de grado 1 que mejor aproxima a una función cerca de un punto: iguala el valor y la pendiente. Con más derivadas se obtienen aproximaciones mejores: el **polinomio de Taylor** de grado $n$ de $f$ en $a$ es el polinomio cuyas derivadas hasta el orden $n$ coinciden con las de $f$ en $a$,
+$$P_n(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n.$$
 
-## Explore. Polinomios de Taylor de $e^{-x}$
+::: {.desplegable titulo="¿Por qué los factoriales?"}
+Para que $P_n''(a)=f''(a)$, el término cuadrático $c_2(x-a)^2$, cuya segunda derivada es $2c_2$, debe cumplir $2c_2=f''(a)$, es decir, $c_2=\frac{f''(a)}2$. Del mismo modo, la $k$-ésima derivada de $c_k(x-a)^k$ es $k!\,c_k$, así que $c_k=\frac{f^{(k)}(a)}{k!}$.
+:::
 
-La curva oscura es $e^{-x}$. Los controles añaden (con 1) o quitan (con 0) los términos de grado 2 y 3 del polinomio claro.
+En $a=0$ se obtienen las aproximaciones más usadas:
+$$e^x\approx1+x+\frac{x^2}2+\frac{x^3}6,\qquad\operatorname{sen}x\approx x-\frac{x^3}6,\qquad\cos x\approx1-\frac{x^2}2,\qquad\ln(1+x)\approx x-\frac{x^2}2.$$
+La aproximación $\cos x\approx1-\frac{x^2}2$ es la que se obtuvo con límites en la unidad 2. En farmacocinética, $e^{-kt}\approx1-kt+\frac{(kt)^2}2$ explica por qué, durante los primeros instantes, la eliminación de primer orden es casi lineal: con $kt=0.1$, el término cuadrático es apenas $0.005$.
 
-::: {.grafica f="exp(-x)" g="1-x+c2*x^2/2-c3*x^3/6" controles="c2: 0, 0, 1, 1; c3: 0, 0, 1, 1" etiquetas="c2: Término de grado 2, incluir; c3: Término de grado 3, incluir" x="-1.5,3" y="-1,4.5" ejes="x, y"}
+## Explore 3. Polinomios de Taylor de e^(−x)
+
+La curva oscura es $e^{-x}$. Los controles añaden (con 1) o quitan (con 0) los términos de grado 2, 3 y 4 del polinomio claro, que siempre incluye $1-x$.
+
+::: {.grafica f="exp(-x)" g="1-x+c2*x^2/2-c3*x^3/6+c4*x^4/24" controles="c2: 0, 0, 1, 1; c3: 0, 0, 1, 1; c4: 0, 0, 1, 1" etiquetas="c2: Término de grado 2, incluir; c3: Término de grado 3, incluir; c4: Término de grado 4, incluir" x="-1.5,3.5" y="-1,4.5" ejes="x, y"}
 :::
 
 1. Con sólo la recta, ¿hasta qué $x$ el error parece pequeño?
-2. ¿Qué mejora al incluir cada término?
+2. ¿Qué mejora al incluir cada término? ¿Por qué los polinomios de grado impar quedan por debajo de la curva para $x>0$ y los de grado par, por encima?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Hasta $x\approx0.3$, donde el error ya es de unos $0.04$.
-2. Cada término extiende el intervalo donde el polinomio se pega a la curva: con grado 3, la aproximación es buena hasta $x\approx1$.
+1. Hasta $x\approx0.3$, donde el error ya es de unos 0.04.
+2. Cada término extiende el intervalo donde el polinomio se pega a la curva: con grado 4, la aproximación es buena (error menor que 0.01) hasta $x\approx1$. El error tiene el signo del primer término omitido: si el siguiente término es positivo ($+\frac{x^2}2$ tras $1-x$), el polinomio se queda corto; si es negativo, se pasa.
 :::
 
 ## Ejercicios
 
-1.  Aproxime $\ln(1.05)$ con la linealización de $\ln x$ en $1$.
+1.  Aproxime $\ln(1.05)$ y $e^{0.1}$ con linealizaciones en $x=1$ y $x=0$, respectivamente, y compare con los valores exactos.
 
     ::: {.desplegable titulo="Solución"}
-    $\ln x\approx x-1$, así que $\ln1.05\approx0.05$ (el valor real es $0.04879$).
+    $\ln x\approx x-1$ cerca de 1, así que $\ln1.05\approx0.05$ (exacto: $0.04879$). $e^x\approx1+x$ cerca de 0, así que $e^{0.1}\approx1.1$ (exacto: $1.10517$). En ambos casos el error es del orden del cuadrado del incremento, dividido entre 2.
     :::
 
-2.  El lado de un cubo mide 10 cm con un error de 0.1 cm. Estime el error en su volumen.
+2.  Una disolución se prepara pesando $m=250.0$ mg (con error de $\pm0.2$ mg) y aforando a $V=100.0$ mL (con error de $\pm0.1$ mL). Estime el error relativo máximo de la concentración $c=\frac mV$.
 
     ::: {.desplegable titulo="Solución"}
-    $dV=3s^2\,ds=3(100)(0.1)=30$ cm³, un 3 % de los 1 000 cm³.
+    $\frac{dc}c=\frac{dm}m-\frac{dV}V$; en el peor caso, los errores relativos se suman: $\frac{0.2}{250}+\frac{0.1}{100}=0.0008+0.001=0.0018$, es decir, 0.18 %. La concentración es $2.500\pm0.0045$ mg/mL.
     :::
 
-3.  Use dos pasos de Newton con $x_0=1$ para aproximar $\sqrt2$, como raíz de $x^2-2$.
+3.  Use dos pasos del método de Newton con $x_0=2$ para aproximar $\sqrt5$, como raíz de $x^2-5$.
 
     ::: {.desplegable titulo="Solución"}
-    $x_{n+1}=x_n-\frac{x_n^2-2}{2x_n}$. $x_1=1.5$ y $x_2=1.41\overline{6}$ (el valor real es $1.41421$).
+    $x_{n+1}=x_n-\frac{x_n^2-5}{2x_n}=\frac12\left(x_n+\frac5{x_n}\right)$. $x_1=\frac12(2+2.5)=2.25$ y $x_2=\frac12\left(2.25+\frac5{2.25}\right)\approx2.23611$. El valor exacto es $2.236068$: cinco cifras correctas en dos pasos. Es el método babilonio para raíces cuadradas, que es un caso particular del de Newton.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Cerca de un punto, una función se parece a su tangente; esto permite aproximar valores, propagar errores y resolver ecuaciones con el método de Newton. Los polinomios de Taylor mejoran la aproximación igualando más derivadas.
+Cerca de un punto, una función se parece a su tangente: $\Delta y\approx f'(x)\,dx$. Con eso se aproximan valores, se propagan errores de medición (el error relativo se multiplica por el exponente de una potencia) y se resuelven ecuaciones con el método de Newton. Los polinomios de Taylor mejoran la aproximación igualando más derivadas.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

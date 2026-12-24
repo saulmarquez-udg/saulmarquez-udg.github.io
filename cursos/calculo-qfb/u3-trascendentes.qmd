@@ -1,73 +1,252 @@
 ---
 title: "3.5. Derivadas de funciones trascendentes"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
-description: "Derivadas de exponenciales, logaritmos, funciones trigonométricas y sus inversas, y la derivación logarítmica."
+description: "Derivadas trigonométricas y de sus inversas, de la exponencial y el logaritmo, la derivación logarítmica y las funciones hiperbólicas, con aplicaciones al ritmo circadiano, la sensibilidad de un refractómetro, la ley de velocidad de primer orden, la capacidad amortiguadora y la ionización de un fármaco."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-::: {#thm-trascendentes}
-## Derivadas básicas
-$$\begin{aligned}
-(e^x)'&=e^x, & (a^x)'&=a^x\ln a, & (\ln x)'&=\frac1x, & (\log_ax)'&=\frac1{x\ln a},\\
-(\operatorname{sen}x)'&=\cos x, & (\cos x)'&=-\operatorname{sen}x, & (\tan x)'&=\sec^2x,\\
-(\operatorname{arcsen}x)'&=\frac1{\sqrt{1-x^2}}, & (\arctan x)'&=\frac1{1+x^2}.
-\end{aligned}$$
+Las reglas de las entradas anteriores derivan cualquier combinación de funciones algebraicas. Falta completar el catálogo con las familias trascendentes de la unidad 1: trigonométricas, exponenciales, logarítmicas e hiperbólicas, y sus inversas. Con ellas y la regla de la cadena se deriva cualquier función de este curso.
+
+## Funciones trigonométricas
+
+Las funciones trigonométricas modelan los fenómenos periódicos, y sus derivadas describen con qué rapidez cambian en cada momento del ciclo. Todas se obtienen de una sola, la derivada del seno, que descansa en el límite fundamental $\frac{\operatorname{sen}h}h\to1$. Por esa razón **los ángulos se miden en radianes**: con grados, las fórmulas tendrían un factor incómodo de $\frac\pi{180}$.
+
+::: {#thm-derivadas-trig}
+## Derivadas trigonométricas
+$$\frac d{dx}\operatorname{sen}x=\cos x,\qquad\frac d{dx}\cos x=-\operatorname{sen}x,\qquad\frac d{dx}\tan x=\sec^2x,$$
+$$\frac d{dx}\cot x=-\csc^2x,\qquad\frac d{dx}\sec x=\sec x\tan x,\qquad\frac d{dx}\csc x=-\csc x\cot x.$$
 :::
 
-La propiedad que hace especial a $e$ es que **$e^x$ es su propia derivada**: la pendiente de su gráfica en cada punto es igual a su altura. Para cualquier otra base, $a^x=e^{x\ln a}$ y la regla de la cadena da el factor $\ln a$.
-
-::: {.desplegable titulo="Demostración de la derivada del logaritmo"}
-Si $y=\ln x$, entonces $e^y=x$. Derivando implícitamente, $e^yy'=1$, de modo que $y'=\frac1{e^y}=\frac1x$.
+::: {.desplegable titulo="Demostración de la derivada del seno"}
+Con la fórmula del seno de una suma, $\operatorname{sen}(x+h)=\operatorname{sen}x\cos h+\cos x\operatorname{sen}h$:
+$$\frac{\operatorname{sen}(x+h)-\operatorname{sen}x}h=\operatorname{sen}x\cdot\frac{\cos h-1}h+\cos x\cdot\frac{\operatorname{sen}h}h.$$
+Por los dos límites trigonométricos fundamentales, el primer cociente tiende a $0$ y el segundo a $1$, así que el límite es $\cos x$. Las demás derivadas se obtienen con la regla del cociente; por ejemplo, $\frac d{dx}\tan x=\frac{\cos x\cos x-\operatorname{sen}x(-\operatorname{sen}x)}{\cos^2x}=\frac1{\cos^2x}=\sec^2x$.
 :::
 
-## Explore. La función que es su propia derivada
+## Explore 1. La pendiente del seno es el coseno
+
+La curva oscura es $\operatorname{sen}x$ y la clara, $\cos x$.
+
+::: {.grafica f="sin(x)" g="cos(x)" tangente="a" controles="a: -6.3, 0, 6.3, 0.01" etiquetas="a: Punto de tangencia, a" x="-6.5,6.5" y="-1.6,1.6" ejes="x, y"}
+:::
+
+Compare la pendiente de la tangente con la altura de la curva clara en $a=0$, $a=\frac\pi2\approx1.57$ y $a=\pi\approx3.14$. ¿Dónde es más empinado el seno?
+
+::: {.desplegable titulo="Respuesta"}
+En $a=0$ la pendiente es $1=\cos0$; en $\frac\pi2$, donde el seno tiene su máximo, es $0=\cos\frac\pi2$; en $\pi$, es $-1=\cos\pi$. El seno es más empinado donde cruza el eje, justo donde el coseno vale $\pm1$.
+:::
+
+### Ejemplo resuelto
+
+**(a)** $f(x)=x^2\operatorname{sen}x$. Producto: $f'(x)=2x\operatorname{sen}x+x^2\cos x$.
+
+**(b)** $g(t)=\cos\left(3t^2\right)$. Cadena, con interior $3t^2$: $g'(t)=-\operatorname{sen}\left(3t^2\right)\cdot6t=-6t\operatorname{sen}\left(3t^2\right)$.
+
+**(c)** $h(x)=\tan^2x=(\tan x)^2$. Potencia generalizada: $h'(x)=2\tan x\cdot\sec^2x$.
+
+### Aplicación: la rapidez de cambio de la temperatura corporal
+
+**Problema.** En la unidad 1 se modeló la temperatura corporal con $T(t)=37+0.5\cos\left(\frac\pi{12}(t-17)\right)$ °C, con $t$ en horas. Calcule $T'(t)$ y la mayor rapidez con que sube y baja la temperatura. ¿A qué horas ocurre?
+
+**Paso 1. Regla de la cadena.** La derivada del coseno es $-$seno, y la interior $\frac\pi{12}(t-17)$ tiene derivada $\frac\pi{12}$:
+$$T'(t)=-0.5\cdot\frac\pi{12}\operatorname{sen}\left(\frac\pi{12}(t-17)\right).$$
+
+**Paso 2. Cota.** Como el seno varía entre $-1$ y $1$:
+$$|T'(t)|\leq\frac{0.5\pi}{12}\approx0.13\ ^\circ\text{C/h}.$$
+
+**Paso 3. ¿Cuándo?** El seno vale $-1$ cuando $\frac\pi{12}(t-17)=-\frac\pi2$, es decir, $t=11$: ahí $T'(11)\approx+0.13$. Vale $1$ en $t=23$: $T'(23)\approx-0.13$.
+
+**Interpretación.** La temperatura sube más rápido hacia las 11 h y baja más rápido hacia las 23 h, a razón de 0.13 °C por hora. En el máximo (17 h) y en el mínimo (5 h), la derivada es cero: la temperatura está momentáneamente estable.
+
+::: {.grafica f="37+0.5*cos(0.261799*(x-17))" tangente="t" controles="t: 0, 11, 24, 0.1" etiquetas="t: Hora del día, t" nombre="T" unidades="h, °C" x="-0.5,24.5" y="36.3,37.7" desde="0" hasta="24" ejes="t (h), T (°C)"}
+:::
+
+## Derivadas de las trigonométricas inversas
+
+Se obtienen por derivación implícita. Si $y=\operatorname{arcsen}x$, entonces $\operatorname{sen}y=x$ con $-\frac\pi2\leq y\leq\frac\pi2$. Al derivar, $\cos y\cdot y'=1$, y como en ese intervalo $\cos y\geq0$, se tiene $\cos y=\sqrt{1-\operatorname{sen}^2y}=\sqrt{1-x^2}$.
+
+::: {#thm-derivadas-trig-inversas}
+## Derivadas de las trigonométricas inversas
+$$\frac d{dx}\operatorname{arcsen}x=\frac1{\sqrt{1-x^2}},\qquad\frac d{dx}\arccos x=-\frac1{\sqrt{1-x^2}},\qquad\frac d{dx}\arctan x=\frac1{1+x^2}.$$
+Las dos primeras valen para $-1<x<1$; la tercera, para todo $x$.
+:::
+
+Son derivadas **algebraicas** de funciones trascendentes; por eso las inversas trigonométricas aparecerán en la unidad 4 como resultado de integrales como $\int\frac{dx}{1+x^2}$.
+
+### Aplicación: la sensibilidad de un refractómetro
+
+**Problema.** En el refractómetro de Abbe de la unidad 1, con prisma de índice 1.75, el ángulo crítico es $\theta_c(n)=\operatorname{arcsen}\frac n{1.75}$. Calcule $\frac{d\theta_c}{dn}$ en $n=1.333$ y el cambio de ángulo que produce un cambio de $0.001$ en el índice.
+
+**Paso 1. Cadena**, con interior $\frac n{1.75}$:
+$$\frac{d\theta_c}{dn}=\frac1{\sqrt{1-(n/1.75)^2}}\cdot\frac1{1.75}=\frac1{\sqrt{1.75^2-n^2}}.$$
+
+**Paso 2. Evaluar.** $\sqrt{3.0625-1.7769}=\sqrt{1.2856}\approx1.134$, así que $\frac{d\theta_c}{dn}\approx0.882$ rad por unidad de índice, es decir, $0.882\cdot57.3°\approx50.5°$.
+
+**Paso 3. Para $\Delta n=0.001$.** $\Delta\theta_c\approx50.5°(0.001)\approx0.05°$.
+
+**Interpretación.** Un cambio de una milésima en el índice desplaza el ángulo crítico unas cinco centésimas de grado, que el instrumento distingue con su escala. Como la derivada crece cuando $n$ se acerca a 1.75, el refractómetro es más sensible con muestras de índice alto.
+
+## La exponencial y el logaritmo
+
+Las exponenciales y los logaritmos son las funciones más importantes de la cinética, la farmacocinética, la microbiología y el equilibrio ácido–base. Con la definición,
+$$\frac d{dx}e^x=\lim_{h\to0}\frac{e^{x+h}-e^x}h=e^x\lim_{h\to0}\frac{e^h-1}h=e^x,$$
+porque el último límite vale 1, como se vio en la entrada 2.2. Ésa es la propiedad que distingue al número $e$ entre todas las bases: **la función $e^x$ es su propia derivada**.
+
+Para el logaritmo: si $y=\ln x$, entonces $e^y=x$; derivando implícitamente, $e^yy'=1$, de donde $y'=\frac1{e^y}=\frac1x$. Para las otras bases basta el cambio de base.
+
+::: {#thm-derivadas-exp-log}
+## Derivadas exponenciales y logarítmicas
+$$\frac d{dx}e^x=e^x,\qquad\frac d{dx}a^x=a^x\ln a,\qquad\frac d{dx}\ln|x|=\frac1x,\qquad\frac d{dx}\log_ax=\frac1{x\ln a}.$$
+Con la regla de la cadena: $\frac d{dx}e^{g(x)}=e^{g(x)}g'(x)$ y $\frac d{dx}\ln|g(x)|=\frac{g'(x)}{g(x)}$.
+:::
+
+## Explore 2. La función que es su propia derivada
 
 ::: {.grafica f="a^x" tangente="t" controles="a: 1.5, 2, 4, 0.01; t: -2, 0, 2, 0.01" etiquetas="a: Base, a; t: Punto de tangencia, t" x="-3,2.5" y="-0.5,6" ejes="x, y"}
 :::
 
-1. Con $t=0$, mueva la base: ¿para qué valor de $a$ la pendiente en $0$ es exactamente $1$?
+1. Con $t=0$, mueva la base. ¿Para qué valor de $a$ la pendiente en $0$ es exactamente 1?
 2. Con esa base, compare la pendiente y la altura en otros puntos.
 
 ::: {.desplegable titulo="Respuestas"}
-1. Para $a\approx2.718$, es decir, $a=e$: la pendiente en $0$ es $\ln a$, que vale $1$ sólo si $a=e$.
-2. Son iguales en todos los puntos: $(e^x)'=e^x$.
+1. Para $a\approx2.718$, es decir, $a=e$: la pendiente en $0$ es $\ln a$, que vale 1 sólo si $a=e$.
+2. Son iguales en todos los puntos: $(e^x)'=e^x$. Con otra base, la pendiente es la altura multiplicada por $\ln a$.
 :::
 
-## Ejemplo: la sensibilidad del pH
+### Aplicación: la ley de velocidad de la eliminación de primer orden
 
-Como $\mathrm{pH}=-\log_{10}[\mathrm H^+]$,
-$$\frac{d\,\mathrm{pH}}{d[\mathrm H^+]}=-\frac1{[\mathrm H^+]\ln10}.$$
-Cuanto menor es $[\mathrm H^+]$, mayor es la sensibilidad: en soluciones casi neutras, una cantidad mínima de ácido mueve mucho el pH. Por eso son necesarias las soluciones amortiguadoras.
+**Problema.** Tras un bolo intravenoso, $C(t)=C_0e^{-kt}$. Demuestre que la velocidad de cambio de la concentración es proporcional a la concentración, y calcúlela a las 5 h con $C_0=20$ mg/L y $k=0.2$ h$^{-1}$.
+
+**Paso 1. Derivar con la cadena.**
+$$\frac{dC}{dt}=C_0\cdot e^{-kt}\cdot(-k)=-k\,C(t).$$
+
+**Paso 2. Evaluar.** $C(5)=20e^{-1}\approx7.36$ mg/L, así que $\left.\frac{dC}{dt}\right|_{t=5}=-0.2(7.36)\approx-1.47$ mg/(L·h).
+
+**Interpretación.** La relación $\frac{dC}{dt}=-kC$ es la **ley de velocidad** de la eliminación de primer orden: cuanto más fármaco hay, más rápido se elimina, y $k$ es la fracción que se elimina por unidad de tiempo. En la unidad 5 se hará el camino inverso: de la ley de velocidad a la función $C(t)$.
+
+La expresión $\frac{g'}g$, la derivada de $\ln g$, se llama **derivada logarítmica** o **razón de cambio relativa**: mide el cambio de $g$ en proporción a su tamaño. En biología se le llama **tasa de crecimiento específica**, y es la cantidad que permanece constante en un crecimiento exponencial: si $N=N_0e^{kt}$, entonces $\frac{N'}N=k$.
+
+### Ejemplo resuelto: derivadas exponenciales y logarítmicas
+
+**(a)** $f(x)=x^2e^{-3x}$. Producto y cadena:
+$$f'(x)=2xe^{-3x}+x^2\cdot e^{-3x}(-3)=xe^{-3x}(2-3x).$$
+
+**(b)** $g(x)=\ln\left(x^2+1\right)$. Derivada logarítmica: $g'(x)=\dfrac{2x}{x^2+1}$.
+
+**(c)** $h(x)=\ln\dfrac{x^3}{\sqrt{x+1}}$. Conviene **simplificar primero** con las leyes de los logaritmos: $h=3\ln x-\frac12\ln(x+1)$, así que
+$$h'(x)=\frac3x-\frac1{2(x+1)}.$$
+
+**(d)** $p(x)=2^{x^2}$. Base 2 y cadena: $p'(x)=2^{x^2}\ln2\cdot2x$.
+
+### Aplicación: la capacidad amortiguadora en una titulación
+
+**Problema.** En la titulación de 25 mL de ácido acético con NaOH de la misma concentración, la ecuación de Henderson–Hasselbalch da $\mathrm{pH}(V)=4.76+\log_{10}\frac V{25-V}$ para $0<V<25$. Calcule $\frac{d\,\mathrm{pH}}{dV}$ y demuestre que es mínima en la semiequivalencia, $V=12.5$ mL.
+
+**Paso 1. Simplificar y pasar a logaritmo natural.**
+$$\mathrm{pH}=4.76+\frac1{\ln10}\left[\ln V-\ln(25-V)\right].$$
+
+**Paso 2. Derivar.** La derivada de $\ln(25-V)$ es $\frac{-1}{25-V}$:
+$$\frac{d\,\mathrm{pH}}{dV}=\frac1{\ln10}\left(\frac1V+\frac1{25-V}\right)=\frac{25}{\ln10\,V(25-V)}.$$
+
+**Paso 3. Mínimo.** El denominador $V(25-V)$ es una parábola con máximo en $V=12.5$; ahí la derivada es mínima:
+$$\left.\frac{d\,\mathrm{pH}}{dV}\right|_{V=12.5}=\frac{25}{\ln10\,(12.5)^2}\approx0.069\ \text{mL}^{-1}.$$
+
+**Interpretación.** En la semiequivalencia, cada mililitro de base cambia el pH apenas 0.07 unidades: es donde la disolución **resiste mejor** los cambios de pH. La capacidad amortiguadora es inversamente proporcional a esta derivada, y por eso los amortiguadores se preparan con $\mathrm{pH}\approx\mathrm pK_a$. Cerca de la equivalencia, en cambio, la derivada crece sin cota.
+
+## Explore 3. El amortiguador
+
+::: {.grafica f="4.76+log(x/(25-x))/2.302585" tangente="V" controles="V: 0.5, 12.5, 24.5, 0.1" etiquetas="V: Volumen de base en mL, V" nombre="pH" unidades="mL," x="-0.5,25.5" y="2,7.6" desde="0.05" hasta="24.95" ejes="V (mL), pH"}
+:::
+
+Compare la pendiente en $V=12.5$ con la pendiente en $V=2$ y en $V=24$. ¿En qué intervalo de volúmenes el pH cambia menos de 0.1 por mililitro?
+
+::: {.desplegable titulo="Respuesta"}
+En $V=12.5$ la pendiente es $0.069$; en $V=2$, $\frac{25}{\ln10\cdot2\cdot23}\approx0.24$; en $V=24$, $\approx0.45$. La condición $\frac{25}{\ln10\,V(25-V)}<0.1$ equivale a $V(25-V)>108.6$, que se cumple aproximadamente entre $V=5.6$ y $V=19.4$ mL: es la zona amortiguadora, que corresponde a $\mathrm{pH}=\mathrm pK_a\pm0.54$, aproximadamente.
+:::
 
 ## Derivación logarítmica
 
-Para productos, cocientes o potencias complicadas, conviene tomar logaritmos antes de derivar. Si $y=x^x$ ($x>0$), entonces $\ln y=x\ln x$ y
-$$\frac{y'}y=\ln x+1\quad\Longrightarrow\quad y'=x^x(\ln x+1).$$
+Para derivar productos y cocientes de muchos factores, o funciones con la variable en la base y en el exponente, como $x^x$, conviene tomar logaritmos antes de derivar. El método tiene tres pasos: **tomar el logaritmo natural de ambos lados, simplificar con las leyes de los logaritmos y derivar implícitamente**. Con él se demuestra la regla de la potencia para cualquier exponente real: si $y=x^n$, entonces $\ln y=n\ln x$, $\frac{y'}y=\frac nx$ y $y'=nx^{n-1}$.
+
+### Ejemplo resuelto
+
+**(a)** $y=x^x$, con $x>0$. Tomando logaritmos, $\ln y=x\ln x$. Derivando implícitamente (producto a la derecha):
+$$\frac{y'}y=\ln x+x\cdot\frac1x=\ln x+1\ \Longrightarrow\ y'=x^x(\ln x+1).$$
+
+**(b)** $y=\dfrac{x^2\sqrt{3x+1}}{(x-2)^4}$. Tomando logaritmos, $\ln y=2\ln x+\frac12\ln(3x+1)-4\ln(x-2)$, y derivando:
+$$\frac{y'}y=\frac2x+\frac3{2(3x+1)}-\frac4{x-2}\ \Longrightarrow\ y'=y\left(\frac2x+\frac3{2(3x+1)}-\frac4{x-2}\right).$$
+
+**Un error frecuente.** Derivar $x^x$ como una potencia, $x\cdot x^{x-1}$, o como una exponencial, $x^x\ln x$. Ninguna regla se aplica, porque la variable está a la vez en la base y en el exponente. El resultado correcto es **la suma** de ambos intentos.
+
+::: {.grafica f="x^x" tangente="a" controles="a: 0.05, 0.37, 2, 0.001" etiquetas="a: Punto de tangencia, a" x="-0.1,2.1" y="-0.2,3.4" desde="0.001" ejes="x, y"}
+:::
+
+La derivada $x^x(\ln x+1)$ se anula en $\ln x=-1$, es decir, en $x=\frac1e\approx0.368$: ahí la curva tiene su mínimo, $\left(\frac1e\right)^{1/e}\approx0.69$. Compruébelo con la tangente.
+
+## Funciones hiperbólicas
+
+Como las funciones hiperbólicas se definen con exponenciales, sus derivadas se obtienen de inmediato, y resultan muy parecidas a las trigonométricas, salvo por algunos signos:
+$$\frac d{dx}\operatorname{senh}x=\cosh x,\qquad\frac d{dx}\cosh x=\operatorname{senh}x,\qquad\frac d{dx}\tanh x=\operatorname{sech}^2x,$$
+$$\frac d{dx}\operatorname{arcsenh}x=\frac1{\sqrt{x^2+1}},\qquad\frac d{dx}\operatorname{arctanh}x=\frac1{1-x^2}\ \ (|x|<1).$$
+Por ejemplo, $\frac d{dx}\operatorname{senh}x=\frac{e^x+e^{-x}}2=\cosh x$, sin el signo menos que aparece en la derivada del coseno. Para la tangente hiperbólica, con la regla del cociente y $\cosh^2x-\operatorname{senh}^2x=1$:
+$$\frac d{dx}\tanh x=\frac{\cosh^2x-\operatorname{senh}^2x}{\cosh^2x}=\frac1{\cosh^2x}=\operatorname{sech}^2x,$$
+que vale 1 en el origen y tiende a 0 en los extremos.
+
+Una consecuencia curiosa: $y=\cosh x$ y $y=\operatorname{senh}x$ cumplen $y''=y$, mientras que el seno y el coseno cumplen $y''=-y$. **Esa diferencia de signo separa los fenómenos que crecen o decaen de los que oscilan**, y reaparecerá en las ecuaciones diferenciales.
+
+### Aplicación: ¿dónde es más sensible la ionización al pH?
+
+La derivada de una curva en forma de S tiene **forma de campana**: es pequeña en las dos mesetas y máxima en el centro de la transición.
+
+**Problema.** La fracción ionizada de un ácido débil es $\alpha=\frac12\left[1+\tanh\left(\frac{\ln10}2(\mathrm{pH}-\mathrm pK_a)\right)\right]$. Calcule $\frac{d\alpha}{d\,\mathrm{pH}}$ y su valor máximo.
+
+**Paso 1. Cadena**, con $(\tanh u)'=\operatorname{sech}^2u$ y $u=\frac{\ln10}2(\mathrm{pH}-\mathrm pK_a)$:
+$$\frac{d\alpha}{d\,\mathrm{pH}}=\frac12\cdot\frac{\ln10}2\operatorname{sech}^2u=\frac{\ln10}4\operatorname{sech}^2u.$$
+
+**Paso 2. Máximo.** $\operatorname{sech}^2u\leq1$, con igualdad sólo en $u=0$, es decir, en $\mathrm{pH}=\mathrm pK_a$:
+$$\left.\frac{d\alpha}{d\,\mathrm{pH}}\right|_{\max}=\frac{\ln10}4\approx0.576\ \text{por unidad de pH}.$$
+
+**Interpretación.** Alrededor del $\mathrm pK_a$, un cambio de 0.1 unidades de pH cambia la fracción ionizada en casi 6 puntos porcentuales; lejos del $\mathrm pK_a$, la ionización casi no responde. Por eso pequeñas diferencias de pH entre compartimentos, como el plasma y la orina, pueden cambiar mucho la absorción o la excreción de un fármaco con $\mathrm pK_a$ cercano a esos valores.
+
+## Explore 4. La sigmoide y su campana
+
+La curva oscura es la fracción ionizada y la clara, su derivada respecto al pH.
+
+::: {.grafica f="1/(1+10^(p-x))" g="0.575646/((exp(1.151293*(x-p))+exp(-1.151293*(x-p)))/2)^2" tangente="pH" controles="p: 2, 4, 10, 0.1; pH: 0, 4, 14, 0.05" etiquetas="p: pKa del fármaco, pKa; pH: pH del medio, pH" nombre="α" x="0,14" y="-0.05,1.1" ejes="pH, α y dα/dpH"}
+:::
+
+Mueva el pH: la pendiente de la tangente coincide con la altura de la campana. ¿Qué tan ancha es la campana? ¿A cuántas unidades de pH del $\mathrm pK_a$ la sensibilidad baja a la décima parte?
+
+::: {.desplegable titulo="Respuesta"}
+$\operatorname{sech}^2u=0.1$ cuando $\cosh u=\sqrt{10}$, es decir, $u\approx1.82$, que corresponde a $|\mathrm{pH}-\mathrm pK_a|=\frac{2(1.82)}{\ln10}\approx1.6$. A más de 1.6 unidades del $\mathrm pK_a$, la ionización responde diez veces menos.
+:::
+
+El mismo análisis para la logística $N=\frac K{1+Ae^{-rt}}$ da, después de derivar, $\frac{dN}{dt}=rN\left(1-\frac NK\right)$: la tasa de crecimiento es el producto de la población por la fracción de capacidad que queda libre. Es máxima cuando $N=\frac K2$ y vale entonces $\frac{rK}4$; con $K=2000$ y $r=0.6$, el cultivo de la entrada 1.10 crece como máximo a 300 células/µL por hora.
 
 ## Ejercicios
 
-1.  Derive $f(t)=\ln(1+t^2)$ y $g(x)=10^{-x}$.
+1.  Derive $f(t)=e^{-0.2t}\cos(\pi t)$, el modelo de una oscilación amortiguada.
 
     ::: {.desplegable titulo="Solución"}
-    $f'(t)=\dfrac{2t}{1+t^2}$. $g'(x)=-10^{-x}\ln10$.
+    Producto y cadena: $f'(t)=-0.2e^{-0.2t}\cos(\pi t)+e^{-0.2t}\left(-\pi\operatorname{sen}(\pi t)\right)=-e^{-0.2t}\left[0.2\cos(\pi t)+\pi\operatorname{sen}(\pi t)\right]$.
     :::
 
-2.  Derive $T(t)=36.8+0.4\cos\left(\frac{\pi}{12}(t-17)\right)$ e interprete $T'(11)$.
+2.  El pH de una disolución es $\mathrm{pH}=-\log_{10}[\mathrm H^+]$. Calcule $\frac{d\,\mathrm{pH}}{d[\mathrm H^+]}$ en $[\mathrm H^+]=10^{-7}$ M y en $[\mathrm H^+]=10^{-2}$ M. ¿Dónde es más sensible el pH a la concentración?
 
     ::: {.desplegable titulo="Solución"}
-    $T'(t)=-0.4\cdot\frac\pi{12}\operatorname{sen}\left(\frac\pi{12}(t-17)\right)$. En $t=11$, el argumento es $-\frac\pi2$ y $T'(11)=\frac{0.4\pi}{12}\approx0.105$ °C/h: a las 11 h la temperatura sube a su máxima rapidez.
+    $\frac{d\,\mathrm{pH}}{d[\mathrm H^+]}=-\frac1{[\mathrm H^+]\ln10}$. En $10^{-7}$ M vale $-4.3\times10^6$ M$^{-1}$; en $10^{-2}$ M, $-43.4$ M$^{-1}$. El pH es enormemente más sensible en disoluciones casi neutras: una cantidad mínima de ácido lo mueve mucho. Por eso son necesarias las soluciones amortiguadoras.
     :::
 
-3.  Use derivación logarítmica para derivar $y=\dfrac{x^2\sqrt{x+1}}{(x+2)^3}$.
+3.  Use la derivación logarítmica para derivar $y=(\operatorname{sen}x)^{x}$ en $0<x<\pi$.
 
     ::: {.desplegable titulo="Solución"}
-    $\ln y=2\ln x+\frac12\ln(x+1)-3\ln(x+2)$, así que $y'=y\left(\dfrac2x+\dfrac1{2(x+1)}-\dfrac3{x+2}\right)$.
+    $\ln y=x\ln(\operatorname{sen}x)$. Derivando: $\frac{y'}y=\ln(\operatorname{sen}x)+x\frac{\cos x}{\operatorname{sen}x}$, así que $y'=(\operatorname{sen}x)^x\left[\ln(\operatorname{sen}x)+x\cot x\right]$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-$e^x$ es su propia derivada y $\ln x$ tiene derivada $\frac1x$; con la regla de la cadena se derivan todas las exponenciales, logaritmos y funciones trigonométricas.
+$e^x$ es su propia derivada y $\ln x$ tiene derivada $\frac1x$; la derivada del seno es el coseno y la del coseno, menos el seno. Con la regla de la cadena se derivan todas las exponenciales, logaritmos y funciones trigonométricas e hiperbólicas. La derivada de una curva en forma de S es una campana, máxima en el centro de la transición.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
