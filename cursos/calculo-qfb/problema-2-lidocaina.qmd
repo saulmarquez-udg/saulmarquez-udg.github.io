@@ -69,7 +69,7 @@ Un límite describe el valor al que se acerca una cantidad, aunque nunca lo alca
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sirve para decidir tratamientos.*
 
 ::: {.pasos}
-[Anterior: 1.2. Transformaciones de funciones](transformaciones.qmd){.anterior}
+[Anterior: 1.10. Modelos en forma de S: logístico, Gompertz y Hill](u1-modelos.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
 [Siguiente: 2.2. Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd){.siguiente}
 :::

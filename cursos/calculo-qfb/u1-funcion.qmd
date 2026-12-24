@@ -1,0 +1,86 @@
+---
+title: "1.2. El concepto de función"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Qué es una función, sus cuatro representaciones, la prueba de la recta vertical y la razón de cambio promedio."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+En el laboratorio casi todo depende de algo: la concentración de un fármaco depende del tiempo, la velocidad de una enzima depende del sustrato, la absorbancia depende de la concentración. La palabra matemática para "depende de" es **función**.
+
+::: {#def-funcion}
+## Función
+Una **función** $f$ de un conjunto $A$ en un conjunto $B$ es una regla que asigna a cada elemento $x$ de $A$ **exactamente un** elemento $f(x)$ de $B$. El conjunto $A$ es el **dominio**; $x$ es la variable independiente y $y=f(x)$ la dependiente.
+:::
+
+## Cuatro maneras de representar una función
+
+Una misma función puede darse de cuatro formas, y conviene saber pasar de una a otra:
+
+- **Verbal**: "la tableta libera cada minuto el 30 % de lo que le queda por liberar".
+- **Numérica**: una tabla de mediciones, como las concentraciones de un muestreo.
+- **Gráfica**: una curva en un plano, como la que entrega un espectrofotómetro.
+- **Algebraica**: una fórmula, como $D(t)=100\left(1-e^{-0.3t}\right)$.
+
+La fórmula permite calcular, la gráfica permite ver y la tabla es lo que se mide. Un buen modelo es una fórmula que reproduce la tabla y cuya gráfica tiene la forma que el fenómeno exige.
+
+## La gráfica y la prueba de la recta vertical
+
+La **gráfica** de $f$ es el conjunto de puntos $(x,f(x))$ con $x$ en el dominio. Como cada $x$ tiene un solo valor, una curva en el plano es la gráfica de una función si y sólo si **ninguna recta vertical la corta más de una vez**. Una circunferencia no pasa la prueba: para un mismo $x$ hay dos valores de $y$.
+
+## Razón de cambio promedio
+
+::: {#def-razon-promedio}
+## Razón de cambio promedio
+La **razón de cambio promedio** de $f$ entre $a$ y $a+h$ es
+$$\frac{f(a+h)-f(a)}{h}.$$
+Geométricamente, es la pendiente de la recta **secante** que une los puntos $(a,f(a))$ y $(a+h,f(a+h))$. Sus unidades son las de $f$ entre las de $x$.
+:::
+
+## Explore. La rapidez de disolución
+
+$D(t)=100\left(1-e^{-0.3t}\right)$ es el porcentaje disuelto de una tableta a los $t$ minutos. La secante une los instantes $a$ y $a+h$.
+
+::: {.grafica f="100*(1-exp(-0.3*x))" secante="a, h" controles="a: 0, 0, 15, 0.5; h: 0.5, 5, 10, 0.5" etiquetas="a: Instante inicial en minutos, a; h: Duración del intervalo, h" unidades="min, %" x="-1,21" y="-8,110" desde="0" ejes="t (min), D (%)"}
+:::
+
+1. ¿Cuál es la rapidez promedio de disolución en los primeros 5 minutos? ¿Y entre el minuto 5 y el 10?
+2. ¿Por qué la segunda es mucho menor?
+
+::: {.desplegable titulo="Respuestas"}
+1. $\frac{D(5)-D(0)}5=\frac{77.7}5\approx15.5$ %/min, y $\frac{D(10)-D(5)}5=\frac{95.0-77.7}5\approx3.5$ %/min.
+2. Porque lo que se disuelve cada minuto es proporcional a lo que falta, y después de 5 minutos ya queda poco por disolver: la curva se aplana.
+:::
+
+## Ejercicios
+
+1.  Sea $f(x)=x^2-3x$. Calcule y simplifique $\dfrac{f(2+h)-f(2)}h$ para $h\neq0$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(2+h)=(2+h)^2-3(2+h)=h^2+h-2$ y $f(2)=-2$. El cociente es $\frac{h^2+h}h=h+1$.
+    :::
+
+2.  ¿Define $y$ como función de $x$ la ecuación $x^2+y^2=4$? ¿Y la ecuación $y=x^2+4$?
+
+    ::: {.desplegable titulo="Solución"}
+    La primera no: para $x=0$ hay dos valores, $y=\pm2$ (la circunferencia no pasa la prueba de la recta vertical). La segunda sí: cada $x$ da un único $y$.
+    :::
+
+3.  Una solución se enfría según la tabla: a los 0, 5 y 10 minutos marca 80, 62 y 50 °C. Calcule la rapidez promedio de enfriamiento en cada intervalo e interprete el signo.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{62-80}5=-3.6$ °C/min y $\frac{50-62}5=-2.4$ °C/min. El signo negativo indica que la temperatura baja; el enfriamiento se hace más lento conforme la muestra se acerca a la temperatura ambiente.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Una función asigna a cada entrada una sola salida. La razón de cambio promedio, pendiente de una secante, mide cuánto cambia la salida por unidad de entrada en un intervalo.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 1.1. ¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.3. Dominio y rango](u1-dominio.qmd){.siguiente}
+:::

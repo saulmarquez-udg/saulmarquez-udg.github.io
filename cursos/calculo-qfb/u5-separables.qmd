@@ -1,0 +1,77 @@
+---
+title: "5.3. Ecuaciones separables"
+subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
+description: "Cómo resolver ecuaciones de la forma dy/dt = g(t)h(y): cinética de primer y segundo orden y el modelo logístico."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Una ecuación es **separable** si se puede escribir como
+$$\frac{dy}{dt}=g(t)\,h(y).$$
+Se separan las variables y se integra cada lado:
+$$\int\frac{dy}{h(y)}=\int g(t)\,dt.$$
+Las soluciones constantes $y=c$ con $h(c)=0$ (los equilibrios) se pierden al dividir y hay que añadirlas aparte.
+
+## Primer orden
+
+$\frac{dC}{dt}=-kC$: $\int\frac{dC}C=-\int k\,dt$, así que $\ln|C|=-kt+c$ y $C=C_0e^{-kt}$.
+
+## Segundo orden
+
+En una reacción $2A\to$ productos, $\frac{d[A]}{dt}=-k[A]^2$. Separando:
+$$\int\frac{d[A]}{[A]^2}=-\int k\,dt\quad\Longrightarrow\quad\frac1{[A]}=\frac1{[A]_0}+kt.$$
+Ahora es $\frac1{[A]}$ la que es lineal en $t$, y la vida media, $t_{1/2}=\frac1{k[A]_0}$, sí depende de la concentración inicial. Graficar $\ln[A]$ o $\frac1{[A]}$ contra $t$ permite decidir el orden de una reacción.
+
+## Explore. Primer orden frente a segundo orden
+
+Las dos reacciones empiezan en $[A]_0$ con la misma rapidez inicial. La oscura es de primer orden y la clara de segundo.
+
+::: {.grafica f="A*exp(-k*A*x)" g="A/(1+k*A*x)" controles="A: 0.5, 1, 2, 0.05; k: 0.1, 0.5, 2, 0.05" etiquetas="A: Concentración inicial en mol/L, [A]₀; k: Constante de segundo orden, k" x="-0.5,12" y="-0.1,2.1" desde="0" ejes="t (min), [A] (mol/L)"}
+:::
+
+1. ¿Cuál de las dos reacciones conserva más reactivo a largo plazo?
+2. Duplique $[A]_0$: ¿qué pasa con la vida media de la reacción de segundo orden?
+
+::: {.desplegable titulo="Respuestas"}
+1. La de segundo orden: su rapidez, proporcional a $[A]^2$, cae mucho al bajar la concentración, y la curva se arrastra.
+2. Se reduce a la mitad, porque $t_{1/2}=\frac1{k[A]_0}$. (Como aquí la reacción de primer orden se escogió con constante $k[A]_0$, su vida media también cambia.)
+:::
+
+## El modelo logístico
+
+$\frac{dN}{dt}=rN\left(1-\frac NK\right)$. Con fracciones parciales, $\frac{K}{N(K-N)}=\frac1N+\frac1{K-N}$, y
+$$\ln\left|\frac N{K-N}\right|=rt+c\quad\Longrightarrow\quad N(t)=\frac K{1+Ae^{-rt}},\qquad A=\frac{K-N_0}{N_0},$$
+la curva logística de la entrada 1.10, que ahora se deduce del mecanismo de crecimiento.
+
+## Ejercicios
+
+1.  Resuelva $y'=ty$, $y(0)=2$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\ln|y|=\frac{t^2}2+c$, así que $y=2e^{t^2/2}$.
+    :::
+
+2.  Resuelva $y'=\dfrac{t^2}{y}$, $y(0)=1$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{y^2}2=\frac{t^3}3+\frac12$, así que $y=\sqrt{\frac23t^3+1}$ (la raíz positiva, porque $y(0)=1$).
+    :::
+
+3.  En una reacción de segundo orden con $k=0.02$ L/(mol·s) y $[A]_0=0.5$ mol/L, ¿cuánto tarda en reducirse a la cuarta parte?
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac1{0.125}=\frac1{0.5}+0.02t$, es decir, $8=2+0.02t$ y $t=300$ s. (Es el triple de la primera vida media, 100 s.)
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Si las variables se pueden separar, la ecuación se resuelve integrando cada lado. Así se obtienen las leyes de velocidad integradas y la curva logística.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 5.2. Ecuaciones diferenciales: conceptos básicos](u5-conceptos.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 5.4. Farmacocinética de primer orden](farmaco.qmd){.siguiente}
+:::

@@ -73,5 +73,5 @@ Sus notas de laboratorio registran las siguientes aproximaciones:
 ::: {.pasos}
 [Anterior: 2.1. ¿A dónde llega la concentración, y con qué rapidez sube?](problema-2-lidocaina.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: 3.1. La derivada como rapidez de cambio](leccion-derivada.qmd){.siguiente}
+[Siguiente: 2.3. Leyes de los límites y formas indeterminadas](u2-leyes.qmd){.siguiente}
 :::

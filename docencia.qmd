@@ -16,4 +16,4 @@ Aquí están organizadas las páginas de los cursos que imparto en el CUCEI de l
 ## Licenciatura en Química Farmacéutico Biológica
 
 [Cálculo para QFB](cursos/calculo-qfb/index.qmd)
-:   Cálculo diferencial e integral a partir de problemas de farmacia, química y biología.
+:   Cálculo diferencial e integral a partir de problemas de farmacia, química y biología. El curso completo, en 43 entradas cortas con gráficas interactivas, ejemplos y ejercicios resueltos.

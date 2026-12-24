@@ -5,15 +5,25 @@ aliases:
   - enlaces.html
 ---
 
-**Matemático Anónimo** es el proyecto de divulgación y docencia de **Saúl René Márquez Sosa**, profesor de asignatura de la Universidad de Guadalajara. Reúne notas de cursos de matemáticas, gráficas interactivas y temas complementarios. Todo el material es de acceso gratuito y no tiene publicidad.
+**Matemático Anónimo** es el proyecto de divulgación y docencia de **Saúl René Márquez Sosa**, profesor de la Universidad de Guadalajara. Reúne notas de cursos de matemáticas, gráficas interactivas y temas complementarios. Todo el material es de acceso gratuito y no tiene publicidad.
 
 ## Sobre el autor
 
-Me interesan la docencia, la divulgación y la investigación. Mis temas actuales y mis ponencias están en [Actividad académica](actividad.qmd), y mi trayectoria en el [curriculum vitae](cv.qmd).
+Me gustan las matemáticas y me gusta compartirlas. Soy profesor en la Universidad de Guadalajara y estudio el Doctorado en Ciencias en Matemáticas en la misma universidad.
+
+Mi formación es en análisis: en la licenciatura y en la maestría trabajé con retículos de Banach, convergencia en el orden y la integral de Bochner. En el doctorado me estoy iniciando en la estadística y el modelado, en particular en el diseño de experimentos con mezclas, las medidas repetidas y los modelos bayesianos jerárquicos. Estoy empezando mi camino en la investigación, y disfruto ver cómo las ideas del análisis reaparecen, con otro lenguaje, en los modelos estadísticos.
+
+La divulgación es algo que me gusta hacer. El canal de YouTube *Matemático Anónimo* nació como un proyecto para compartir mis clases, de modo que mis estudiantes tuvieran material extra para repasar. Hoy quiero convertirlo, junto con este sitio, en un espacio de divulgación de los temas que me interesan.
+
+Me llama mucho la atención el momento que vive la inteligencia artificial, y lo veo con entusiasmo y con cautela a la vez. Estas herramientas multiplican lo que una persona puede hacer en matemáticas: proponen ideas, ensayan caminos y verifican cálculos a una velocidad que hace poco era impensable. Pero el multiplicador sólo es útil si el otro factor, el humano, es grande. Hay que saber qué preguntar, reconocer qué problemas valen la pena, juzgar si una respuesta es correcta y, sobre todo, entender por qué lo es. Sin una formación sólida, la IA también permite recorrer muy rápido caminos equivocados. Por eso creo que estudiar matemáticas vale la pena hoy más que nunca, y que la comprensión, no sólo la respuesta, sigue siendo lo que hace avanzar la disciplina. También me preocupan la concentración de estas herramientas en pocas manos, la desigualdad en el acceso a ellas y la presión sobre la revisión cuidadosa que exige el trabajo matemático. La docencia, la divulgación y los espacios donde la comunidad conversa y se entiende me parecen ahora más importantes que nunca.
+
+Fuera de las matemáticas, me gusta leer, tocar el piano y, a veces, cocinar.
+
+Mis intereses académicos y mis publicaciones están en [Actividad académica](actividad.qmd), y mi trayectoria, en el [curriculum vitae](cv.qmd).
 
 - Correo: <saul.marquez@academicos.udg.mx>
 - ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)
-- ResearchGate: [Saul-Marquez-Sosa](https://www.researchgate.net/profile/Saul-Marquez-Sosa)
+- ResearchGate: [Saúl René Márquez Sosa](https://www.researchgate.net/profile/Saul-Marquez-Sosa)
 - YouTube: [@MatemáticoAnónimo](https://www.youtube.com/@MatemáticoAnónimo)
 - Guadalajara, Jalisco, México
 

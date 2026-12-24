@@ -46,7 +46,7 @@
     tablero.setAttribute('role', 'img');
     tablero.setAttribute('aria-label', 'Gráfica de ' + (implicita ? implicita + ' = 0' : expr.f));
     div.insertBefore(tablero, div.firstChild);
-    var iguales = implicita || leer(div, 'iguales') === 'si';
+    var iguales = (implicita && leer(div, 'iguales') !== 'no') || leer(div, 'iguales') === 'si';
     var ancho = tablero.clientWidth || 600;
     var alto = iguales ? ancho * (y[1] - y[0]) / (x[1] - x[0]) : ancho * 0.6;
     tablero.style.height = Math.round(Math.max(240, Math.min(alto, 560))) + 'px';

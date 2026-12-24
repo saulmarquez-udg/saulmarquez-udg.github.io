@@ -1,0 +1,83 @@
+---
+title: "3.6. La regla de L'Hôpital"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "Cómo resolver formas indeterminadas con derivadas, y qué pasa en el modelo de Bateman cuando la absorción y la eliminación tienen la misma constante."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+En la unidad 2, las formas $\frac00$ se resolvían con álgebra. Hay casos, como $\frac{1-e^{-x}}x$, en los que el álgebra no basta. La derivada ofrece una herramienta general.
+
+::: {#thm-lhopital}
+## Regla de L'Hôpital
+Si $\lim_{x\to a}f(x)=\lim_{x\to a}g(x)=0$, o ambos son $\pm\infty$, y $\lim_{x\to a}\frac{f'(x)}{g'(x)}$ existe, entonces
+$$\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}.$$
+Vale también para $a=\pm\infty$ y para límites laterales.
+:::
+
+La razón es la aproximación lineal: cerca de $a$, $f(x)\approx f'(a)(x-a)$ y $g(x)\approx g'(a)(x-a)$, de modo que el cociente se parece a $\frac{f'(a)}{g'(a)}$.
+
+Hay que verificar siempre que la forma sea indeterminada: aplicar la regla a $\lim_{x\to0}\frac{x+1}{x+2}=\frac12$ daría un resultado falso.
+
+## Ejemplos
+
+- $\displaystyle\lim_{x\to0}\frac{1-e^{-kx}}x=\lim_{x\to0}\frac{ke^{-kx}}1=k$: al inicio, la fracción eliminada crece a razón $k$.
+- $\displaystyle\lim_{x\to\infty}\frac{x^2}{e^x}=\lim_{x\to\infty}\frac{2x}{e^x}=\lim_{x\to\infty}\frac2{e^x}=0$: la exponencial domina a la potencia.
+- Formas $0\cdot\infty$: $\displaystyle\lim_{x\to0^+}x\ln x=\lim_{x\to0^+}\frac{\ln x}{1/x}=\lim_{x\to0^+}\frac{1/x}{-1/x^2}=\lim_{x\to0^+}(-x)=0$.
+- Formas $1^\infty$: para $\lim_{n\to\infty}\left(1+\frac rn\right)^n$ se toma el logaritmo, $n\ln\left(1+\frac rn\right)\to r$, así que el límite es $e^r$.
+
+## El modelo de Bateman cuando $k_a=k$
+
+Tras una dosis oral, la concentración sigue (salvo una constante)
+$$C(t)=\frac{k_a}{k_a-k}\left(e^{-kt}-e^{-k_at}\right),$$
+donde $k_a$ es la constante de absorción y $k$ la de eliminación. La fórmula no sirve si $k_a=k$. Pero, con $t$ fijo y viendo $k_a$ como variable, L'Hôpital da
+$$\lim_{k_a\to k}\frac{e^{-kt}-e^{-k_at}}{k_a-k}=\lim_{k_a\to k}\frac{te^{-k_at}}1=te^{-kt},$$
+de modo que $C(t)\to k\,te^{-kt}$. El modelo tiene un caso límite bien definido.
+
+## Explore. Acercar $k_a$ a $k$
+
+Con $k=0.3$ h$^{-1}$, la curva oscura es el modelo de Bateman y la clara su límite $0.3\,te^{-0.3t}$.
+
+::: {.grafica f="a/(a-0.3)*(exp(-0.3*x)-exp(-a*x))" g="0.3*x*exp(-0.3*x)" controles="a: 0.32, 1.5, 3, 0.01" etiquetas="a: Constante de absorción, ka" x="-1,24" y="-0.05,0.8" desde="0" ejes="t (h), C (relativa)"}
+:::
+
+1. ¿Qué le pasa a la curva oscura cuando $k_a$ se acerca a $0.3$?
+2. ¿Cómo cambian el pico y el momento en que ocurre al aumentar $k_a$?
+
+::: {.desplegable titulo="Respuestas"}
+1. Se confunde con la curva clara: ése es el límite calculado con L'Hôpital.
+2. Con absorción más rápida, el pico es más alto y llega antes.
+:::
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}3x}{\tan 5x}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\dfrac{3\cos3x}{5\sec^25x}\to\dfrac35$.
+    :::
+
+2.  Calcule $\displaystyle\lim_{x\to\infty}\frac{\ln x}{\sqrt x}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\dfrac{1/x}{1/(2\sqrt x)}=\dfrac2{\sqrt x}\to0$.
+    :::
+
+3.  Calcule $\displaystyle\lim_{x\to0}\frac{e^x-1-x}{x^2}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Aplicando la regla dos veces: $\dfrac{e^x-1}{2x}\to\dfrac{e^x}2\to\dfrac12$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Ante una forma $\frac00$ o $\frac\infty\infty$, el límite del cociente es el límite del cociente de las derivadas. Otras formas indeterminadas se reducen a éstas con álgebra o logaritmos.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 3.5. Derivadas de funciones trascendentes](u3-trascendentes.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.7. Extremos, valor medio y criterio de la primera derivada](u3-extremos.qmd){.siguiente}
+:::

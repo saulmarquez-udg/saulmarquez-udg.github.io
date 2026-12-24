@@ -1,0 +1,83 @@
+---
+title: "4.2. Antiderivadas y problemas de valor inicial"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "Cómo recuperar una cantidad a partir de su rapidez de cambio: antiderivadas, la integral indefinida y la condición inicial."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Hasta ahora, conocida una función, se calculaba su rapidez de cambio. Muchas veces el problema es el inverso: se conoce la rapidez con que se libera un fármaco y se quiere saber cuánto se ha liberado.
+
+::: {#def-antiderivada}
+## Antiderivada
+$F$ es una **antiderivada** de $f$ en un intervalo si $F'(x)=f(x)$ en todo el intervalo. Si $F$ es una antiderivada, todas las demás son de la forma $F(x)+C$, y se escribe
+$$\int f(x)\,dx=F(x)+C.$$
+:::
+
+Que dos antiderivadas difieran en una constante es consecuencia del teorema del valor medio: una función con derivada cero en un intervalo es constante.
+
+## Tabla básica
+
+$$\begin{aligned}
+\int x^n\,dx&=\frac{x^{n+1}}{n+1}+C\ (n\neq-1), & \int\frac1x\,dx&=\ln|x|+C, & \int e^{kx}\,dx&=\frac1ke^{kx}+C,\\
+\int\cos x\,dx&=\operatorname{sen}x+C, & \int\operatorname{sen}x\,dx&=-\cos x+C, & \int\frac{dx}{1+x^2}&=\arctan x+C.
+\end{aligned}$$
+Cada fórmula se comprueba derivando el lado derecho. La integral de una suma es la suma de las integrales, y las constantes salen de la integral.
+
+## Problemas de valor inicial
+
+Si se conoce $F'=f$ y además un valor, $F(t_0)=y_0$, la constante queda determinada.
+
+::: {.desplegable titulo="Ejemplo: liberación desde un parche"}
+Un parche libera fármaco a razón de $r(t)=6e^{-0.5t}$ mg/h. La cantidad liberada $Q(t)$ cumple $Q'(t)=6e^{-0.5t}$ y $Q(0)=0$. Entonces
+$$Q(t)=-12e^{-0.5t}+C,\qquad Q(0)=-12+C=0\Rightarrow C=12,$$
+y $Q(t)=12\left(1-e^{-0.5t}\right)$. A las 2 h se han liberado $7.59$ mg; en total se liberarán, a lo sumo, 12 mg.
+:::
+
+## Explore. La familia de antiderivadas
+
+La curva clara es la rapidez $Q'(t)=6e^{-0.5t}$. La oscura es una antiderivada, $Q(t)=12(1-e^{-0.5t})+C$. La tangente muestra su pendiente.
+
+::: {.grafica f="12*(1-exp(-0.5*x))+C" g="6*exp(-0.5*x)" tangente="t" controles="C: -4, 0, 4, 0.5; t: 0, 2, 10, 0.01" etiquetas="C: Constante, C; t: Tiempo, t" x="-0.5,10" y="-5,17" desde="0" ejes="t (h), mg"}
+:::
+
+1. Al cambiar $C$, ¿cambia la pendiente de la curva oscura en un mismo $t$?
+2. ¿Qué valor de $C$ corresponde a un parche nuevo?
+
+::: {.desplegable titulo="Respuestas"}
+1. No: todas las curvas de la familia son traslaciones verticales y tienen la misma pendiente, igual a la altura de la curva clara.
+2. $C=0$, porque al inicio no se ha liberado nada.
+:::
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\int\left(3x^2-\frac4x+e^{2x}\right)dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    $x^3-4\ln|x|+\frac12e^{2x}+C$.
+    :::
+
+2.  Resuelva $f'(x)=\sqrt x$, $f(4)=10$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=\frac23x^{3/2}+C$; $f(4)=\frac{16}3+C=10$, así que $C=\frac{14}3$.
+    :::
+
+3.  Un objeto cae con velocidad $v(t)=-9.8t$ m/s desde 50 m. ¿Cuándo llega al suelo?
+
+    ::: {.desplegable titulo="Solución"}
+    $s(t)=50-4.9t^2$; $s(t)=0$ en $t=\sqrt{50/4.9}\approx3.19$ s.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Integrar es invertir la derivación: de la rapidez se recupera la cantidad, salvo una constante, que fija una condición inicial.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 4.1. ¿Es bioequivalente el genérico?](problema-4-bioequivalencia.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.3. Sumas de Riemann y la integral definida](u4-riemann.qmd){.siguiente}
+:::

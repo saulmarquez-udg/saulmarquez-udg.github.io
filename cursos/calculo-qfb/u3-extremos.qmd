@@ -1,0 +1,93 @@
+---
+title: "3.7. Extremos, valor medio y criterio de la primera derivada"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "Máximos y mínimos, puntos críticos, el teorema del valor medio y el tiempo en que se alcanza la concentración máxima."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+¿Cuándo alcanza un fármaco su concentración máxima? ¿Cuál es la mayor? Las preguntas de máximos y mínimos se responden con la derivada.
+
+::: {#def-extremos}
+## Extremos
+$f$ tiene un **máximo absoluto** en $c$ si $f(c)\geq f(x)$ para todo $x$ del dominio, y un **máximo local** si eso ocurre para los $x$ cercanos a $c$. Los mínimos se definen igual. Un **punto crítico** es un $c$ del dominio con $f'(c)=0$ o donde $f'(c)$ no existe.
+:::
+
+::: {#thm-fermat}
+## Teorema de Fermat
+Si $f$ tiene un extremo local en $c$ y $f'(c)$ existe, entonces $f'(c)=0$.
+:::
+
+El recíproco es falso: $x^3$ tiene derivada cero en $0$ y no tiene extremo ahí.
+
+## El método del intervalo cerrado
+
+Una función continua en $[a,b]$ siempre alcanza un máximo y un mínimo absolutos (teorema del valor extremo). Para encontrarlos, se evalúa $f$ en los puntos críticos dentro de $(a,b)$ y en los extremos $a$ y $b$; el mayor valor es el máximo y el menor, el mínimo.
+
+## El teorema del valor medio
+
+::: {#thm-tvm}
+## Teorema del valor medio
+Si $f$ es continua en $[a,b]$ y derivable en $(a,b)$, existe $c\in(a,b)$ con
+$$f'(c)=\frac{f(b)-f(a)}{b-a}.$$
+:::
+
+En algún instante, la rapidez instantánea es igual a la rapidez promedio. Si un fármaco pasa de 12 a 4 mg/L en 4 horas, en algún momento se eliminaba exactamente a 2 mg/L por hora. Una consecuencia clave: **si $f'>0$ en un intervalo, $f$ es creciente ahí; si $f'<0$, es decreciente.**
+
+## Criterio de la primera derivada
+
+En un punto crítico $c$: si $f'$ pasa de positiva a negativa, hay un máximo local; si pasa de negativa a positiva, un mínimo local; si no cambia de signo, no hay extremo.
+
+::: {.desplegable titulo="Ejemplo: el tiempo de concentración máxima"}
+Con el modelo de Bateman, $C(t)=A\left(e^{-kt}-e^{-k_at}\right)$ con $k_a>k$,
+$$C'(t)=A\left(-ke^{-kt}+k_ae^{-k_at}\right)=0\iff e^{(k_a-k)t}=\frac{k_a}k\iff t_{\max}=\frac{\ln(k_a/k)}{k_a-k}.$$
+Antes de $t_{\max}$, $C'>0$ (domina la absorción) y después $C'<0$ (domina la eliminación): es un máximo. Con $k_a=1.2$ y $k=0.2$ h$^{-1}$, $t_{\max}=\ln6\approx1.79$ h.
+:::
+
+## Explore. Busque la tangente horizontal
+
+::: {.grafica f="10*(exp(-0.2*x)-exp(-a*x))" tangente="t" controles="a: 0.4, 1.2, 3, 0.05; t: 0, 3, 16, 0.01" etiquetas="a: Constante de absorción, ka; t: Tiempo, t" x="-0.5,16" y="-0.5,9" desde="0" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $k_a=1.2$, mueva $t$ hasta que la tangente quede horizontal. ¿Coincide con $1.79$ h?
+2. ¿Qué signo tiene la pendiente antes y después de ese instante?
+3. ¿Cómo cambia $t_{\max}$ si la absorción es más lenta?
+
+::: {.desplegable titulo="Respuestas"}
+1. Sí: la pendiente se anula cerca de $t=1.79$ h.
+2. Positiva antes, negativa después: es un máximo.
+3. Aumenta: con $k_a=0.4$, $t_{\max}=\frac{\ln2}{0.2}\approx3.47$ h, y el pico es más bajo.
+:::
+
+## Ejercicios
+
+1.  Encuentre los extremos absolutos de $f(x)=x^3-3x^2+1$ en $[-1,4]$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f'(x)=3x(x-2)=0$ en $x=0,2$. Valores: $f(-1)=-3$, $f(0)=1$, $f(2)=-3$, $f(4)=17$. Máximo 17 en $x=4$; mínimo $-3$ en $x=-1$ y en $x=2$.
+    :::
+
+2.  Determine dónde crece y dónde decrece $C(t)=20te^{-0.5t}$, y su máximo.
+
+    ::: {.desplegable titulo="Solución"}
+    $C'(t)=20e^{-0.5t}(1-0.5t)$: crece en $(0,2)$ y decrece en $(2,\infty)$. El máximo es $C(2)=40e^{-1}\approx14.7$.
+    :::
+
+3.  Verifique el teorema del valor medio para $f(x)=\sqrt x$ en $[0,4]$.
+
+    ::: {.desplegable titulo="Solución"}
+    La pendiente promedio es $\frac{2-0}4=\frac12$; $f'(c)=\frac1{2\sqrt c}=\frac12$ da $c=1\in(0,4)$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Los extremos de una función derivable están donde la tangente es horizontal o en los bordes del intervalo. El signo de la derivada dice dónde sube y dónde baja la función, y con él se distingue un máximo de un mínimo.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 3.6. La regla de L'Hôpital](u3-lhopital.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.8. Concavidad y el criterio de la segunda derivada](nota-concavidad.qmd){.siguiente}
+:::

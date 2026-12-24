@@ -1,0 +1,86 @@
+---
+title: "2.3. Leyes de los límites y formas indeterminadas"
+subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
+description: "Sustitución directa, el teorema del emparedado, límites trigonométricos y técnicas algebraicas para resolver la forma 0/0."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Estimar un límite con una tabla o una gráfica da una idea, pero no una certeza. Las **leyes de los límites** permiten calcularlos con exactitud.
+
+::: {#thm-leyes}
+## Leyes de los límites
+Si $\lim_{x\to a}f(x)=L$ y $\lim_{x\to a}g(x)=M$, entonces
+$$\lim(f\pm g)=L\pm M,\qquad\lim(cf)=cL,\qquad\lim(fg)=LM,\qquad\lim\frac fg=\frac LM\ \text{ si }M\neq0,$$
+y $\lim\sqrt[n]{f}=\sqrt[n]L$ cuando la raíz está definida.
+:::
+
+De estas leyes se sigue la **sustitución directa**: si $f$ es un polinomio, una función racional con denominador distinto de cero en $a$, o se construye con exponenciales, logaritmos y trigonométricas en su dominio, entonces $\lim_{x\to a}f(x)=f(a)$.
+
+## La forma indeterminada $\frac00$
+
+Si la sustitución da $\frac00$, el límite puede valer cualquier cosa: hay que transformar la expresión.
+
+- **Factorizar y cancelar**: $\displaystyle\lim_{x\to3}\frac{x^2-9}{x-3}=\lim_{x\to3}(x+3)=6$.
+- **Racionalizar**: $\displaystyle\lim_{x\to0}\frac{\sqrt{x+4}-2}x=\lim_{x\to0}\frac{x}{x\left(\sqrt{x+4}+2\right)}=\frac14$.
+- **Simplificar fracciones compuestas**: $\displaystyle\lim_{h\to0}\frac{\frac1{2+h}-\frac12}h=\lim_{h\to0}\frac{-1}{2(2+h)}=-\frac14$.
+
+Cancelar $x-3$ es válido porque el límite sólo depende de los valores con $x\neq3$.
+
+## El teorema del emparedado y los límites trigonométricos
+
+::: {#thm-emparedado}
+## Teorema del emparedado
+Si $g(x)\leq f(x)\leq h(x)$ cerca de $a$ y $\lim g=\lim h=L$, entonces $\lim f=L$.
+:::
+
+Con él se demuestra que $\lim_{x\to0}x^2\operatorname{sen}\frac1x=0$, porque $-x^2\leq x^2\operatorname{sen}\frac1x\leq x^2$, y el límite trigonométrico fundamental:
+$$\lim_{x\to0}\frac{\operatorname{sen}x}x=1\qquad(x\text{ en radianes}).$$
+
+## Explore. Un emparedado
+
+La curva oscila entre las dos parábolas $\pm x^2$, que la aprietan contra el cero.
+
+::: {.grafica f="x^2*sin(1/x)" g="x^2" h="-x^2" x="-0.5,0.5" y="-0.25,0.25" ejes="x, y"}
+:::
+
+1. ¿Qué le pasa a la oscilación cerca de $x=0$?
+2. ¿Por qué no basta la sustitución directa para calcular el límite?
+
+::: {.desplegable titulo="Respuestas"}
+1. Se vuelve infinitamente rápida, pero su amplitud se reduce a cero, porque está atrapada entre $-x^2$ y $x^2$.
+2. Porque la función no está definida en $0$ y $\operatorname{sen}\frac1x$ no tiene límite; es el factor $x^2$ el que decide.
+:::
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\lim_{x\to2}\frac{x^2-5x+6}{x^2-4}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{(x-2)(x-3)}{(x-2)(x+2)}=\frac{x-3}{x+2}\to-\frac14$.
+    :::
+
+2.  Calcule $\displaystyle\lim_{x\to9}\frac{3-\sqrt x}{9-x}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $9-x=(3-\sqrt x)(3+\sqrt x)$, así que el cociente es $\frac1{3+\sqrt x}\to\frac16$.
+    :::
+
+3.  Calcule $\displaystyle\lim_{x\to0}\frac{\operatorname{sen}4x}{x}$ y $\displaystyle\lim_{x\to0}\frac{1-\cos x}{x^2}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{\operatorname{sen}4x}x=4\cdot\frac{\operatorname{sen}4x}{4x}\to4$. Para el segundo, multiplicando por $1+\cos x$: $\frac{\operatorname{sen}^2x}{x^2(1+\cos x)}\to\frac12$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Cuando la sustitución directa funciona, el límite es el valor de la función. Cuando da $\frac00$, hay que factorizar, racionalizar o simplificar, o acotar la función entre otras dos.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 2.2. Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.4. Límites infinitos, límites al infinito y asíntotas](u2-infinito.qmd){.siguiente}
+:::

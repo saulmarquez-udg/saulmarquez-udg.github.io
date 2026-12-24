@@ -1,0 +1,100 @@
+---
+title: "2.5. Continuidad y el teorema del valor intermedio"
+subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
+description: "Qué significa que una función sea continua, los tipos de discontinuidad y cómo el teorema del valor intermedio garantiza soluciones."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Intuitivamente, una función es continua si su gráfica se puede trazar sin levantar el lápiz. La concentración de un fármaco en sangre durante una infusión es continua; la cantidad de fármaco en el cuerpo justo al administrar un bolo intravenoso da un salto.
+
+::: {#def-continuidad}
+## Continuidad
+Una función $f$ es **continua en $a$** si
+$$\lim_{x\to a}f(x)=f(a).$$
+Esto exige tres cosas: que $f(a)$ exista, que el límite exista y que ambos coincidan. Es **continua en un intervalo** si lo es en cada punto del intervalo.
+:::
+
+Polinomios, funciones racionales, raíces, exponenciales, logaritmos y trigonométricas son continuos en su dominio, y también lo son sus sumas, productos, cocientes (donde el denominador no se anula) y composiciones.
+
+## Tipos de discontinuidad
+
+- **Removible**: el límite existe pero no coincide con $f(a)$, o $f(a)$ no está definido. Ejemplo: $\frac{x^2-1}{x-1}$ en $x=1$; se repara definiendo $f(1)=2$.
+- **De salto**: los límites laterales existen pero son distintos. Ejemplo: la cantidad de fármaco en el cuerpo con bolos repetidos.
+- **Infinita**: algún límite lateral es $\pm\infty$. Ejemplo: $\frac1{x-2}$ en $x=2$.
+
+## Explore 1. Una función por partes
+
+La función vale $x^2$ para $x<1$ y $ax+b$ para $x\geq1$. Ajuste $a$ y $b$ para que no haya salto.
+
+::: {.grafica f="x^2*sqrt(1-x)/sqrt(1-x)" g="(a*x+b)*sqrt(x-1)/sqrt(x-1)" controles="a: -2, 1, 4, 0.1; b: -3, 1, 3, 0.1" x="-2,3" y="-1,6" ejes="x, y"}
+:::
+
+1. ¿Qué condición deben cumplir $a$ y $b$ para que la función sea continua en $x=1$?
+2. ¿Qué valores hacen que, además, la unión no tenga pico?
+
+::: {.desplegable titulo="Respuestas"}
+1. El valor de la recta en $1$ debe ser $1^2=1$: $a+b=1$.
+2. $a=2$ y $b=-1$: la recta es entonces la tangente a la parábola en $x=1$. Se volverá a esto al estudiar la derivabilidad.
+:::
+
+## El teorema del valor intermedio
+
+::: {#thm-tvi}
+## Teorema del valor intermedio
+Si $f$ es continua en $[a,b]$ y $N$ está entre $f(a)$ y $f(b)$, entonces existe $c\in(a,b)$ con $f(c)=N$.
+:::
+
+Una consecuencia práctica: si $f(a)$ y $f(b)$ tienen signos opuestos, $f$ tiene una raíz en $(a,b)$. El **método de bisección** aprovecha esto: se parte el intervalo a la mitad, se conserva la mitad donde cambia el signo y se repite. Cada paso reduce el error a la mitad.
+
+::: {.desplegable titulo="Ejemplo: una ecuación sin fórmula"}
+La ecuación $e^{-x}=x$ no se puede despejar. Con $f(x)=e^{-x}-x$, se tiene $f(0)=1>0$ y $f(1)=e^{-1}-1<0$, así que hay una raíz en $(0,1)$. Bisectando: $f(0.5)>0$, $f(0.75)<0$, $f(0.625)<0$, $f(0.5625)>0$… La raíz es $x\approx0.567$.
+:::
+
+## Explore 2. Bisección
+
+Mueva $c$ para acorralar la raíz de $f(x)=x^3+x-1$: observe el signo de $f(c)$ con la recta tangente como referencia.
+
+::: {.grafica f="x^3+x-1" tangente="c" controles="c: 0, 0.5, 1, 0.001" x="-0.2,1.2" y="-1.2,1.2" ejes="x, y"}
+:::
+
+1. ¿Por qué el teorema garantiza una raíz en $[0,1]$?
+2. Encuentre la raíz con dos decimales.
+
+::: {.desplegable titulo="Respuestas"}
+1. $f$ es continua (es un polinomio), $f(0)=-1<0$ y $f(1)=1>0$.
+2. $x\approx0.68$: $f(0.68)\approx-0.006$ y $f(0.69)\approx0.019$.
+:::
+
+## Ejercicios
+
+1.  ¿Qué valor debe tener $f(3)$ para que $f(x)=\dfrac{x^2-9}{x-3}$ sea continua en $3$?
+
+    ::: {.desplegable titulo="Solución"}
+    $f(3)=\lim_{x\to3}(x+3)=6$.
+    :::
+
+2.  Clasifique las discontinuidades de $f(x)=\dfrac{x-2}{x^2-4}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=\frac1{x+2}$ para $x\neq2$. En $x=2$ es removible (el límite es $\frac14$); en $x=-2$ es infinita.
+    :::
+
+3.  Una temperatura de almacenamiento pasa de 2 °C a las 6 h a 9 °C a las 14 h. Explique por qué en algún momento fue exactamente 8 °C.
+
+    ::: {.desplegable titulo="Solución"}
+    La temperatura es una función continua del tiempo y $8$ está entre $2$ y $9$; por el teorema del valor intermedio existe un instante entre las 6 y las 14 h en el que vale 8 °C.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Continua significa que el límite coincide con el valor. Las funciones continuas no saltan, y por eso toman todos los valores intermedios: ésa es la base de los métodos para localizar raíces.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 2.4. Límites infinitos, límites al infinito y asíntotas](u2-infinito.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.6. Sucesiones y dosis repetidas](u2-dosis.qmd){.siguiente}
+:::

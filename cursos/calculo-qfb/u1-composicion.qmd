@@ -1,0 +1,82 @@
+---
+title: "1.6. Operaciones, composición e inversas"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Cómo se combinan las funciones, qué es una composición y cuándo una función tiene inversa."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+## Operaciones y composición
+
+Las funciones se suman, restan, multiplican y dividen punto a punto: $(f+g)(x)=f(x)+g(x)$, $(fg)(x)=f(x)g(x)$, y $\left(\frac fg\right)(x)=\frac{f(x)}{g(x)}$ donde $g(x)\neq0$. El dominio es la intersección de los dominios, sin los ceros del denominador.
+
+::: {#def-composicion}
+## Composición
+La **composición** de $f$ con $g$ es $(f\circ g)(x)=f(g(x))$: primero se aplica $g$ y al resultado se le aplica $f$. Su dominio son los $x$ del dominio de $g$ tales que $g(x)$ está en el dominio de $f$.
+:::
+
+Una cadena de cálculos de farmacia es una composición. Si la dosis de un antibiótico es de 15 mg por kilogramo, $D(w)=15w$, y la suspensión contiene 250 mg en 5 mL, el volumen que se mide es $V(D)=\frac D{50}$ mL. Entonces
+$$(V\circ D)(w)=\frac{15w}{50}=0.3w\ \text{mL}:$$
+un paciente de 20 kg necesita 6 mL.
+
+## Funciones inyectivas e inversas
+
+::: {#def-inversa}
+## Inyectividad e inversa
+$f$ es **inyectiva** si valores distintos de $x$ dan valores distintos de $f(x)$; en la gráfica, **ninguna recta horizontal la corta más de una vez**. Si $f$ es inyectiva, su **inversa** $f^{-1}$ deshace lo que hace $f$:
+$$f^{-1}(y)=x\iff f(x)=y.$$
+:::
+
+Para encontrar la inversa se despeja $x$ de $y=f(x)$. La gráfica de $f^{-1}$ es el reflejo de la de $f$ respecto a la recta $y=x$.
+
+La inversa responde la pregunta al revés. Si un cultivo duplica su número cada 20 minutos, $N(t)=N_0\,2^{t/20}$ dice cuántas bacterias hay a los $t$ minutos; su inversa,
+$$t(N)=20\log_2\frac N{N_0},$$
+dice cuánto tiempo tarda en llegar a $N$. Para multiplicarse por mil hacen falta $20\log_21000\approx199$ minutos.
+
+## Explore. Una función y su inversa
+
+La primera curva es $f(x)=\frac{2x+1}{x+3}$ con $0\leq x\leq3$; la tenue es la recta $y=x$, y la segunda curva es la inversa, definida en el rango de $f$, que es $\left[\frac13,\frac76\right]$.
+
+::: {.grafica f="(2*x+1)/(x+3)" g="(1-3*x)/(x-2)*sqrt((x-1/3)*(7/6-x))/sqrt((x-1/3)*(7/6-x))" tenue="x" x="-0.3,3.2" y="-0.3,3.2" desde="0" hasta="3" iguales="si" ejes="x, y"}
+:::
+
+1. Verifique despejando que la inversa es $f^{-1}(y)=\frac{1-3y}{y-2}$.
+2. ¿Por qué la gráfica de $f$ nunca alcanza la altura $2$?
+
+::: {.desplegable titulo="Respuestas"}
+1. De $y(x+3)=2x+1$ se obtiene $x(y-2)=1-3y$, es decir, $x=\frac{1-3y}{y-2}$.
+2. Porque $y=2$ daría $0=1-6$ al despejar: $2$ no está en el rango de $f$, y por eso $f^{-1}$ no está definida en $2$ (tiene ahí una asíntota vertical).
+:::
+
+## Ejercicios
+
+1.  Si $f(x)=\sqrt x$ y $g(x)=x^2-4$, encuentre $f\circ g$ y $g\circ f$ con sus dominios.
+
+    ::: {.desplegable titulo="Solución"}
+    $(f\circ g)(x)=\sqrt{x^2-4}$, con dominio $|x|\geq2$. $(g\circ f)(x)=(\sqrt x)^2-4=x-4$, con dominio $x\geq0$ (porque primero se aplica $\sqrt x$).
+    :::
+
+2.  Escriba $h(x)=e^{-0.2x^2}$ como composición de dos funciones más simples.
+
+    ::: {.desplegable titulo="Solución"}
+    $h=f\circ g$ con $g(x)=-0.2x^2$ y $f(u)=e^u$. Hay otras descomposiciones válidas.
+    :::
+
+3.  Encuentre la inversa de $f(x)=(x-1)^2$ restringida a $x\geq1$.
+
+    ::: {.desplegable titulo="Solución"}
+    En $x\geq1$, $x-1\geq0$, así que $y=(x-1)^2$ da $x-1=\sqrt y$ y $f^{-1}(y)=1+\sqrt y$, para $y\geq0$. Sin la restricción $f$ no es inyectiva.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La composición encadena procesos; la inversa recorre un proceso al revés. Sólo las funciones inyectivas tienen inversa, a veces después de restringir su dominio.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 1.5. Transformaciones de funciones](transformaciones.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.7. Funciones algebraicas](u1-algebraicas.qmd){.siguiente}
+:::

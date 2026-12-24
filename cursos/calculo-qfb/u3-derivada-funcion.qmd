@@ -1,0 +1,94 @@
+---
+title: "3.2. La derivada como función"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "De la derivada en un punto a la función derivada: notación, unidades, derivabilidad y cómo leer la gráfica de f' a partir de la de f."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+En la entrada anterior se calculó la rapidez de cambio en un instante. Si se hace en cada instante, se obtiene una nueva función: la **derivada**.
+
+::: {#def-derivada-funcion}
+## Función derivada
+La derivada de $f$ es la función
+$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}h,$$
+definida en los puntos donde el límite existe. También se escribe $\dfrac{df}{dx}$, $\dfrac{dy}{dx}$ o $Df(x)$.
+:::
+
+::: {.desplegable titulo="Ejemplo: la derivada de x² con la definición"}
+$$\frac{(x+h)^2-x^2}h=\frac{2xh+h^2}h=2x+h\xrightarrow[h\to0]{}2x.$$
+Por lo tanto, $f'(x)=2x$: la pendiente de la parábola en cada punto es el doble de la abscisa.
+:::
+
+## Unidades
+
+La derivada tiene las unidades de $f$ divididas entre las de $x$. Si $C(t)$ está en mg/L y $t$ en horas, $C'(t)$ está en mg/L por hora. Para $C(t)=20te^{-0.5t}$ se tiene (con las reglas de la siguiente entrada)
+$$C'(t)=20e^{-0.5t}(1-0.5t),$$
+así que $C'(1)\approx6.07$ mg/L/h, porque la concentración aún sube, y $C'(4)\approx-2.71$ mg/L/h, porque ya baja.
+
+## Explore. La gráfica de f'
+
+La curva oscura es $f(x)=x^3-3x$ y la clara, $f'(x)=3x^2-3$. Mueva el punto de tangencia.
+
+::: {.grafica f="x^3-3*x" g="3*x^2-3" tangente="a" controles="a: -2.2, -1.5, 2.2, 0.01" etiquetas="a: Punto de tangencia, a" x="-2.5,2.5" y="-4,6" ejes="x, y"}
+:::
+
+1. Compare la pendiente de la tangente con la altura de la curva clara en el mismo $x$.
+2. ¿Dónde es $f'$ negativa? ¿Qué hace $f$ ahí?
+3. ¿Qué pasa con $f$ donde $f'$ corta el eje $x$?
+
+::: {.desplegable titulo="Respuestas"}
+1. Coinciden: la altura de $f'$ en $a$ es la pendiente de $f$ en $a$.
+2. En $(-1,1)$; ahí $f$ decrece.
+3. En $x=\pm1$ la tangente es horizontal: $f$ tiene un máximo local en $-1$ y un mínimo local en $1$.
+:::
+
+## Derivabilidad
+
+$f$ es **derivable en $a$** si $f'(a)$ existe. Una función deja de ser derivable en:
+
+- una **esquina**, como $|x|$ en $0$, donde las pendientes laterales son $-1$ y $1$;
+- una **tangente vertical**, como $\sqrt[3]x$ en $0$;
+- una **discontinuidad**.
+
+::: {#thm-derivable-continua}
+## Derivable implica continua
+Si $f$ es derivable en $a$, entonces es continua en $a$. El recíproco es falso: $|x|$ es continua en $0$ pero no derivable.
+:::
+
+## Derivadas de orden superior
+
+La derivada de $f'$ es la **segunda derivada**, $f''$. Si $s(t)$ es una posición, $s'$ es la velocidad y $s''$ la aceleración. Para una concentración, $C''$ dice si la rapidez de cambio aumenta o disminuye; su signo da la concavidad, como se verá en la entrada 3.8.
+
+## Ejercicios
+
+1.  Con la definición, encuentre la derivada de $f(x)=\dfrac1x$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{\frac1{x+h}-\frac1x}h=\frac{-1}{x(x+h)}\to-\frac1{x^2}$.
+    :::
+
+2.  $V(T)$ es el volumen de un gas en mL y $T$ la temperatura en °C. ¿Qué significa $V'(25)=0.37$?
+
+    ::: {.desplegable titulo="Solución"}
+    Que a 25 °C el volumen aumenta a razón de 0.37 mL por grado: un grado más eleva el volumen aproximadamente 0.37 mL.
+    :::
+
+3.  ¿Dónde no es derivable $f(x)=|x^2-4|$?
+
+    ::: {.desplegable titulo="Solución"}
+    En $x=\pm2$, donde la gráfica forma esquinas (las pendientes laterales son $\mp4$ y $\pm4$).
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La derivada es una función cuyo valor en cada punto es la pendiente de $f$ ahí. Su signo dice si $f$ sube o baja, y sus unidades son las de $f$ por unidad de $x$.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 3.1. La derivada como rapidez de cambio](leccion-derivada.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.3. Reglas de derivación](u3-reglas.qmd){.siguiente}
+:::

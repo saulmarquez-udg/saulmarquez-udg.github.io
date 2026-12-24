@@ -55,7 +55,7 @@ Muchos modelos del curso se deducen de un principio muy simple: la rapidez de ca
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos: este modelo no sirve para decidir tratamientos.*
 
 ::: {.pasos}
-[Anterior: 4.2. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd){.anterior}
+[Anterior: 4.9. Integrales impropias: el AUC hasta el infinito](u4-impropias.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: 5.2. Eliminación de un fármaco](farmaco.qmd){.siguiente}
+[Siguiente: 5.2. Ecuaciones diferenciales: conceptos básicos](u5-conceptos.qmd){.siguiente}
 :::

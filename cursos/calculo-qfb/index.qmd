@@ -15,32 +15,65 @@ Las aplicaciones acompañan a la teoría desde el principio. Cada unidad parte d
 
 ## Notas del curso
 
-Cada unidad abre con un problema de la profesión, con gráficas que usted puede modificar. Las respuestas se abren con un clic, para que usted las intente primero.
+El curso completo está organizado en entradas cortas, en el orden en que se estudian los temas. Cada unidad abre con un problema de la profesión; las entradas siguientes desarrollan la teoría con definiciones, teoremas, ejemplos y gráficas que usted puede modificar. Las respuestas y soluciones se abren con un clic, para que usted las intente primero.
 
 ### Unidad 1. Funciones y sus gráficas
 
 - [1.1. ¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd)
-- [1.2. Transformaciones de funciones](transformaciones.qmd)
+- [1.2. El concepto de función](u1-funcion.qmd)
+- [1.3. Dominio y rango](u1-dominio.qmd)
+- [1.4. Propiedades de las gráficas](u1-propiedades.qmd)
+- [1.5. Transformaciones de funciones](transformaciones.qmd)
+- [1.6. Operaciones, composición e inversas](u1-composicion.qmd)
+- [1.7. Funciones algebraicas](u1-algebraicas.qmd)
+- [1.8. Exponenciales y logaritmos](u1-exponenciales.qmd)
+- [1.9. Funciones trigonométricas e hiperbólicas](u1-trigonometricas.qmd)
+- [1.10. Modelos en forma de S: logístico, Gompertz y Hill](u1-modelos.qmd)
 
 ### Unidad 2. Límites y continuidad
 
 - [2.1. ¿A dónde llega la concentración, y con qué rapidez sube?](problema-2-lidocaina.qmd)
 - [2.2. Interpretación geométrica del límite y su definición intuitiva](nota-1-limites.qmd)
+- [2.3. Leyes de los límites y formas indeterminadas](u2-leyes.qmd)
+- [2.4. Límites infinitos, límites al infinito y asíntotas](u2-infinito.qmd)
+- [2.5. Continuidad y el teorema del valor intermedio](u2-continuidad.qmd)
+- [2.6. Sucesiones y dosis repetidas](u2-dosis.qmd)
 
 ### Unidad 3. Derivadas y sus aplicaciones
 
 - [3.1. La derivada como rapidez de cambio](leccion-derivada.qmd)
-- [3.2. Concavidad y el criterio de la segunda derivada](nota-concavidad.qmd)
+- [3.2. La derivada como función](u3-derivada-funcion.qmd)
+- [3.3. Reglas de derivación](u3-reglas.qmd)
+- [3.4. Regla de la cadena, derivación implícita y razones relacionadas](u3-cadena.qmd)
+- [3.5. Derivadas de funciones trascendentes](u3-trascendentes.qmd)
+- [3.6. La regla de L'Hôpital](u3-lhopital.qmd)
+- [3.7. Extremos, valor medio y criterio de la primera derivada](u3-extremos.qmd)
+- [3.8. Concavidad y el criterio de la segunda derivada](nota-concavidad.qmd)
+- [3.9. Problemas de optimización](u3-optimizacion.qmd)
+- [3.10. Aproximaciones: linealización, Newton y Taylor](u3-aproximaciones.qmd)
 
 ### Unidad 4. Integrales y sus aplicaciones
 
 - [4.1. ¿Es bioequivalente el genérico?](problema-4-bioequivalencia.qmd)
-- [4.2. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd)
+- [4.2. Antiderivadas y problemas de valor inicial](u4-antiderivadas.qmd)
+- [4.3. Sumas de Riemann y la integral definida](u4-riemann.qmd)
+- [4.4. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd)
+- [4.5. Integración por sustitución](u4-sustitucion.qmd)
+- [4.6. Integración por partes](u4-partes.qmd)
+- [4.7. Área entre curvas y valor promedio](u4-area.qmd)
+- [4.8. Integración numérica: el AUC a partir de datos](u4-trapecio.qmd)
+- [4.9. Integrales impropias: el AUC hasta el infinito](u4-impropias.qmd)
 
 ### Unidad 5. Ecuaciones diferenciales
 
 - [5.1. Una arritmia a las dos de la madrugada](problema-5-arritmia.qmd)
-- [5.2. Eliminación de un fármaco](farmaco.qmd)
+- [5.2. Ecuaciones diferenciales: conceptos básicos](u5-conceptos.qmd)
+- [5.3. Ecuaciones separables](u5-separables.qmd)
+- [5.4. Farmacocinética de primer orden](farmaco.qmd)
+- [5.5. Modelos de la forma y' = k(M − y)](u5-aplicaciones.qmd)
+- [5.6. Métodos numéricos: Euler y Euler mejorado](u5-euler.qmd)
+- [5.7. Ecuaciones lineales: absorción oral y mezclas](u5-lineales.qmd)
+- [5.8. Eliminación saturable y ecuaciones autónomas](u5-michaelis.qmd)
 
 ## Programa
 
@@ -49,8 +82,8 @@ Cada unidad abre con un problema de la profesión, con gráficas que usted puede
 | 1. Funciones y sus gráficas | Dominio y rango, transformaciones, composición, funciones inversas; familias algebraicas, exponenciales, logarítmicas, trigonométricas e hiperbólicas | 1 a 3 |
 | 2. Límites y continuidad | Idea de límite, límites laterales, leyes y formas indeterminadas, asíntotas, continuidad | 3 a 5 |
 | 3. Derivadas y sus aplicaciones | Definición, reglas de derivación, regla de L'Hôpital, máximos y mínimos, concavidad y trazado de curvas | 6 a 9 |
-| 4. Integrales y sus aplicaciones | Antiderivadas, sustitución e integración por partes, teorema fundamental, área bajo la curva (AUC), integrales impropias | 10 a 14 |
-| 5. Ecuaciones diferenciales | Ecuaciones separables; eliminación e infusión de fármacos, enfriamiento, cinética química y crecimiento logístico | 15 |
+| 4. Integrales y sus aplicaciones | Antiderivadas, sumas de Riemann, teorema fundamental, sustitución e integración por partes, área entre curvas, integración numérica (AUC), integrales impropias | 10 a 14 |
+| 5. Ecuaciones diferenciales | Campos de pendientes, ecuaciones separables y lineales, método de Euler; farmacocinética, enfriamiento, cinética química, crecimiento logístico y eliminación saturable | 15 |
 
 : Distribución aproximada del semestre. La semana 16 se dedica a proyectos y evaluación.
 

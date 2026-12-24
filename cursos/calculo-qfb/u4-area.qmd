@@ -1,0 +1,84 @@
+---
+title: "4.7. Área entre curvas y valor promedio"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "Áreas entre dos gráficas, el valor promedio de una función y la concentración promedio durante un intervalo de dosificación."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+## Área entre curvas
+
+Si $f(x)\geq g(x)$ en $[a,b]$, el área de la región entre las gráficas es
+$$A=\int_a^b\big(f(x)-g(x)\big)\,dx.$$
+Cada rectángulo delgado tiene altura $f(x)-g(x)$, la curva de arriba menos la de abajo. Si las curvas se cruzan, se divide el intervalo en los puntos de corte y se integra $|f-g|$.
+
+::: {.desplegable titulo="Ejemplo: entre una raíz y una recta"}
+$y=\sqrt x$ y $y=\frac x2$ se cortan en $x=0$ y $x=4$, y en medio la raíz está arriba. El área es
+$$\int_0^4\left(\sqrt x-\frac x2\right)dx=\left[\frac23x^{3/2}-\frac{x^2}4\right]_0^4=\frac{16}3-4=\frac43.$$
+:::
+
+En farmacia, el área entre las curvas de dos formulaciones mide la diferencia de exposición entre ellas, y el área entre una curva de concentración y la concentración mínima eficaz mide la "exposición útil".
+
+## Valor promedio
+
+::: {#def-promedio}
+## Valor promedio de una función
+El valor promedio de $f$ en $[a,b]$ es
+$$\bar f=\frac1{b-a}\int_a^bf(x)\,dx.$$
+:::
+
+Es la altura del rectángulo con base $[a,b]$ que tiene la misma área que la región bajo la curva. Por el **teorema del valor medio para integrales**, si $f$ es continua, existe $c\in[a,b]$ con $f(c)=\bar f$.
+
+::: {.desplegable titulo="Ejemplo: la concentración promedio entre dosis"}
+Si entre dos dosis la concentración es $C(t)=10e^{-0.2t}$ mg/L durante $\tau=6$ h,
+$$\bar C=\frac16\int_0^610e^{-0.2t}\,dt=\frac{50\left(1-e^{-1.2}\right)}6\approx5.82\ \text{mg/L}.$$
+La concentración promedio en el estado estacionario es $\frac{\mathrm{AUC}_\tau}\tau$; es la cifra que se compara con el intervalo terapéutico.
+:::
+
+## Explore. Área entre dos formulaciones
+
+Ambas formulaciones liberan la misma dosis; la oscura se absorbe más rápido que la clara. La lectura da el área bajo cada una y su cociente.
+
+::: {.grafica f="60*(exp(-0.35*x)-exp(-1.8*x))" g="48.3333*a/(a-0.35)*(exp(-0.35*x)-exp(-a*x))" integral="0, b" controles="a: 0.5, 0.8, 1.7, 0.05; b: 0, 6, 24, 0.1" etiquetas="a: Absorción de la formulación clara, ka; b: Tiempo en horas, b" nombre="la oscura" nombre2="la clara" unidades-area="mg·h/L" x="-0.5,24" y="-2,45" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $b=24$, compare las dos áreas. ¿Por qué son casi iguales, aunque las curvas sean distintas?
+2. ¿En qué intervalo es mayor la concentración de la formulación lenta?
+
+::: {.desplegable titulo="Respuestas"}
+1. El área total depende de la dosis absorbida y de la eliminación, no de la rapidez de absorción: ambas formulaciones dan la misma exposición total, pero con picos distintos.
+2. Después del cruce de las curvas: la formulación lenta tiene un pico menor y más tardío, y mantiene concentraciones más altas al final.
+:::
+
+## Ejercicios
+
+1.  Encuentre el área entre $y=x$ y $y=x^2$.
+
+    ::: {.desplegable titulo="Solución"}
+    Se cortan en $0$ y $1$, con $x\geq x^2$: $\int_0^1(x-x^2)\,dx=\frac16$.
+    :::
+
+2.  Calcule el valor promedio de $f(x)=\operatorname{sen}x$ en $[0,\pi]$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac1\pi\int_0^\pi\operatorname{sen}x\,dx=\frac2\pi\approx0.64$.
+    :::
+
+3.  La temperatura corporal es $T(t)=36.8+0.4\cos\left(\frac\pi{12}(t-17)\right)$. ¿Cuál es su promedio en un día?
+
+    ::: {.desplegable titulo="Solución"}
+    En un periodo completo, la integral del coseno es cero: el promedio es $36.8$ °C.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+El área entre curvas se calcula integrando la diferencia "de arriba menos de abajo", y el valor promedio es la integral dividida entre la longitud del intervalo.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 4.6. Integración por partes](u4-partes.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.8. Integración numérica: el AUC a partir de datos](u4-trapecio.qmd){.siguiente}
+:::

@@ -1,0 +1,75 @@
+---
+title: "3.9. Problemas de optimización"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "Un método en cinco pasos para encontrar el mejor valor posible: envases con el mínimo de material, dosis y rendimiento."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Optimizar es encontrar el mejor valor posible de una magnitud: el menor costo, el mayor rendimiento, el menor material. La derivada convierte esa búsqueda en resolver una ecuación.
+
+## Método
+
+1. **Entender el problema**: qué se quiere maximizar o minimizar y qué está dado.
+2. **Dibujar y nombrar** las variables.
+3. **Escribir la función objetivo** y, con las restricciones, dejarla en una sola variable.
+4. **Determinar el dominio** con sentido físico.
+5. **Encontrar los puntos críticos** y justificar que se trata del máximo o mínimo absoluto, con el método del intervalo cerrado o con el criterio de la primera o segunda derivada.
+
+## Ejemplo: un envase con el mínimo de material
+
+Un frasco cilíndrico debe contener $V=500$ cm³. ¿Qué dimensiones minimizan el material?
+
+El área es $A=2\pi r^2+2\pi rh$ y la restricción $\pi r^2h=500$ da $h=\frac{500}{\pi r^2}$. Así,
+$$A(r)=2\pi r^2+\frac{1000}r,\qquad r>0.$$
+$A'(r)=4\pi r-\frac{1000}{r^2}=0$ da $r=\sqrt[3]{\frac{250}\pi}\approx4.30$ cm, y entonces $h=2r\approx8.60$ cm. Como $A''(r)=4\pi+\frac{2000}{r^3}>0$, es un mínimo, y es absoluto porque es el único punto crítico. **El envase óptimo tiene la altura igual al diámetro.**
+
+## Explore. El material en función del radio
+
+::: {.grafica f="6.283185*x^2+2*V/x" tangente="r" controles="V: 100, 500, 1000, 10; r: 1, 3, 10, 0.01" etiquetas="V: Volumen en cm³, V; r: Radio en cm, r" x="-0.6,10" y="-60,1200" desde="0.3" unidades="cm, cm²" ejes="r (cm), A (cm²)"}
+:::
+
+1. Con $V=500$, ¿dónde se anula la pendiente? ¿Cuánto material se usa?
+2. Si se duplica el volumen, ¿se duplica el radio óptimo?
+
+::: {.desplegable titulo="Respuestas"}
+1. Cerca de $r=4.30$ cm, con unos 349 cm² de material.
+2. No: $r=\sqrt[3]{V/(2\pi)}$ se multiplica por $\sqrt[3]2\approx1.26$.
+:::
+
+## Ejemplo: rendimiento con un costo
+
+Una reacción da un rendimiento $R(T)=-0.02(T-60)^2+90$ (en %) a la temperatura $T$ (°C), pero calentar cuesta: la ganancia neta por lote es $G(T)=10R(T)-2T$. Entonces $G'(T)=-0.4(T-60)-2=0$ da $T=55$ °C: el costo de la energía desplaza el óptimo por debajo de la temperatura de máximo rendimiento.
+
+## Ejercicios
+
+1.  Con 120 m de malla se quiere cercar un terreno rectangular junto a un muro (que no necesita malla). ¿Qué dimensiones dan el área máxima?
+
+    ::: {.desplegable titulo="Solución"}
+    Con dos lados $x$ perpendiculares al muro, el otro mide $120-2x$ y $A=x(120-2x)$. $A'=120-4x=0$ da $x=30$: 30 m por 60 m, con 1 800 m².
+    :::
+
+2.  Una caja abierta se hace con una lámina de 30 cm × 30 cm, cortando cuadrados de lado $x$ en las esquinas. ¿Qué $x$ da el volumen máximo?
+
+    ::: {.desplegable titulo="Solución"}
+    $V=x(30-2x)^2$ en $[0,15]$. $V'=(30-2x)(30-6x)=0$ da $x=5$ (y $x=15$, con volumen cero). Volumen máximo: $5\cdot20^2=2\,000$ cm³.
+    :::
+
+3.  El efecto de un fármaco es $E(C)=\frac{100C}{4+C}$ y su toxicidad $T(C)=2C$. ¿Qué concentración maximiza $E-T$?
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{d}{dC}(E-T)=\frac{400}{(4+C)^2}-2=0$ da $(4+C)^2=200$, $C=10\sqrt2-4\approx10.1$. Es máximo porque la derivada pasa de positiva a negativa.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Optimizar es escribir la magnitud de interés como función de una variable, con un dominio realista, y buscar dónde su derivada se anula, sin olvidar justificar que se trata del máximo o mínimo absoluto.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 3.8. Concavidad y el criterio de la segunda derivada](nota-concavidad.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.10. Aproximaciones: linealización, Newton y Taylor](u3-aproximaciones.qmd){.siguiente}
+:::

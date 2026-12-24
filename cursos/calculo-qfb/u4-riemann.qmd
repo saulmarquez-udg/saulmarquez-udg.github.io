@@ -1,0 +1,87 @@
+---
+title: "4.3. Sumas de Riemann y la integral definida"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "Del área aproximada con rectángulos a la integral definida: notación sigma, la definición como límite y sus propiedades."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+En la entrada 4.1 se aproximó la exposición a un fármaco con rectángulos. Esa idea, llevada al límite, define la integral.
+
+## Notación sigma
+
+$$\sum_{i=1}^na_i=a_1+a_2+\cdots+a_n.$$
+Son útiles $\sum_{i=1}^ni=\frac{n(n+1)}2$ y $\sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6$.
+
+## Sumas de Riemann
+
+Se divide $[a,b]$ en $n$ subintervalos de ancho $\Delta x=\frac{b-a}n$, se elige un punto $x_i^*$ en cada uno y se suma el área de los rectángulos:
+$$R_n=\sum_{i=1}^nf(x_i^*)\,\Delta x.$$
+Si $x_i^*$ es el extremo izquierdo, derecho o el punto medio, se habla de suma izquierda, derecha o del punto medio.
+
+::: {#def-integral}
+## Integral definida
+Si $f$ está definida en $[a,b]$, su **integral definida** es
+$$\int_a^bf(x)\,dx=\lim_{n\to\infty}\sum_{i=1}^nf(x_i^*)\,\Delta x,$$
+cuando el límite existe y no depende de la elección de los puntos $x_i^*$. Toda función continua en $[a,b]$ es integrable.
+:::
+
+Si $f\geq0$, la integral es el área bajo la curva. Si $f$ cambia de signo, es el área por encima del eje menos el área por debajo. Y si $f$ es una rapidez, es el **cambio neto** de la cantidad: integrar una velocidad da un desplazamiento; integrar una concentración, una exposición.
+
+::: {.desplegable titulo="Ejemplo: el área bajo x² en [0, 2] con la definición"}
+Con extremos derechos, $\Delta x=\frac2n$ y $x_i=\frac{2i}n$:
+$$R_n=\sum_{i=1}^n\frac{4i^2}{n^2}\cdot\frac2n=\frac8{n^3}\cdot\frac{n(n+1)(2n+1)}6\xrightarrow[n\to\infty]{}\frac{16}6=\frac83.$$
+:::
+
+## Explore. Las sumas superior e inferior
+
+::: {.grafica f="x^2" riemann="n, 0, 2, lower+upper" controles="n: 1, 4, 100, 1" etiquetas="n: Número de rectángulos, n" x="-0.3,2.4" y="-0.4,4.6" ejes="x, y"}
+:::
+
+1. Con $n=4$, ¿cuánto valen las dos sumas? ¿Entre qué valores queda el área?
+2. ¿Cómo se comporta la diferencia entre las sumas al duplicar $n$?
+
+::: {.desplegable titulo="Respuestas"}
+1. La inferior vale $1.75$ y la superior $3.75$; el área está entre ambas.
+2. Se reduce a la mitad: la diferencia es $\frac{f(2)-f(0)}n\cdot2=\frac8n$, que tiende a cero, y ambas sumas convergen a $\frac83$.
+:::
+
+## Propiedades
+
+$$\begin{aligned}
+&\int_a^b(f\pm g)=\int_a^bf\pm\int_a^bg, \qquad \int_a^bcf=c\int_a^bf, \qquad \int_a^cf+\int_c^bf=\int_a^bf,\\
+&\int_a^af=0,\qquad\int_b^af=-\int_a^bf,\qquad f\leq g\ \Rightarrow\ \int_a^bf\leq\int_a^bg.
+\end{aligned}$$
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\sum_{i=1}^{10}(2i+1)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $2\cdot55+10=120$.
+    :::
+
+2.  Aproxime $\int_0^2(1+x)\,dx$ con cuatro rectángulos izquierdos y compare con el área exacta.
+
+    ::: {.desplegable titulo="Solución"}
+    $0.5(1+1.5+2+2.5)=3.5$. El área exacta (un trapecio) es $4$.
+    :::
+
+3.  Una enzima produce a razón de $r(t)$ µmol/min. ¿Qué representa $\int_0^{10}r(t)\,dt$?
+
+    ::: {.desplegable titulo="Solución"}
+    La cantidad total de producto, en µmol, formada en los primeros 10 minutos.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La integral definida es el límite de sumas de rectángulos. Mide áreas y, sobre todo, la acumulación neta de una magnitud a partir de su rapidez.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 4.2. Antiderivadas y problemas de valor inicial](u4-antiderivadas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.4. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd){.siguiente}
+:::

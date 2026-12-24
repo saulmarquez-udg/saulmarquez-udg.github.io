@@ -1,0 +1,97 @@
+---
+title: "1.10. Modelos en forma de S: logístico, Gompertz y Hill"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Crecimiento limitado, curvas dosis-respuesta, linealización de datos e interpolación."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+El crecimiento exponencial no dura: un cultivo agota los nutrientes, un efecto farmacológico tiene un máximo. Los modelos de esta entrada empiezan despacio, se aceleran y se saturan.
+
+## El modelo logístico
+
+$$N(t)=\frac K{1+Ae^{-rt}},\qquad A=\frac{K-N_0}{N_0}.$$
+Al principio crece casi exponencialmente con tasa $r$; después se frena y se acerca a la **capacidad de carga** $K$, que es una asíntota horizontal. El crecimiento es más rápido cuando $N=\frac K2$.
+
+::: {.desplegable titulo="Ejemplo: ¿cuándo llega el cultivo a la mitad?"}
+Con $K=2000$, $N_0=100$ y $r=0.5$ h$^{-1}$, $A=19$. $N(t)=1000$ exige $1+19e^{-0.5t}=2$, es decir, $e^{-0.5t}=\frac1{19}$ y $t=\frac{\ln19}{0.5}\approx5.9$ h.
+:::
+
+## El modelo de Gompertz
+
+$$N(t)=K\exp\left(-b\,e^{-ct}\right).$$
+También tiende a $K$, pero no es simétrico: se acerca a la capacidad de carga más despacio que la logística. Se usa para el crecimiento de tumores y de algunos cultivos.
+
+## Explore 1. Logística frente a Gompertz
+
+Las dos curvas empiezan en 100 y tienden a 2000.
+
+::: {.grafica f="2000/(1+19*exp(-r*x))" g="2000*exp(-2.995732*exp(-r*x))" controles="r: 0.2, 0.5, 1.5, 0.05" etiquetas="r: Tasa de crecimiento, r" x="-1,25" y="-100,2300" desde="0" ejes="t (h), N"}
+:::
+
+1. ¿Cuál de las dos alcanza antes la mitad de la capacidad de carga?
+2. ¿Dónde parece crecer más rápido cada curva?
+
+::: {.desplegable titulo="Respuestas"}
+1. La de Gompertz: su punto de inflexión está en $N=\frac Ke\approx736$, por debajo de la mitad, y la logística lo tiene en $N=1000$.
+2. Donde la curva es más empinada, en su punto de inflexión: a la altura $\frac K2$ para la logística y $\frac Ke$ para la de Gompertz.
+:::
+
+## Curvas dosis-respuesta: el modelo de Hill
+
+$$E(C)=\frac{E_{\max}C^n}{EC_{50}^{\,n}+C^n}.$$
+$E_{\max}$ es el efecto máximo (la **eficacia**), $EC_{50}$ la concentración que produce la mitad de ese efecto (la **potencia**) y $n$, el coeficiente de Hill, controla qué tan empinada es la curva. Con $n=1$ se recupera la forma de Michaelis–Menten.
+
+Para el 90 % del efecto, $\frac{C^n}{EC_{50}^n+C^n}=0.9$ da $C_{90}=EC_{50}\,9^{1/n}$: con $n=1$ se necesita nueve veces la $EC_{50}$, y con $n=2$ sólo tres.
+
+## Explore 2. La curva dosis-respuesta
+
+::: {.grafica f="E*x^n/(c^n+x^n)" g="E/2" controles="E: 20, 100, 100, 5; c: 1, 5, 20, 0.5; n: 0.5, 1, 5, 0.1" etiquetas="E: Efecto máximo, Emáx; c: Concentración del 50 %, EC50; n: Coeficiente de Hill, n" x="-1,40" y="-5,110" desde="0" ejes="C (mg/L), E (%)"}
+:::
+
+1. ¿Dónde corta la curva a la recta $E=\frac{E_{\max}}2$? ¿Depende de $n$?
+2. ¿Qué cambia al aumentar $n$?
+
+::: {.desplegable titulo="Respuestas"}
+1. Siempre en $C=EC_{50}$, para cualquier $n$.
+2. La curva se hace más empinada: el efecto pasa de bajo a alto en un intervalo de concentraciones más corto, como un interruptor.
+:::
+
+## Linealizar para elegir un modelo
+
+Muchos modelos se convierten en rectas con un cambio de variables, y entonces sus parámetros se obtienen con una regresión lineal. Michaelis–Menten, $v=\frac{V_{\max}S}{K_m+S}$, al invertirse da la recta de **Lineweaver–Burk**:
+$$\frac1v=\frac{K_m}{V_{\max}}\cdot\frac1S+\frac1{V_{\max}}.$$
+La ordenada al origen es $\frac1{V_{\max}}$ y la pendiente es $\frac{K_m}{V_{\max}}$. Del mismo modo, una exponencial se linealiza con $\ln y$ y una potencia con $\ln y$ frente a $\ln x$.
+
+## Ejercicios
+
+1.  En una gráfica de Lineweaver–Burk, la recta tiene ordenada al origen $0.05$ min/µmol y pendiente $0.15$ min·mM/µmol. Encuentre $V_{\max}$ y $K_m$.
+
+    ::: {.desplegable titulo="Solución"}
+    $V_{\max}=\frac1{0.05}=20$ µmol/min y $K_m=0.15\cdot V_{\max}=3$ mM.
+    :::
+
+2.  Un fármaco tiene $EC_{50}=4$ mg/L y $n=2$. ¿Qué porcentaje del efecto máximo produce con 8 mg/L?
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{64}{16+64}=0.8$: el 80 %.
+    :::
+
+3.  En una dilución seriada 1:10, una placa sembrada con la dilución $10^{-6}$ da 47 colonias con 0.1 mL. ¿Cuántas UFC/mL había en la muestra original?
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{47}{0.1}\cdot10^6=4.7\times10^8$ UFC/mL.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Las curvas en forma de S describen crecimientos y efectos limitados. Sus parámetros tienen significado (capacidad, tasa, potencia, eficacia) y, al linealizar el modelo, se pueden estimar con una recta.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 1.9. Funciones trigonométricas e hiperbólicas](u1-trigonometricas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.1. ¿A dónde llega la concentración, y con qué rapidez sube?](problema-2-lidocaina.qmd){.siguiente}
+:::

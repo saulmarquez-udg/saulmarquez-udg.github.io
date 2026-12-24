@@ -1,0 +1,89 @@
+---
+title: "3.10. Aproximaciones: linealización, Newton y Taylor"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "La recta tangente como aproximación, la propagación del error de medición, el método de Newton y los polinomios de Taylor."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Cerca del punto de tangencia, una curva y su tangente casi no se distinguen. Esta observación tiene consecuencias prácticas: calcular sin calculadora, estimar errores de medición y resolver ecuaciones.
+
+## Linealización
+
+::: {#def-linealizacion}
+## Aproximación lineal
+La **linealización** de $f$ en $a$ es $L(x)=f(a)+f'(a)(x-a)$, y para $x$ cerca de $a$,
+$$f(x)\approx f(a)+f'(a)(x-a).$$
+:::
+
+Por ejemplo, $\sqrt{4.1}\approx2+\frac1{2\sqrt4}(0.1)=2.025$; el valor real es $2.02485$.
+
+## Diferenciales y propagación del error
+
+Si $x$ se mide con un error $dx$, el error en $y=f(x)$ es aproximadamente $dy=f'(x)\,dx$. El **error relativo** es $\frac{dy}y$.
+
+::: {.desplegable titulo="Ejemplo: el volumen de una esfera"}
+Se mide el radio de una esfera, $r=3$ cm, con un error de $\pm0.05$ cm. Como $V=\frac43\pi r^3$,
+$$dV=4\pi r^2\,dr=4\pi(9)(0.05)\approx5.65\ \text{cm}^3,$$
+sobre un volumen de $113.1$ cm³: un error relativo de $5\,\%$. El error relativo del radio era de $1.7\,\%$: **al elevar al cubo, el error relativo se triplica**, porque $\frac{dV}V=3\frac{dr}r$.
+:::
+
+## El método de Newton
+
+Para resolver $f(x)=0$, se parte de una estimación $x_0$, se sigue la tangente hasta el eje $x$ y se repite:
+$$x_{n+1}=x_n-\frac{f(x_n)}{f'(x_n)}.$$
+Para $e^{-x}=x$, con $f(x)=e^{-x}-x$ y $x_0=0.5$: $x_1=0.56631$, $x_2=0.5671432$, $x_3=0.5671433$. Cada paso duplica, aproximadamente, el número de cifras correctas, mucho más rápido que la bisección de la entrada 2.5.
+
+## Polinomios de Taylor
+
+La tangente iguala el valor y la pendiente. Un polinomio de grado $n$ puede igualar además las derivadas hasta orden $n$:
+$$T_n(x)=f(a)+f'(a)(x-a)+\frac{f''(a)}{2!}(x-a)^2+\cdots+\frac{f^{(n)}(a)}{n!}(x-a)^n.$$
+Para $e^{-x}$ en $a=0$: $T_3(x)=1-x+\frac{x^2}2-\frac{x^3}6$. Para tiempos cortos, $e^{-kt}\approx1-kt$: la fracción eliminada al principio es aproximadamente $kt$.
+
+## Explore. Polinomios de Taylor de $e^{-x}$
+
+La curva oscura es $e^{-x}$. Los controles añaden (con 1) o quitan (con 0) los términos de grado 2 y 3 del polinomio claro.
+
+::: {.grafica f="exp(-x)" g="1-x+c2*x^2/2-c3*x^3/6" controles="c2: 0, 0, 1, 1; c3: 0, 0, 1, 1" etiquetas="c2: Término de grado 2, incluir; c3: Término de grado 3, incluir" x="-1.5,3" y="-1,4.5" ejes="x, y"}
+:::
+
+1. Con sólo la recta, ¿hasta qué $x$ el error parece pequeño?
+2. ¿Qué mejora al incluir cada término?
+
+::: {.desplegable titulo="Respuestas"}
+1. Hasta $x\approx0.3$, donde el error ya es de unos $0.04$.
+2. Cada término extiende el intervalo donde el polinomio se pega a la curva: con grado 3, la aproximación es buena hasta $x\approx1$.
+:::
+
+## Ejercicios
+
+1.  Aproxime $\ln(1.05)$ con la linealización de $\ln x$ en $1$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\ln x\approx x-1$, así que $\ln1.05\approx0.05$ (el valor real es $0.04879$).
+    :::
+
+2.  El lado de un cubo mide 10 cm con un error de 0.1 cm. Estime el error en su volumen.
+
+    ::: {.desplegable titulo="Solución"}
+    $dV=3s^2\,ds=3(100)(0.1)=30$ cm³, un 3 % de los 1 000 cm³.
+    :::
+
+3.  Use dos pasos de Newton con $x_0=1$ para aproximar $\sqrt2$, como raíz de $x^2-2$.
+
+    ::: {.desplegable titulo="Solución"}
+    $x_{n+1}=x_n-\frac{x_n^2-2}{2x_n}$. $x_1=1.5$ y $x_2=1.41\overline{6}$ (el valor real es $1.41421$).
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Cerca de un punto, una función se parece a su tangente; esto permite aproximar valores, propagar errores y resolver ecuaciones con el método de Newton. Los polinomios de Taylor mejoran la aproximación igualando más derivadas.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 3.9. Problemas de optimización](u3-optimizacion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.1. ¿Es bioequivalente el genérico?](problema-4-bioequivalencia.qmd){.siguiente}
+:::

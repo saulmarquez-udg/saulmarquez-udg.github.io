@@ -4,10 +4,11 @@ title: "Curriculum vitae"
 
 ## Puesto actual
 
-- Profesor de asignatura, Universidad de Guadalajara.
+- Profesor, Universidad de Guadalajara.
 
 ## Formación
 
+- Doctorado en Ciencias en Matemáticas, Universidad de Guadalajara (en curso).
 - Maestría en Ciencias en Matemáticas, CUCEI, Universidad de Guadalajara. Tesis: *Propiedades reticulares del espacio de funciones Bochner integrables y operadores Bochner representables*.
 - Licenciatura en Matemáticas, CUCEI, Universidad de Guadalajara. Tesis: *Una caracterización de los espacios OS* (2019), dirigida por Celia Avalos Ramos.
 

@@ -1,5 +1,5 @@
 ---
-title: "1.2. Transformaciones de funciones"
+title: "1.5. Transformaciones de funciones"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "Desplazar, reflejar y estirar una gráfica, y qué significa en un modelo."
 orden: 8
@@ -74,7 +74,7 @@ Bosqueje a partir de una gráfica básica:
 :::
 
 ::: {.pasos}
-[Anterior: 1.1. ¿Cada cuánto debe tomar el paciente su medicamento?](problema-1-teofilina.qmd){.anterior}
+[Anterior: 1.4. Propiedades de las gráficas](u1-propiedades.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: 2.1. ¿A dónde llega la concentración, y con qué rapidez sube?](problema-2-lidocaina.qmd){.siguiente}
+[Siguiente: 1.6. Operaciones, composición e inversas](u1-composicion.qmd){.siguiente}
 :::

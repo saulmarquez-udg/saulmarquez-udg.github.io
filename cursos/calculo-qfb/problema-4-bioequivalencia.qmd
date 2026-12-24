@@ -56,7 +56,7 @@ Dos curvas visiblemente distintas pueden entregar la misma cantidad de fármaco.
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa. Los datos se simplificaron con fines didácticos.*
 
 ::: {.pasos}
-[Anterior: 3.2. Concavidad y el criterio de la segunda derivada](nota-concavidad.qmd){.anterior}
+[Anterior: 3.10. Aproximaciones: linealización, Newton y Taylor](u3-aproximaciones.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: 4.2. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd){.siguiente}
+[Siguiente: 4.2. Antiderivadas y problemas de valor inicial](u4-antiderivadas.qmd){.siguiente}
 :::

@@ -1,0 +1,79 @@
+---
+title: "3.5. Derivadas de funciones trascendentes"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "Derivadas de exponenciales, logaritmos, funciones trigonométricas y sus inversas, y la derivación logarítmica."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+::: {#thm-trascendentes}
+## Derivadas básicas
+$$\begin{aligned}
+(e^x)'&=e^x, & (a^x)'&=a^x\ln a, & (\ln x)'&=\frac1x, & (\log_ax)'&=\frac1{x\ln a},\\
+(\operatorname{sen}x)'&=\cos x, & (\cos x)'&=-\operatorname{sen}x, & (\tan x)'&=\sec^2x,\\
+(\operatorname{arcsen}x)'&=\frac1{\sqrt{1-x^2}}, & (\arctan x)'&=\frac1{1+x^2}.
+\end{aligned}$$
+:::
+
+La propiedad que hace especial a $e$ es que **$e^x$ es su propia derivada**: la pendiente de su gráfica en cada punto es igual a su altura. Para cualquier otra base, $a^x=e^{x\ln a}$ y la regla de la cadena da el factor $\ln a$.
+
+::: {.desplegable titulo="Demostración de la derivada del logaritmo"}
+Si $y=\ln x$, entonces $e^y=x$. Derivando implícitamente, $e^yy'=1$, de modo que $y'=\frac1{e^y}=\frac1x$.
+:::
+
+## Explore. La función que es su propia derivada
+
+::: {.grafica f="a^x" tangente="t" controles="a: 1.5, 2, 4, 0.01; t: -2, 0, 2, 0.01" etiquetas="a: Base, a; t: Punto de tangencia, t" x="-3,2.5" y="-0.5,6" ejes="x, y"}
+:::
+
+1. Con $t=0$, mueva la base: ¿para qué valor de $a$ la pendiente en $0$ es exactamente $1$?
+2. Con esa base, compare la pendiente y la altura en otros puntos.
+
+::: {.desplegable titulo="Respuestas"}
+1. Para $a\approx2.718$, es decir, $a=e$: la pendiente en $0$ es $\ln a$, que vale $1$ sólo si $a=e$.
+2. Son iguales en todos los puntos: $(e^x)'=e^x$.
+:::
+
+## Ejemplo: la sensibilidad del pH
+
+Como $\mathrm{pH}=-\log_{10}[\mathrm H^+]$,
+$$\frac{d\,\mathrm{pH}}{d[\mathrm H^+]}=-\frac1{[\mathrm H^+]\ln10}.$$
+Cuanto menor es $[\mathrm H^+]$, mayor es la sensibilidad: en soluciones casi neutras, una cantidad mínima de ácido mueve mucho el pH. Por eso son necesarias las soluciones amortiguadoras.
+
+## Derivación logarítmica
+
+Para productos, cocientes o potencias complicadas, conviene tomar logaritmos antes de derivar. Si $y=x^x$ ($x>0$), entonces $\ln y=x\ln x$ y
+$$\frac{y'}y=\ln x+1\quad\Longrightarrow\quad y'=x^x(\ln x+1).$$
+
+## Ejercicios
+
+1.  Derive $f(t)=\ln(1+t^2)$ y $g(x)=10^{-x}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f'(t)=\dfrac{2t}{1+t^2}$. $g'(x)=-10^{-x}\ln10$.
+    :::
+
+2.  Derive $T(t)=36.8+0.4\cos\left(\frac{\pi}{12}(t-17)\right)$ e interprete $T'(11)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $T'(t)=-0.4\cdot\frac\pi{12}\operatorname{sen}\left(\frac\pi{12}(t-17)\right)$. En $t=11$, el argumento es $-\frac\pi2$ y $T'(11)=\frac{0.4\pi}{12}\approx0.105$ °C/h: a las 11 h la temperatura sube a su máxima rapidez.
+    :::
+
+3.  Use derivación logarítmica para derivar $y=\dfrac{x^2\sqrt{x+1}}{(x+2)^3}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\ln y=2\ln x+\frac12\ln(x+1)-3\ln(x+2)$, así que $y'=y\left(\dfrac2x+\dfrac1{2(x+1)}-\dfrac3{x+2}\right)$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+$e^x$ es su propia derivada y $\ln x$ tiene derivada $\frac1x$; con la regla de la cadena se derivan todas las exponenciales, logaritmos y funciones trigonométricas.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 3.4. Regla de la cadena, derivación implícita y razones relacionadas](u3-cadena.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.6. La regla de L'Hôpital](u3-lhopital.qmd){.siguiente}
+:::

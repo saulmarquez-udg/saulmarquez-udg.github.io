@@ -1,0 +1,87 @@
+---
+title: "1.4. Propiedades de las gráficas"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Intersecciones con los ejes, simetría, crecimiento y extremos, valor absoluto y tolerancias, y funciones por tramos."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Leer una gráfica es extraer de ella preguntas con respuesta: ¿cuándo se anula?, ¿es simétrica?, ¿dónde crece?, ¿cuál es su valor más alto? Esta entrada reúne las propiedades que se buscan primero.
+
+## Intersecciones y simetría
+
+Las **intersecciones con el eje $x$** son las soluciones de $f(x)=0$; la **intersección con el eje $y$** es $f(0)$, si $0$ está en el dominio.
+
+::: {#def-paridad}
+## Funciones pares e impares
+$f$ es **par** si $f(-x)=f(x)$ para todo $x$ del dominio: su gráfica es simétrica respecto al eje $y$. Es **impar** si $f(-x)=-f(x)$: su gráfica es simétrica respecto al origen.
+:::
+
+La curva normal estándar, $\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$, es par: por eso la mitad del área queda a cada lado del cero.
+
+## Crecimiento, decrecimiento y extremos
+
+$f$ es **creciente** en un intervalo si $x_1<x_2$ implica $f(x_1)<f(x_2)$, y **decreciente** si implica $f(x_1)>f(x_2)$. Un **máximo relativo** es un valor $f(c)$ mayor o igual que los valores cercanos; un **mínimo relativo**, menor o igual.
+
+En una curva de concentración tras una dosis oral, la concentración crece mientras domina la absorción, alcanza un máximo $C_{\max}$ en el instante $t_{\max}$ y después decrece mientras domina la eliminación.
+
+## Explore 1. Leer una curva de concentración
+
+::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" tangente="t" controles="t: 0, 1, 24, 0.1" etiquetas="t: Tiempo en horas, t" nombre="C" unidades="h, mg/L" x="-1,25" y="-2,22" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. ¿En qué intervalo crece la concentración y en cuál decrece?
+2. Estime $t_{\max}$ y $C_{\max}$.
+
+::: {.desplegable titulo="Respuestas"}
+1. Crece en $[0,2.26]$ y decrece después (la tangente pasa de pendiente positiva a negativa).
+2. $t_{\max}\approx2.26$ h y $C_{\max}\approx18.3$ mg/L. En la unidad 3 se calculan con la derivada.
+:::
+
+## Valor absoluto y tolerancias
+
+$|x|$ es la distancia de $x$ al cero, y $|x-a|$ la distancia entre $x$ y $a$. Por eso una **tolerancia** se escribe con valor absoluto: si una tableta debe contener 500 mg con una tolerancia del 5 %, el contenido $m$ cumple
+$$|m-500|\leq25\iff475\leq m\leq525.$$
+
+## Funciones por tramos
+
+Una función **por tramos** usa fórmulas distintas en partes distintas del dominio. Si una infusión administra 2 mg/min durante 30 minutos y luego 1 mg/min, la cantidad total administrada es
+$$A(t)=\begin{cases}2t,&0\leq t\leq30,\\60+(t-30),&t>30.\end{cases}$$
+
+::: {.grafica f="min(2*x, 30+x)" x="-3,62" y="-5,100" desde="0" ejes="t (min), A (mg)"}
+:::
+
+La gráfica no se rompe en $t=30$ (ambos tramos valen 60), pero cambia de pendiente: la pendiente de cada tramo es la velocidad de infusión.
+
+## Ejercicios
+
+1.  Determine si son pares, impares o ninguna de las dos: $f(x)=x^3-x$, $g(x)=x^2+\cos x$, $h(x)=x+1$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(-x)=-x^3+x=-f(x)$: impar. $g(-x)=x^2+\cos x=g(x)$: par. $h(-x)=-x+1$, que no es $h(x)$ ni $-h(x)$: ninguna.
+    :::
+
+2.  El pH de una formulación debe ser $6.8\pm0.3$. Escríbalo con valor absoluto y como intervalo.
+
+    ::: {.desplegable titulo="Solución"}
+    $|\mathrm{pH}-6.8|\leq0.3$, es decir, $6.5\leq\mathrm{pH}\leq7.1$.
+    :::
+
+3.  El agua a $-20$ °C se calienta: sube 2 °C/min hasta 0 °C, permanece 10 minutos en 0 °C mientras se funde y después sube 1 °C/min. Escriba la temperatura como función por tramos.
+
+    ::: {.desplegable titulo="Solución"}
+    Tarda 10 min en llegar a 0 °C. $T(t)=-20+2t$ si $0\leq t\leq10$; $T(t)=0$ si $10<t\leq20$; $T(t)=t-20$ si $t>20$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Ceros, simetrías, intervalos de crecimiento y extremos resumen una gráfica. El valor absoluto mide distancias, y por eso expresa tolerancias.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 1.3. Dominio y rango](u1-dominio.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.5. Transformaciones de funciones](transformaciones.qmd){.siguiente}
+:::

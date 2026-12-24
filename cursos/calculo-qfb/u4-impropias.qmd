@@ -1,0 +1,81 @@
+---
+title: "4.9. Integrales impropias: el AUC hasta el infinito"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "Integrales sobre intervalos infinitos o con integrandos no acotados, la extrapolación del AUC y las funciones de densidad de probabilidad."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+La exposición total a un fármaco es el área bajo $C(t)$ desde $0$ hasta $\infty$: el fármaco nunca se elimina por completo. ¿Puede ser finita el área de una región infinitamente larga?
+
+::: {#def-impropia}
+## Integral impropia
+$$\int_a^\infty f(x)\,dx=\lim_{b\to\infty}\int_a^bf(x)\,dx.$$
+Si el límite existe, la integral **converge**; si no, **diverge**. Del mismo modo, si $f$ no está acotada cerca de $a$, $\int_a^bf=\lim_{t\to a^+}\int_t^bf$.
+:::
+
+## Ejemplos
+
+- $\displaystyle\int_0^\infty C_0e^{-kt}\,dt=\lim_{b\to\infty}\frac{C_0}k\left(1-e^{-kb}\right)=\frac{C_0}k$. La exposición total es finita.
+- $\displaystyle\int_1^\infty\frac{dx}{x^p}$ converge si $p>1$ (vale $\frac1{p-1}$) y diverge si $p\leq1$. En particular, $\int_1^\infty\frac{dx}x=\infty$, aunque $\frac1x\to0$.
+- $\displaystyle\int_0^1\frac{dx}{\sqrt x}=\lim_{t\to0^+}\left(2-2\sqrt t\right)=2$: un integrando no acotado puede encerrar un área finita.
+
+## Explore. ¿Converge el área?
+
+La curva oscura es $\frac1x$ y la clara $\frac1{x^2}$. La lectura da el área bajo cada una desde 1 hasta $b$.
+
+::: {.grafica f="1/x" g="1/x^2" integral="1, b" controles="b: 1, 5, 200, 0.5" etiquetas="b: Límite superior, b" nombre="1/x" nombre2="1/x²" x="0,20" y="-0.1,1.3" desde="0.3" ejes="x, y"}
+:::
+
+1. ¿Qué pasa con cada área al aumentar $b$?
+2. Con $b=200$, ¿cuánto vale el área bajo $\frac1x$? ¿Qué número es?
+
+::: {.desplegable titulo="Respuestas"}
+1. La de $\frac1{x^2}$ se acerca a $1$; la de $\frac1x$ sigue creciendo, cada vez más despacio, sin límite.
+2. $\ln200\approx5.30$: el área hasta $b$ es $\ln b$, que tiende a infinito.
+:::
+
+## El AUC extrapolado
+
+En la práctica, las muestras terminan en un último tiempo $t_n$ con concentración $C_n$. Si a partir de ahí la eliminación es exponencial con constante $k$,
+$$\mathrm{AUC}_{0\text{–}\infty}=\mathrm{AUC}_{0\text{–}t_n}+\int_{t_n}^\infty C_ne^{-k(t-t_n)}\,dt=\mathrm{AUC}_{0\text{–}t_n}+\frac{C_n}k.$$
+Para los datos de la [entrada 4.8](u4-trapecio.qmd), con $k=\frac{\ln(3.4/1.7)}4\approx0.173$ h$^{-1}$ a partir de las dos últimas muestras, la cola vale $\frac{1.7}{0.173}\approx9.8$ y $\mathrm{AUC}_{0\text{–}\infty}\approx58.6+9.8=68.4$ mg·h/L. Las guías de bioequivalencia piden que la parte extrapolada no supere el 20 % del total; aquí es el 14 %.
+
+## Densidades de probabilidad
+
+Una función $f\geq0$ con $\int_{-\infty}^\infty f=1$ es una **densidad**: $P(a\leq X\leq b)=\int_a^bf(x)\,dx$. El tiempo que una molécula permanece en el organismo con eliminación de primer orden tiene densidad $f(t)=ke^{-kt}$ para $t\geq0$. Su media es
+$$\int_0^\infty t\,ke^{-kt}\,dt=\frac1k,$$
+el tiempo medio de residencia de la entrada 4.6. La probabilidad de que una molécula siga en el cuerpo después de una vida media es $e^{-\ln2}=\frac12$, como era de esperar.
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\int_0^\infty te^{-t}\,dt$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por partes, $\left[-(t+1)e^{-t}\right]_0^b\to1$.
+    :::
+
+2.  ¿Converge $\displaystyle\int_1^\infty\frac{dx}{x\sqrt x}$?
+
+    ::: {.desplegable titulo="Solución"}
+    Sí: $p=\frac32>1$, y vale $\frac1{1/2}=2$.
+    :::
+
+3.  Tras una dosis IV de 500 mg, $C(t)=12e^{-0.25t}$ mg/L. Calcule el AUC total y el aclaramiento $\mathrm{CL}=\frac{\text{Dosis}}{\mathrm{AUC}}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\mathrm{AUC}=\frac{12}{0.25}=48$ mg·h/L y $\mathrm{CL}=\frac{500}{48}\approx10.4$ L/h.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Una región infinita puede tener área finita: la integral impropia es un límite de integrales ordinarias. Así se calcula la exposición total a un fármaco y se trabaja con densidades de probabilidad.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 4.8. Integración numérica: el AUC a partir de datos](u4-trapecio.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 5.1. Una arritmia a las dos de la madrugada](problema-5-arritmia.qmd){.siguiente}
+:::

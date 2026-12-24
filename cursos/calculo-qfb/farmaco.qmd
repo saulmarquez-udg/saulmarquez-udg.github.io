@@ -1,29 +1,97 @@
 ---
-title: "5.2. Eliminación de un fármaco"
+title: "5.4. Farmacocinética de primer orden"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
-description: "El modelo exponencial de primer orden y la vida media."
-date: 2026-12-20
+description: "El modelo de un compartimento con bolo intravenoso: volumen de distribución, aclaramiento, constante de eliminación, vida media y AUC."
+date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-En el modelo de primer orden, la concentración de un fármaco en la sangre disminuye a una razón proporcional a ella misma:
-$$C'(t) = -k\,C(t), \qquad C(0) = C_0.$$
+El modelo más sencillo de farmacocinética trata al organismo como un solo compartimento bien mezclado, de volumen $V$. Un bolo intravenoso de dosis $D$ se distribuye de inmediato, y el fármaco se elimina a una rapidez proporcional a su concentración.
 
-La solución es
-$$C(t) = C_0 e^{-kt}.$$
+## El modelo
 
-En la gráfica, el eje horizontal es el tiempo $t$ y el vertical es la concentración.
+La rapidez de eliminación es $\mathrm{CL}\cdot C$, donde el **aclaramiento** $\mathrm{CL}$ (en L/h) es el volumen de plasma que queda libre de fármaco por unidad de tiempo. El balance para la cantidad $A=VC$ es
+$$V\frac{dC}{dt}=-\mathrm{CL}\cdot C,\qquad C(0)=\frac DV.$$
+Con la **constante de eliminación** $k=\frac{\mathrm{CL}}V$, la solución (entrada 5.3) es
+$$C(t)=\frac DVe^{-kt}.$$
 
-::: {.grafica f="A*exp(-k*x)" controles="A: 1, 8, 10; k: 0, 0.3, 1" x="-1,12" y="-1,11"}
-Aquí $A$ representa a $C_0$.
+::: {#thm-parametros}
+## Parámetros del modelo de un compartimento
+$$C_0=\frac DV,\qquad k=\frac{\mathrm{CL}}V,\qquad t_{1/2}=\frac{\ln2}k=\frac{0.693\,V}{\mathrm{CL}},\qquad\mathrm{AUC}_{0\text{–}\infty}=\frac{C_0}k=\frac D{\mathrm{CL}}.$$
 :::
 
-La vida media es el tiempo en que la concentración se reduce a la mitad:
-$$t_{1/2} = \frac{\ln 2}{k}.$$
+Dos consecuencias importantes: la vida media depende **a la vez** del volumen y del aclaramiento (un fármaco que se distribuye mucho en los tejidos tarda más en eliminarse aunque el riñón funcione igual), y la exposición total depende sólo de la dosis y del aclaramiento.
 
-**Explore.** ¿La vida media cambia al mover $A$? ¿Y al mover $k$?
+::: {.desplegable titulo="Ejemplo: un antibiótico intravenoso"}
+Dosis de 500 mg, $V=40$ L, $\mathrm{CL}=5$ L/h. Entonces $C_0=12.5$ mg/L, $k=0.125$ h$^{-1}$, $t_{1/2}=5.5$ h y $\mathrm{AUC}=100$ mg·h/L. Si la concentración mínima eficaz es de 2 mg/L, el efecto dura
+$$t=\frac{\ln(C_0/2)}k=\frac{\ln6.25}{0.125}\approx14.7\ \text{h}.$$
+:::
+
+## Explore 1. Volumen y aclaramiento
+
+La franja marca el intervalo terapéutico, de 2 a 10 mg/L.
+
+::: {.grafica f="D/V*exp(-L/V*x)" controles="D: 100, 500, 1000, 10; V: 10, 40, 100, 1; L: 1, 5, 20, 0.5" etiquetas="D: Dosis en mg, D; V: Volumen de distribución en L, V; L: Aclaramiento en L/h, CL" x="-1,36" y="-1,22" desde="0" franja="2,10" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con los valores iniciales, ¿cuánto tiempo pasa la concentración dentro del intervalo?
+2. Duplique $V$ dejando $\mathrm{CL}$ fijo. ¿Qué pasa con el pico y con la duración?
+3. Reduzca el aclaramiento a la mitad, como en una insuficiencia renal. ¿Qué dosis daría la misma exposición?
+
+::: {.desplegable titulo="Respuestas"}
+1. Entra al bajar de 10 mg/L, en $t=\frac{\ln1.25}{0.125}\approx1.8$ h, y sale a las 14.7 h: unas 12.9 h, con un tiempo previo por encima.
+2. El pico baja a la mitad y la curva se alarga: la vida media se duplica.
+3. La mitad de la dosis: $\mathrm{AUC}=\frac D{\mathrm{CL}}$. Por eso se ajustan las dosis según la función renal.
+:::
+
+## Estimar los parámetros con datos
+
+En papel semilogarítmico, $\ln C=\ln C_0-kt$ es una recta. Con dos muestras, $k=\frac{\ln(C_1/C_2)}{t_2-t_1}$; con más, se ajusta una recta por mínimos cuadrados. La ordenada al origen da $C_0$ y, con ella, $V=\frac D{C_0}$.
+
+## Explore 2. La escala logarítmica
+
+Ésta es la gráfica de $\ln C(t)=\ln\frac DV-kt$ con los datos de una paciente: 500 mg, muestras de 7.6, 4.7 y 1.8 mg/L a las 2, 6 y 14 h.
+
+::: {.grafica f="b-m*x" puntos="2,2.028; 6,1.548; 14,0.588" controles="b: 1.5, 2, 3, 0.01; m: 0.05, 0.1, 0.3, 0.005" etiquetas="b: Ordenada al origen, ln C₀; m: Pendiente con signo contrario, k" x="-0.5,16" y="0,3" ejes="t (h), ln C"}
+:::
+
+1. Ajuste la recta a los puntos. ¿Qué $k$ y qué $C_0$ obtiene?
+2. Calcule $V$ y $\mathrm{CL}$.
+
+::: {.desplegable titulo="Respuestas"}
+1. $k\approx0.12$ h$^{-1}$ y $\ln C_0\approx2.27$, es decir, $C_0\approx9.7$ mg/L.
+2. $V=\frac{500}{9.7}\approx52$ L y $\mathrm{CL}=kV\approx6.2$ L/h.
+:::
+
+## Ejercicios
+
+1.  Un fármaco tiene $V=70$ L y $t_{1/2}=10$ h. Calcule su aclaramiento.
+
+    ::: {.desplegable titulo="Solución"}
+    $k=\frac{0.693}{10}=0.0693$ h$^{-1}$ y $\mathrm{CL}=kV\approx4.85$ L/h.
+    :::
+
+2.  Tras un bolo de 300 mg, la concentración a las 3 h es de 6 mg/L y a las 9 h de 1.5 mg/L. Encuentre $k$, $t_{1/2}$, $C_0$ y $V$.
+
+    ::: {.desplegable titulo="Solución"}
+    $k=\frac{\ln4}6\approx0.231$ h$^{-1}$, $t_{1/2}=3$ h. $C_0=6\cdot2=12$ mg/L (una vida media antes de las 3 h) y $V=25$ L.
+    :::
+
+3.  ¿Qué dosis se necesita para que, con $V=40$ L y $k=0.125$ h$^{-1}$, la concentración siga por encima de 2 mg/L a las 24 h?
+
+    ::: {.desplegable titulo="Solución"}
+    $C_0=2e^{3}\approx40.2$ mg/L, así que $D=C_0V\approx1\,607$ mg. Una dosis tan alta podría ser tóxica al principio: conviene dividirla en varias tomas (entrada 2.6).
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+En el modelo de un compartimento, la concentración decae exponencialmente con $k=\frac{\mathrm{CL}}V$. El volumen fija el pico, el aclaramiento la exposición total, y ambos la vida media.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
 
 ::: {.pasos}
-[Anterior: 5.1. Una arritmia a las dos de la madrugada](problema-5-arritmia.qmd){.anterior}
+[Anterior: 5.3. Ecuaciones separables](u5-separables.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
+[Siguiente: 5.5. Modelos de la forma y' = k(M − y)](u5-aplicaciones.qmd){.siguiente}
 :::

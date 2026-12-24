@@ -1,0 +1,80 @@
+---
+title: "1.8. Exponenciales y logaritmos"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "La función exponencial, el logaritmo como su inversa, el crecimiento y el decaimiento exponencial, y las escalas semilogarítmicas."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Cuando una cantidad cambia en proporción a sí misma, como un cultivo que se duplica o un fármaco que se elimina a una fracción constante por hora, aparece la función exponencial.
+
+::: {#def-exponencial}
+## Función exponencial y logaritmo
+Para $a>0$, $a\neq1$, la **función exponencial** de base $a$ es $f(x)=a^x$, con dominio $\mathbb{R}$ y rango $(0,\infty)$. Su inversa es el **logaritmo** en base $a$:
+$$y=\log_ax\iff a^y=x.$$
+La base más importante es el número $e\approx2.71828$; su logaritmo es el **natural**, $\ln x$.
+:::
+
+Las leyes de los logaritmos, $\ln(xy)=\ln x+\ln y$, $\ln\frac xy=\ln x-\ln y$ y $\ln x^r=r\ln x$, convierten productos en sumas y potencias en productos. Por eso sirven para despejar exponentes.
+
+## Crecimiento y decaimiento
+
+Una cantidad que crece o decae a tasa relativa constante sigue $N(t)=N_0e^{kt}$: crece si $k>0$ y decae si $k<0$. En farmacocinética de primer orden,
+$$C(t)=C_0e^{-kt},\qquad t_{1/2}=\frac{\ln2}k.$$
+La **vida media** $t_{1/2}$ no depende de la concentración inicial: cada $t_{1/2}$ horas la concentración se reduce a la mitad.
+
+::: {.desplegable titulo="Ejemplo: la constante de eliminación a partir de dos muestras"}
+A las 2 h la concentración es de 8 mg/L y a las 6 h de 4 mg/L. Dividiendo, $\frac{C(6)}{C(2)}=e^{-4k}=\frac12$, así que $k=\frac{\ln2}4\approx0.173$ h$^{-1}$ y $t_{1/2}=4$ h. Además $C_0=8e^{2k}\approx11.3$ mg/L.
+:::
+
+## Escalas semilogarítmicas
+
+Si $C=C_0e^{-kt}$, entonces $\ln C=\ln C_0-kt$: **el logaritmo de una exponencial es una recta**. En papel semilogarítmico (eje vertical logarítmico), una eliminación de primer orden se ve como una recta de pendiente $-k$. Así se decide con datos si un fármaco sigue cinética de primer orden.
+
+En química analítica, la absorbancia es $A=-\log_{10}T$, donde $T$ es la transmitancia: si la muestra deja pasar el 25 % de la luz, $A=-\log_{10}0.25\approx0.60$.
+
+## Explore. La vida media no depende de la dosis
+
+::: {.grafica f="C*exp(-k*x)" controles="C: 1, 10, 20, 0.5; k: 0.05, 0.3, 1, 0.01" etiquetas="C: Concentración inicial en mg/L, C₀; k: Constante de eliminación por hora, k" x="-1,24" y="-1,21" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $k=0.3$, ¿cuánto tarda la concentración en bajar a la mitad? ¿Cambia si mueve $C_0$?
+2. ¿Qué pasa con la vida media si duplica $k$?
+
+::: {.desplegable titulo="Respuestas"}
+1. $t_{1/2}=\frac{\ln2}{0.3}\approx2.31$ h, sin importar $C_0$: todas las curvas tardan lo mismo en bajar a la mitad.
+2. Se reduce a la mitad, porque $t_{1/2}=\frac{\ln2}k$.
+:::
+
+## Ejercicios
+
+1.  Resuelva $5e^{0.2t}=40$ y $\ln(x+1)-\ln x=\ln3$.
+
+    ::: {.desplegable titulo="Solución"}
+    $e^{0.2t}=8$, así que $t=\frac{\ln8}{0.2}=5\ln8\approx10.4$. Para la segunda, $\ln\frac{x+1}x=\ln3$, es decir, $x+1=3x$ y $x=\frac12$ (que es positivo, así que es válido).
+    :::
+
+2.  Un fármaco tiene una vida media de 6 h. ¿Qué fracción de la dosis queda a las 24 h?
+
+    ::: {.desplegable titulo="Solución"}
+    24 h son cuatro vidas medias: queda $\left(\frac12\right)^4=\frac1{16}$, es decir, 6.25 %.
+    :::
+
+3.  Un cultivo pasa de $10^3$ a $10^6$ células/mL en 4 h. Encuentre la constante $k$ y el tiempo de duplicación.
+
+    ::: {.desplegable titulo="Solución"}
+    $e^{4k}=1000$, así que $k=\frac{\ln1000}4\approx1.73$ h$^{-1}$. El tiempo de duplicación es $\frac{\ln2}k\approx0.40$ h, unos 24 minutos.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La exponencial describe cambios proporcionales a la cantidad presente, y el logaritmo despeja el tiempo. En escala semilogarítmica, una exponencial es una recta.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 1.7. Funciones algebraicas](u1-algebraicas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.9. Funciones trigonométricas e hiperbólicas](u1-trigonometricas.qmd){.siguiente}
+:::

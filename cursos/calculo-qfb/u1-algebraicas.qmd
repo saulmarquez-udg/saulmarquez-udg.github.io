@@ -1,0 +1,77 @@
+---
+title: "1.7. Funciones algebraicas"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Rectas, parábolas, polinomios, funciones racionales con saturación y funciones potencia en la alometría."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Las funciones algebraicas se construyen con sumas, productos, cocientes y raíces. Cada familia tiene una forma característica, y reconocerla es el primer paso para modelar.
+
+## Rectas: cambio constante
+
+Una **función lineal** $f(x)=mx+b$ cambia siempre al mismo ritmo: su razón de cambio promedio vale $m$ en cualquier intervalo. Una tableta de **liberación de orden cero** libera la misma cantidad por hora, así que la cantidad liberada es $Q(t)=k_0t$. La ley de Charles, $V=V_0\left(1+\frac T{273.15}\right)$, también es lineal; al extrapolarla a $V=0$ se obtiene el cero absoluto, $T=-273.15$ °C.
+
+## Parábolas y polinomios
+
+Una **cuadrática** $f(x)=a(x-h)^2+k$ tiene su vértice en $(h,k)$: es un máximo si $a<0$ y un mínimo si $a>0$. La actividad de muchas enzimas en función del pH se aproxima cerca del óptimo con una parábola que abre hacia abajo, con el vértice en el pH óptimo.
+
+Un **polinomio** de grado $n$ tiene a lo más $n$ ceros y $n-1$ vueltas. Si está factorizado, $p(x)=a(x-r_1)(x-r_2)\cdots$, sus ceros se leen de inmediato y el signo de $a$ y el grado deciden cómo se comporta en los extremos.
+
+## Funciones racionales y saturación
+
+Un cociente de polinomios puede tener **asíntotas verticales**, donde el denominador se anula y el numerador no, y **asíntotas horizontales**, que describen el comportamiento cuando $x$ crece. La forma
+$$f(x)=\frac{ax}{b+x},\qquad x\geq0,$$
+aparece una y otra vez en farmacia: la velocidad de Michaelis–Menten, el efecto de un fármaco en el modelo $E_{\max}$ o la unión a un receptor. Crece rápido al principio y se **satura**: se acerca a la asíntota $y=a$ sin alcanzarla, y vale $\frac a2$ cuando $x=b$.
+
+## Funciones potencia y alometría
+
+Una **función potencia** es $f(x)=kx^p$. En biología, muchas magnitudes dependen del peso corporal $W$ como una potencia: el metabolismo crece aproximadamente como $W^{0.75}$. Por eso una dosis no se escala en proporción al peso. Con el exponente $0.75$, una dosis de 10 mg en una rata de 0.25 kg corresponde en una persona de 70 kg a
+$$10\left(\frac{70}{0.25}\right)^{0.75}\approx684\ \text{mg},$$
+no a los 2 800 mg que daría la proporción directa.
+
+## Explore. La forma de una potencia
+
+::: {.grafica f="x^p" tenue="x" controles="p: 0.2, 0.75, 3, 0.05" etiquetas="p: Exponente, p" x="-0.2,4" y="-0.2,4" desde="0" iguales="si" ejes="x, y"}
+:::
+
+1. ¿Qué forma tiene la gráfica si $p<1$? ¿Y si $p>1$?
+2. ¿Qué punto comparten todas las curvas?
+
+::: {.desplegable titulo="Respuestas"}
+1. Si $p<1$, la curva crece cada vez más despacio (como el metabolismo frente al peso); si $p>1$, cada vez más rápido.
+2. El punto $(1,1)$, porque $1^p=1$; y todas pasan por el origen cuando $p>0$.
+:::
+
+## Ejercicios
+
+1.  Una tableta de orden cero libera 12 mg por hora y contiene 96 mg. Escriba la cantidad liberada y la que queda, y diga cuándo se agota.
+
+    ::: {.desplegable titulo="Solución"}
+    Liberada: $Q(t)=12t$. Restante: $R(t)=96-12t$, para $0\leq t\leq8$. Se agota a las 8 horas.
+    :::
+
+2.  Encuentre las asíntotas de $f(x)=\dfrac{3x+1}{x-2}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Vertical $x=2$ (el numerador vale $7\neq0$). Horizontal $y=3$, el cociente de los coeficientes principales.
+    :::
+
+3.  La intensidad de radiación decae como el inverso del cuadrado de la distancia. Si a 1 m es $I_0$, ¿a qué distancia es $\frac{I_0}{16}$?
+
+    ::: {.desplegable titulo="Solución"}
+    $I(d)=\frac{I_0}{d^2}$, y $\frac1{d^2}=\frac1{16}$ da $d=4$ m.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Cada familia algebraica tiene una forma: la recta cambia a ritmo constante, la parábola tiene un vértice, la forma $\frac{ax}{b+x}$ se satura y la potencia $kx^p$ crece más rápido o más despacio que la proporción según si $p>1$ o $p<1$.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 1.6. Operaciones, composición e inversas](u1-composicion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.8. Exponenciales y logaritmos](u1-exponenciales.qmd){.siguiente}
+:::

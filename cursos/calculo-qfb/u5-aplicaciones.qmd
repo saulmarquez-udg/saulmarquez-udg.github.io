@@ -1,0 +1,74 @@
+---
+title: "5.5. Modelos de la forma y' = k(M − y)"
+subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
+description: "Una sola ecuación para la infusión intravenosa, la ley de enfriamiento de Newton y la disolución de un comprimido."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Muchos fenómenos distintos obedecen la misma ley: la cantidad cambia en proporción a lo que le falta para llegar a un valor límite $M$.
+$$\frac{dy}{dt}=k(M-y).$$
+Es separable. Con $u=M-y$: $\frac{du}{dt}=-ku$, así que $M-y=(M-y_0)e^{-kt}$ y
+$$y(t)=M+(y_0-M)e^{-kt}.$$
+La solución se acerca exponencialmente al equilibrio $M$, que es estable. La distancia al equilibrio se reduce a la mitad cada $\frac{\ln2}k$.
+
+## Tres fenómenos, una ecuación
+
+**Infusión intravenosa.** $V\frac{dC}{dt}=R-\mathrm{CL}\cdot C$, que es $\frac{dC}{dt}=k\left(\frac R{\mathrm{CL}}-C\right)$ con $k=\frac{\mathrm{CL}}V$. El equilibrio es $C_{ss}=\frac R{\mathrm{CL}}$, y tras cuatro o cinco vidas medias se alcanza el 94–97 % de él, sin importar la velocidad de infusión. (Es el modelo de la entrada 5.1.)
+
+**Enfriamiento de Newton.** Un objeto a temperatura $T$ en un ambiente a $T_a$ cumple $\frac{dT}{dt}=k(T_a-T)$.
+
+**Disolución (Noyes–Whitney).** La concentración disuelta crece como $\frac{dC}{dt}=k(C_s-C)$, donde $C_s$ es la solubilidad. La constante $k$ es proporcional al área superficial de las partículas: por eso micronizar un fármaco poco soluble acelera su disolución.
+
+::: {.desplegable titulo="Ejemplo: un vial que sale del refrigerador"}
+Un vial a 4 °C se deja en un cuarto a 25 °C. A los 10 minutos está a 10 °C. Como $25-T=21e^{-kt}$, se tiene $15=21e^{-10k}$ y $k=\frac{\ln(21/15)}{10}\approx0.0336$ min$^{-1}$. Alcanza 20 °C cuando $5=21e^{-kt}$:
+$$t=\frac{\ln4.2}{0.0336}\approx42.7\ \text{min}.$$
+:::
+
+## Explore. Todas las soluciones van al equilibrio
+
+El campo es el de $\frac{dT}{dt}=k(25-T)$. Mueva la temperatura inicial y la constante.
+
+::: {.grafica f="M+(T-M)*exp(-k*x)" campo="k*(M-y)" controles="T: 0, 4, 40, 0.5; M: 10, 25, 30, 0.5; k: 0.01, 0.0336, 0.15, 0.001" etiquetas="T: Temperatura inicial en °C, T₀; M: Temperatura ambiente en °C, Tₐ; k: Constante en 1/min, k" x="-2,90" y="-1,42" desde="0" ejes="t (min), T (°C)"}
+:::
+
+1. ¿Qué pasa si el vial empieza más caliente que el cuarto?
+2. ¿Cómo cambia la forma de la curva al aumentar $k$? ¿Qué podría aumentar $k$ en la práctica?
+
+::: {.desplegable titulo="Respuestas"}
+1. Se enfría hacia 25 °C: el equilibrio atrae a todas las soluciones, desde arriba o desde abajo.
+2. Llega antes al equilibrio. Un recipiente de metal en lugar de vidrio, un volumen menor o una corriente de aire aumentan $k$.
+:::
+
+## Ejercicios
+
+1.  Una infusión de 30 mg/h se administra a un paciente con $\mathrm{CL}=6$ L/h y $V=60$ L. ¿Cuál es la concentración de equilibrio y cuándo se alcanza el 90 %?
+
+    ::: {.desplegable titulo="Solución"}
+    $C_{ss}=5$ mg/L y $k=0.1$ h$^{-1}$. El 90 % se alcanza en $\frac{\ln10}{0.1}\approx23$ h.
+    :::
+
+2.  Un comprimido se disuelve según $C(t)=C_s(1-e^{-kt})$. Si al cabo de 15 min se ha disuelto el 50 %, ¿cuánto falta para el 90 %?
+
+    ::: {.desplegable titulo="Solución"}
+    $k=\frac{\ln2}{15}$. El 90 % se alcanza en $\frac{\ln10}k\approx49.8$ min, unos 35 min más.
+    :::
+
+3.  Un cuerpo se encuentra a 30 °C en un cuarto a 20 °C; una hora después está a 28 °C. Si la temperatura normal es de 37 °C, ¿cuánto tiempo antes del primer registro ocurrió el deceso?
+
+    ::: {.desplegable titulo="Solución"}
+    $8=10e^{-k}$ da $k=\ln1.25\approx0.223$ h$^{-1}$. $10=17e^{-kt}$ da $t=\frac{\ln1.7}{0.223}\approx2.4$ h antes.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La ecuación $y'=k(M-y)$ describe todo lo que se acerca a un valor límite a una rapidez proporcional a la distancia que le falta. Su solución es una exponencial que tiende al equilibrio.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 5.4. Farmacocinética de primer orden](farmaco.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 5.6. Métodos numéricos: Euler y Euler mejorado](u5-euler.qmd){.siguiente}
+:::

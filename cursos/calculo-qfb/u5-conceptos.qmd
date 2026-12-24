@@ -1,0 +1,81 @@
+---
+title: "5.2. Ecuaciones diferenciales: conceptos básicos"
+subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
+description: "Qué es una ecuación diferencial, qué es una solución, problemas de valor inicial, campos de pendientes y soluciones de equilibrio."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+En la entrada anterior, la cantidad de lidocaína se describió por cómo cambia: lo que entra menos lo que sale. Una ecuación que relaciona una función con sus derivadas es una **ecuación diferencial**, y es el lenguaje natural de la cinética, la farmacocinética y el crecimiento de poblaciones.
+
+::: {#def-ed}
+## Ecuación diferencial y solución
+Una **ecuación diferencial ordinaria** relaciona una función $y(t)$ con una o más de sus derivadas. Su **orden** es el de la derivada más alta. Una **solución** es una función que, sustituida en la ecuación, la satisface en un intervalo. Un **problema de valor inicial** añade una condición $y(t_0)=y_0$.
+:::
+
+Por ejemplo, $y=Ce^{-kt}$ es solución de $y'=-ky$ para cualquier constante $C$: al sustituir, $-kCe^{-kt}=-k\cdot Ce^{-kt}$. Esta familia es la **solución general**; la condición $y(0)=y_0$ selecciona $C=y_0$.
+
+## Construir un modelo
+
+El principio de casi todos los modelos es un balance:
+$$\frac{d(\text{cantidad})}{dt}=(\text{rapidez de entrada})-(\text{rapidez de salida}).$$
+
+- Eliminación de primer orden: $\frac{dC}{dt}=-kC$.
+- Infusión con eliminación: $\frac{dA}{dt}=R-kA$.
+- Crecimiento logístico: $\frac{dN}{dt}=rN\left(1-\frac NK\right)$, donde el factor $1-\frac NK$ frena el crecimiento cerca de la capacidad de carga.
+
+## Campos de pendientes y equilibrios
+
+Una ecuación $y'=F(t,y)$ dice la pendiente de la solución en cada punto del plano. Si se dibuja un segmento corto con esa pendiente en muchos puntos, se obtiene un **campo de pendientes**, y las soluciones son curvas que siguen los segmentos.
+
+Una **solución de equilibrio** es una constante $y=c$ con $F(t,c)=0$ para todo $t$. Es **estable** si las soluciones cercanas se acercan a ella, e **inestable** si se alejan.
+
+## Explore. El campo de la ecuación logística
+
+$\frac{dN}{dt}=0.5N\left(1-\frac N{10}\right)$, en miles de células. Mueva la condición inicial.
+
+::: {.grafica f="10/(1+(10-N)/N*exp(-0.5*x))" campo="0.5*y*(1-y/10)" controles="N: 0.2, 1, 16, 0.1" etiquetas="N: Población inicial, N₀" x="-0.5,20" y="-1,17" desde="0" ejes="t (h), N (miles)"}
+:::
+
+1. ¿Cuáles son las soluciones de equilibrio? ¿Cuál es estable?
+2. ¿Qué pasa si la población inicial supera la capacidad de carga?
+3. ¿A qué altura crece más rápido la población?
+
+::: {.desplegable titulo="Respuestas"}
+1. $N=0$ y $N=10$, donde la derivada se anula. $N=10$ es estable (las soluciones se acercan) y $N=0$ es inestable.
+2. La población decrece hacia 10: el campo apunta hacia abajo por encima del equilibrio.
+3. En $N=5$, la mitad de la capacidad de carga, donde $0.5N(1-N/10)$ es máximo.
+:::
+
+## Ejercicios
+
+1.  Verifique que $y=e^{2t}$ y $y=e^{-t}$ son soluciones de $y''-y'-2y=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $e^{2t}$: $4e^{2t}-2e^{2t}-2e^{2t}=0$. Para $e^{-t}$: $e^{-t}+e^{-t}-2e^{-t}=0$.
+    :::
+
+2.  Encuentre las soluciones de equilibrio de $y'=y^2-4y+3$ y su estabilidad.
+
+    ::: {.desplegable titulo="Solución"}
+    $y'=(y-1)(y-3)$: equilibrios $y=1$ y $y=3$. Entre ellos $y'<0$; fuera, $y'>0$. Así, $y=1$ es estable y $y=3$ inestable.
+    :::
+
+3.  Un fármaco se infunde a 50 mg/h y se elimina al 10 % por hora. Escriba la ecuación para la cantidad en el cuerpo y su equilibrio.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{dA}{dt}=50-0.1A$. El equilibrio es $A=500$ mg.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Una ecuación diferencial describe cómo cambia una cantidad. El campo de pendientes muestra la forma de las soluciones sin resolverla, y los equilibrios dicen hacia dónde tiende el sistema.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 5.1. Una arritmia a las dos de la madrugada](problema-5-arritmia.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 5.3. Ecuaciones separables](u5-separables.qmd){.siguiente}
+:::

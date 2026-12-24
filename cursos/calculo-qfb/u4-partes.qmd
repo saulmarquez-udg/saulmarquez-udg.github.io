@@ -1,0 +1,76 @@
+---
+title: "4.6. Integración por partes"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "La regla del producto al revés, con aplicaciones al área bajo curvas de Bateman y al tiempo medio de residencia."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+::: {#thm-partes}
+## Integración por partes
+$$\int u\,dv=uv-\int v\,du,\qquad\int_a^bu\,dv=\Bigl[uv\Bigr]_a^b-\int_a^bv\,du.$$
+:::
+
+Se obtiene al integrar la regla del producto, $(uv)'=u'v+uv'$. Sirve cuando el integrando es un producto de funciones de familias distintas. Conviene elegir como $u$ la función que se simplifica al derivar (un polinomio, un logaritmo) y como $dv$ la que se integra con facilidad (una exponencial, un seno).
+
+## Ejemplos
+
+- $\displaystyle\int te^{-kt}\,dt$: con $u=t$, $dv=e^{-kt}dt$, se tiene $v=-\frac1ke^{-kt}$ y
+$$\int te^{-kt}\,dt=-\frac tke^{-kt}+\frac1k\int e^{-kt}\,dt=-\frac{e^{-kt}}{k^2}(kt+1)+C.$$
+- $\displaystyle\int\ln x\,dx$: con $u=\ln x$, $dv=dx$, queda $x\ln x-x+C$.
+- $\displaystyle\int x^2e^x\,dx$: aplicando la regla dos veces, $e^x(x^2-2x+2)+C$.
+- $\displaystyle\int e^x\cos x\,dx$: aplicándola dos veces reaparece la integral original, y al despejarla queda $\frac{e^x}2(\operatorname{sen}x+\cos x)+C$.
+
+## Tiempo medio de residencia
+
+¿Cuánto tiempo permanece en promedio una molécula de fármaco en el organismo? Es el **tiempo medio de residencia**,
+$$\mathrm{MRT}=\frac{\int_0^\infty t\,C(t)\,dt}{\int_0^\infty C(t)\,dt}=\frac{\mathrm{AUMC}}{\mathrm{AUC}}.$$
+Para $C(t)=C_0e^{-kt}$, el primer ejemplo con $t\to\infty$ da $\mathrm{AUMC}=\frac{C_0}{k^2}$, y como $\mathrm{AUC}=\frac{C_0}k$, resulta $\mathrm{MRT}=\frac1k$. Con $C(t)=10e^{-0.5t}$, el MRT es de 2 horas.
+
+## Explore. El área bajo $t\,e^{-kt}$
+
+La curva $C(t)=20te^{-0.5t}$ describe una absorción rápida seguida de eliminación. Su área total, por partes, es $\frac{20}{0.5^2}=80$.
+
+::: {.grafica f="20*x*exp(-0.5*x)" integral="0, b" acumulada="si" controles="b: 0, 4, 30, 0.1" etiquetas="b: Tiempo en horas, b" nombre="C" unidades-area="mg·h/L" x="-0.5,30" y="-4,90" desde="0" ejes="t (h)"}
+:::
+
+1. ¿Qué porcentaje del área total se acumula en las primeras 4 horas?
+2. ¿Hacia qué valor tiende la curva acumulada?
+
+::: {.desplegable titulo="Respuestas"}
+1. Con la antiderivada, $\int_0^4=80\left(1-3e^{-2}\right)\approx47.5$: un 59 %.
+2. A $80$ mg·h/L.
+:::
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\int x\cos x\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=x$, $dv=\cos x\,dx$: $x\operatorname{sen}x+\cos x+C$.
+    :::
+
+2.  Calcule $\displaystyle\int_1^ex\ln x\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=\ln x$, $dv=x\,dx$: $\left[\frac{x^2}2\ln x-\frac{x^2}4\right]_1^e=\frac{e^2}4+\frac14\approx2.10$.
+    :::
+
+3.  Calcule $\displaystyle\int\arctan x\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=\arctan x$, $dv=dx$: $x\arctan x-\frac12\ln(1+x^2)+C$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La integración por partes cambia la integral de un producto por otra más sencilla. En farmacocinética, permite calcular el área bajo curvas con factores $t$ y el tiempo medio de residencia.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 4.5. Integración por sustitución](u4-sustitucion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.7. Área entre curvas y valor promedio](u4-area.qmd){.siguiente}
+:::

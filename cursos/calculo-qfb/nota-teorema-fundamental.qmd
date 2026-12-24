@@ -1,5 +1,5 @@
 ---
-title: "4.2. El teorema fundamental del cálculo"
+title: "4.4. El teorema fundamental del cálculo"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "La exposición acumulada, su derivada y por qué el área bajo una curva se calcula con una antiderivada."
 date: 2026-12-20
@@ -46,15 +46,7 @@ La parte (ii) es la que se usa para calcular: basta encontrar una antiderivada y
 $$\int_0^{12}60\left(e^{-0.35t}-e^{-1.8t}\right)dt=60\left[-\frac{e^{-0.35t}}{0.35}+\frac{e^{-1.8t}}{1.8}\right]_0^{12}\approx135.5\ \text{mg·h/L},$$
 el valor al que se acercaban las sumas de rectángulos de la [entrada 4.1](problema-4-bioequivalencia.qmd).
 
-## Integración por partes
-
-La regla del producto también tiene su versión inversa. Al integrar $d(uv)=u\,dv+v\,du$ y despejar se obtiene
-$$\int u\,dv=uv-\int v\,du.$$
-Sirve para integrar productos de funciones de familias distintas, como $t\,e^{-kt}$, que aparece en farmacocinética.
-
-**Ejemplo: tiempo medio de residencia.** Para $C(t)=10e^{-0.5t}$, el tiempo medio que una molécula permanece en el organismo es $\dfrac{\int_0^\infty t\,C(t)\,dt}{\int_0^\infty C(t)\,dt}$. Con $u=t$ y $dv=e^{-0.5t}dt$,
-$$\int_0^b t\,e^{-0.5t}\,dt=\Bigl[-2t\,e^{-0.5t}\Bigr]_0^b+2\int_0^b e^{-0.5t}\,dt\ \longrightarrow\ 0+4=4\quad(b\to\infty).$$
-Así, el numerador vale $40$, el denominador $20$ y el tiempo medio de residencia es $2$ h, igual a $\frac1k$.
+La regla del producto también tiene una versión inversa, la [integración por partes](u4-partes.qmd), y la regla de la cadena da la [sustitución](u4-sustitucion.qmd). Ambas amplían mucho la lista de funciones a las que se les puede encontrar una antiderivada.
 
 ::: {.callout-important icon=false}
 ## Idea clave
@@ -64,7 +56,7 @@ Derivar una cantidad acumulada devuelve la rapidez con que se acumula. Por eso e
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
 
 ::: {.pasos}
-[Anterior: 4.1. ¿Es bioequivalente el genérico?](problema-4-bioequivalencia.qmd){.anterior}
+[Anterior: 4.3. Sumas de Riemann y la integral definida](u4-riemann.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: 5.1. Una arritmia a las dos de la madrugada](problema-5-arritmia.qmd){.siguiente}
+[Siguiente: 4.5. Integración por sustitución](u4-sustitucion.qmd){.siguiente}
 :::

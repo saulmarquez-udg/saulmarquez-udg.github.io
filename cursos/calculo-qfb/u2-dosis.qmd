@@ -1,0 +1,93 @@
+---
+title: "2.6. Sucesiones y dosis repetidas"
+subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
+description: "Límites de sucesiones, la serie geométrica y la acumulación de un fármaco hasta el estado estacionario; definición formal de límite."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Un paciente toma la misma dosis cada $\tau$ horas. Tras cada toma, la concentración sube; entre tomas, baja. ¿Se acumula el fármaco sin control o se estabiliza? La respuesta es un límite, pero de una **sucesión**.
+
+## Sucesiones y su límite
+
+Una **sucesión** es una lista infinita $a_1,a_2,a_3,\dots$; formalmente, una función con dominio en los naturales. Decimos que $\lim_{n\to\infty}a_n=L$ si los términos se acercan a $L$ tanto como se quiera para $n$ suficientemente grande.
+
+Un caso fundamental es la sucesión geométrica $r^n$: tiende a $0$ si $|r|<1$ y crece sin límite si $r>1$.
+
+## La serie geométrica
+
+Si $|r|<1$,
+$$1+r+r^2+\cdots+r^{n-1}=\frac{1-r^n}{1-r}\xrightarrow[n\to\infty]{}\frac1{1-r}.$$
+
+## Acumulación con dosis repetidas
+
+Con eliminación de primer orden, entre dos tomas la concentración se multiplica por $r=e^{-k\tau}$. Si cada dosis eleva la concentración en $C_0$, el pico tras la dosis $n$ es
+$$C_n=C_0\left(1+r+\cdots+r^{n-1}\right)=C_0\frac{1-r^n}{1-r}.$$
+Como $0<r<1$, los picos tienden a
+$$C_{\max,ss}=\frac{C_0}{1-e^{-k\tau}}.$$
+El cociente $R=\frac1{1-e^{-k\tau}}$ es el **factor de acumulación**. Si el intervalo entre dosis es igual a la vida media, $r=\frac12$ y $R=2$: en el equilibrio, los picos duplican el de la primera dosis.
+
+## Explore. Hacia el estado estacionario
+
+La curva suma las contribuciones de todas las dosis. La primera dosis es $P$ y las siguientes $D$, cada $T$ horas; la vida media es de 6 h.
+
+::: {.grafica f="exp(-0.1155*x)" dosis="P, D, T" controles="P: 0, 1, 3, 0.1; D: 0, 1, 2, 0.1; T: 2, 6, 24, 1" etiquetas="P: Primera dosis, P; D: Dosis de mantenimiento, D; T: Intervalo en horas, τ" x="-2,72" y="-0.2,4.2" desde="0" franja="1,2" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $P=D=1$ y $\tau=6$ h, ¿a qué valor tienden los picos?
+2. ¿Qué primera dosis $P$ hace que el estado estacionario se alcance desde la primera toma?
+3. ¿Qué pasa con la oscilación si reduce $\tau$ a 3 h y la dosis a la mitad?
+
+::: {.desplegable titulo="Respuestas"}
+1. A $R=\frac1{1-0.5}=2$ mg/L.
+2. Una **dosis de carga** $P=R\cdot D=2$: así el primer pico ya vale lo mismo que los del equilibrio.
+3. El nivel medio queda casi igual, pero las oscilaciones entre pico y valle son menores.
+:::
+
+## La definición formal de límite
+
+Las ideas de "acercarse tanto como se quiera" tienen una formulación precisa, que sostiene todo el cálculo.
+
+::: {#def-limite-formal}
+## Límite de una función
+$\lim_{x\to a}f(x)=L$ si para cada $\varepsilon>0$ existe $\delta>0$ tal que $0<|x-a|<\delta$ implica $|f(x)-L|<\varepsilon$.
+:::
+
+En términos de laboratorio: $\varepsilon$ es la tolerancia que se exige en el resultado y $\delta$ la precisión necesaria en la medición de entrada para garantizarla.
+
+::: {.desplegable titulo="Ejemplo: un límite lineal"}
+$|(3x-1)-5|=3|x-2|$. Para que sea menor que $\varepsilon$ basta $|x-2|<\frac\varepsilon3$: se elige $\delta=\frac\varepsilon3$.
+:::
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n^2+3n}$ y $\displaystyle\lim_{n\to\infty}0.8^n$.
+
+    ::: {.desplegable titulo="Solución"}
+    $2$ y $0$.
+    :::
+
+2.  Un fármaco con vida media de 8 h se administra cada 12 h. Calcule el factor de acumulación.
+
+    ::: {.desplegable titulo="Solución"}
+    $r=\left(\frac12\right)^{12/8}=0.354$, así que $R=\frac1{1-0.354}\approx1.55$.
+    :::
+
+3.  Para $\lim_{x\to1}(4x+2)=6$, ¿qué $\delta$ garantiza un error menor que $0.01$?
+
+    ::: {.desplegable titulo="Solución"}
+    $|4x+2-6|=4|x-1|<0.01$ si $|x-1|<0.0025$: $\delta=0.0025$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Con dosis repetidas, los picos forman una serie geométrica que converge: el fármaco se acumula hasta un estado estacionario, determinado por el factor $\frac1{1-e^{-k\tau}}$. Una dosis de carga lo alcanza de inmediato.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 2.5. Continuidad y el teorema del valor intermedio](u2-continuidad.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.1. La derivada como rapidez de cambio](leccion-derivada.qmd){.siguiente}
+:::

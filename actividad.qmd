@@ -6,10 +6,24 @@ aliases:
 
 Perfiles en [ORCID](https://orcid.org/0009-0002-3866-7620), [ResearchGate](https://www.researchgate.net/profile/Saul-Marquez-Sosa) y [YouTube](https://www.youtube.com/@MatemáticoAnónimo).
 
-## Temas de investigación
+## Intereses académicos
 
-- Diseño de experimentos con mezclas y medidas repetidas, con modelos bayesianos jerárquicos
-- Análisis en retículos de Banach
+Mi formación es en análisis y en el doctorado trabajo en estadística. Me interesan los puntos donde las dos áreas se tocan: la teoría de la medida está en la base de la probabilidad, y los modelos estadísticos se apoyan en espacios de funciones y en teoremas de convergencia.
+
+### Estadística
+
+- **Diseño de experimentos con mezclas.** Experimentos en los que la respuesta depende de las proporciones de los componentes y no de sus cantidades: el espacio experimental es un símplex, y los modelos (como los polinomios de Scheffé) incorporan esa restricción. Me interesan las aplicaciones a la formulación de dietas.
+- **Medidas repetidas, en particular, datos longitudinales.** Datos en los que cada unidad experimental se mide varias veces a lo largo del tiempo, como las curvas de crecimiento, y en los que las mediciones de una misma unidad no son independientes.
+- **Modelos bayesianos jerárquicos.** Modelos con varios niveles que permiten combinar en un solo análisis la dinámica de cada unidad y el efecto de los tratamientos, propagando la incertidumbre de un nivel al siguiente, en lugar de resumir los datos en etapas.
+
+Estas tres líneas se reúnen en mis ponencias recientes del Coloquio Fibonacci y del SEMAS.
+
+### Análisis
+
+- **Teoría de la medida e integración.** La integral de Lebesgue, la integral de Bochner para funciones con valores en espacios de Banach y los teoremas de convergencia (monótona y dominada) que permiten intercambiar límites e integrales.
+- **Análisis funcional, en particular, retículos de Banach.** Espacios de Banach con un orden compatible con la norma, en los que conviven la convergencia en norma y la convergencia en el orden; los espacios OS, en los que ambas coinciden, y las propiedades reticulares de los espacios de funciones Bochner integrables.
+
+Mis tesis de licenciatura y de maestría y mis artículos en las *Memorias* y en el *Boletín* de la Sociedad Matemática Mexicana pertenecen a esta línea.
 
 ## Publicaciones
 

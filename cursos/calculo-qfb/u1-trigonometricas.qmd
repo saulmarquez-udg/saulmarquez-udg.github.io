@@ -1,0 +1,92 @@
+---
+title: "1.9. Funciones trigonométricas e hiperbólicas"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Periodicidad y funciones sinusoidales, ritmos biológicos, trigonométricas inversas y la tangente hiperbólica como curva en forma de S."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+## Funciones sinusoidales
+
+El seno y el coseno son **periódicos**: se repiten cada $2\pi$. Cualquier fenómeno que oscile con regularidad se describe con una **función sinusoidal**
+$$y=M+A\cos\left(\frac{2\pi}P(t-t_0)\right),$$
+donde $M$ es el nivel medio, $A$ la **amplitud**, $P$ el **periodo** y $t_0$ el instante del máximo.
+
+La temperatura corporal sigue un ritmo circadiano. Un modelo razonable es
+$$T(t)=36.8+0.4\cos\left(\frac{2\pi}{24}(t-17)\right),$$
+con $t$ en horas del día: el máximo, 37.2 °C, ocurre hacia las 17 h y el mínimo, 36.4 °C, hacia las 5 h.
+
+## Explore 1. Los cuatro parámetros de una sinusoide
+
+::: {.grafica f="M+A*cos(6.283185/P*(x-c))" controles="M: 36, 36.8, 37.5, 0.1; A: 0, 0.4, 1, 0.05; P: 6, 24, 30, 1; c: 0, 17, 24, 0.5" etiquetas="M: Nivel medio, M; A: Amplitud, A; P: Periodo en horas, P; c: Hora del máximo, t₀" x="-1,49" y="35,38.6" ejes="t (h), T (°C)"}
+:::
+
+1. Cambie un parámetro a la vez y describa qué hace cada uno con la gráfica.
+2. ¿Qué periodo tendría un ritmo que se repite dos veces al día?
+
+::: {.desplegable titulo="Respuestas"}
+1. $M$ sube o baja la curva, $A$ la estira verticalmente, $P$ la estira horizontalmente y $t_0$ la desplaza a la derecha o a la izquierda.
+2. $P=12$ h.
+:::
+
+## Trigonométricas inversas
+
+El seno no es inyectivo, pero lo es en $\left[-\frac\pi2,\frac\pi2\right]$. Su inversa en ese intervalo es el **arcoseno**: $y=\operatorname{arcsen}x$ si y sólo si $\operatorname{sen}y=x$ y $-\frac\pi2\leq y\leq\frac\pi2$. Del mismo modo, $\arccos$ toma valores en $[0,\pi]$ y $\arctan$ en $\left(-\frac\pi2,\frac\pi2\right)$.
+
+En un refractómetro, la luz pasa de un prisma de índice $n_1$ a una muestra de índice $n_2<n_1$; el **ángulo crítico** cumple $\operatorname{sen}\theta_c=\frac{n_2}{n_1}$. Con $n_1=1.52$ y agua ($n_2=1.333$), $\theta_c=\operatorname{arcsen}\frac{1.333}{1.52}\approx61.3°$. Medir $\theta_c$ permite calcular $n_2$ y, con él, la concentración de azúcar de una solución.
+
+## Funciones hiperbólicas y curvas en forma de S
+
+Las **funciones hiperbólicas** se definen con exponenciales:
+$$\operatorname{senh}x=\frac{e^x-e^{-x}}2,\qquad\cosh x=\frac{e^x+e^{-x}}2,\qquad\tanh x=\frac{\operatorname{senh}x}{\cosh x}.$$
+Cumplen $\cosh^2x-\operatorname{senh}^2x=1$. La **tangente hiperbólica** es una curva en forma de S que va de $-1$ a $1$, y sus transformaciones aparecen en muchos modelos.
+
+La fracción ionizada de un ácido débil en función del pH es
+$$f(\mathrm{pH})=\frac1{1+10^{\,\mathrm{p}K_a-\mathrm{pH}}}=\frac12\left(1+\tanh\left(\frac{\ln10}2(\mathrm{pH}-\mathrm{p}K_a)\right)\right),$$
+una tanh desplazada y escalada. Para el ácido acetilsalicílico ($\mathrm{p}K_a\approx3.5$), casi todo está ionizado en la sangre ($\mathrm{pH}=7.4$) y una parte apreciable no lo está en el estómago ($\mathrm{pH}\approx2$).
+
+## Explore 2. La fracción ionizada
+
+::: {.grafica f="1/(1+10^(p-x))" controles="p: 2, 3.5, 10, 0.1" etiquetas="p: pKa del fármaco, pKa" x="0,14" y="-0.1,1.15" ejes="pH, fracción ionizada"}
+:::
+
+1. ¿Qué fracción está ionizada cuando $\mathrm{pH}=\mathrm{p}K_a$?
+2. ¿Entre qué valores de pH pasa la fracción de 10 % a 90 %?
+
+::: {.desplegable titulo="Respuestas"}
+1. La mitad, porque $10^0=1$.
+2. De $\mathrm{p}K_a-1$ a $\mathrm{p}K_a+1$: con $10^{1}=10$ la fracción es $\frac1{11}\approx9$ %, y con $10^{-1}$ es $\frac{10}{11}\approx91$ %.
+:::
+
+## Ejercicios
+
+1.  Escriba una función sinusoidal para la presión sistólica, que oscila entre 110 y 130 mmHg con un periodo de 24 h y máximo a las 10 h.
+
+    ::: {.desplegable titulo="Solución"}
+    $M=120$, $A=10$: $P(t)=120+10\cos\left(\frac{2\pi}{24}(t-10)\right)$.
+    :::
+
+2.  Calcule $\operatorname{arcsen}\left(-\frac12\right)$, $\arccos\left(-\frac12\right)$ y $\arctan1$.
+
+    ::: {.desplegable titulo="Solución"}
+    $-\frac\pi6$, $\frac{2\pi}3$ y $\frac\pi4$.
+    :::
+
+3.  Demuestre que $\cosh^2x-\operatorname{senh}^2x=1$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\cosh^2x-\operatorname{senh}^2x=\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4e^xe^{-x}}4=1$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Lo que oscila se modela con sinusoides, cuyos cuatro parámetros tienen significado. Las inversas trigonométricas despejan ángulos, y la tangente hiperbólica es la plantilla de las curvas en forma de S.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 1.8. Exponenciales y logaritmos](u1-exponenciales.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.10. Modelos en forma de S: logístico, Gompertz y Hill](u1-modelos.qmd){.siguiente}
+:::

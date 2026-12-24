@@ -1,0 +1,84 @@
+---
+title: "5.7. Ecuaciones lineales: absorción oral y mezclas"
+subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
+description: "El factor integrante para ecuaciones lineales de primer orden y su uso en la absorción oral (modelo de Bateman) y en problemas de mezclas."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Cuando un fármaco se toma por vía oral, no llega a la sangre de golpe: se absorbe desde el tubo digestivo mientras se elimina. La ecuación resultante no es separable, pero es **lineal**.
+
+::: {#def-lineal}
+## Ecuación lineal de primer orden
+Es una ecuación de la forma
+$$y'+P(t)\,y=Q(t).$$
+:::
+
+## El factor integrante
+
+Se multiplica por $\mu(t)=e^{\int P(t)\,dt}$. Como $\mu'=P\mu$, el lado izquierdo es la derivada de un producto:
+$$(\mu y)'=\mu y'+\mu Py=\mu Q\quad\Longrightarrow\quad y=\frac1\mu\left(\int\mu Q\,dt+C\right).$$
+
+## Absorción oral: el modelo de Bateman
+
+Sea $A_g$ la cantidad en el tubo digestivo y $A$ la cantidad en el cuerpo. Con absorción y eliminación de primer orden,
+$$\frac{dA_g}{dt}=-k_aA_g,\qquad\frac{dA}{dt}=k_aA_g-kA.$$
+La primera da $A_g=FDe^{-k_at}$, donde $F$ es la fracción biodisponible. La segunda es lineal: $A'+kA=k_aFDe^{-k_at}$. Con $\mu=e^{kt}$,
+$$(e^{kt}A)'=k_aFDe^{(k-k_a)t}\quad\Longrightarrow\quad A(t)=\frac{k_aFD}{k_a-k}\left(e^{-kt}-e^{-k_at}\right),$$
+usando $A(0)=0$. Dividiendo entre $V$ se obtiene la concentración: es la curva de la teofilina de la unidad 1, ahora deducida del mecanismo.
+
+## Explore. Absorción y eliminación
+
+Una dosis de 300 mg con $F=1$ y $V=30$ L.
+
+::: {.grafica f="10*a/(a-k)*(exp(-k*x)-exp(-a*x))" g="10*exp(-k*x)" controles="a: 0.3, 1.5, 5, 0.05; k: 0.05, 0.2, 0.28, 0.01" etiquetas="a: Constante de absorción en 1/h, ka; k: Constante de eliminación en 1/h, k" x="-0.5,24" y="-0.4,10.5" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+La curva clara es la de un bolo intravenoso con la misma dosis.
+
+1. ¿Qué ocurre con la curva oral cuando $k_a$ es muy grande?
+2. Al final, ¿qué curva queda por encima? ¿Con qué pendiente decaen en escala logarítmica?
+
+::: {.desplegable titulo="Respuestas"}
+1. Se parece cada vez más al bolo intravenoso: la absorción es casi instantánea.
+2. La oral queda ligeramente por encima, porque parte del fármaco seguía en el tubo digestivo. A largo plazo, $e^{-k_at}$ desaparece y ambas decaen con la misma constante $k$: la fase terminal refleja la eliminación (si $k_a>k$).
+:::
+
+## Problemas de mezclas
+
+Un tanque con 100 L de agua pura recibe salmuera con 0.2 kg/L a 5 L/min y la mezcla sale a la misma velocidad. La sal $S(t)$ cumple
+$$\frac{dS}{dt}=\underbrace{0.2\cdot5}_{\text{entra}}-\underbrace{\frac{S}{100}\cdot5}_{\text{sale}}=1-0.05S,$$
+lineal con $\mu=e^{0.05t}$: $S(t)=20\left(1-e^{-0.05t}\right)$. A los 20 minutos hay $12.6$ kg, y a largo plazo, 20 kg (la concentración de entrada por el volumen). El mismo razonamiento describe un reactor continuo o la depuración de un fármaco en un dializador.
+
+## Ejercicios
+
+1.  Resuelva $y'+2y=6$, $y(0)=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\mu=e^{2t}$: $(e^{2t}y)'=6e^{2t}$, así que $y=3+Ce^{-2t}$ y, con $y(0)=0$, $y=3(1-e^{-2t})$.
+    :::
+
+2.  Resuelva $ty'+y=t^2$ para $t>0$.
+
+    ::: {.desplegable titulo="Solución"}
+    El lado izquierdo ya es $(ty)'$: $ty=\frac{t^3}3+C$ y $y=\frac{t^2}3+\frac Ct$.
+    :::
+
+3.  En el modelo de Bateman con $k_a=1$ h$^{-1}$, $k=0.2$ h$^{-1}$, $F=0.8$, $D=250$ mg y $V=20$ L, calcule el AUC total.
+
+    ::: {.desplegable titulo="Solución"}
+    $\mathrm{AUC}=\frac{FD}{Vk}=\frac{200}{4}=50$ mg·h/L: no depende de $k_a$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Una ecuación lineal se resuelve multiplicando por un factor integrante que convierte el lado izquierdo en la derivada de un producto. Así se deduce la curva de absorción oral y se resuelven los problemas de mezclas.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 5.6. Métodos numéricos: Euler y Euler mejorado](u5-euler.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 5.8. Eliminación saturable y ecuaciones autónomas](u5-michaelis.qmd){.siguiente}
+:::

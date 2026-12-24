@@ -1,0 +1,79 @@
+---
+title: "5.8. Eliminación saturable y ecuaciones autónomas"
+subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
+description: "Cuando la eliminación se satura: cinética de Michaelis–Menten, el paso del orden cero al primer orden, la línea de fase y la estabilidad de los equilibrios."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Las enzimas que metabolizan un fármaco son limitadas. Con concentraciones bajas trabajan holgadas y la eliminación es de primer orden; con concentraciones altas se saturan y eliminan a rapidez constante. Es el caso del etanol, la fenitoína o el ácido acetilsalicílico en dosis altas.
+
+## El modelo
+
+$$\frac{dC}{dt}=-\frac{V_{\max}\,C}{K_m+C}.$$
+
+- Si $C\gg K_m$: $\frac{dC}{dt}\approx-V_{\max}$, **orden cero**. La concentración baja linealmente.
+- Si $C\ll K_m$: $\frac{dC}{dt}\approx-\frac{V_{\max}}{K_m}C$, **primer orden** con $k=\frac{V_{\max}}{K_m}$.
+
+La ecuación es separable: $\left(\frac{K_m}C+1\right)dC=-V_{\max}\,dt$, y su solución, en forma implícita, es
+$$K_m\ln\frac{C_0}C+(C_0-C)=V_{\max}\,t.$$
+No se puede despejar $C$ con funciones elementales, pero sí el tiempo para llegar a cualquier concentración.
+
+::: {.desplegable titulo="Ejemplo: la saturación alarga la eliminación"}
+Con $V_{\max}=2$ mg/L/h, $K_m=1$ mg/L y $C_0=20$ mg/L, bajar a 1 mg/L toma
+$$t=\frac{\ln20+19}2\approx11.0\ \text{h}.$$
+Un fármaco de primer orden con la misma constante a baja concentración, $k=2$ h$^{-1}$, tardaría $\frac{\ln20}2\approx1.5$ h. Por eso, en una intoxicación con un fármaco de eliminación saturable, la concentración baja mucho más despacio de lo que haría suponer su vida media habitual, y pequeños aumentos de la dosis elevan desproporcionadamente las concentraciones.
+:::
+
+## Explore. Del orden cero al primer orden
+
+La curva oscura es la solución de Michaelis–Menten, dibujada a partir de su ecuación implícita; la clara, una eliminación de primer orden con $k=\frac{V_{\max}}{K_m}$.
+
+::: {.grafica implicita="K*log(C/y)+(C-y)-V*x" iguales="no" g="C*exp(-V/K*x)" controles="C: 2, 20, 30, 0.5; V: 0.5, 2, 5, 0.1; K: 0.5, 1, 20, 0.5" etiquetas="C: Concentración inicial en mg/L, C₀; V: Velocidad máxima en mg/L/h, Vmáx; K: Constante de Michaelis en mg/L, Km" x="-0.5,24" y="-1,32" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con los valores iniciales, ¿qué forma tiene la curva oscura al principio? ¿Y al final?
+2. Aumente $K_m$ hasta 20. ¿Qué pasa con la diferencia entre las curvas?
+
+::: {.desplegable titulo="Respuestas"}
+1. Al principio es casi una recta de pendiente $-V_{\max}$ (orden cero); cuando $C$ baja de unos pocos $K_m$, se curva y decae exponencialmente (primer orden).
+2. Se reduce: si $K_m$ es grande frente a las concentraciones, la enzima nunca se satura y el modelo es prácticamente de primer orden.
+:::
+
+## Ecuaciones autónomas y línea de fase
+
+Una ecuación es **autónoma** si no depende explícitamente de $t$: $y'=f(y)$. Su comportamiento se lee en la **línea de fase**: los ceros de $f$ son los equilibrios; donde $f>0$ la solución sube y donde $f<0$ baja. Un equilibrio $c$ es estable si $f$ pasa de positiva a negativa en $c$ (en particular, si $f'(c)<0$) e inestable si pasa de negativa a positiva.
+
+Para la eliminación saturable con una infusión $R<V_{\max}$, $f(C)=R-\frac{V_{\max}C}{K_m+C}$ tiene un único equilibrio estable, $C_{ss}=\frac{RK_m}{V_{\max}-R}$. Cuando $R$ se acerca a $V_{\max}$, $C_{ss}$ se dispara; si $R\geq V_{\max}$, no hay equilibrio y el fármaco se acumula sin límite.
+
+## Ejercicios
+
+1.  Con $V_{\max}=10$ mg/L/h, $K_m=4$ mg/L y una infusión que aporta 6 mg/L por hora, calcule $C_{ss}$. ¿Qué pasa si la infusión sube a 8 mg/h?
+
+    ::: {.desplegable titulo="Solución"}
+    $C_{ss}=\frac{6\cdot4}{4}=6$ mg/L. Con 8 mg/L por hora: $C_{ss}=\frac{32}2=16$ mg/L. Un aumento de 33 % en la infusión casi triplica la concentración.
+    :::
+
+2.  Dibuje la línea de fase de $y'=y(y-2)(y-5)$ y clasifique los equilibrios.
+
+    ::: {.desplegable titulo="Solución"}
+    Equilibrios $0$, $2$ y $5$. El signo de $f$ es negativo en $(-\infty,0)$, positivo en $(0,2)$, negativo en $(2,5)$ y positivo en $(5,\infty)$. Son inestable, estable e inestable, respectivamente.
+    :::
+
+3.  El etanol se elimina a unos 0.15 g/L por hora mientras la enzima está saturada. ¿Cuánto tarda en bajar de 1.2 a 0.3 g/L, suponiendo orden cero?
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{0.9}{0.15}=6$ h. (Cerca del final la eliminación pasa a primer orden y tarda un poco más.)
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Con eliminación saturable, la concentración baja linealmente mientras la enzima está saturada y exponencialmente después. Las ecuaciones autónomas se entienden con su línea de fase: los equilibrios y su estabilidad dicen a dónde va el sistema.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 5.7. Ecuaciones lineales: absorción oral y mezclas](u5-lineales.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+:::

@@ -1,0 +1,92 @@
+---
+title: "4.8. Integración numérica: el AUC a partir de datos"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "Regla del trapecio, regla de Simpson y el método log-trapezoidal para calcular el área bajo la curva con muestras de sangre."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+En un estudio clínico no se tiene una fórmula para $C(t)$: se tienen concentraciones medidas en unos cuantos instantes. El área bajo la curva (AUC) se calcula entonces con métodos numéricos.
+
+## La regla del trapecio
+
+Se unen los puntos con segmentos y se suma el área de los trapecios:
+$$\int_a^bf(x)\,dx\approx\sum_{i=1}^n\frac{f(x_{i-1})+f(x_i)}2\,(x_i-x_{i-1}).$$
+Con puntos igualmente espaciados, $T_n=\frac{\Delta x}2\big(f(x_0)+2f(x_1)+\cdots+2f(x_{n-1})+f(x_n)\big)$. El error es del orden de $\Delta x^2$: al duplicar el número de puntos, se reduce a la cuarta parte.
+
+## La regla de Simpson
+
+Si se unen los puntos de tres en tres con parábolas ($n$ par, espaciado uniforme):
+$$S_n=\frac{\Delta x}3\big(f(x_0)+4f(x_1)+2f(x_2)+4f(x_3)+\cdots+4f(x_{n-1})+f(x_n)\big).$$
+Su error es del orden de $\Delta x^4$. Para $\int_0^2e^{-x}dx=0.86466$, con $n=4$, el trapecio da $0.88260$ y Simpson $0.86496$.
+
+## Ejemplo: el AUC de un estudio
+
+| $t$ (h) | 0 | 0.5 | 1 | 2 | 4 | 6 | 8 | 12 |
+|---|---|---|---|---|---|---|---|---|
+| $C$ (mg/L) | 0 | 5.2 | 7.8 | 8.6 | 6.9 | 4.9 | 3.4 | 1.7 |
+
+Los trapecios miden $1.30$, $3.25$, $8.20$, $15.50$, $11.80$, $8.30$ y $10.20$, así que $\mathrm{AUC}_{0\text{–}12}\approx58.6$ mg·h/L.
+
+En la fase de eliminación, la curva real es exponencial y convexa, y los segmentos rectos quedan por encima de ella: el trapecio sobrestima. El **método log-trapezoidal** usa en esos tramos
+$$\frac{C_{i-1}-C_i}{\ln(C_{i-1}/C_i)}\,(t_i-t_{i-1}),$$
+que es exacto para una exponencial. Con el trapecio lineal hasta el pico (2 h) y el logarítmico después, se obtiene $57.9$ mg·h/L.
+
+## Explore 1. Trapecios contra la curva real
+
+::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" riemann="n, 0, 24, trapezoidal" controles="n: 1, 4, 48, 1" etiquetas="n: Número de trapecios, n" unidades-area="mg·h/L" x="-0.5,24.5" y="-1,20" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $n=4$, ¿el trapecio sobrestima o subestima el área? ¿Por qué?
+2. ¿Cuántos trapecios hacen falta para un error menor al 1 %?
+
+::: {.desplegable titulo="Respuestas"}
+1. Subestima, y mucho: con tan pocos puntos, los segmentos pasan por debajo de la subida rápida y recortan el pico. Esa pérdida pesa más que la ligera sobrestimación de la fase de eliminación.
+2. Unos 24 trapecios, es decir, una muestra por hora. Por eso los protocolos concentran las muestras alrededor del pico, donde la curva cambia más.
+:::
+
+## Explore 2. Los datos del estudio
+
+La curva es un modelo ajustado a los datos, $C(t)=14.1\left(e^{-0.176t}-e^{-1.23t}\right)$.
+
+::: {.grafica f="14.09*(exp(-0.1764*x)-exp(-1.2274*x))" puntos="0,0; 0.5,5.2; 1,7.8; 2,8.6; 4,6.9; 6,4.9; 8,3.4; 12,1.7" desde="0" x="-0.5,13" y="-0.5,10" ejes="t (h), C (mg/L)"}
+:::
+
+1. ¿Entre qué muestras está el trapecio de mayor área? ¿Por qué no es el del pico?
+
+::: {.desplegable titulo="Respuestas"}
+1. Entre 2 y 4 h (15.5 mg·h/L): combina concentraciones altas con un intervalo de 2 h. El tramo de 8 a 12 h también pesa (10.2) por su duración, aunque las concentraciones sean bajas.
+:::
+
+## Ejercicios
+
+1.  Aproxime $\int_0^1\frac{dx}{1+x^2}$ con el trapecio y $n=2$. (El valor exacto es $\frac\pi4\approx0.7854$.)
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{0.5}2\left(1+2\cdot0.8+0.5\right)=0.775$.
+    :::
+
+2.  Repita con Simpson y $n=2$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{0.5}3\left(1+4\cdot0.8+0.5\right)=0.7833$.
+    :::
+
+3.  Calcule con el método logarítmico el AUC entre dos muestras de 8 y 4 mg/L tomadas a las 2 y 6 h, y compárelo con el trapecio.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{8-4}{\ln2}\cdot4\approx23.1$ mg·h/L; el trapecio da $\frac{8+4}2\cdot4=24$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Con datos en lugar de fórmulas, la integral se aproxima con trapecios o parábolas. En la eliminación exponencial, el método log-trapezoidal corrige la sobrestimación del trapecio lineal.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 4.7. Área entre curvas y valor promedio](u4-area.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.9. Integrales impropias: el AUC hasta el infinito](u4-impropias.qmd){.siguiente}
+:::

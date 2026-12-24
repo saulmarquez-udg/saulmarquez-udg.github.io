@@ -1,5 +1,5 @@
 ---
-title: "3.2. Concavidad y el criterio de la segunda derivada"
+title: "3.8. Concavidad y el criterio de la segunda derivada"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Cómo se curva una gráfica, qué mide la segunda derivada y por qué importan los puntos de inflexión."
 date: 2026-12-20
@@ -64,7 +64,7 @@ La primera derivada dice si una cantidad sube o baja; la segunda dice si lo hace
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
 
 ::: {.pasos}
-[Anterior: 3.1. La derivada como rapidez de cambio](leccion-derivada.qmd){.anterior}
+[Anterior: 3.7. Extremos, valor medio y criterio de la primera derivada](u3-extremos.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}
-[Siguiente: 4.1. ¿Es bioequivalente el genérico?](problema-4-bioequivalencia.qmd){.siguiente}
+[Siguiente: 3.9. Problemas de optimización](u3-optimizacion.qmd){.siguiente}
 :::

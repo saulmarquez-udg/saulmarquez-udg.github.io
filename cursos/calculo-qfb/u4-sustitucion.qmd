@@ -1,0 +1,74 @@
+---
+title: "4.5. Integración por sustitución"
+subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
+description: "La regla de la cadena al revés: cómo reconocer una composición dentro de una integral y cambiar los límites de integración."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+La regla de la cadena dice que $\big(F(g(x))\big)'=f(g(x))g'(x)$. Leída al revés, da el método más usado para integrar.
+
+::: {#thm-sustitucion}
+## Regla de sustitución
+Si $u=g(x)$, entonces
+$$\int f(g(x))\,g'(x)\,dx=\int f(u)\,du.$$
+Para integrales definidas, los límites también cambian:
+$$\int_a^bf(g(x))\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du.$$
+:::
+
+La estrategia: buscar una función interior $u$ cuya derivada aparezca, salvo una constante, como factor.
+
+## Ejemplos
+
+- $\displaystyle\int2x(x^2+1)^5\,dx$: con $u=x^2+1$, $du=2x\,dx$, queda $\int u^5\,du=\frac{(x^2+1)^6}6+C$.
+- $\displaystyle\int\frac x{1+x^2}\,dx$: con $u=1+x^2$, $du=2x\,dx$, queda $\frac12\int\frac{du}u=\frac12\ln(1+x^2)+C$.
+- $\displaystyle\int_0^Te^{-kt}\,dt$: con $u=-kt$, se obtiene $\frac1k\left(1-e^{-kT}\right)$. Ésta es el área bajo una curva de eliminación de primer orden.
+- $\displaystyle\int\tan x\,dx=\int\frac{\operatorname{sen}x}{\cos x}\,dx$: con $u=\cos x$, queda $-\ln|\cos x|+C$.
+
+## Explore. Una integral por sustitución
+
+La curva oscura es $f(x)=2xe^{-x^2}$. Con $u=x^2$, su integral desde $0$ es $1-e^{-x^2}$, que aparece como curva acumulada.
+
+::: {.grafica f="2*x*exp(-x^2)" integral="0, b" acumulada="si" controles="b: 0, 1, 3, 0.01" etiquetas="b: Límite superior, b" x="-0.2,3" y="-0.1,1.2" ejes="x, y"}
+:::
+
+1. Compare el área sombreada con $1-e^{-b^2}$ para $b=1$.
+2. ¿A qué valor tiende el área cuando $b$ crece?
+
+::: {.desplegable titulo="Respuestas"}
+1. Ambas valen $1-e^{-1}\approx0.632$.
+2. A $1$: el área total bajo la curva es finita (se precisará en la entrada 4.9).
+:::
+
+## Ejercicios
+
+1.  Calcule $\displaystyle\int\frac{3x^2}{\sqrt{x^3+1}}\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=x^3+1$: $\int u^{-1/2}\,du=2\sqrt{x^3+1}+C$.
+    :::
+
+2.  Calcule $\displaystyle\int_0^{\pi/2}\cos x\operatorname{sen}^3x\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=\operatorname{sen}x$, los límites van de $0$ a $1$: $\int_0^1u^3\,du=\frac14$.
+    :::
+
+3.  Calcule $\displaystyle\int\frac{(\ln x)^2}x\,dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $u=\ln x$, $du=\frac{dx}x$: $\frac{(\ln x)^3}3+C$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Sustituir es reconocer una composición y la derivada de su función interior dentro del integrando. En integrales definidas, conviene cambiar también los límites.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 4.4. El teorema fundamental del cálculo](nota-teorema-fundamental.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.6. Integración por partes](u4-partes.qmd){.siguiente}
+:::

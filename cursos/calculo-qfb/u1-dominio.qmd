@@ -1,0 +1,92 @@
+---
+title: "1.3. Dominio y rango"
+subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
+description: "Intervalos, desigualdades, dominio natural de una fórmula, rango, y el dominio que impone un modelo."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Antes de usar una fórmula hay que saber dónde tiene sentido. El **dominio** de $f$ es el conjunto de valores de $x$ en los que está definida; el **rango** es el conjunto de valores $f(x)$ que toma.
+
+## Intervalos y desigualdades
+
+Los dominios y los rangos suelen ser **intervalos**: $(a,b)$ excluye los extremos, $[a,b]$ los incluye, y $[a,\infty)$ no tiene extremo derecho. Para resolver una desigualdad como $x^2-x-6<0$ se factoriza, $(x-3)(x+2)<0$, se ubican los ceros $-2$ y $3$ y se estudia el signo de cada factor en los intervalos que determinan: el producto es negativo en $(-2,3)$.
+
+Con cocientes se procede igual, recordando que el denominador no puede anularse: $\frac{x-1}{x+4}\geq0$ se cumple en $(-\infty,-4)\cup[1,\infty)$.
+
+## Dominio natural de una fórmula
+
+Cuando una función se da sólo con su fórmula, su **dominio natural** es el conjunto de $x$ para los que la fórmula produce un número real. Las restricciones habituales son tres:
+
+- un denominador no puede ser cero;
+- una raíz de índice par necesita un radicando no negativo;
+- un logaritmo necesita un argumento positivo.
+
+Por ejemplo, $g(x)=\dfrac{\sqrt{x+2}}{x-3}$ exige $x\geq-2$ y $x\neq3$: su dominio es $[-2,3)\cup(3,\infty)$.
+
+## Dominio y rango de un modelo
+
+En un modelo, el dominio lo decide el fenómeno y no sólo la fórmula. La velocidad de una enzima según Michaelis–Menten,
+$$v(S)=\frac{V_{\max}S}{K_m+S},$$
+tiene sentido para concentraciones $S\geq0$, aunque la fórmula también acepte negativos. En ese dominio, $v$ empieza en $0$, crece y se acerca a $V_{\max}$ sin alcanzarla: su rango es $[0,V_{\max})$.
+
+## Explore 1. La saturación de una enzima
+
+::: {.grafica f="V*x/(K+x)" g="V" controles="V: 2, 12, 20, 0.5; K: 0.5, 3, 10, 0.5" etiquetas="V: Velocidad máxima, Vmáx; K: Constante de Michaelis, Km" x="-2,40" y="-1.5,22" desde="0" ejes="S (mM), v (µmol/min)"}
+:::
+
+1. ¿Qué valor toma $v$ cuando $S=K_m$? Compruébelo moviendo los controles.
+2. ¿Por qué el rango no incluye a $V_{\max}$?
+
+::: {.desplegable titulo="Respuestas"}
+1. $v(K_m)=\frac{V_{\max}K_m}{2K_m}=\frac{V_{\max}}2$: la constante de Michaelis es la concentración de sustrato con la que la enzima trabaja a media velocidad.
+2. Porque $\frac{S}{K_m+S}<1$ para todo $S\geq0$: la velocidad se acerca a $V_{\max}$ tanto como se quiera, pero nunca la alcanza.
+:::
+
+## Explore 2. ¿Cuánto tiempo dentro de la ventana?
+
+La concentración de teofilina es $C(t)=25\left(e^{-0.1t}-e^{-1.2t}\right)$ mg/L, y la ventana terapéutica es $10\leq C\leq20$. El tiempo dentro de la ventana es la solución de una desigualdad.
+
+::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" franja="10,20" x="-1,25" y="-2,25" desde="0" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+1. Estime en la gráfica en qué intervalo de tiempo se cumple $C(t)\geq10$.
+2. ¿Alcanza la concentración el límite tóxico de 20 mg/L?
+
+::: {.desplegable titulo="Respuestas"}
+1. Aproximadamente entre $t\approx0.50$ h y $t\approx9.16$ h (son las soluciones de $C(t)=10$, que se obtienen numéricamente).
+2. No: el máximo es cerca de 18.3 mg/L, así que la concentración nunca rebasa la ventana con esta dosis.
+:::
+
+## Ejercicios
+
+1.  Resuelva $\dfrac{x+2}{x-1}<0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Los ceros del numerador y del denominador son $-2$ y $1$. El cociente es negativo cuando los factores tienen signos opuestos: en $(-2,1)$.
+    :::
+
+2.  Encuentre el dominio natural de $h(x)=\ln(9-x^2)$ y de $k(x)=\dfrac1{\sqrt{x-5}}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $h$: se necesita $9-x^2>0$, es decir, $x\in(-3,3)$. $k$: se necesita $x-5>0$ (la raíz en el denominador no puede ser cero), es decir, $x\in(5,\infty)$.
+    :::
+
+3.  Encuentre el rango de $f(x)=\dfrac{2x}{x+1}$ en $[0,\infty)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=2-\frac2{x+1}$. En $[0,\infty)$, $\frac2{x+1}$ toma todos los valores de $(0,2]$, así que $f$ toma todos los de $[0,2)$. El rango es $[0,2)$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+El dominio de una fórmula lo fijan sus operaciones (denominadores, raíces y logaritmos); el de un modelo, además, lo fija el fenómeno. Muchas preguntas de laboratorio, como cuánto tiempo pasa un fármaco en su ventana, son desigualdades.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 1.2. El concepto de función](u1-funcion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.4. Propiedades de las gráficas](u1-propiedades.qmd){.siguiente}
+:::

@@ -1,0 +1,81 @@
+---
+title: "3.3. Reglas de derivación"
+subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
+description: "Potencias, sumas, productos y cocientes: las reglas que evitan calcular límites cada vez."
+date: 2026-12-24
+categories: [Cálculo para QFB]
+---
+
+Calcular cada derivada con la definición sería agotador. Unas cuantas reglas, demostradas una vez con límites, bastan para derivar cualquier función algebraica.
+
+::: {#thm-reglas}
+## Reglas básicas
+Si $f$ y $g$ son derivables y $c$ es constante:
+
+- Constante: $(c)'=0$.
+- Potencia: $(x^n)'=nx^{n-1}$, para todo $n$ real.
+- Múltiplo y suma: $(cf)'=cf'$ y $(f\pm g)'=f'\pm g'$.
+- Producto: $(fg)'=f'g+fg'$.
+- Cociente: $\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}$, donde $g\neq0$.
+- Exponencial natural: $(e^x)'=e^x$.
+:::
+
+::: {.desplegable titulo="Demostración de la regla del producto"}
+Sumando y restando $f(x+h)g(x)$:
+$$\frac{f(x+h)g(x+h)-f(x)g(x)}h=f(x+h)\frac{g(x+h)-g(x)}h+g(x)\frac{f(x+h)-f(x)}h.$$
+Al hacer $h\to0$, como $f$ es continua, $f(x+h)\to f(x)$ y se obtiene $fg'+gf'$.
+:::
+
+La regla de la potencia vale con exponentes negativos y fraccionarios: $\left(\sqrt x\right)'=\left(x^{1/2}\right)'=\frac1{2\sqrt x}$ y $\left(\frac1{x^2}\right)'=-\frac2{x^3}$.
+
+## Ejemplo: la sensibilidad de una enzima
+
+Con Michaelis–Menten, $v(S)=\dfrac{V_{\max}S}{K_m+S}$. Por la regla del cociente,
+$$v'(S)=\frac{V_{\max}(K_m+S)-V_{\max}S}{(K_m+S)^2}=\frac{V_{\max}K_m}{(K_m+S)^2}.$$
+Es siempre positiva (más sustrato, más velocidad) y decrece con $S$: cerca de la saturación, añadir sustrato apenas acelera la reacción. En $S=0$ vale $\frac{V_{\max}}{K_m}$, la pendiente inicial.
+
+## Explore. Sensibilidad decreciente
+
+::: {.grafica f="V*x/(K+x)" tangente="S" controles="V: 5, 10, 20, 0.5; K: 0.5, 2, 10, 0.1; S: 0, 1, 30, 0.1" etiquetas="V: Velocidad máxima, Vmáx; K: Constante de Michaelis, Km; S: Concentración de sustrato, S" x="-1,30" y="-1,21" desde="0" unidades="mM, µmol/min" ejes="S (mM), v (µmol/min)"}
+:::
+
+1. Con $V_{\max}=10$ y $K_m=2$, compare la pendiente en $S=0$ con la pendiente en $S=K_m$.
+2. ¿Qué pasa con la pendiente cuando $S$ es grande?
+
+::: {.desplegable titulo="Respuestas"}
+1. En $S=0$ es $\frac{10}2=5$; en $S=2$ es $\frac{20}{16}=1.25$: la cuarta parte.
+2. Tiende a cero: la curva se aplana hacia la asíntota $v=V_{\max}$.
+:::
+
+## Ejercicios
+
+1.  Derive $f(x)=3x^4-\dfrac2{\sqrt x}+5$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=3x^4-2x^{-1/2}+5$, así que $f'(x)=12x^3+x^{-3/2}=12x^3+\dfrac1{x\sqrt x}$.
+    :::
+
+2.  Derive $g(t)=t^2e^t$ y $h(x)=\dfrac{x^2}{x+1}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $g'(t)=2te^t+t^2e^t=te^t(2+t)$. $h'(x)=\dfrac{2x(x+1)-x^2}{(x+1)^2}=\dfrac{x^2+2x}{(x+1)^2}$.
+    :::
+
+3.  Encuentre la recta tangente a $y=x^3-2x$ en $x=1$.
+
+    ::: {.desplegable titulo="Solución"}
+    $y(1)=-1$ y $y'=3x^2-2$, con $y'(1)=1$. La tangente es $y=x-2$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Con la regla de la potencia, la linealidad, el producto y el cociente se deriva cualquier función algebraica sin volver a la definición. La derivada de un modelo mide su sensibilidad.
+:::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
+
+::: {.pasos}
+[Anterior: 3.2. La derivada como función](u3-derivada-funcion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.4. Regla de la cadena, derivación implícita y razones relacionadas](u3-cadena.qmd){.siguiente}
+:::
