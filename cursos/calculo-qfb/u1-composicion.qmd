@@ -1,76 +1,234 @@
 ---
 title: "1.6. Operaciones, composición e inversas"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "Cómo se combinan las funciones, qué es una composición y cuándo una función tiene inversa."
+description: "Cómo se combinan las funciones, la composición como cálculo por etapas (dosis pediátricas, altitud y saturación de oxígeno), la descomposición y las funciones inversas."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-## Operaciones y composición
+Los modelos reales rara vez son una función básica aislada. La curva de concentración tras una dosis oral es una **diferencia** de dos exponenciales; la dosis de un medicamento pediátrico es el **producto** de una dosis por kilogramo y el peso del niño; la concentración de una disolución es un **cociente**; y muchas veces una cantidad depende de otra que, a su vez, depende del tiempo, lo que produce una **composición**. Saber construir funciones a partir de otras más simples, y sobre todo saber descomponer una función complicada en piezas sencillas, será indispensable en la unidad 3, porque la regla de la cadena deriva las composiciones pieza por pieza.
 
-Las funciones se suman, restan, multiplican y dividen punto a punto: $(f+g)(x)=f(x)+g(x)$, $(fg)(x)=f(x)g(x)$, y $\left(\frac fg\right)(x)=\frac{f(x)}{g(x)}$ donde $g(x)\neq0$. El dominio es la intersección de los dominios, sin los ceros del denominador.
+## Operaciones aritméticas
+
+Dadas dos funciones $f$ y $g$, se definen su suma, diferencia, producto y cociente evaluando cada una y operando con los resultados:
+$$(f\pm g)(x)=f(x)\pm g(x),\qquad(fg)(x)=f(x)\,g(x),\qquad\left(\frac fg\right)(x)=\frac{f(x)}{g(x)}.$$
+El dominio de $f\pm g$ y de $fg$ es la **intersección** de los dominios de $f$ y de $g$, porque hace falta poder evaluar ambas; el de $\frac fg$ excluye además los valores en que $g(x)=0$.
+
+**Ejemplo.** Si $f(x)=\sqrt x$ y $g(x)=x-4$, entonces $(f+g)(x)=\sqrt x+x-4$ y $(fg)(x)=(x-4)\sqrt x$, ambas con dominio $[0,\infty)$ (lo impone la raíz). El cociente $\left(\frac fg\right)(x)=\frac{\sqrt x}{x-4}$ excluye además $x=4$: su dominio es $[0,4)\cup(4,\infty)$.
+
+## Composición
+
+La operación más importante entre funciones no es aritmética: consiste en usar la salida de una como entrada de otra.
 
 ::: {#def-composicion}
 ## Composición
-La **composición** de $f$ con $g$ es $(f\circ g)(x)=f(g(x))$: primero se aplica $g$ y al resultado se le aplica $f$. Su dominio son los $x$ del dominio de $g$ tales que $g(x)$ está en el dominio de $f$.
+La **composición** de $f$ con $g$ es la función $(f\circ g)(x)=f\big(g(x)\big)$. Su dominio está formado por los $x$ del dominio de $g$ tales que $g(x)$ pertenece al dominio de $f$.
 :::
 
-Una cadena de cálculos de farmacia es una composición. Si la dosis de un antibiótico es de 15 mg por kilogramo, $D(w)=15w$, y la suspensión contiene 250 mg en 5 mL, el volumen que se mide es $V(D)=\frac D{50}$ mL. Entonces
-$$(V\circ D)(w)=\frac{15w}{50}=0.3w\ \text{mL}:$$
-un paciente de 20 kg necesita 6 mL.
+Primero actúa $g$, la función "de dentro", y su resultado entra en $f$, la "de fuera". **El orden importa**: en general $f\circ g\neq g\circ f$, del mismo modo que no es lo mismo lavarse las manos y después ponerse los guantes que ponerse los guantes y después lavarse las manos.
 
-## Funciones inyectivas e inversas
+### Ejemplo resuelto: composiciones y dominio
+
+**Problema.** Si $f(x)=\sqrt x$ y $g(x)=1-x^2$, encuentre $f\circ g$ y $g\circ f$ con sus dominios.
+
+**Para $f\circ g$.** Primero se calcula $g(x)=1-x^2$ y después su raíz:
+$$(f\circ g)(x)=\sqrt{1-x^2}.$$
+La raíz exige $1-x^2\geq0$, es decir, $x^2\leq1$: el dominio es $[-1,1]$. (La gráfica es una semicircunferencia de radio 1.)
+
+**Para $g\circ f$.** Primero se calcula $\sqrt x$, lo que exige $x\geq0$, y después se aplica $g$:
+$$(g\circ f)(x)=1-\left(\sqrt x\right)^2=1-x.$$
+La fórmula simplificada $1-x$ tiene sentido para todo $x$, pero la composición **no**: para evaluarla hay que calcular primero $\sqrt x$. El dominio es $[0,\infty)$. Ésta es una trampa frecuente: el dominio de una composición se determina antes de simplificar.
+
+## Aplicación: del peso del paciente al volumen que se mide
+
+En la farmacia hospitalaria, el volumen que se mide se calcula en dos pasos que se verifican por separado: la dosis según el peso y el volumen según la concentración de la presentación. Escribir el proceso como composición tiene dos ventajas: permite verificar cada etapa por separado y obliga a que **las unidades encajen**, porque la salida de la primera función debe tener las unidades de la entrada de la segunda. Los errores de un factor de 10 en pediatría casi siempre vienen de mezclar los dos pasos.
+
+**Problema.** La amoxicilina se prescribe a 15 mg/kg por toma y se dispone de una suspensión de 250 mg en 5 mL. Escriba el volumen por toma como composición de dos funciones y evalúelo para un niño de 18 kg.
+
+**Paso 1. Dosis en función del peso.**
+$$D(w)=15w\quad(\text{mg, con }w\text{ en kg}).$$
+
+**Paso 2. Volumen en función de la dosis.** La suspensión tiene $\frac{250\text{ mg}}{5\text{ mL}}=50$ mg/mL, así que
+$$V(D)=\frac D{50}\quad(\text{mL, con }D\text{ en mg}).$$
+
+**Paso 3. Componer.** La salida de $D$ (mg) es la entrada de $V$ (mg): las unidades encajan.
+$$(V\circ D)(w)=V(15w)=\frac{15w}{50}=0.3w\quad(\text{mL}).$$
+
+**Paso 4. Evaluar.** $(V\circ D)(18)=0.3(18)=5.4$ mL, que contienen $D(18)=270$ mg.
+
+**Verificación.** Si el resultado hubiera sido 54 mL o 0.54 mL, comprobar cada etapa por separado localizaría el error de inmediato.
+
+## Aplicación: altitud, oxígeno y saturación
+
+Una composición puede tener más de dos eslabones. La altitud determina la presión del aire, ésta la presión de oxígeno en los alvéolos y ésta, a su vez, la **saturación** de la hemoglobina (el porcentaje de hemoglobina que lleva oxígeno unido, normalmente de 95 a 99 %).
+
+- Presión atmosférica a la altitud $h$ (m): $P(h)=760e^{-h/8000}$ mmHg.
+- Presión de oxígeno alveolar: $P_A(P)=0.21(P-47)-50$ mmHg.
+- Saturación: $S(P_A)=\dfrac{P_A^{2.7}}{26.8^{2.7}+P_A^{2.7}}$.
+
+**Problema.** Escriba la saturación como función de la altitud y evalúela al nivel del mar, en Guadalajara (1566 m) y a 4000 m.
+
+**Paso 1. La cadena.** $h\ \to\ P\ \to\ P_A\ \to\ S$:
+$$(S\circ P_A\circ P)(h)=S\Big(P_A\big(P(h)\big)\Big).$$
+Se evalúa de dentro hacia fuera, una etapa a la vez.
+
+**Paso 2. Nivel del mar ($h=0$).** $P=760$; $P_A=0.21(713)-50\approx99.7$; $S=\frac{99.7^{2.7}}{26.8^{2.7}+99.7^{2.7}}\approx0.97$.
+
+**Paso 3. Guadalajara.** $P=760e^{-0.196}\approx625$; $P_A\approx0.21(578)-50\approx71.4$; $S\approx0.93$.
+
+**Paso 4. A 4000 m.** $P=760e^{-0.5}\approx461$; $P_A\approx36.9$; $S\approx0.70$.
+
+**Interpretación.** Como la curva de saturación es casi plana por encima de 60 mmHg, la saturación baja poco hasta la altitud de Guadalajara (del 97 al 93 %), pero cae rápido más arriba. Cada eslabón es un modelo con sus supuestos: a 4000 m el organismo aumenta la ventilación y la saturación real es algo mayor.
+
+## Explore 1. La composición completa
+
+La curva es la saturación (en %) como función de la altitud, obtenida al componer los tres eslabones. Mueva la altitud y lea la saturación y su rapidez de cambio.
+
+::: {.grafica f="100*(0.21*(760*exp(-x/8000)-47)-50)^2.7/(26.8^2.7+(0.21*(760*exp(-x/8000)-47)-50)^2.7)" tangente="h" controles="h: 0, 1566, 7000, 10" etiquetas="h: Altitud en metros, h" nombre="S" unidades="m, %" x="-200,7200" y="-5,105" desde="0" hasta="7000" ejes="h (m), S (%)"}
+:::
+
+1. Compare la pendiente en Guadalajara con la pendiente a 4000 m. ¿Dónde es más peligroso subir 500 metros más?
+2. ¿A qué altitud baja la saturación del 90 %?
+
+::: {.desplegable titulo="Respuestas"}
+1. En Guadalajara la saturación baja unos 0.004 puntos porcentuales por metro; a 4000 m, unos 0.018: casi cinco veces más rápido. Subir 500 m a partir de Guadalajara reduce la saturación unos 2 puntos; a partir de 4000 m, unos 10.
+2. Hacia los 2260 m, donde la curva de disociación de la hemoglobina deja su tramo plano.
+:::
+
+## Descomposición
+
+El proceso inverso, reconocer una función complicada como composición de funciones simples, es la habilidad que exige la regla de la cadena. La pregunta que guía la descomposición es: **¿qué operación se haría al final si se evaluara la función con una calculadora?** Esa operación es la función de fuera, y lo que entra en ella es la de dentro.
+
+- $(3x-1)^5$: la última operación es elevar a la quinta. $g(x)=3x-1$ y $f(u)=u^5$.
+- $e^{-0.2t}$: la última operación es la exponencial. $g(t)=-0.2t$ y $f(u)=e^u$.
+- $\sqrt{1+\ln x}$: la última operación es la raíz. $g(x)=1+\ln x$ y $f(u)=\sqrt u$.
+
+La descomposición no es única: $\sqrt{1+\ln x}$ también es $f(g(h(x)))$ con $h(x)=\ln x$, $g(u)=1+u$ y $f(v)=\sqrt v$.
+
+## Funciones inversas
+
+Una función responde la pregunta "si la entrada es $x$, ¿cuál es la salida?". En el laboratorio, muchas veces interesa la contraria. Si la absorbancia medida es $0.35$, ¿cuál es la concentración? Si el pH es $7.4$, ¿cuál es la concentración de iones hidrógeno? Si la concentración de un fármaco es 2 mg/L, ¿cuánto tiempo ha pasado desde la dosis? Responder equivale a "deshacer" la función, y eso sólo es posible si cada salida proviene de una sola entrada.
+
+::: {#def-inyectiva}
+## Función inyectiva
+Una función $f$ es **inyectiva** (o uno a uno) si nunca toma el mismo valor dos veces: $x_1\neq x_2$ implica $f(x_1)\neq f(x_2)$.
+:::
+
+Una curva de concentración tras una dosis oral no es inyectiva: la concentración vale lo mismo dos veces, una al subir y otra al bajar. Por eso, a partir de una sola medición no se puede saber cuánto tiempo pasó desde la dosis.
+
+::: {#thm-recta-horizontal}
+## Prueba de la recta horizontal
+Una función es inyectiva si y sólo si ninguna recta horizontal corta su gráfica en más de un punto. En particular, toda función estrictamente creciente o estrictamente decreciente es inyectiva.
+:::
 
 ::: {#def-inversa}
-## Inyectividad e inversa
-$f$ es **inyectiva** si valores distintos de $x$ dan valores distintos de $f(x)$; en la gráfica, **ninguna recta horizontal la corta más de una vez**. Si $f$ es inyectiva, su **inversa** $f^{-1}$ deshace lo que hace $f$:
+## Función inversa
+Si $f$ es inyectiva con dominio $A$ y rango $B$, su **inversa** $f^{-1}$ tiene dominio $B$ y rango $A$, y está definida por
 $$f^{-1}(y)=x\iff f(x)=y.$$
+En consecuencia, $f^{-1}\big(f(x)\big)=x$ para todo $x\in A$ y $f\big(f^{-1}(y)\big)=y$ para todo $y\in B$.
 :::
 
-Para encontrar la inversa se despeja $x$ de $y=f(x)$. La gráfica de $f^{-1}$ es el reflejo de la de $f$ respecto a la recta $y=x$.
+**Un error frecuente.** La notación $f^{-1}(x)$ significa la función inversa, **no** $\frac1{f(x)}$. Si $f(x)=2x$, entonces $f^{-1}(x)=\frac x2$, mientras que $\frac1{f(x)}=\frac1{2x}$.
 
-La inversa responde la pregunta al revés. Si un cultivo duplica su número cada 20 minutos, $N(t)=N_0\,2^{t/20}$ dice cuántas bacterias hay a los $t$ minutos; su inversa,
-$$t(N)=20\log_2\frac N{N_0},$$
-dice cuánto tiempo tarda en llegar a $N$. Para multiplicarse por mil hacen falta $20\log_21000\approx199$ minutos.
+## Cómo encontrar la inversa
 
-## Explore. Una función y su inversa
+1. Verificar que la función es inyectiva; si no lo es, restringir su dominio a un intervalo donde sí lo sea.
+2. Escribir $y=f(x)$ y despejar $x$ en términos de $y$.
+3. Si se quiere expresar la inversa con la letra $x$ como variable, intercambiar los nombres.
 
-La primera curva es $f(x)=\frac{2x+1}{x+3}$ con $0\leq x\leq3$; la tenue es la recta $y=x$, y la segunda curva es la inversa, definida en el rango de $f$, que es $\left[\frac13,\frac76\right]$.
+En las aplicaciones conviene **no** intercambiar los nombres, para conservar el significado de cada variable: si $A$ es la absorbancia y $C$ la concentración, la inversa se escribe $C(A)$. Como intercambiar $x$ y $y$ equivale a reflejar el plano respecto a la recta $y=x$, **la gráfica de $f^{-1}$ es el reflejo de la de $f$** respecto a esa recta: si $(a,b)$ está en una, $(b,a)$ está en la otra.
+
+### Ejemplo resuelto: la inversa de una función racional
+
+**Problema.** Encuentre la inversa de $f(x)=\dfrac{2x+1}{x+3}$ en $[0,3]$.
+
+**Paso 1. Inyectividad.** En $[0,3]$ la función es creciente: al aumentar $x$, el numerador crece más deprisa en proporción que el denominador. (Se comprobará con la derivada en la unidad 3.) Sus valores van de $f(0)=\frac13$ a $f(3)=\frac76$.
+
+**Paso 2. Despejar.**
+$$y(x+3)=2x+1\ \Longrightarrow\ yx-2x=1-3y\ \Longrightarrow\ x(y-2)=1-3y\ \Longrightarrow\ x=\frac{1-3y}{y-2}.$$
+
+**Paso 3. Intercambiar los nombres.**
+$$f^{-1}(x)=\frac{1-3x}{x-2},\qquad\frac13\leq x\leq\frac76.$$
+El dominio de la inversa es el rango de $f$.
+
+**Comprobación.** $f(1)=\frac34$ y $f^{-1}\left(\frac34\right)=\frac{1-\frac94}{\frac34-2}=\frac{-\frac54}{-\frac54}=1$. ✓
+
+## Explore 2. El reflejo en la recta y = x
+
+La curva oscura es $f(x)=\frac{2x+1}{x+3}$ en $[0,3]$ y la clara, su inversa; la recta gris es $y=x$.
 
 ::: {.grafica f="(2*x+1)/(x+3)" g="(1-3*x)/(x-2)*sqrt((x-1/3)*(7/6-x))/sqrt((x-1/3)*(7/6-x))" tenue="x" x="-0.3,3.2" y="-0.3,3.2" desde="0" hasta="3" iguales="si" ejes="x, y"}
 :::
 
-1. Verifique despejando que la inversa es $f^{-1}(y)=\frac{1-3y}{y-2}$.
-2. ¿Por qué la gráfica de $f$ nunca alcanza la altura $2$?
+1. Localice el punto $(1,0.75)$ en la curva oscura y su reflejo $(0.75,1)$ en la clara.
+2. ¿Dónde se cortan las dos curvas? ¿Por qué tienen que cortarse ahí?
 
 ::: {.desplegable titulo="Respuestas"}
-1. De $y(x+3)=2x+1$ se obtiene $x(y-2)=1-3y$, es decir, $x=\frac{1-3y}{y-2}$.
-2. Porque $y=2$ daría $0=1-6$ al despejar: $2$ no está en el rango de $f$, y por eso $f^{-1}$ no está definida en $2$ (tiene ahí una asíntota vertical).
+1. Están a la misma distancia de la recta $y=x$, a uno y otro lado.
+2. Sobre la recta $y=x$, donde $f(x)=x$: $2x+1=x^2+3x$, es decir, $x^2+x-1=0$, con $x=\frac{-1+\sqrt5}2\approx0.618$. Un punto de la recta $y=x$ es su propio reflejo.
+:::
+
+## Aplicación: ¿cuándo alcanza el cultivo cierta densidad?
+
+**Problema.** Un cultivo crece según $N(t)=\dfrac{1000}{1+99e^{-t}}$ células/µL, con $t$ en horas. Despeje $t$ como función de $N$ y calcule cuándo $N=900$.
+
+**Paso 1. Aislar la exponencial.**
+$$1+99e^{-t}=\frac{1000}N\ \Longrightarrow\ 99e^{-t}=\frac{1000-N}N\ \Longrightarrow\ e^{-t}=\frac{1000-N}{99N}.$$
+
+**Paso 2. Tomar logaritmos.** $-t=\ln\frac{1000-N}{99N}$, y al cambiar el signo se invierte la fracción:
+$$t(N)=\ln\frac{99N}{1000-N},\qquad0<N<1000.$$
+
+**Paso 3. Evaluar.** $t(900)=\ln\frac{99\cdot900}{100}=\ln891\approx6.8$ h.
+
+**Interpretación.** La inversa $t(N)$ da el tiempo necesario para cualquier densidad. Su dominio, $(0,1000)$, es el rango de $N$: el cultivo se acerca a 1000 células/µL sin llegar nunca. Evaluar la inversa es leer la gráfica "al revés": entrar por el eje vertical en $N=900$ y bajar al eje del tiempo.
+
+::: {.grafica f="K/(1+(K-N)/N*exp(-r*x))" franja="900,1000" controles="K: 950, 1000, 1500, 10; N: 1, 10, 100, 1; r: 0.3, 1, 2, 0.05" etiquetas="K: Capacidad en células/µL, K; N: Población inicial, N₀; r: Tasa de crecimiento por hora, r" unidades="h, células/µL" x="-0.5,16" y="-30,1550" desde="0" ejes="t (h), N (células/µL)"}
+:::
+
+La lectura indica cuándo la curva entra en la franja $N\geq900$: es $t(900)$. Con $K=1000$, $N_0=10$ y $r=1$ se recuperan las 6.8 h. Duplique la tasa de crecimiento: ¿se reduce el tiempo a la mitad?
+
+## Inversa con el dominio restringido
+
+Cuando la función no es inyectiva, todavía puede invertirse si se restringe su dominio. Así se define la raíz cuadrada como inversa de $x^2$ en $[0,\infty)$, y así se definirán el arcoseno y el arcotangente.
+
+### Ejemplo resuelto
+
+**Problema.** $f(x)=x^2-4x+5$ no es inyectiva. Restrinja su dominio a $x\geq2$, encuentre la inversa y dé su dominio.
+
+**Paso 1. Completar el cuadrado.** $f(x)=(x-2)^2+1$: el vértice es $(2,1)$. Con $x\geq2$, $f$ es creciente e inyectiva, y su rango es $[1,\infty)$.
+
+**Paso 2. Despejar.** $(x-2)^2=y-1$, así que $x-2=\pm\sqrt{y-1}$. Como $x\geq2$, se toma la raíz positiva: $x=2+\sqrt{y-1}$.
+
+**Paso 3. Intercambiar los nombres.** $f^{-1}(x)=2+\sqrt{x-1}$, con $x\geq1$.
+
+Con la otra rama, $x\leq2$, la inversa sería $2-\sqrt{x-1}$.
+
+::: {.grafica f="(x-2)^2+1" g="2+sqrt(x-1)" tenue="x" desde="2" x="-0.5,7" y="-0.5,7" iguales="si" ejes="x, y"}
 :::
 
 ## Ejercicios
 
-1.  Si $f(x)=\sqrt x$ y $g(x)=x^2-4$, encuentre $f\circ g$ y $g\circ f$ con sus dominios.
+1.  Si $f(x)=\dfrac1x$ y $g(x)=x^2-4$, encuentre $f\circ g$ y $g\circ f$ con sus dominios.
 
     ::: {.desplegable titulo="Solución"}
-    $(f\circ g)(x)=\sqrt{x^2-4}$, con dominio $|x|\geq2$. $(g\circ f)(x)=(\sqrt x)^2-4=x-4$, con dominio $x\geq0$ (porque primero se aplica $\sqrt x$).
+    $(f\circ g)(x)=\frac1{x^2-4}$, con dominio $\mathbb R\setminus\{-2,2\}$ (el denominador no puede anularse). $(g\circ f)(x)=\frac1{x^2}-4$, con dominio $\mathbb R\setminus\{0\}$ (hay que poder calcular $\frac1x$ primero). Observe que las dos composiciones son funciones distintas.
     :::
 
-2.  Escriba $h(x)=e^{-0.2x^2}$ como composición de dos funciones más simples.
+2.  La absorbancia de una disolución es $A=0.045c$, con $c$ en mg/L (ley de Beer). Encuentre la inversa $c(A)$ y la concentración de una muestra con $A=0.36$.
 
     ::: {.desplegable titulo="Solución"}
-    $h=f\circ g$ con $g(x)=-0.2x^2$ y $f(u)=e^u$. Hay otras descomposiciones válidas.
+    La función es creciente, así que es inyectiva. Al despejar, $c(A)=\frac A{0.045}\approx22.2A$ mg/L. Con $A=0.36$: $c=\frac{0.36}{0.045}=8$ mg/L. En el laboratorio, la inversa de la curva de calibración es la que se usa todos los días: se mide $A$ y se calcula $c$.
     :::
 
-3.  Encuentre la inversa de $f(x)=(x-1)^2$ restringida a $x\geq1$.
+3.  Tras un bolo, $C(t)=20e^{-0.1t}$ mg/L. Encuentre $t(C)$ y calcule cuánto tiempo ha pasado si la concentración es de 5 mg/L.
 
     ::: {.desplegable titulo="Solución"}
-    En $x\geq1$, $x-1\geq0$, así que $y=(x-1)^2$ da $x-1=\sqrt y$ y $f^{-1}(y)=1+\sqrt y$, para $y\geq0$. Sin la restricción $f$ no es inyectiva.
+    $\frac C{20}=e^{-0.1t}$, así que $\ln\frac C{20}=-0.1t$ y $t(C)=10\ln\frac{20}C$, para $0<C\leq20$. Con $C=5$: $t=10\ln4\approx13.9$ h. Aquí sí se puede saber el tiempo con una sola medición, porque la concentración tras un bolo es estrictamente decreciente.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-La composición encadena procesos; la inversa recorre un proceso al revés. Sólo las funciones inyectivas tienen inversa, a veces después de restringir su dominio.
+Las funciones se combinan con operaciones y, sobre todo, con la composición: la salida de una es la entrada de otra, con unidades que deben encajar. Una función inyectiva tiene inversa, que deshace lo que hace la función; su gráfica es el reflejo respecto a la recta $y=x$, y su dominio es el rango de la original.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

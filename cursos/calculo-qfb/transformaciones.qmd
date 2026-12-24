@@ -1,77 +1,182 @@
 ---
 title: "1.5. Transformaciones de funciones"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "Desplazar, reflejar y estirar una gráfica, y qué significa en un modelo."
-orden: 8
-date: 2026-12-20
+description: "Desplazamientos, reflexiones y estiramientos; completar el cuadrado; dosis retrasadas, enfriamiento y la estandarización de la curva normal."
+date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Con un catálogo pequeño de gráficas básicas, como $x^2$, $x^3$, $\sqrt{x}$, $\frac1x$, $|x|$, $e^x$, $\ln x$ y $\sin x$, se puede bosquejar una gran variedad de funciones, porque muchas se obtienen de ellas desplazando, reflejando o estirando.
-
-La idea tiene además un sentido práctico: en un modelo, cambiar un parámetro suele equivaler a transformar la gráfica. Restar la lectura de un blanco desplaza la curva hacia abajo; administrar la misma dosis tres horas más tarde la desplaza a la derecha, y duplicar la dosis, si la cinética es lineal, la estira verticalmente por un factor de 2.
+Con un catálogo pequeño de gráficas básicas, como $x^2$, $x^3$, $\sqrt x$, $\frac1x$, $|x|$, $e^x$, $\ln x$ y $\operatorname{sen}x$, se puede bosquejar una gran variedad de funciones, porque muchas se obtienen de ellas desplazando, reflejando o estirando. La idea tiene además un sentido práctico: en un modelo, cambiar un parámetro suele equivaler a transformar la gráfica. Restar la lectura de un blanco desplaza la curva hacia abajo; cambiar las unidades del tiempo la estira horizontalmente; administrar la misma dosis tres horas más tarde la desplaza a la derecha, y duplicar la dosis, si la cinética es lineal, la estira verticalmente por un factor de $2$.
 
 ## Desplazamientos, reflexiones y estiramientos
 
-| Fórmula | Efecto sobre la gráfica de $y=f(x)$ |
-|:--|:--|
-| $f(x)+c$ | sube $c$ unidades |
-| $f(x)-c$ | baja $c$ unidades |
-| $f(x-c)$ | se mueve $c$ unidades a la derecha |
-| $f(x+c)$ | se mueve $c$ unidades a la izquierda |
+Con $c>0$, el efecto de cada cambio en la fórmula sobre la gráfica de $y=f(x)$ es:
+
+| Fórmula | Efecto sobre la gráfica |
+|:---|:---|
+| $f(x)+c$ / $f(x)-c$ | sube / baja $c$ unidades |
+| $f(x-c)$ / $f(x+c)$ | se mueve $c$ unidades a la derecha / izquierda |
 | $-f(x)$ | se refleja respecto al eje $x$ |
 | $f(-x)$ | se refleja respecto al eje $y$ |
-| $c\,f(x)$ | se estira verticalmente por un factor $c$ |
-| $\frac1c f(x)$ | se comprime verticalmente por un factor $\frac1c$ |
-| $f(cx)$ | se comprime horizontalmente por un factor $\frac1c$ |
-| $f\left(\frac xc\right)$ | se estira horizontalmente por un factor $c$ |
+| $c\,f(x)$, con $c>1$ | se estira verticalmente por un factor $c$ |
+| $f(cx)$, con $c>1$ | se comprime horizontalmente por un factor $\frac1c$ |
+| $f\left(\frac xc\right)$, con $c>1$ | se estira horizontalmente por un factor $c$ |
 
-: Con $c>0$ en los desplazamientos y $c>1$ en los estiramientos y compresiones.
+Los cambios **fuera** de $f$ actúan sobre los valores de $y$ y se comportan como cabría esperar: sumar sube, multiplicar estira. Los cambios **dentro** de $f$ actúan sobre $x$ y parecen funcionar "al revés". La gráfica de $f(x-2)$ se desplaza a la **derecha**, no a la izquierda, porque el valor que $f$ tomaba en $x=0$ ahora se toma en $x=2$: para que el argumento $x-2$ valga $0$, hace falta $x=2$. Del mismo modo, $f(2x)$ recorre la gráfica dos veces más rápido y por eso la comprime.
 
-Los cambios *fuera* de $f$ actúan sobre los valores de $y$ y se comportan como cabría esperar. Los cambios *dentro* de $f$ actúan sobre $x$ y parecen funcionar «al revés»: la gráfica de $f(x-2)$ se desplaza a la **derecha**, porque el valor que $f$ tomaba en $x=0$ ahora se toma en $x=2$.
+## Explore 1. Las cuatro transformaciones a la vez
 
-![La gráfica de $y=(x-2)^2-1$ (azul) es $y=x^2$ (tenue) desplazada 2 a la derecha y 1 hacia abajo.](figuras/parabola-desplazada.svg){width=340}
+La curva gris es $y=\sqrt x$ y la oscura, $y=a\sqrt{b(x-h)}+k$. Mueva un control a la vez.
 
-### Explore
-
-La curva azul es $y=a(x-h)^2+k$; la naranja es $y=x^2$.
-
-::: {.grafica f="a*(x-h)^2+k" g="x^2" controles="a: -3, 1, 3; h: -4, 2, 4; k: -5, -1, 5" x="-6,6" y="-6,6"}
-Siga el vértice: pasa de $(0,0)$ a $(h,k)$.
+::: {.grafica f="a*sqrt(b*(x-h))+k" tenue="sqrt(x)" controles="a: -3, 1, 3, 0.1; b: -2, 1, 3, 0.1; h: -4, 0, 4, 0.5; k: -4, 0, 4, 0.5" etiquetas="a: Factor vertical, a; b: Factor horizontal, b; h: Desplazamiento horizontal, h; k: Desplazamiento vertical, k" x="-6,8" y="-6,6" iguales="si" ejes="x, y"}
 :::
 
-1. Reproduzca la figura anterior y después $y = 3(x+2)^2-5$.
-2. ¿Qué controles mueven el vértice y cuál no?
-3. ¿Qué ocurre cuando $a$ es negativo?
+1. ¿A dónde va el punto inicial $(0,0)$ de la raíz cuando cambia $h$ y $k$?
+2. ¿Qué hace un valor negativo de $a$? ¿Y uno negativo de $b$?
+3. Con $b=2$, ¿la curva se estira o se comprime horizontalmente?
 
-## Aplicación: enfriamiento de una muestra
-
-Una muestra que sale de un baño a $90\,{}^\circ\mathrm{C}$ se deja en un cuarto a $20\,{}^\circ\mathrm{C}$. Su temperatura es
-$$T(t) = 20 + 70e^{-kt}.$$
-
-La fórmula es una transformación de $e^{-t}$: $k$ reescala el tiempo, el factor 70 estira verticalmente y sumar 20 sube la gráfica y su asíntota. Por eso $T(0)=90$ y $T\to 20$ cuando $t\to\infty$.
-
-![Enfriamiento con $k=0.1\ \mathrm{min}^{-1}$: la curva gris, $70e^{-kt}$, subida 20 unidades, da la temperatura (azul).](figuras/enfriamiento.svg){width=460}
-
-::: {.grafica f="20+70*exp(-k*x)" g="20" controles="k: 0.02, 0.1, 0.5" x="-3,42" y="-8,100"}
-Eje horizontal: $t$ (min). Eje vertical: $T$ (°C).
+::: {.desplegable titulo="Respuestas"}
+1. Al punto $(h,k)$: la curva entera se traslada $h$ unidades horizontalmente y $k$ verticalmente.
+2. $a<0$ refleja la curva respecto a la recta horizontal $y=k$ (hacia abajo); $b<0$ la refleja respecto a la recta vertical $x=h$ (hacia la izquierda), porque entonces la raíz sólo está definida para $x\leq h$.
+3. Se comprime: $\sqrt{2x}$ alcanza en $x=2$ el valor que $\sqrt x$ alcanza en $x=4$.
 :::
 
-Aumente $k$: la muestra se enfría más rápido, pero la asíntota no cambia.
+## Ejemplo resuelto: combinar transformaciones
+
+Cuando se combinan varias transformaciones, conviene aplicarlas en orden, **desde lo que está más cerca de la variable hacia afuera**, igual que se evaluaría la fórmula con una calculadora. Y conviene seguir un punto característico.
+
+**Problema.** Bosqueje $y=-\sqrt{x+3}+2$ a partir de $y=\sqrt x$, y dé su dominio y su rango.
+
+**Paso 1. Dentro: $x+3$.** Es $f(x+3)$ con $c=3$: la gráfica se mueve 3 unidades a la izquierda. El punto inicial $(0,0)$ pasa a $(-3,0)$.
+
+**Paso 2. El signo menos.** $-\sqrt{x+3}$ refleja respecto al eje $x$: la curva ya no sube, sino que desciende hacia la derecha. El punto inicial sigue en $(-3,0)$.
+
+**Paso 3. Sumar 2.** La gráfica sube 2 unidades: el punto inicial termina en $(-3,2)$.
+
+**Dominio y rango.** La raíz exige $x+3\geq0$: $\operatorname{Dom}=[-3,\infty)$. Como $\sqrt{x+3}\geq0$, se tiene $-\sqrt{x+3}\leq0$ y $y\leq2$: $\operatorname{Ran}=(-\infty,2]$.
+
+Puede comprobarlo en la gráfica anterior con $a=-1$, $b=1$, $h=-3$ y $k=2$.
+
+## Ejemplo resuelto: completar el cuadrado
+
+Completar el cuadrado adquiere aquí un significado geométrico: escribe cualquier cuadrática como una transformación de $x^2$ y deja a la vista su vértice.
+
+**Problema.** Describa $y=3x^2+12x+7$ como transformación de $y=x^2$.
+
+**Paso 1. Factorizar el coeficiente principal** en los términos con $x$:
+$$y=3\left(x^2+4x\right)+7.$$
+
+**Paso 2. Completar el cuadrado** dentro del paréntesis. Se suma y se resta el cuadrado de la mitad del coeficiente de $x$, $\left(\frac42\right)^2=4$:
+$$x^2+4x=x^2+4x+4-4=(x+2)^2-4.$$
+
+**Paso 3. Sustituir y simplificar.**
+$$y=3\left[(x+2)^2-4\right]+7=3(x+2)^2-12+7=3(x+2)^2-5.$$
+
+**Paso 4. Leer las transformaciones.** $x^2$ se mueve 2 a la izquierda, se estira verticalmente por 3 y baja 5. El vértice $(0,0)$ termina en $(-2,-5)$; como $3>0$, es un mínimo.
+
+## Explore 2. Forma de vértice
+
+La curva gris es $x^2$ y la oscura, $y=a(x-h)^2+k$.
+
+::: {.grafica f="a*(x-h)^2+k" tenue="x^2" controles="a: -3, 3, 3, 0.1; h: -4, -2, 4, 0.5; k: -6, -5, 5, 0.5" etiquetas="a: Factor de estiramiento, a; h: Abscisa del vértice, h; k: Ordenada del vértice, k" x="-7,5" y="-7,6" ejes="x, y"}
+:::
+
+1. Compruebe que con $a=3$, $h=-2$ y $k=-5$ la curva pasa por $(0,7)$, la intersección de $3x^2+12x+7$ con el eje $y$.
+2. ¿Qué valores de $a$, $h$ y $k$ corresponden a $y=-2x^2+8x-3$?
+
+::: {.desplegable titulo="Respuestas"}
+1. $3(0+2)^2-5=12-5=7$. ✓
+2. $-2(x^2-4x)-3=-2\left[(x-2)^2-4\right]-3=-2(x-2)^2+5$: $a=-2$, $h=2$, $k=5$. El vértice $(2,5)$ es un máximo.
+:::
+
+## Transformaciones con unidades: la dosis retrasada
+
+Desplazar horizontalmente un modelo de concentración equivale a cambiar el instante de la dosis: si $C(t)$ describe la concentración cuando la dosis se toma en $t=0$, entonces $C(t-3)$ describe la misma dosis tomada a las 3 h. El número que se resta tiene las unidades de la variable: si $t$ se midiera en minutos, la misma dosis tardía sería $C(t-180)$. Un estiramiento vertical, en cambio, no tiene unidades: es un factor puro.
+
+::: {.grafica f="F*10*(exp(-0.2*(x-r))-exp(-(x-r)))*sqrt(x-r)/sqrt(x-r)" tenue="10*(exp(-0.2*x)-exp(-x))" controles="r: 0, 3, 10, 0.5; F: 0.5, 1, 2, 0.1" etiquetas="r: Retraso de la dosis en horas, r; F: Factor de dosis, F" x="-0.5,24" y="-0.5,11" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+La curva gris es la dosis tomada en $t=0$. La oscura, $F\cdot C(t-r)$, es una dosis $F$ veces mayor tomada $r$ horas después. Observe que la curva oscura no aparece antes de $t=r$: la fórmula $C(t-r)$ sólo tiene sentido para $t\geq r$ (antes de tomar la dosis, la concentración es cero).
+
+## Aplicación: el enfriamiento de una muestra
+
+Las transformaciones explican por qué tantas magnitudes "se acercan a un valor final" siguiendo siempre la misma forma. La función $1-e^{-t}$ no es más que $e^{-t}$ reflejada respecto al eje horizontal y subida una unidad: empieza en $0$ y crece hacia $1$ sin alcanzarlo. Con un factor y el tiempo reescalado, describe la concentración en una infusión continua, la carga de un capacitor o el porcentaje disuelto de un fármaco.
+
+**Problema.** Una muestra que sale de un baño a 90 °C se deja en un cuarto a 20 °C. Su temperatura es $T(t)=20+70e^{-kt}$. Explique la fórmula como transformación de $e^{-t}$.
+
+**Paso 1. $e^{-kt}$ reescala el tiempo** de $e^{-t}$: si $k>1$, la comprime horizontalmente; si $k<1$, la estira. Vale $1$ en $t=0$ y tiende a $0$.
+
+**Paso 2. El factor 70 estira verticalmente**: $70e^{-kt}$ empieza en $70$ y tiende a $0$. Es la diferencia entre la temperatura de la muestra y la del cuarto.
+
+**Paso 3. Sumar 20 sube la gráfica y su asíntota**: $T(0)=90$ y $T\to20$ cuando $t\to\infty$.
+
+**Interpretación.** La temperatura parte de 90 °C y decrece hacia la del cuarto sin alcanzarla: es la ley de enfriamiento de Newton, que se deducirá en la unidad 5. La constante $k$ depende del recipiente y se determina con una medición.
+
+::: {.grafica f="A+(B-A)*exp(-k*x)" g="A" tenue="(B-A)*exp(-k*x)" controles="B: 30, 90, 100, 1; A: 0, 20, 30, 1; k: 0.02, 0.1, 0.5, 0.01" etiquetas="B: Temperatura inicial en °C, T₀; A: Temperatura del cuarto en °C, Ta; k: Constante en 1/min, k" x="-2,42" y="-5,105" desde="0" ejes="t (min), T (°C)"}
+:::
+
+La curva gris es $(T_0-T_a)e^{-kt}$; al subirla $T_a$ unidades se obtiene la temperatura (oscura), que tiende a la asíntota $T=T_a$ (recta clara).
+
+## Aplicación: estandarizar la curva normal
+
+La densidad normal estándar, $\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$, es una campana centrada en $0$. Las mediciones reales no se centran en $0$: los pesos de las tabletas de un lote se agrupan alrededor de su media $\mu$ y se dispersan según su desviación estándar $\sigma$. Su densidad es la misma campana **trasladada** a $\mu$, **estirada horizontalmente** por el factor $\sigma$ y **comprimida verticalmente** por el mismo factor, para que el área total siga valiendo 1:
+$$f(x)=\frac1\sigma\,\varphi\!\left(\frac{x-\mu}\sigma\right).$$
+El número $z=\frac{x-\mu}\sigma$, el **valor estandarizado**, dice a cuántas desviaciones estándar está un valor de la media. Estandarizar es **deshacer** la transformación, y permite usar una sola tabla para todas las normales.
+
+**Problema.** El peso de las tabletas de un lote sigue una normal con $\mu=250$ mg y $\sigma=5$ mg. Calcule el valor estandarizado de tabletas de 240 y de 262 mg.
+
+**Paso 1. Leer la transformación.** Dentro, $x-250$ traslada el centro a 250 y dividir entre 5 ensancha la campana cinco veces. Fuera, el factor $\frac15$ la comprime verticalmente.
+
+**Paso 2. Estandarizar.**
+$$z_{240}=\frac{240-250}5=-2,\qquad z_{262}=\frac{262-250}5=2.4.$$
+
+**Interpretación.** La tableta de 240 mg está dos desviaciones estándar por debajo de la media; la de 262 mg, 2.4 por encima. Una tableta con $|z|>3$ es tan improbable que, en una carta de control, indica que el proceso se ha desajustado.
+
+## Explore 3. Una normal cualquiera
+
+La curva es la densidad normal con media $\mu$ y desviación estándar $\sigma$; el área sombreada es la que queda a menos de una desviación estándar de la media.
+
+::: {.grafica f="exp(-((x-m)/s)^2/2)/(2.506628*s)" integral="200, b" controles="m: 235, 250, 265, 0.5; s: 2, 5, 10, 0.5; b: 230, 255, 270, 0.5" etiquetas="m: Media en mg, μ; s: Desviación estándar en mg, σ; b: Peso máximo en mg, b" x="228,272" y="-0.005,0.2" ejes="peso (mg), densidad"}
+:::
+
+La lectura da el área bajo la curva a la izquierda de $b$ (desde 200 mg, donde la curva ya es prácticamente cero): la probabilidad de que una tableta pese menos de $b$ mg.
+
+1. Con $\mu=250$ y $\sigma=5$, ¿qué probabilidad hay de que una tableta pese menos de 255 mg? ¿Y menos de 260?
+2. Duplique $\sigma$. ¿Qué le pasa a la altura de la campana? ¿Por qué?
+
+::: {.desplegable titulo="Respuestas"}
+1. $P(x<255)\approx0.84$ y $P(x<260)\approx0.977$: corresponden a $z=1$ y $z=2$, igual que en la normal estándar, aunque los números de la gráfica sean otros.
+2. La altura se reduce a la mitad: la campana se ensancha al doble y, para que el área total siga siendo 1, tiene que aplanarse en la misma proporción.
+:::
 
 ## Ejercicios
 
-Bosqueje a partir de una gráfica básica:
+1.  Bosqueje $y=\dfrac1{x-2}+1$ a partir de $y=\dfrac1x$. Dé sus asíntotas, su dominio y su rango.
 
-1. $y=(x+3)^2-1$
-2. $y=\sqrt{x-2}+1$
-3. $y=-e^x+2$
+    ::: {.desplegable titulo="Solución"}
+    Dentro, $x-2$ mueve la gráfica 2 a la derecha; fuera, sumar 1 la sube. Las asíntotas de $\frac1x$, $x=0$ y $y=0$, pasan a $x=2$ y $y=1$. El dominio es $\mathbb R\setminus\{2\}$ y el rango, $\mathbb R\setminus\{1\}$, porque $\frac1{x-2}$ nunca vale $0$.
+    :::
 
-::: {.desplegable titulo="Respuestas"}
-1. $x^2$ desplazada 3 a la izquierda y 1 hacia abajo; vértice $(-3,-1)$.
-2. $\sqrt x$ desplazada 2 a la derecha y 1 hacia arriba; empieza en $(2,1)$.
-3. $e^x$ reflejada respecto al eje $x$ y subida 2 unidades; asíntota $y=2$.
+2.  Escriba $y=2x^2-8x+11$ en forma de vértice y describa las transformaciones.
+
+    ::: {.desplegable titulo="Solución"}
+    $y=2(x^2-4x)+11=2\left[(x-2)^2-4\right]+11=2(x-2)^2+3$. Se obtiene de $x^2$ moviéndola 2 a la derecha, estirándola por 2 y subiéndola 3. El vértice es el mínimo $(2,3)$, y como $3>0$ la parábola no corta el eje $x$.
+    :::
+
+3.  La concentración tras una dosis de 400 mg es $C(t)=8e^{-0.15t}$ mg/L. Escriba la concentración producida por una dosis de 600 mg tomada a las 4 h (cinética lineal) y evalúela en $t=10$ h.
+
+    ::: {.desplegable titulo="Solución"}
+    600 mg es $1.5$ veces la dosis: estiramiento vertical por $1.5$. Tomarla a las 4 h: desplazamiento a la derecha de 4 unidades. Así,
+    $$C_2(t)=1.5\cdot8e^{-0.15(t-4)}=12e^{-0.15(t-4)},\qquad t\geq4.$$
+    En $t=10$: $C_2(10)=12e^{-0.9}\approx4.88$ mg/L.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Desplazar, reflejar y estirar permiten obtener muchas gráficas a partir de unas pocas. Los cambios fuera de la función actúan sobre $y$ como se espera; los de dentro actúan sobre $x$ "al revés". En un modelo, cada parámetro suele ser una transformación con significado: un retraso, un factor de dosis, un valor de equilibrio o una media y una desviación estándar.
 :::
+
+*Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
 
 ::: {.pasos}
 [Anterior: 1.4. Propiedades de las gráficas](u1-propiedades.qmd){.anterior}

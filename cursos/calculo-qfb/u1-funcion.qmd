@@ -1,80 +1,248 @@
 ---
 title: "1.2. El concepto de función"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "Qué es una función, sus cuatro representaciones, la prueba de la recta vertical y la razón de cambio promedio."
+description: "Qué es una función, sus cuatro representaciones, la prueba de la recta vertical y la razón de cambio promedio, con ejemplos de farmacia desarrollados paso a paso."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-En el laboratorio casi todo depende de algo: la concentración de un fármaco depende del tiempo, la velocidad de una enzima depende del sustrato, la absorbancia depende de la concentración. La palabra matemática para "depende de" es **función**.
+Cada vez que una cantidad depende de otra hay una función. La concentración de teofilina depende del tiempo transcurrido desde la dosis; la velocidad de una reacción enzimática depende de la concentración del sustrato; la presión de un gas encerrado depende de su volumen; la dosis de muchos medicamentos pediátricos depende del peso del niño.
+
+Durante el siglo XVII se pensaba en una función como una fórmula. La palabra aparece en 1673 en un manuscrito de Leibniz, Euler introdujo en 1734 la notación $f(x)$, y fue Dirichlet, en 1837, quien propuso la idea moderna: una regla que asigna a cada entrada una sola salida, haya o no una fórmula que la describa. Esa idea amplia incluye relaciones dadas por una tabla de mediciones o por la gráfica que registra un instrumento, y es la que necesitamos en el laboratorio.
 
 ::: {#def-funcion}
 ## Función
-Una **función** $f$ de un conjunto $A$ en un conjunto $B$ es una regla que asigna a cada elemento $x$ de $A$ **exactamente un** elemento $f(x)$ de $B$. El conjunto $A$ es el **dominio**; $x$ es la variable independiente y $y=f(x)$ la dependiente.
+Una **función** $f$ de un conjunto $A$ en un conjunto $B$ es una regla que asigna a **cada** elemento $x$ de $A$ **exactamente un** elemento $f(x)$ de $B$. Se escribe $f\colon A\to B$. El conjunto $A$ es el **dominio**; $x$ es la **variable independiente** y $y=f(x)$, la **variable dependiente** o el **valor** de $f$ en $x$.
 :::
+
+La definición tiene dos exigencias, y conviene leerlas despacio.
+
+- **Todo** elemento del dominio tiene asignado algún valor.
+- Ese valor es **único**: la misma entrada produce siempre la misma salida.
+
+En cambio, nada impide que entradas distintas compartan la misma salida. En $f(x)=x^2$, tanto $2$ como $-2$ tienen el valor $4$; en una curva de concentración, el fármaco alcanza el mismo nivel una vez al subir y otra al bajar. Una imagen útil es la de una máquina: entra $x$, sale $f(x)$, y si se repite la entrada se repite la salida. En el laboratorio, esta segunda exigencia tiene un nombre familiar: **reproducibilidad**. Si al repetir un experimento en las mismas condiciones se obtuvieran resultados distintos, el fenómeno no podría describirse con una función.
 
 ## Cuatro maneras de representar una función
 
-Una misma función puede darse de cuatro formas, y conviene saber pasar de una a otra:
+Una misma función puede presentarse de cuatro maneras, y cada una muestra algo que las demás esconden. Sigamos un solo caso. Un paciente recibe una dosis de 800 mg de un fármaco que su organismo elimina de modo que la cantidad remanente se reduce a la mitad cada 6 horas.
 
-- **Verbal**: "la tableta libera cada minuto el 30 % de lo que le queda por liberar".
-- **Numérica**: una tabla de mediciones, como las concentraciones de un muestreo.
-- **Gráfica**: una curva en un plano, como la que entrega un espectrofotómetro.
-- **Algebraica**: una fórmula, como $D(t)=100\left(1-e^{-0.3t}\right)$.
+1. **Verbalmente**: "la cantidad de fármaco en el organismo se reduce a la mitad cada 6 horas". Esa frase ya describe por completo la relación.
+2. **Numéricamente**, con una tabla de valores, que es la forma en que llega la información del laboratorio:
 
-La fórmula permite calcular, la gráfica permite ver y la tabla es lo que se mide. Un buen modelo es una fórmula que reproduce la tabla y cuya gráfica tiene la forma que el fenómeno exige.
+    | $t$ (h) | 0 | 6 | 12 | 18 | 24 |
+    |:---:|:---:|:---:|:---:|:---:|:---:|
+    | $A$ (mg) | 800 | 400 | 200 | 100 | 50 |
 
-## La gráfica y la prueba de la recta vertical
+3. **Gráficamente**, con el conjunto de puntos $(t,A(t))$ en el plano.
+4. **Algebraicamente**, con una fórmula. Cada 6 horas la cantidad se multiplica por $\frac12$; en $t$ horas han transcurrido $\frac t6$ periodos, así que
+$$A(t)=800\left(\tfrac12\right)^{t/6}.$$
 
-La **gráfica** de $f$ es el conjunto de puntos $(x,f(x))$ con $x$ en el dominio. Como cada $x$ tiene un solo valor, una curva en el plano es la gráfica de una función si y sólo si **ninguna recta vertical la corta más de una vez**. Una circunferencia no pasa la prueba: para un mismo $x$ hay dos valores de $y$.
+La fórmula permite calcular con precisión; la gráfica muestra de un vistazo el comportamiento global; la tabla es lo que de verdad se mide, y la descripción verbal conecta el modelo con el fenómeno. Al resolver un problema conviene usar al menos dos representaciones: una tabla con tres o cuatro valores comprueba una fórmula en segundos y detecta muchos errores.
 
-## Razón de cambio promedio
+## Explore 1. La tabla y la fórmula
+
+Los puntos son la tabla anterior. La curva es la fórmula $A(t)=D\left(\frac12\right)^{t/T}$, con la dosis $D$ y el tiempo $T$ en que la cantidad se reduce a la mitad como controles.
+
+::: {.grafica f="D*0.5^(x/T)" puntos="0,800; 6,400; 12,200; 18,100; 24,50" controles="D: 200, 600, 1000, 10; T: 2, 4, 12, 0.5" etiquetas="D: Dosis en mg, D; T: Tiempo para reducirse a la mitad en horas, T" x="-1,30" y="-40,1050" desde="0" ejes="t (h), A (mg)"}
+:::
+
+1. Ajuste los controles hasta que la curva pase por los cinco puntos. ¿Qué valores obtiene?
+2. Con esos valores, ¿cuánto fármaco queda a las 9 horas? Compruebe que el resultado está entre los valores de la tabla a las 6 y a las 12 horas.
+
+::: {.desplegable titulo="Respuestas"}
+1. $D=800$ mg y $T=6$ h: la curva pasa entonces exactamente por los cinco puntos.
+2. $A(9)=800\left(\frac12\right)^{9/6}=800\left(\frac12\right)^{1.5}\approx283$ mg, que está entre 400 y 200 mg, como debe ser. Observe que no es el promedio de 400 y 200: la cantidad no baja en línea recta.
+:::
+
+## Ejemplo resuelto: de la descripción verbal a la fórmula
+
+**Problema.** Una disolución inyectable pierde el 4 % de su potencia cada mes. Escriba la potencia $P$ (en porcentaje de la inicial) como función del tiempo $t$ en meses, construya una tabla y calcule la potencia a los 10 meses.
+
+**Paso 1. Traducir la frase.** Perder el 4 % equivale a **conservar** el 96 %. Así, cada mes la potencia se multiplica por $0.96$:
+$$P(1)=100(0.96),\qquad P(2)=100(0.96)(0.96)=100(0.96)^2,\qquad\dots$$
+Al cabo de $t$ meses la potencia se ha multiplicado $t$ veces por $0.96$:
+$$P(t)=100\,(0.96)^t.$$
+
+**Paso 2. Construir una tabla para comprobar.** Cada 6 meses:
+$$P(0)=100,\quad P(6)=100(0.96)^6\approx78.3,\quad P(12)\approx61.3,\quad P(18)\approx48.0,\quad P(24)\approx37.5.$$
+
+**Paso 3. Evaluar y verificar.**
+$$P(10)=100\,(0.96)^{10}\approx66.5\ \%.$$
+El resultado queda entre los valores de los meses 6 y 12, como debe ser. Esa comparación con la tabla es justamente el tipo de comprobación rápida que conviene hacer siempre.
+
+**Un error frecuente.** La potencia **no** baja 4 puntos cada mes: baja el 4 % **de lo que queda**. Si bajara 4 puntos por mes, a los 10 meses quedaría el 60 %, y a los 25 meses no quedaría nada; con el modelo correcto, a los 25 meses todavía queda el 36 %. En la gráfica siguiente puede comparar los dos modelos.
+
+::: {.grafica f="100*(1-p/100)^x" g="100-p*x" controles="p: 1, 4, 10, 0.5" etiquetas="p: Pérdida mensual en porcentaje, p" x="-1,40" y="-10,110" desde="0" ejes="t (meses), P (%)"}
+:::
+
+La curva oscura es el modelo correcto, $P(t)=100\left(1-\frac p{100}\right)^t$; la recta clara, el modelo equivocado en el que se pierden $p$ puntos cada mes. Las dos coinciden al principio, porque al inicio "4 % de lo que queda" y "4 puntos" son casi lo mismo, pero se separan cada vez más.
+
+## La gráfica de una función
+
+La **gráfica** de $f$ es el conjunto de puntos $\{(x,f(x)):x\text{ en el dominio de }f\}$. Como a cada $x$ le corresponde un solo valor, sobre cada abscisa hay **a lo sumo un punto** de la gráfica. Eso da un criterio visual inmediato.
+
+::: {#thm-recta-vertical}
+## Prueba de la recta vertical
+Una curva del plano $xy$ es la gráfica de una función de $x$ si y sólo si ninguna recta vertical la corta en más de un punto.
+:::
+
+Una circunferencia no pasa la prueba: la recta $x=1$ la corta en dos puntos, uno arriba y otro abajo, así que a $x=1$ le corresponderían dos valores de $y$. En cambio, una curva de concentración la pasa sin dificultad: en cada instante, la sangre del paciente tiene una sola concentración. Observe que la prueba no exige que la recta **corte** la curva: una recta vertical fuera del dominio no la toca, y eso no impide que la curva sea una función.
+
+Cuando la relación entre $x$ y $y$ viene dada por una ecuación, la prueba equivale a **despejar $y$** y preguntar si para cada $x$ se obtiene un solo valor.
+
+::: {.desplegable titulo="Ejemplo: cuatro ecuaciones de aspecto parecido"}
+Decida si cada ecuación define a $y$ como función de $x$.
+
+**(a)** $x^2+y^2=4$. Al despejar, $y=\pm\sqrt{4-x^2}$: para cada $x$ con $|x|<2$ hay **dos** valores. Por ejemplo, $x=0$ da $y=2$ y $y=-2$. No es función.
+
+**(b)** $y=x^2-3$. Cada $x$ produce un único $y$. Sí es función.
+
+**(c)** $x=y^2$. Al despejar, $y=\pm\sqrt x$; para $x=4$ se obtienen $y=2$ y $y=-2$. No es función (es una parábola "acostada").
+
+**(d)** $y^3=x$. Al despejar, $y=\sqrt[3]x$; la raíz cúbica de un número real existe y es única. Sí es función.
+
+La diferencia entre (c) y (d) está en el exponente: elevar al cuadrado borra el signo, y por eso hay dos raíces cuadradas; elevar al cubo lo conserva, y por eso hay una sola raíz cúbica.
+:::
+
+## Evaluación y razón de cambio promedio
+
+Evaluar una función consiste en sustituir la variable por un número o por una expresión, **siempre entre paréntesis**, para no perder signos. Entre todas las expresiones que se obtienen al evaluar hay una que aparecerá constantemente en el curso, porque mide cuánto cambia la función en promedio. Es la base de la derivada.
 
 ::: {#def-razon-promedio}
 ## Razón de cambio promedio
-La **razón de cambio promedio** de $f$ entre $a$ y $a+h$ es
-$$\frac{f(a+h)-f(a)}{h}.$$
-Geométricamente, es la pendiente de la recta **secante** que une los puntos $(a,f(a))$ y $(a+h,f(a+h))$. Sus unidades son las de $f$ entre las de $x$.
+La **razón de cambio promedio** de $f$ entre $x=a$ y $x=b$ es
+$$\frac{\Delta f}{\Delta x}=\frac{f(b)-f(a)}{b-a}.$$
+Si se escribe $b=x+h$, se obtiene el **cociente de diferencias**
+$$\frac{f(x+h)-f(x)}h,\qquad h\neq0.$$
 :::
 
-## Explore. La rapidez de disolución
+Tres maneras de leer este número:
 
-$D(t)=100\left(1-e^{-0.3t}\right)$ es el porcentaje disuelto de una tableta a los $t$ minutos. La secante une los instantes $a$ y $a+h$.
+- **Geométricamente**, es la pendiente de la recta **secante** que une los puntos $(a,f(a))$ y $(b,f(b))$ de la gráfica.
+- **Su signo** dice si la cantidad aumentó (positivo) o disminuyó (negativo) en el intervalo; su magnitud, qué tan rápido lo hizo en promedio.
+- **Sus unidades** son siempre las de $f$ entre las de $x$: si $f$ es una concentración en mg/L y $x$ un tiempo en horas, la razón de cambio se mide en mg/L por hora.
 
-::: {.grafica f="100*(1-exp(-0.3*x))" secante="a, h" controles="a: 0, 0, 15, 0.5; h: 0.5, 5, 10, 0.5" etiquetas="a: Instante inicial en minutos, a; h: Duración del intervalo, h" unidades="min, %" x="-1,21" y="-8,110" desde="0" ejes="t (min), D (%)"}
+En la unidad 3 haremos que $h$ tienda a cero en el cociente de diferencias, y el resultado será la razón de cambio **instantánea**: la derivada. Por eso conviene practicar desde ahora su simplificación algebraica.
+
+## Ejemplo resuelto: el cociente de diferencias
+
+**Problema.** Si $f(x)=x^2-3x+2$, calcule $f(-2)$, $f(a+1)$ y el cociente de diferencias.
+
+**Paso 1. Evaluar en un número, con paréntesis.**
+$$f(-2)=(-2)^2-3(-2)+2=4+6+2=12.$$
+Sin paréntesis es fácil escribir $-2^2=-4$ y equivocarse.
+
+**Paso 2. Evaluar en una expresión.** Se sustituye $x$ por $(a+1)$ en cada aparición:
+$$f(a+1)=(a+1)^2-3(a+1)+2=a^2+2a+1-3a-3+2=a^2-a.$$
+
+**Paso 3. Calcular la diferencia $f(x+h)-f(x)$.** Primero
+$$f(x+h)=(x+h)^2-3(x+h)+2=x^2+2xh+h^2-3x-3h+2.$$
+Al restar $f(x)=x^2-3x+2$, **todos los términos sin $h$ se cancelan**:
+$$f(x+h)-f(x)=2xh+h^2-3h.$$
+Esa cancelación no es casualidad: si $h=0$, la diferencia tiene que ser cero.
+
+**Paso 4. Dividir entre $h\neq0$.** Como cada término tiene un factor $h$,
+$$\frac{f(x+h)-f(x)}h=\frac{h(2x+h-3)}h=2x+h-3.$$
+
+**Interpretación.** $2x+h-3$ es la pendiente de la secante entre $x$ y $x+h$. Con $x=1$ y $h=2$ vale $1$. Cuando $h$ es muy pequeño, el cociente se acerca a $2x-3$: ésa será la derivada de $f$.
+
+## Explore 2. De la secante a la tangente
+
+La curva es $f(x)=x^2-3x+2$. La recta punteada es la secante entre $a$ y $a+h$; la recta verde, la tangente en $a$. La lectura compara sus pendientes.
+
+::: {.grafica f="x^2-3*x+2" secante="a, h" controles="a: -0.5, 1, 3, 0.1; h: -2, 2, 2, 0.05" etiquetas="a: Punto inicial, a; h: Incremento, h" x="-1,4.5" y="-1,5" ejes="x, y"}
 :::
 
-1. ¿Cuál es la rapidez promedio de disolución en los primeros 5 minutos? ¿Y entre el minuto 5 y el 10?
-2. ¿Por qué la segunda es mucho menor?
+1. Con $a=1$ y $h=2$, compruebe que la pendiente de la secante es $2a+h-3=1$.
+2. Reduzca $h$ hacia cero. ¿A qué valor se acerca la pendiente de la secante? ¿Coincide con $2a-3$?
+3. ¿Qué pasa si $h$ es negativo?
 
 ::: {.desplegable titulo="Respuestas"}
-1. $\frac{D(5)-D(0)}5=\frac{77.7}5\approx15.5$ %/min, y $\frac{D(10)-D(5)}5=\frac{95.0-77.7}5\approx3.5$ %/min.
-2. Porque lo que se disuelve cada minuto es proporcional a lo que falta, y después de 5 minutos ya queda poco por disolver: la curva se aplana.
+1. $2(1)+2-3=1$, y la lectura lo confirma.
+2. Se acerca a $2(1)-3=-1$, la pendiente de la tangente.
+3. La secante usa un punto a la izquierda de $a$; la fórmula $2a+h-3$ sigue valiendo, y la pendiente también se acerca a $-1$ cuando $h\to0$.
+:::
+
+## Aplicación: la rapidez de disolución de una tableta
+
+En una **prueba de disolución** se agita una tableta en un medio a 37 °C y se mide qué porcentaje del fármaco se ha disuelto a ciertos tiempos. Si el fármaco no se disuelve, no puede absorberse. Una prueba dio estos resultados:
+
+| $t$ (min) | 0 | 5 | 10 | 15 | 30 | 45 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| Disuelto (%) | 0 | 28 | 49 | 63 | 82 | 91 |
+
+**Problema.** Calcule la rapidez promedio de disolución en cada intervalo a partir de los 5 minutos e interprete cómo cambia.
+
+**Paso 1. Intervalos de 5 minutos.**
+$$\frac{49-28}{10-5}=4.2\ \%/\text{min},\qquad\frac{63-49}{15-10}=2.8\ \%/\text{min}.$$
+
+**Paso 2. Intervalos de 15 minutos.** Hay que dividir entre 15, no entre 5:
+$$\frac{82-63}{30-15}\approx1.3\ \%/\text{min},\qquad\frac{91-82}{45-30}=0.6\ \%/\text{min}.$$
+
+**Interpretación.** La tableta se disuelve rápido al principio y cada vez más despacio: la rapidez promedio cae de 4.2 a 0.6 % por minuto, porque queda menos sólido por disolver. Un criterio frecuente en las farmacopeas exige al menos 80 % disuelto a los 30 minutos, y esta tableta lo cumple.
+
+## Explore 3. Las secantes de la prueba de disolución
+
+Los puntos son los datos. La curva es el modelo $D(t)=D_\infty\left(1-e^{-kt}\right)$, que puede ajustar con los controles; la secante une los instantes $a$ y $a+h$ sobre el modelo.
+
+::: {.grafica f="M*(1-exp(-k*x))" secante="a, h" puntos="0,0; 5,28; 10,49; 15,63; 30,82; 45,91" controles="M: 60, 80, 100, 1; k: 0.02, 0.05, 0.2, 0.005; a: 0, 5, 40, 1; h: 1, 5, 15, 1" etiquetas="M: Porcentaje final, D∞; k: Constante de disolución por minuto, k; a: Instante inicial, a; h: Duración del intervalo, h" unidades="min, %" x="-2,50" y="-8,110" desde="0" ejes="t (min), D (%)"}
+:::
+
+1. Ajuste $D_\infty$ y $k$ para que la curva pase cerca de los puntos. (Pruebe con $D_\infty\approx93$ y $k\approx0.075$.)
+2. Con el modelo ajustado, compare la rapidez promedio entre 5 y 10 minutos con la que calculó con la tabla.
+3. ¿En qué instante la pendiente de la tangente es la mitad de la inicial?
+
+::: {.desplegable titulo="Respuestas"}
+1. Con $D_\infty=93$ y $k=0.075$ el modelo da $D(5)\approx29$, $D(10)\approx49$, $D(15)\approx63$, $D(30)\approx83$ y $D(45)\approx90$: muy cerca de los datos.
+2. La secante del modelo da unos $4.0$ %/min, casi lo mismo que los $4.2$ %/min de la tabla.
+3. La pendiente de la tangente es $D_\infty k\,e^{-kt}$, que se reduce a la mitad cuando $e^{-kt}=\frac12$, es decir, en $t=\frac{\ln2}k\approx9.2$ min.
+:::
+
+## Compruebe lo aprendido
+
+::: {.cuestionario}
+1. ¿Cuál de estas tablas **no** puede provenir de una función de $t$?
+
+   - [ ] $t$: 0, 1, 2; $y$: 5, 5, 5 [Es una función constante: cada $t$ tiene una sola salida, aunque sea la misma.]{.retro}
+   - [x] $t$: 0, 1, 1; $y$: 2, 3, 4 [El valor $t=1$ tiene dos salidas distintas, 3 y 4.]{.retro}
+   - [ ] $t$: 0, 1, 2; $y$: 4, 1, 4 [Entradas distintas pueden compartir la misma salida.]{.retro}
+
+2. La concentración de un fármaco pasa de 12 mg/L a las 2 h a 6 mg/L a las 6 h. ¿Cuál es su razón de cambio promedio?
+
+   - [ ] $-6$ mg/L [Falta dividir entre el tiempo transcurrido.]{.retro}
+   - [x] $-1.5$ mg/L por hora [$\frac{6-12}{6-2}=-1.5$: la concentración baja en promedio 1.5 mg/L cada hora.]{.retro}
+   - [ ] $1.5$ mg/L por hora [La concentración disminuye, así que el signo es negativo.]{.retro}
 :::
 
 ## Ejercicios
 
-1.  Sea $f(x)=x^2-3x$. Calcule y simplifique $\dfrac{f(2+h)-f(2)}h$ para $h\neq0$.
+1.  Si $g(t)=\dfrac t{t+1}$, calcule $g(1)$, $g(-2)$ y $g(x-1)$.
 
     ::: {.desplegable titulo="Solución"}
-    $f(2+h)=(2+h)^2-3(2+h)=h^2+h-2$ y $f(2)=-2$. El cociente es $\frac{h^2+h}h=h+1$.
+    $g(1)=\frac12$. $g(-2)=\frac{-2}{-2+1}=\frac{-2}{-1}=2$. Para el último se sustituye $t$ por $(x-1)$: $g(x-1)=\frac{x-1}{(x-1)+1}=\frac{x-1}x$, válido para $x\neq0$.
     :::
 
-2.  ¿Define $y$ como función de $x$ la ecuación $x^2+y^2=4$? ¿Y la ecuación $y=x^2+4$?
+2.  Simplifique el cociente de diferencias de $f(x)=\dfrac1x$.
 
     ::: {.desplegable titulo="Solución"}
-    La primera no: para $x=0$ hay dos valores, $y=\pm2$ (la circunferencia no pasa la prueba de la recta vertical). La segunda sí: cada $x$ da un único $y$.
+    Primero la diferencia, con denominador común:
+    $$f(x+h)-f(x)=\frac1{x+h}-\frac1x=\frac{x-(x+h)}{x(x+h)}=\frac{-h}{x(x+h)}.$$
+    Al dividir entre $h\neq0$:
+    $$\frac{f(x+h)-f(x)}h=\frac{-1}{x(x+h)}.$$
+    Cuando $h\to0$, el cociente se acerca a $-\frac1{x^2}$: la pendiente de $\frac1x$ es siempre negativa, porque la función decrece.
     :::
 
-3.  Una solución se enfría según la tabla: a los 0, 5 y 10 minutos marca 80, 62 y 50 °C. Calcule la rapidez promedio de enfriamiento en cada intervalo e interprete el signo.
+3.  Una muestra que se enfría tiene temperatura $T(t)=20+60e^{-0.1t}$ °C, con $t$ en minutos. Calcule la razón de cambio promedio en los primeros 10 minutos y entre los minutos 10 y 20. Interprete la diferencia.
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{62-80}5=-3.6$ °C/min y $\frac{50-62}5=-2.4$ °C/min. El signo negativo indica que la temperatura baja; el enfriamiento se hace más lento conforme la muestra se acerca a la temperatura ambiente.
+    Los valores son $T(0)=80$, $T(10)=20+60e^{-1}\approx42.1$ y $T(20)=20+60e^{-2}\approx28.1$ °C. Entonces
+    $$\frac{42.1-80}{10}\approx-3.79\ ^\circ\text{C/min},\qquad\frac{28.1-42.1}{10}\approx-1.40\ ^\circ\text{C/min}.$$
+    Ambas son negativas porque la muestra se enfría. La segunda es menor en valor absoluto: conforme la muestra se acerca a la temperatura ambiente (20 °C), se enfría más despacio. Es el mismo comportamiento que el de la tableta que se disuelve.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Una función asigna a cada entrada una sola salida. La razón de cambio promedio, pendiente de una secante, mide cuánto cambia la salida por unidad de entrada en un intervalo.
+Una función asigna a cada entrada una sola salida, y se puede dar con palabras, con una tabla, con una gráfica o con una fórmula. La razón de cambio promedio, pendiente de una secante, mide cuánto cambia la salida por unidad de entrada en un intervalo; al reducir el intervalo, conduce a la derivada.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

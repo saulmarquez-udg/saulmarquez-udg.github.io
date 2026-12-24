@@ -1,86 +1,289 @@
 ---
 title: "1.3. Dominio y rango"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "Intervalos, desigualdades, dominio natural de una fórmula, rango, y el dominio que impone un modelo."
+description: "Intervalos, desigualdades con tablas de signos, el dominio natural de una fórmula, cómo encontrar el rango y el dominio con sentido de un modelo: ventana terapéutica, cinética enzimática y control de calidad."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Antes de usar una fórmula hay que saber dónde tiene sentido. El **dominio** de $f$ es el conjunto de valores de $x$ en los que está definida; el **rango** es el conjunto de valores $f(x)$ que toma.
+Saber para qué valores tiene sentido una función es tan importante como saber calcularla. En matemáticas, el dominio lo impone la fórmula: no se puede dividir entre cero ni sacar el logaritmo de un número negativo. En las aplicaciones lo impone, además, el significado de las variables: un tiempo anterior a la administración, una concentración negativa o un paciente de 500 kg no tienen sentido. El rango, por su parte, responde a una pregunta igual de práctica: ¿qué valores puede llegar a tomar la cantidad? Si sabemos que una concentración nunca supera cierto valor, sabemos que la dosis no es tóxica.
 
-## Intervalos y desigualdades
+::: {#def-dominio-rango}
+## Dominio y rango
+El **dominio** de una función es el conjunto de valores de la variable independiente para los que está definida. El **rango** (o imagen) es el conjunto de todos los valores $f(x)$ que toma la función cuando $x$ recorre el dominio.
+:::
 
-Los dominios y los rangos suelen ser **intervalos**: $(a,b)$ excluye los extremos, $[a,b]$ los incluye, y $[a,\infty)$ no tiene extremo derecho. Para resolver una desigualdad como $x^2-x-6<0$ se factoriza, $(x-3)(x+2)<0$, se ubican los ceros $-2$ y $3$ y se estudia el signo de cada factor en los intervalos que determinan: el producto es negativo en $(-2,3)$.
+Tanto el dominio como el rango suelen ser intervalos o uniones de intervalos, y para encontrarlos casi siempre hay que resolver una desigualdad. Por eso empezamos repasando ambas herramientas.
 
-Con cocientes se procede igual, recordando que el denominador no puede anularse: $\frac{x-1}{x+4}\geq0$ se cumple en $(-\infty,-4)\cup[1,\infty)$.
+## Intervalos
 
-## Dominio natural de una fórmula
+Un intervalo se escribe con **corchete** cuando el extremo pertenece a él y con **paréntesis** cuando no pertenece:
 
-Cuando una función se da sólo con su fórmula, su **dominio natural** es el conjunto de $x$ para los que la fórmula produce un número real. Las restricciones habituales son tres:
+| Notación | Conjunto | Nombre |
+|:---|:---|:---|
+| $(a,b)$ | $\{x:a<x<b\}$ | abierto |
+| $[a,b]$ | $\{x:a\leq x\leq b\}$ | cerrado |
+| $[a,b)$, $(a,b]$ | incluyen sólo un extremo | semiabiertos |
+| $(a,\infty)$, $[a,\infty)$ | $\{x:x>a\}$, $\{x:x\geq a\}$ | no acotados |
+| $(-\infty,b)$, $(-\infty,b]$ | $\{x:x<b\}$, $\{x:x\leq b\}$ | no acotados |
+| $(-\infty,\infty)$ | $\mathbb R$ | la recta completa |
 
-- un denominador no puede ser cero;
-- una raíz de índice par necesita un radicando no negativo;
-- un logaritmo necesita un argumento positivo.
+El símbolo $\infty$ no es un número: indica que el intervalo no tiene cota en esa dirección, y por eso siempre va con paréntesis.
 
-Por ejemplo, $g(x)=\dfrac{\sqrt{x+2}}{x-3}$ exige $x\geq-2$ y $x\neq3$: su dominio es $[-2,3)\cup(3,\infty)$.
+En las aplicaciones, los intervalos expresan con precisión condiciones que en el lenguaje cotidiano quedan vagas. La ventana terapéutica de la teofilina es el intervalo cerrado $[10,20]$ mg/L, porque sus extremos se consideran aceptables; el dominio de un modelo de concentración es $[0,\infty)$, porque el tiempo empieza en la administración; el contenido aceptable de una tableta de 500 mg con tolerancia de 5 % es $[475,525]$ mg. Elegir bien entre corchete y paréntesis no es un detalle: decide si un lote se aprueba o se rechaza. Y un intervalo lleva las unidades de la variable: la misma ventana de la teofilina es $[55.5,111]$ en µmol/L, porque su masa molar es de 180.2 g/mol.
+
+## Desigualdades y tablas de signos
+
+Resolver una desigualdad es encontrar todos los valores de la variable que la hacen verdadera. Las reglas son casi las mismas que para las ecuaciones: se puede sumar o restar la misma cantidad en ambos lados y multiplicar o dividir por un número positivo. La única diferencia, y la fuente de casi todos los errores, aparece al **multiplicar o dividir por un número negativo: el sentido de la desigualdad se invierte**. De $-2x<6$ se obtiene $x>-3$, no $x<-3$.
+
+Para desigualdades de grado mayor que uno se usa otra idea. Una expresión como $(x-3)(x+2)$ **sólo puede cambiar de signo donde se anula**; entre dos ceros consecutivos conserva su signo. Basta entonces localizar los ceros, que dividen la recta en intervalos, y averiguar el signo en cada uno. La forma más clara de organizar el trabajo es una **tabla de signos**: una columna por intervalo, un renglón por factor y un último renglón con el signo del producto.
+
+### Ejemplo resuelto: una desigualdad cuadrática
+
+**Problema.** Resuelva $x^2-x-6>0$.
+
+**Paso 1. Factorizar y localizar los ceros.**
+$$x^2-x-6=(x-3)(x+2)=0\iff x=-2\ \text{ o }\ x=3.$$
+
+**Paso 2. Tabla de signos.** Los ceros dividen la recta en tres intervalos. En cada uno basta evaluar cada factor en un punto de prueba (por ejemplo, $x=-5$, $x=0$ y $x=5$):
+
+| | $(-\infty,-2)$ | $-2$ | $(-2,3)$ | $3$ | $(3,\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $x+2$ | $-$ | $0$ | $+$ | | $+$ |
+| $x-3$ | $-$ | | $-$ | $0$ | $+$ |
+| $(x+2)(x-3)$ | $+$ | $0$ | $-$ | $0$ | $+$ |
+
+**Paso 3. Elegir los intervalos.** Se pide que el producto sea positivo, y los ceros se excluyen porque la desigualdad es estricta:
+$$(-\infty,-2)\cup(3,\infty).$$
+
+**Interpretación geométrica.** Resolver $g(x)>0$ es leer en qué parte del eje $x$ la gráfica de $g$ está **arriba** del eje; resolver $g(x)<0$, dónde está abajo. Los ceros son justamente los puntos donde la gráfica puede pasar de un lado al otro.
+
+## Explore 1. El signo de un producto
+
+La parábola es $y=(x-a)(x-b)$. Mueva los ceros y lea dónde es positiva.
+
+::: {.grafica f="(x-a)*(x-b)" controles="a: -4, -2, 4, 0.5; b: -4, 3, 4, 0.5" etiquetas="a: Primer cero, a; b: Segundo cero, b" x="-5,5" y="-8,10" ejes="x, y"}
+:::
+
+1. Con $a=-2$ y $b=3$, ¿dónde está la curva arriba del eje? Compare con la solución del ejemplo.
+2. ¿Qué pasa cuando $a=b$? ¿Cuál es entonces la solución de $(x-a)^2>0$?
+3. ¿Y la de $(x-a)^2<0$?
+
+::: {.desplegable titulo="Respuestas"}
+1. A la izquierda de $-2$ y a la derecha de $3$: $(-\infty,-2)\cup(3,\infty)$.
+2. La parábola sólo toca el eje en $x=a$ y es positiva en todos los demás puntos: la solución es $\mathbb R\setminus\{a\}$.
+3. Ningún número: un cuadrado nunca es negativo. El conjunto solución es vacío.
+:::
+
+## Desigualdades con un cociente
+
+En un cociente aparece un riesgo adicional: los valores que anulan el **denominador** también separan intervalos de signo, pero **nunca** forman parte de la solución, porque ahí la expresión no está definida.
+
+### Ejemplo resuelto: una desigualdad racional
+
+**Problema.** Resuelva $\dfrac{x+1}{x-2}\leq0$.
+
+**Paso 1. Ceros del numerador y del denominador.** $x=-1$ (numerador) y $x=2$ (denominador).
+
+**Paso 2. Tabla de signos.**
+
+| | $(-\infty,-1)$ | $-1$ | $(-1,2)$ | $2$ | $(2,\infty)$ |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| $x+1$ | $-$ | $0$ | $+$ | | $+$ |
+| $x-2$ | $-$ | | $-$ | $0$ | $+$ |
+| $\frac{x+1}{x-2}$ | $+$ | $0$ | $-$ | no definido | $+$ |
+
+**Paso 3. Elegir.** Se pide "menor o igual que cero": se toma el intervalo negativo, se **incluye** $x=-1$ (el cociente vale $0$) y se **excluye** $x=2$ (no está definido):
+$$[-1,2).$$
+
+**Un error frecuente.** "Pasar a multiplicar" $x-2$ da $x+1\leq0$, es decir, $x\leq-1$, que es falso: con $x=-5$ el cociente vale $\frac{-4}{-7}>0$. El signo de $x-2$ depende de $x$, y por eso hay que estudiar los signos.
+
+::: {.grafica f="(x+1)/(x-2)" x="-5,6" y="-8,8" ejes="x, y"}
+:::
+
+La gráfica confirma el resultado: la curva está bajo el eje entre $-1$ y $2$, toca el eje en $x=-1$ y se dispara hacia $-\infty$ al acercarse a la asíntota $x=2$.
+
+## Aplicación: ¿cuánto tiempo permanece un fármaco en su ventana?
+
+La **ventana terapéutica** es el intervalo de concentraciones en el que un fármaco es eficaz sin ser tóxico. Para fármacos de margen estrecho, como la teofilina, la digoxina o la vancomicina, la concentración se vigila con mediciones en sangre, y el intervalo entre dosis se elige resolviendo una desigualdad.
+
+**Problema.** Tras la fase de absorción, la concentración de teofilina en un paciente es $C(t)=24\,e^{-0.087t}$ mg/L, con $t$ en horas. ¿Durante qué intervalo de tiempo está dentro de la ventana $10\leq C(t)\leq20$?
+
+**Paso 1. Aislar la exponencial.** Se dividen entre 24 los tres miembros (un número positivo, así que el sentido se conserva):
+$$\frac{10}{24}\leq e^{-0.087t}\leq\frac{20}{24}.$$
+
+**Paso 2. Tomar logaritmos.** El logaritmo natural es creciente y conserva el sentido:
+$$\ln\frac{10}{24}\leq-0.087t\leq\ln\frac{20}{24}.$$
+Los dos extremos son negativos, porque los logaritmos de números entre $0$ y $1$ son negativos.
+
+**Paso 3. Dividir entre $-0.087$: el sentido se invierte.** Las dos desigualdades cambian de dirección, y los extremos intercambian su lugar:
+$$\frac{\ln(24/20)}{0.087}\leq t\leq\frac{\ln(24/10)}{0.087}.$$
+(Se usó que $-\ln\frac ab=\ln\frac ba$.)
+
+**Paso 4. Calcular.**
+$$\frac{0.1823}{0.087}\approx2.1\leq t\leq\frac{0.8755}{0.087}\approx10.1\ \text{h}.$$
+
+**Interpretación.** La concentración está dentro de la ventana entre las 2.1 y las 10.1 horas: unas ocho horas. Antes supera los 20 mg/L y después baja de 10. El paso 3 es donde se cometen más errores.
+
+## Explore 2. La ventana terapéutica
+
+La franja sombreada es la ventana $[10,20]$ mg/L. La lectura dice cuándo entra la curva en la franja y cuánto tiempo permanece en ella.
+
+::: {.grafica f="C*exp(-k*x)" franja="10,20" controles="C: 10, 24, 40, 0.5; k: 0.03, 0.087, 0.3, 0.001" etiquetas="C: Concentración inicial en mg/L, C₀; k: Constante de eliminación por hora, k" unidades="h, mg/L" x="-0.5,24" y="-1,42" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con los valores del ejemplo, compruebe que la curva permanece en la ventana unas 8 horas.
+2. Si el paciente elimina el fármaco más rápido ($k=0.15$), ¿cuánto dura en la ventana?
+3. ¿Qué concentración inicial hace que la curva entre a la ventana desde el principio, sin rebasarla?
+
+::: {.desplegable titulo="Respuestas"}
+1. La lectura da unas 8.0 horas dentro de la ventana: de $2.1$ a $10.1$ h.
+2. El tiempo dentro es $\frac{\ln2}{k}$, porque la concentración debe bajar de 20 a 10, a la mitad: con $k=0.15$, unas $4.6$ horas. Un paciente que elimina más rápido necesita dosis más frecuentes.
+3. $C_0=20$ mg/L. En general, el tiempo dentro de la ventana nunca supera $\frac{\ln2}k$, por grande que sea la dosis.
+:::
+
+## El dominio natural de una fórmula
+
+Cuando una función se da sólo con su fórmula, se sobreentiende que su dominio es el conjunto más grande de números reales para los que la fórmula produce un número real. Las restricciones que aparecen en el curso son sólo cuatro:
+
+| Expresión | Condición | Ejemplo |
+|:---|:---|:---|
+| $\dfrac{p(x)}{q(x)}$ | $q(x)\neq0$ | $\dfrac1{x-2}$: $x\neq2$ |
+| $\sqrt[n]{g(x)}$, $n$ par | $g(x)\geq0$ | $\sqrt{x+3}$: $x\geq-3$ |
+| $\ln g(x)$, $\log_a g(x)$ | $g(x)>0$ | $\ln(5-x)$: $x<5$ |
+| $\operatorname{arcsen}g(x)$, $\arccos g(x)$ | $-1\leq g(x)\leq1$ | $\operatorname{arcsen}2x$: $-\frac12\leq x\leq\frac12$ |
+
+Los polinomios, las exponenciales, el seno, el coseno, el arcotangente y las raíces de índice impar están definidos para todo $x$. Si una raíz par está en un **denominador**, su argumento debe ser estrictamente positivo.
+
+Cuando una fórmula contiene varias de estas expresiones, cada una impone su condición y el dominio es la **intersección** de todas. El procedimiento tiene tres pasos: anotar todas las condiciones, resolver cada desigualdad por separado e intersecar los resultados, de preferencia sobre una recta numérica.
+
+### Ejemplo resuelto: varias restricciones
+
+**Problema.** Encuentre el dominio de $g(x)=\dfrac{\ln x}{\sqrt{9-x^2}}$.
+
+**Paso 1. El logaritmo** exige un argumento positivo: $x>0$.
+
+**Paso 2. La raíz está en un denominador**: su argumento debe ser positivo (no basta con no negativo, porque no se puede dividir entre $0$):
+$$9-x^2>0\iff x^2<9\iff-3<x<3.$$
+
+**Paso 3. Intersecar.** $x>0$ y $-3<x<3$ a la vez:
+$$\operatorname{Dom}g=(0,3).$$
+
+::: {.grafica f="log(x)/sqrt(9-x^2)" x="-1,4" y="-3,3.5" ejes="x, y"}
+:::
+
+El dominio es la "sombra" de la gráfica sobre el eje $x$: la curva sólo existe sobre $(0,3)$, baja hacia $-\infty$ cerca de $0$ y sube hacia $+\infty$ cerca de $3$.
+
+**Un error frecuente.** Simplificar antes de buscar el dominio. La función $\frac{x^2-4}{x-2}$ no está definida en $x=2$, aunque su forma simplificada, $x+2$, sí lo esté. El dominio se determina siempre con la expresión original.
+
+## Cómo encontrar el rango
+
+Encontrar el rango suele ser más difícil, porque no basta con saber dónde está definida la función: hay que saber qué valores **alcanza**. Hay tres estrategias.
+
+1. **Despejar $x$.** Un número $y$ está en el rango si la ecuación $y=f(x)$ tiene al menos una solución $x$ en el dominio.
+2. **Usar propiedades conocidas**, como $x^2\geq0$, $e^x>0$ o $-1\leq\operatorname{sen}x\leq1$, a veces después de completar el cuadrado.
+3. **Leer la gráfica**: el rango es la sombra que la gráfica proyecta sobre el eje vertical.
+
+En la unidad 3, el cálculo diferencial dará la herramienta más poderosa para este problema, porque permite localizar con exactitud los máximos y mínimos.
+
+### Ejemplo resuelto: el rango de una función racional
+
+**Problema.** Encuentre el rango de $h(x)=\dfrac{2x+1}{x-1}$.
+
+**Paso 1. Escribir $y=h(x)$ y despejar $x$.**
+$$y=\frac{2x+1}{x-1}\ \Longrightarrow\ y(x-1)=2x+1\ \Longrightarrow\ yx-2x=y+1\ \Longrightarrow\ x(y-2)=y+1.$$
+
+**Paso 2. Dividir entre $y-2$**, lo cual exige $y\neq2$:
+$$x=\frac{y+1}{y-2}.$$
+
+**Paso 3. Verificar.** Para cada $y\neq2$ hay un $x$, y ese $x$ nunca es $1$ (si lo fuera, se tendría $y+1=y-2$, imposible). Así que está en el dominio, y
+$$\operatorname{Ran}h=\mathbb R\setminus\{2\}.$$
+Si $y=2$, la ecuación $x\cdot0=3$ no tiene solución: el $2$ no se alcanza.
+
+::: {.grafica f="(2*x+1)/(x-1)" g="2" x="-5,7" y="-6,10" ejes="x, y"}
+:::
+
+La recta clara $y=2$ es una asíntota horizontal: la gráfica se le acerca por ambos lados sin tocarla nunca, y por eso su sombra sobre el eje vertical es todo $\mathbb R$ salvo el $2$.
 
 ## Dominio y rango de un modelo
 
-En un modelo, el dominio lo decide el fenómeno y no sólo la fórmula. La velocidad de una enzima según Michaelis–Menten,
-$$v(S)=\frac{V_{\max}S}{K_m+S},$$
-tiene sentido para concentraciones $S\geq0$, aunque la fórmula también acepte negativos. En ese dominio, $v$ empieza en $0$, crece y se acerca a $V_{\max}$ sin alcanzarla: su rango es $[0,V_{\max})$.
+En un modelo científico, el dominio lo determina también el significado de las variables, y el rango indica los valores que la cantidad puede alcanzar según el modelo. A menudo la fórmula sigue definida fuera del intervalo en que el modelo es válido, y es responsabilidad de quien la usa no extrapolar.
 
-## Explore 1. La saturación de una enzima
+### Aplicación: el rango de la velocidad de una enzima
 
-::: {.grafica f="V*x/(K+x)" g="V" controles="V: 2, 12, 20, 0.5; K: 0.5, 3, 10, 0.5" etiquetas="V: Velocidad máxima, Vmáx; K: Constante de Michaelis, Km" x="-2,40" y="-1.5,22" desde="0" ejes="S (mM), v (µmol/min)"}
+Según la ecuación de **Michaelis–Menten**, la velocidad de una enzima es $v(S)=\dfrac{12S}{3+S}$ µmol/min, donde $S\geq0$ es la concentración de sustrato en mM.
+
+**Paso 1.** En $S=0$ la velocidad es cero: $v(0)=0$.
+
+**Paso 2. Despejar $S$.** Un valor $v$ está en el rango si existe $S\geq0$ con $v=\frac{12S}{3+S}$:
+$$v(3+S)=12S\ \Longrightarrow\ 3v=S(12-v)\ \Longrightarrow\ S=\frac{3v}{12-v}.$$
+
+**Paso 3.** $S\geq0$ exige que numerador y denominador tengan el mismo signo; con $v\geq0$, eso obliga a $12-v>0$:
+$$\operatorname{Ran}v=[0,12).$$
+
+**Interpretación.** La velocidad se acerca a $V_{\max}=12$ µmol/min a medida que aumenta el sustrato, pero nunca la alcanza: las moléculas de enzima terminan por estar ocupadas casi todo el tiempo. Con $v=6$ se obtiene $S=3$ mM: esa concentración, que produce la mitad de la velocidad máxima, es la **constante de Michaelis** $K_m$.
+
+## Explore 3. Saturación de una enzima
+
+La curva es $v(S)=\dfrac{V_{\max}S}{K_m+S}$ y la recta clara, su asíntota $v=V_{\max}$.
+
+::: {.grafica f="V*x/(K+x)" g="V" controles="V: 5, 12, 20, 0.5; K: 0.5, 3, 15, 0.5" etiquetas="V: Velocidad máxima, Vmáx; K: Constante de Michaelis, Km" x="-1,40" y="-1,22" desde="0" ejes="S (mM), v (µmol/min)"}
 :::
 
-1. ¿Qué valor toma $v$ cuando $S=K_m$? Compruébelo moviendo los controles.
-2. ¿Por qué el rango no incluye a $V_{\max}$?
+1. Con $V_{\max}=12$ y $K_m=3$, ¿qué velocidad hay con $S=3$ mM? ¿Y con $S=30$ mM?
+2. ¿Qué cambia en la curva al aumentar $K_m$? ¿Cambia el rango?
 
 ::: {.desplegable titulo="Respuestas"}
-1. $v(K_m)=\frac{V_{\max}K_m}{2K_m}=\frac{V_{\max}}2$: la constante de Michaelis es la concentración de sustrato con la que la enzima trabaja a media velocidad.
-2. Porque $\frac{S}{K_m+S}<1$ para todo $S\geq0$: la velocidad se acerca a $V_{\max}$ tanto como se quiera, pero nunca la alcanza.
+1. $v(3)=6$, la mitad de $V_{\max}$; $v(30)=\frac{360}{33}\approx10.9$: aun con diez veces $K_m$, la enzima no llega al 100 %.
+2. La curva sube más despacio: hace falta más sustrato para acercarse a la saturación, es decir, la enzima tiene menos afinidad. El rango no cambia: sigue siendo $[0,V_{\max})$.
 :::
 
-## Explore 2. ¿Cuánto tiempo dentro de la ventana?
+### Aplicación: ¿cuántas tabletas hay que inspeccionar?
 
-La concentración de teofilina es $C(t)=25\left(e^{-0.1t}-e^{-1.2t}\right)$ mg/L, y la ventana terapéutica es $10\leq C\leq20$. El tiempo dentro de la ventana es la solución de una desigualdad.
+El dominio con sentido puede ser incluso un conjunto discreto. En un lote, el 2 % de las tabletas tiene un defecto. Si se inspeccionan $n$ tabletas al azar, la probabilidad de encontrar al menos una defectuosa es $P(n)=1-0.98^n$.
 
-::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" franja="10,20" x="-1,25" y="-2,25" desde="0" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+**Paso 1. Dominio.** Los enteros positivos, $n=1,2,3,\dots$: no se inspecciona media tableta.
+
+**Paso 2. Rango.** $P(1)=0.02$, $P(50)\approx0.64$, $P(100)\approx0.87$: los valores crecen hacia $1$ sin alcanzarlo, porque $0.98^n>0$.
+
+**Paso 3. ¿Cuántas para un 95 %?** Se plantea $1-0.98^n\geq0.95$, es decir, $0.98^n\leq0.05$. Al tomar logaritmos,
+$$n\ln0.98\leq\ln0.05.$$
+Como $\ln0.98<0$, al dividir el sentido se invierte:
+$$n\geq\frac{\ln0.05}{\ln0.98}=\frac{-2.996}{-0.0202}\approx148.3.$$
+
+**Interpretación.** Hay que inspeccionar al menos 149 tabletas. Ningún muestreo da certeza absoluta, porque $P(n)<1$ para todo $n$: ésa es la razón de ser de los planes de muestreo estadístico.
+
+::: {.grafica f="1-(1-p/100)^x" franja="0.95,1" controles="p: 0.5, 2, 10, 0.1" etiquetas="p: Porcentaje de tabletas defectuosas, p" unidades="tabletas," x="-5,300" y="-0.05,1.1" desde="0" ejes="n (tabletas), P(n)"}
 :::
 
-1. Estime en la gráfica en qué intervalo de tiempo se cumple $C(t)\geq10$.
-2. ¿Alcanza la concentración el límite tóxico de 20 mg/L?
-
-::: {.desplegable titulo="Respuestas"}
-1. Aproximadamente entre $t\approx0.50$ h y $t\approx9.16$ h (son las soluciones de $C(t)=10$, que se obtienen numéricamente).
-2. No: el máximo es cerca de 18.3 mg/L, así que la concentración nunca rebasa la ventana con esta dosis.
-:::
+La curva une los puntos de la función para leerla con más facilidad, aunque sólo tienen sentido los valores enteros de $n$. La lectura indica cuándo la probabilidad llega a la franja del 95 %. Con 2 % de defectuosas, a las 148.3 tabletas; pruebe cómo cambia con un lote mejor ($p=0.5$) o peor ($p=5$).
 
 ## Ejercicios
 
-1.  Resuelva $\dfrac{x+2}{x-1}<0$.
+1.  Encuentre el dominio de $f(x)=\sqrt{\dfrac{x-1}{x+3}}$.
 
     ::: {.desplegable titulo="Solución"}
-    Los ceros del numerador y del denominador son $-2$ y $1$. El cociente es negativo cuando los factores tienen signos opuestos: en $(-2,1)$.
+    La raíz exige $\frac{x-1}{x+3}\geq0$, y el denominador exige $x\neq-3$. Ceros: $x=1$ (numerador) y $x=-3$ (denominador). La tabla de signos da: positivo en $(-\infty,-3)$, negativo en $(-3,1)$, cero en $x=1$ y positivo en $(1,\infty)$. Se incluye $x=1$ y se excluye $x=-3$:
+    $$\operatorname{Dom}f=(-\infty,-3)\cup[1,\infty).$$
     :::
 
-2.  Encuentre el dominio natural de $h(x)=\ln(9-x^2)$ y de $k(x)=\dfrac1{\sqrt{x-5}}$.
+2.  La concentración de un antibiótico tras un bolo es $C(t)=32e^{-0.25t}$ mg/L, y su ventana terapéutica es $[4,16]$ mg/L. ¿Durante qué intervalo está dentro de ella?
 
     ::: {.desplegable titulo="Solución"}
-    $h$: se necesita $9-x^2>0$, es decir, $x\in(-3,3)$. $k$: se necesita $x-5>0$ (la raíz en el denominador no puede ser cero), es decir, $x\in(5,\infty)$.
+    $4\leq32e^{-0.25t}\leq16$. Dividiendo entre 32: $\frac18\leq e^{-0.25t}\leq\frac12$. Con logaritmos: $\ln\frac18\leq-0.25t\leq\ln\frac12$. Al dividir entre $-0.25$ se invierte el sentido:
+    $$\frac{\ln2}{0.25}\leq t\leq\frac{\ln8}{0.25},\qquad\text{es decir},\qquad2.77\leq t\leq8.32\ \text{h}.$$
+    Unas 5.5 horas. Observe que $\ln8=3\ln2$: la concentración debe bajar de 32 a 16 (una vida media) para entrar y de 16 a 4 (dos vidas medias más) para salir.
     :::
 
-3.  Encuentre el rango de $f(x)=\dfrac{2x}{x+1}$ en $[0,\infty)$.
+3.  El porcentaje de fármaco liberado por una tableta es $P(t)=\dfrac{80t}{t+4}$ para $t\geq0$ (en horas). Encuentre el rango. ¿Libera la tableta todo el fármaco?
 
     ::: {.desplegable titulo="Solución"}
-    $f(x)=2-\frac2{x+1}$. En $[0,\infty)$, $\frac2{x+1}$ toma todos los valores de $(0,2]$, así que $f$ toma todos los de $[0,2)$. El rango es $[0,2)$.
+    $P(0)=0$. Al despejar, $P(t+4)=80t$ da $t=\frac{4P}{80-P}$, y $t\geq0$ exige $0\leq P<80$. El rango es $[0,80)$: la tableta nunca llega a liberar el 80 %, y mucho menos el 100 %. El 20 % restante queda retenido en la matriz; en la práctica, eso indicaría un problema de formulación.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-El dominio de una fórmula lo fijan sus operaciones (denominadores, raíces y logaritmos); el de un modelo, además, lo fija el fenómeno. Muchas preguntas de laboratorio, como cuánto tiempo pasa un fármaco en su ventana, son desigualdades.
+El dominio dice dónde tiene sentido una función, por la fórmula o por el significado de las variables; el rango, qué valores alcanza. Ambos se encuentran resolviendo desigualdades, donde hay que recordar que dividir entre un negativo invierte el sentido y que un denominador nunca puede anularse.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

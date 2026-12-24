@@ -250,7 +250,7 @@
         for (var i = 0; i <= N; i++) {
           var t = a + i * h, v = f1(t);
           if (v > max) { max = v; tmax = t; }
-          if (v >= franja[0] && entra === null) entra = t;
+          if (v >= franja[0] && v <= franja[1] && entra === null) entra = t;
           if (v > franja[1]) sobre += h; else if (v >= franja[0]) dentro += h;
         }
         var una1 = function (v) { return (Math.round(v * 10) / 10).toFixed(1); };

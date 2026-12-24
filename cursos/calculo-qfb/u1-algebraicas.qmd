@@ -1,71 +1,278 @@
 ---
 title: "1.7. Funciones algebraicas"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "Rectas, parábolas, polinomios, funciones racionales con saturación y funciones potencia en la alometría."
+description: "Rectas y liberación de orden cero, la ley de Charles, parábolas y óptimos, la media como mínimo de una suma de cuadrados, polinomios, funciones racionales y saturación, y funciones potencia en radioprotección y escalamiento de dosis."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Las funciones algebraicas se construyen con sumas, productos, cocientes y raíces. Cada familia tiene una forma característica, y reconocerla es el primer paso para modelar.
+Con las herramientas generales ya disponibles, recorremos ahora las familias de funciones que aparecen una y otra vez en las ciencias químico-biológicas. Las **funciones algebraicas** se construyen a partir de polinomios mediante sumas, productos, cocientes y raíces; las que no lo son se llaman **trascendentes** (exponenciales, logaritmos, trigonométricas), y las estudiaremos en las entradas siguientes. Cada familia tiene un **rasgo característico** que permite reconocerla en una tabla de datos o en una gráfica, y conocerlo es el primer paso para elegir el modelo adecuado para un experimento.
 
-## Rectas: cambio constante
+## Funciones lineales: cambio constante
 
-Una **función lineal** $f(x)=mx+b$ cambia siempre al mismo ritmo: su razón de cambio promedio vale $m$ en cualquier intervalo. Una tableta de **liberación de orden cero** libera la misma cantidad por hora, así que la cantidad liberada es $Q(t)=k_0t$. La ley de Charles, $V=V_0\left(1+\frac T{273.15}\right)$, también es lineal; al extrapolarla a $V=0$ se obtiene el cero absoluto, $T=-273.15$ °C.
+Una función lineal $f(x)=mx+b$ tiene como gráfica una recta de pendiente $m$ y ordenada al origen $b$. Su rasgo característico es que su **razón de cambio es constante**: por cada unidad que aumenta $x$, $f$ aumenta $m$ unidades, sin importar desde dónde se empiece. En una tabla con valores de $x$ igualmente espaciados, las diferencias sucesivas de $y$ son iguales.
 
-## Parábolas y polinomios
+### Aplicación: liberación de orden cero
 
-Una **cuadrática** $f(x)=a(x-h)^2+k$ tiene su vértice en $(h,k)$: es un máximo si $a<0$ y un mínimo si $a>0$. La actividad de muchas enzimas en función del pH se aproxima cerca del óptimo con una parábola que abre hacia abajo, con el vértice en el pH óptimo.
+**Problema.** Un parche transdérmico de nitroglicerina libera fármaco a velocidad constante: a las 2 h ha liberado 0.8 mg y a las 10 h, 4.0 mg. Encuentre la cantidad liberada $Q(t)$, interprete la pendiente y calcule cuándo se habrá liberado todo el contenido de 10 mg.
 
-Un **polinomio** de grado $n$ tiene a lo más $n$ ceros y $n-1$ vueltas. Si está factorizado, $p(x)=a(x-r_1)(x-r_2)\cdots$, sus ceros se leen de inmediato y el signo de $a$ y el grado deciden cómo se comporta en los extremos.
+**Paso 1. Pendiente.** Es el cambio de cantidad entre el cambio de tiempo:
+$$m=\frac{4.0-0.8}{10-2}=\frac{3.2}8=0.4\ \text{mg/h}.$$
 
-## Funciones racionales y saturación
+**Paso 2. Ecuación de la recta.** Con la forma punto-pendiente y el punto $(2,0.8)$:
+$$Q-0.8=0.4(t-2)\ \Longrightarrow\ Q(t)=0.4t-0.8+0.8=0.4t.$$
+La ordenada al origen es $0$: al colocar el parche no se ha liberado nada, como debe ser.
 
-Un cociente de polinomios puede tener **asíntotas verticales**, donde el denominador se anula y el numerador no, y **asíntotas horizontales**, que describen el comportamiento cuando $x$ crece. La forma
-$$f(x)=\frac{ax}{b+x},\qquad x\geq0,$$
-aparece una y otra vez en farmacia: la velocidad de Michaelis–Menten, el efecto de un fármaco en el modelo $E_{\max}$ o la unión a un receptor. Crece rápido al principio y se **satura**: se acerca a la asíntota $y=a$ sin alcanzarla, y vale $\frac a2$ cuando $x=b$.
+**Paso 3. Agotamiento.** $0.4t=10$ da $t=25$ h.
+
+**Interpretación.** El parche libera 0.4 mg cada hora. Una liberación a velocidad constante se llama **cinética de orden cero**; es la meta de los sistemas de liberación controlada, porque mantiene estable la concentración en la sangre.
+
+## Explore 1. Ajuste una recta a dos datos
+
+Los puntos son las dos mediciones del parche. Mueva la pendiente y la ordenada hasta que la recta pase por ambos.
+
+::: {.grafica f="m*x+b" puntos="2,0.8; 10,4" controles="m: 0, 0.2, 1, 0.01; b: -2, 1, 2, 0.05" etiquetas="m: Pendiente en mg/h, m; b: Ordenada al origen en mg, b" x="-1,28" y="-1,11" ejes="t (h), Q (mg)"}
+:::
+
+1. ¿Qué valores de $m$ y $b$ obtiene? ¿Cuándo corta la recta el nivel de 10 mg?
+2. Suponga que la segunda medición hubiera sido 4.8 mg. ¿Qué cambia?
+
+::: {.desplegable titulo="Respuestas"}
+1. $m=0.4$ y $b=0$; la recta llega a 10 mg en $t=25$ h.
+2. $m=\frac{4.8-0.8}8=0.5$ mg/h y $b=0.8-0.5(2)=-0.2$ mg. Una ordenada negativa no tiene sentido físico: indicaría un retraso inicial antes de que el parche empiece a liberar, o un error de medición.
+:::
+
+## Ejemplo resuelto: la ley de Charles y el cero absoluto
+
+La extrapolación de una recta más allá de los datos es una herramienta poderosa, pero hay que usarla con cuidado. El volumen de un gas a presión constante es una función lineal de su temperatura. Hacia 1787 Jacques Charles observó que, al prolongar las rectas de volumen contra temperatura de distintos gases, todas cortaban el eje cerca de la misma temperatura. Ese valor es el **cero absoluto**, y se obtuvo antes de que nadie pudiera acercarse a él en un laboratorio.
+
+**Problema.** Un mol de gas a 1 atm ocupa 22.41 L a 0 °C y 30.61 L a 100 °C. Suponiendo que el volumen es lineal en la temperatura, escriba $V(T)$ y encuentre la temperatura a la que el volumen sería cero.
+
+**Paso 1. Pendiente.**
+$$m=\frac{30.61-22.41}{100-0}=0.0820\ \text{L/°C}.$$
+
+**Paso 2. Ordenada.** Es el volumen a 0 °C:
+$$V(T)=22.41+0.0820\,T.$$
+
+**Paso 3. Volumen cero.**
+$$22.41+0.0820\,T=0\ \Longrightarrow\ T=-\frac{22.41}{0.0820}\approx-273\ ^\circ\text{C}.$$
+
+**Interpretación.** La extrapolación es teórica: mucho antes de llegar ahí el gas se licúa y la recta deja de ser válida. Aun así, permitió descubrir uno de los conceptos fundamentales de la termodinámica, el origen de la escala Kelvin.
+
+::: {.grafica f="22.41+0.082*x" puntos="0,22.41; 100,30.61; -273.3,0" x="-300,130" y="-2,36" ejes="T (°C), V (L)"}
+:::
+
+## Funciones cuadráticas: un óptimo
+
+La gráfica de $f(x)=ax^2+bx+c$, con $a\neq0$, es una parábola que abre hacia arriba si $a>0$ y hacia abajo si $a<0$. Completar el cuadrado la escribe como una transformación de $x^2$ y deja a la vista su **vértice**,
+$$x_v=-\frac b{2a},\qquad y_v=f(x_v),$$
+que es el valor mínimo de la función si $a>0$ y el máximo si $a<0$.
+
+::: {.desplegable titulo="¿De dónde sale la fórmula del vértice?"}
+Al completar el cuadrado,
+$$ax^2+bx+c=a\left(x^2+\frac bax\right)+c=a\left[\left(x+\frac b{2a}\right)^2-\frac{b^2}{4a^2}\right]+c=a\left(x+\frac b{2a}\right)^2+c-\frac{b^2}{4a}.$$
+El término $a\left(x+\frac b{2a}\right)^2$ se anula en $x=-\frac b{2a}$ y, en cualquier otro punto, es positivo si $a>0$ (la función es mayor) o negativo si $a<0$ (la función es menor). Por eso el vértice es el mínimo o el máximo.
+:::
+
+Las cuadráticas son el modelo más sencillo de una magnitud que tiene un óptimo, como la actividad de una enzima en función del pH o de la temperatura cerca de su valor óptimo.
+
+### Ejemplo resuelto: el pH óptimo de una enzima
+
+**Problema.** Cerca de su óptimo, la actividad relativa de la pepsina (%) en función del pH se aproxima por $A(p)=-25p^2+100p$, para $1\leq p\leq3$. ¿A qué pH es máxima y cuánto vale? ¿Entre qué valores de pH supera el 75 %?
+
+**Paso 1. Vértice.** Con $a=-25$ y $b=100$:
+$$p_v=-\frac{100}{2(-25)}=2,\qquad A(2)=-25(4)+200=100\ \%.$$
+Como $a<0$, es un máximo.
+
+**Paso 2. La desigualdad.**
+$$-25p^2+100p>75\iff-25p^2+100p-75>0\iff p^2-4p+3<0,$$
+donde se dividió entre $-25$ y por eso se invirtió el sentido.
+
+**Paso 3. Factorizar y analizar signos.** $(p-1)(p-3)<0$ se cumple entre las raíces: $1<p<3$.
+
+**Interpretación.** La pepsina, que actúa en el estómago, alcanza su máxima actividad a pH 2 y conserva más del 75 % entre pH 1 y 3. Por eso se inactiva al pasar al intestino, cuyo pH es cercano a 7.
+
+## La media minimiza la suma de cuadrados
+
+Hay otro óptimo cuadrático, menos evidente, que está en el corazón de la estadística. Cuando se pesan varias tabletas y se busca un único número $c$ que las represente, es natural elegir el que haga más pequeña la suma de los cuadrados de las desviaciones $(x_i-c)^2$. Esa suma es una parábola en la variable $c$, y su vértice resulta ser la **media aritmética**.
+
+### Ejemplo resuelto
+
+**Problema.** Tres tabletas pesan 248, 251 y 254 mg. ¿Qué valor $c$ minimiza $S(c)=(248-c)^2+(251-c)^2+(254-c)^2$?
+
+**Paso 1. Desarrollar.** Cada término es $x_i^2-2x_ic+c^2$. Al sumar los tres:
+$$S(c)=3c^2-2(248+251+254)c+\left(248^2+251^2+254^2\right)=3c^2-1506c+\text{constante}.$$
+Es una parábola en $c$ que abre hacia arriba.
+
+**Paso 2. Vértice.**
+$$c=-\frac{-1506}{2\cdot3}=\frac{1506}6=251\ \text{mg},$$
+que es exactamente la media, $\bar x=\frac{248+251+254}3$.
+
+**Generalización.** Con $n$ datos, $S(c)=nc^2-2\left(\sum x_i\right)c+\sum x_i^2$, y el vértice está en $c=\frac{\sum x_i}n=\bar x$. Por eso la media y la varianza, que se construye con esos mismos cuadrados, van siempre juntas, y el método de **mínimos cuadrados** con que se ajustan las curvas de calibración es una extensión de esta idea.
+
+## Explore 2. La media como vértice
+
+La parábola es $S(c)$ para tres tabletas con pesos $x_1$, $x_2$ y $x_3$. La tangente muestra la pendiente en $c$.
+
+::: {.grafica f="(p-x)^2+(q-x)^2+(r-x)^2" tangente="c" controles="p: 240, 248, 260, 0.5; q: 240, 251, 260, 0.5; r: 240, 254, 260, 0.5; c: 238, 246, 262, 0.1" etiquetas="p: Peso de la primera tableta, x₁; q: Peso de la segunda tableta, x₂; r: Peso de la tercera tableta, x₃; c: Valor representativo, c" nombre="S" x="236,264" y="-10,500" ejes="c (mg), S(c)"}
+:::
+
+1. Mueva $c$ hasta que la tangente quede horizontal. ¿Coincide con la media de los tres pesos?
+2. Cambie el tercer peso a 260 mg. ¿A dónde se mueve el vértice?
+
+::: {.desplegable titulo="Respuestas"}
+1. Sí: la tangente es horizontal en $c=251$, la media, donde $S=18$.
+2. A $c=\frac{248+251+260}3=253$: la media se desplaza hacia el valor extremo. Esa sensibilidad a los valores atípicos es una propiedad conocida de la media (la mediana, que minimiza la suma de los valores absolutos, es más resistente).
+:::
+
+## Funciones polinomiales
+
+Un polinomio de grado $n$ es $p(x)=a_nx^n+\cdots+a_1x+a_0$, con $a_n\neq0$. Tiene a lo más $n$ raíces reales y su gráfica da a lo más $n-1$ vueltas. Para valores grandes de $|x|$ **domina el término principal** $a_nx^n$, porque las potencias menores se vuelven despreciables en comparación:
+
+- si $n$ es par, ambos extremos de la gráfica van en la misma dirección (hacia arriba si $a_n>0$);
+- si $n$ es impar, van en direcciones opuestas.
+
+Con las raíces y el comportamiento en los extremos se obtiene un bosquejo fiable.
+
+### Ejemplo resuelto: bosquejo de un polinomio factorizado
+
+**Problema.** Bosqueje $p(x)=x^3-4x$.
+
+**Paso 1. Factorizar.** $p(x)=x\left(x^2-4\right)=x(x-2)(x+2)$: raíces $x=-2$, $0$ y $2$.
+
+**Paso 2. Comportamiento en los extremos.** El grado es impar y $a_3=1>0$: $p\to-\infty$ por la izquierda y $p\to+\infty$ por la derecha.
+
+**Paso 3. Tabla de signos.**
+
+| | $(-\infty,-2)$ | $(-2,0)$ | $(0,2)$ | $(2,\infty)$ |
+|:---|:---:|:---:|:---:|:---:|
+| $x+2$ | $-$ | $+$ | $+$ | $+$ |
+| $x$ | $-$ | $-$ | $+$ | $+$ |
+| $x-2$ | $-$ | $-$ | $-$ | $+$ |
+| $p(x)$ | $-$ | $+$ | $-$ | $+$ |
+
+**Paso 4. Bosquejo.** La curva viene de $-\infty$, cruza el eje en las tres raíces alternando de signo y se va a $+\infty$. Además, $p(-x)=-p(x)$: es impar, simétrica respecto al origen. Las dos vueltas, una cima entre $-2$ y $0$ y un valle entre $0$ y $2$, se localizarán con exactitud en la unidad 3.
+
+## Explore 3. Un polinomio a partir de sus raíces
+
+La curva es $p(x)=a(x-r_1)(x-r_2)(x-r_3)$.
+
+::: {.grafica f="a*(x-r)*(x-s)*(x-t)" controles="a: -2, 1, 2, 0.1; r: -3, -2, 3, 0.5; s: -3, 0, 3, 0.5; t: -3, 2, 3, 0.5" etiquetas="a: Coeficiente principal, a; r: Primera raíz, r₁; s: Segunda raíz, r₂; t: Tercera raíz, r₃" x="-4,4" y="-8,8" ejes="x, y"}
+:::
+
+1. ¿Qué pasa con los extremos de la gráfica si $a$ es negativo?
+2. Haga coincidir dos raíces. ¿Cómo se ve la gráfica en esa raíz doble? ¿Cambia de signo?
+
+::: {.desplegable titulo="Respuestas"}
+1. Se invierten: la curva viene de $+\infty$ y se va a $-\infty$.
+2. La curva toca el eje y rebota, sin cruzarlo: en una raíz doble el factor $(x-r)^2$ no cambia de signo. En una raíz triple, la curva cruza el eje aplanándose.
+:::
+
+## Funciones racionales, asíntotas y saturación
+
+Una función racional es un cociente de polinomios, $f(x)=\frac{p(x)}{q(x)}$, y su dominio excluye las raíces de $q$. Cerca de una raíz del denominador que no lo es del numerador, los valores crecen sin límite en valor absoluto: la gráfica tiene una **asíntota vertical**. Para valores grandes de $|x|$, la gráfica puede acercarse a una recta horizontal, una **asíntota horizontal**. Estas ideas se formalizarán con límites en la unidad 2.
+
+### Ejemplo resuelto: asíntotas de una función racional
+
+**Problema.** Analice $f(x)=\dfrac{2x+1}{x-3}$.
+
+**Paso 1. Asíntota vertical.** El denominador se anula en $x=3$ y el numerador no (vale $7$): asíntota vertical $x=3$.
+
+**Paso 2. Asíntota horizontal.** Se divide el numerador entre el denominador: $2x+1=2(x-3)+7$, así que
+$$f(x)=2+\frac7{x-3}.$$
+Para $|x|$ grande, el término $\frac7{x-3}$ se hace pequeño y $f(x)\approx2$: asíntota horizontal $y=2$.
+
+**Paso 3. Intersecciones.** Con el eje $y$: $f(0)=-\frac13$. Con el eje $x$: $2x+1=0$, en $x=-\frac12$.
+
+**Paso 4. De qué lado.** El signo de $\frac7{x-3}$ es positivo a la derecha de $3$ y negativo a la izquierda: a la derecha la curva baja desde muy arriba hacia $y=2$; a la izquierda sube desde muy abajo hacia ella.
+
+::: {.grafica f="(2*x+1)/(x-3)" g="2" x="-8,12" y="-10,14" ejes="x, y"}
+:::
+
+### Saturación
+
+Un caso particular de enorme importancia en las ciencias de la vida son las funciones
+$$f(x)=\frac{ax}{b+x},\qquad a,b>0,\ x\geq0.$$
+Crecen desde cero y se **saturan**: se acercan a la asíntota $y=a$ sin alcanzarla. El parámetro $b$ es el valor de $x$ con el que se alcanza la mitad del máximo, porque $f(b)=\frac{ab}{2b}=\frac a2$.
+
+La misma forma describe la velocidad de una enzima (Michaelis–Menten), el crecimiento de un microorganismo en función del nutriente limitante (Monod), la unión de un ligando a sus receptores (Langmuir) y el efecto de un fármaco en función de su concentración (modelo $E_{\max}$). En todos los casos hay un número limitado de "sitios" que terminan por ocuparse. A concentraciones altas, aumentar la entrada apenas cambia la salida, y eso tiene consecuencias clínicas: **subir la dosis de un fármaco que ya opera cerca de su efecto máximo casi no mejora la respuesta, pero sí aumenta la toxicidad**.
+
+::: {.grafica f="a*x/(b+x)" g="a" h="a/2" tangente="c" controles="a: 20, 100, 100, 1; b: 0.5, 5, 20, 0.5; c: 0, 5, 50, 0.5" etiquetas="a: Efecto máximo, Emáx; b: Concentración del 50 %, EC50; c: Concentración, C" nombre="E" x="-1,52" y="-5,110" desde="0" ejes="C (mg/L), E (%)"}
+:::
+
+Con $E_{\max}=100$ y $EC_{50}=5$, compare la pendiente de la tangente en $C=5$ con la pendiente en $C=40$: ¿cuánto efecto adicional da cada mg/L extra en uno y otro caso?
 
 ## Funciones potencia y alometría
 
-Una **función potencia** es $f(x)=kx^p$. En biología, muchas magnitudes dependen del peso corporal $W$ como una potencia: el metabolismo crece aproximadamente como $W^{0.75}$. Por eso una dosis no se escala en proporción al peso. Con el exponente $0.75$, una dosis de 10 mg en una rata de 0.25 kg corresponde en una persona de 70 kg a
-$$10\left(\frac{70}{0.25}\right)^{0.75}\approx684\ \text{mg},$$
-no a los 2 800 mg que daría la proporción directa.
+Las funciones potencia $f(x)=kx^r$ incluyen raíces ($r=\frac12$) y recíprocos ($r=-1$). Su rasgo característico es que **un mismo cambio porcentual en $x$ produce siempre el mismo cambio porcentual en $f$**: si $x$ se multiplica por $c$, $f$ se multiplica por $c^r$, sin importar el valor inicial de $x$, porque $k(cx)^r=c^r\cdot kx^r$.
 
-## Explore. La forma de una potencia
+### Ejemplo resuelto: la ley del inverso del cuadrado
 
-::: {.grafica f="x^p" tenue="x" controles="p: 0.2, 0.75, 3, 0.05" etiquetas="p: Exponente, p" x="-0.2,4" y="-0.2,4" desde="0" iguales="si" ejes="x, y"}
+**Problema.** La tasa de dosis de radiación de una fuente puntual es $D(r)=\dfrac k{r^2}$. Junto a un generador de tecnecio-99m se miden 40 µSv/h a 1 m. ¿Cuál es la tasa a 2 m, a 0.5 m y a 25 cm?
+
+**Paso 1. La constante.** $D(1)=\frac k1=40$, así que $k=40$.
+
+**Paso 2. Evaluar.**
+$$D(2)=\frac{40}4=10,\qquad D(0.5)=\frac{40}{0.25}=160,\qquad D(0.25)=\frac{40}{0.0625}=640\ \ \mu\text{Sv/h}.$$
+
+**Interpretación.** Duplicar la distancia divide la dosis entre cuatro, porque la radiación se reparte sobre una esfera cuya área crece como $r^2$. Por eso la distancia es, junto con el tiempo y el blindaje, una de las tres reglas básicas de la protección radiológica en radiofarmacia.
+
+### Aplicación: escalamiento de una dosis entre especies
+
+En 1932 Max Kleiber encontró que la tasa metabólica de los mamíferos crece como la potencia $\frac34$ de la masa corporal. Como el exponente es menor que 1, un animal grande gasta menos energía **por kilogramo** que uno pequeño, y los fármacos se eliminan, por kilogramo, mucho más rápido en un ratón que en un humano. Escalar las dosis de una especie a otra en proporción al peso sería peligroso.
+
+Las agencias regulatorias recomiendan estimar la primera dosis en humanos con la fórmula
+$$\mathrm{HED}=D_{\text{animal}}\left(\frac{W_{\text{animal}}}{W_{\text{humano}}}\right)^{0.33},$$
+con las dosis en mg/kg.
+
+**Problema.** Un fármaco es seguro en ratones de 20 g a 50 mg/kg. ¿Cuál es la dosis humana equivalente para un adulto de 60 kg?
+
+**Paso 1. Cociente de pesos**, en las mismas unidades: $\frac{0.020}{60}=3.33\times10^{-4}$.
+
+**Paso 2. Elevar a 0.33.** Con logaritmos: $0.33\ln\left(3.33\times10^{-4}\right)=0.33(-8.006)=-2.642$, y $e^{-2.642}\approx0.0712$.
+
+**Paso 3. Multiplicar.** $\mathrm{HED}\approx50(0.0712)\approx3.6$ mg/kg.
+
+**Interpretación.** El adulto recibiría unos 3.6 mg/kg, es decir, unos 214 mg en total: por kilogramo, unas 14 veces menos que el ratón. En la práctica se aplica además un factor de seguridad.
+
+## Explore 4. El exponente de una potencia
+
+La curva es la dosis humana equivalente (en mg/kg) como función del peso del animal, $\mathrm{HED}(W)=D\left(\frac W{60}\right)^{r}$.
+
+::: {.grafica f="D*(x/60)^r" tangente="W" controles="D: 10, 50, 100, 1; r: 0, 0.33, 1, 0.01; W: 0.02, 0.02, 70, 0.01" etiquetas="D: Dosis segura en el animal en mg/kg, D; r: Exponente, r; W: Peso del animal en kg, W" nombre="HED" unidades="kg, mg/kg" x="-2,72" y="-2,60" desde="0.01" ejes="W (kg), HED (mg/kg)"}
 :::
 
-1. ¿Qué forma tiene la gráfica si $p<1$? ¿Y si $p>1$?
-2. ¿Qué punto comparten todas las curvas?
+1. Con $W=0.02$ kg (ratón), lea la HED. Repita con $W=0.25$ kg (rata) y $W=10$ kg (perro).
+2. ¿Qué significa el exponente $r=0$? ¿Y $r=1$?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Si $p<1$, la curva crece cada vez más despacio (como el metabolismo frente al peso); si $p>1$, cada vez más rápido.
-2. El punto $(1,1)$, porque $1^p=1$; y todas pasan por el origen cuando $p>0$.
+1. Unos 3.6, 8.2 y 27.7 mg/kg: cuanto más se parece el animal al humano en tamaño, más se parece la dosis por kilogramo.
+2. Con $r=0$ la dosis por kilogramo sería la misma en todas las especies (escalar por peso); con $r=1$, la dosis **total** sería la misma. El exponente $0.33$ está entre ambos extremos.
 :::
 
 ## Ejercicios
 
-1.  Una tableta de orden cero libera 12 mg por hora y contiene 96 mg. Escriba la cantidad liberada y la que queda, y diga cuándo se agota.
+1.  Encuentre las asíntotas, las intersecciones y el signo de $f(x)=\dfrac{x-2}{x+1}$, y bosqueje su gráfica.
 
     ::: {.desplegable titulo="Solución"}
-    Liberada: $Q(t)=12t$. Restante: $R(t)=96-12t$, para $0\leq t\leq8$. Se agota a las 8 horas.
+    Asíntota vertical $x=-1$ (el numerador vale $-3\neq0$). Al dividir, $f(x)=1-\frac3{x+1}$: asíntota horizontal $y=1$. Intersecciones: $\left(0,-2\right)$ y $(2,0)$. Tabla de signos con los ceros $-1$ y $2$: positiva en $(-\infty,-1)$, negativa en $(-1,2)$ y positiva en $(2,\infty)$. A la derecha de $-1$ la curva sube desde $-\infty$ hacia $y=1$ (porque $-\frac3{x+1}<0$); a la izquierda baja desde $+\infty$ hacia $y=1$.
     :::
 
-2.  Encuentre las asíntotas de $f(x)=\dfrac{3x+1}{x-2}$.
+2.  Una tableta de liberación prolongada contiene 120 mg y libera fármaco a velocidad constante. A las 3 h quedan 102 mg. Escriba la cantidad restante $R(t)$ y diga cuándo se agota.
 
     ::: {.desplegable titulo="Solución"}
-    Vertical $x=2$ (el numerador vale $7\neq0$). Horizontal $y=3$, el cociente de los coeficientes principales.
+    En 3 horas liberó $120-102=18$ mg: $m=-\frac{18}3=-6$ mg/h (negativa, porque la cantidad restante disminuye). $R(t)=120-6t$, válida para $0\leq t\leq20$. Se agota cuando $120-6t=0$, a las 20 h.
     :::
 
-3.  La intensidad de radiación decae como el inverso del cuadrado de la distancia. Si a 1 m es $I_0$, ¿a qué distancia es $\frac{I_0}{16}$?
+3.  La intensidad de luz que llega a un detector varía como el inverso del cuadrado de la distancia a la fuente. ¿A qué distancia hay que colocarlo para que la intensidad sea el 25 % de la que recibe a 30 cm?
 
     ::: {.desplegable titulo="Solución"}
-    $I(d)=\frac{I_0}{d^2}$, y $\frac1{d^2}=\frac1{16}$ da $d=4$ m.
+    $\frac{I(d)}{I(30)}=\frac{30^2}{d^2}=0.25$ da $d^2=\frac{900}{0.25}=3600$ y $d=60$ cm. Duplicar la distancia reduce la intensidad a la cuarta parte.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Cada familia algebraica tiene una forma: la recta cambia a ritmo constante, la parábola tiene un vértice, la forma $\frac{ax}{b+x}$ se satura y la potencia $kx^p$ crece más rápido o más despacio que la proporción según si $p>1$ o $p<1$.
+Cada familia algebraica tiene un rasgo que la delata: la recta cambia a ritmo constante, la parábola tiene un vértice que es su óptimo, el polinomio se rige por su término principal, la forma $\frac{ax}{b+x}$ se satura, y la potencia $kx^r$ responde igual a cambios porcentuales iguales.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

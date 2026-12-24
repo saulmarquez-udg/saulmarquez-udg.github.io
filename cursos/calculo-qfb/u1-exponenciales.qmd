@@ -1,74 +1,222 @@
 ---
 title: "1.8. Exponenciales y logaritmos"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "La función exponencial, el logaritmo como su inversa, el crecimiento y el decaimiento exponencial, y las escalas semilogarítmicas."
+description: "La función exponencial y su rasgo característico, el logaritmo como su inversa, la constante de eliminación a partir de dos muestras, la ley de Beer–Lambert y las escalas semilogarítmicas para decidir si una eliminación es de primer orden."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Cuando una cantidad cambia en proporción a sí misma, como un cultivo que se duplica o un fármaco que se elimina a una fracción constante por hora, aparece la función exponencial.
+Las funciones algebraicas cambian según sumas o potencias fijas de la variable. Muchos procesos naturales funcionan de otro modo: **la cantidad cambia en una proporción fija por unidad de tiempo**. Un cultivo bacteriano se duplica cada cierto tiempo, tenga las células que tenga; un fármaco que se elimina por cinética de primer orden pierde la misma **fracción** cada hora; un isótopo radiactivo pierde la mitad de su actividad en cada vida media; la luz que atraviesa una disolución pierde la misma fracción en cada milímetro de recorrido. Todos estos procesos se describen con funciones exponenciales, y sus inversas, los logaritmos, permiten despejar el tiempo y construir las escalas logarítmicas que se usan a diario en el laboratorio, desde el pH hasta la absorbancia.
+
+## La función exponencial
 
 ::: {#def-exponencial}
-## Función exponencial y logaritmo
-Para $a>0$, $a\neq1$, la **función exponencial** de base $a$ es $f(x)=a^x$, con dominio $\mathbb{R}$ y rango $(0,\infty)$. Su inversa es el **logaritmo** en base $a$:
-$$y=\log_ax\iff a^y=x.$$
-La base más importante es el número $e\approx2.71828$; su logaritmo es el **natural**, $\ln x$.
+## Función exponencial
+Si $a>0$ y $a\neq1$, la **función exponencial de base $a$** es $f(x)=a^x$, con dominio $\mathbb R$ y rango $(0,\infty)$.
 :::
 
-Las leyes de los logaritmos, $\ln(xy)=\ln x+\ln y$, $\ln\frac xy=\ln x-\ln y$ y $\ln x^r=r\ln x$, convierten productos en sumas y potencias en productos. Por eso sirven para despejar exponentes.
+Las propiedades de su gráfica se deducen de las leyes de los exponentes:
 
-## Crecimiento y decaimiento
+- Como $a^0=1$, **todas las exponenciales pasan por $(0,1)$**.
+- Como $a^x>0$ para todo $x$, la gráfica queda siempre por encima del eje horizontal, que es una **asíntota**.
+- Si $a>1$ la función es creciente; si $0<a<1$, decreciente.
+- Como $a^{x+1}=a\cdot a^x$, **al avanzar una unidad en $x$ el valor se multiplica por $a$**.
 
-Una cantidad que crece o decae a tasa relativa constante sigue $N(t)=N_0e^{kt}$: crece si $k>0$ y decae si $k<0$. En farmacocinética de primer orden,
-$$C(t)=C_0e^{-kt},\qquad t_{1/2}=\frac{\ln2}k.$$
-La **vida media** $t_{1/2}$ no depende de la concentración inicial: cada $t_{1/2}$ horas la concentración se reduce a la mitad.
+Esta última propiedad es el rasgo característico de la familia: en una tabla con valores de $x$ igualmente espaciados, los **cocientes** sucesivos de $y$ son iguales, del mismo modo que en una función lineal lo eran las diferencias.
 
-::: {.desplegable titulo="Ejemplo: la constante de eliminación a partir de dos muestras"}
-A las 2 h la concentración es de 8 mg/L y a las 6 h de 4 mg/L. Dividiendo, $\frac{C(6)}{C(2)}=e^{-4k}=\frac12$, así que $k=\frac{\ln2}4\approx0.173$ h$^{-1}$ y $t_{1/2}=4$ h. Además $C_0=8e^{2k}\approx11.3$ mg/L.
+Entre todas las bases hay una privilegiada, el número $e\approx2.71828$, que en la unidad 3 resultará ser la única base cuya exponencial tiene una razón de cambio igual a su propio valor. Por eso las ciencias escriben casi siempre las exponenciales en la forma $e^{kx}$; cualquier otra base se convierte con
+$$a^x=e^{x\ln a}.$$
+
+## Explore 1. La familia exponencial
+
+La curva oscura es $y=a^x$ y la clara, su inversa $y=\log_ax$; la recta gris es $y=x$.
+
+::: {.grafica f="a^x" g="log(x)/log(a)" tenue="x" controles="a: 0.2, 2, 5, 0.05" etiquetas="a: Base, a" x="-4,6" y="-4,6" iguales="si" ejes="x, y"}
+:::
+
+1. ¿Qué punto comparten todas las exponenciales? ¿Y todos los logaritmos?
+2. ¿Qué pasa con la gráfica cuando $a<1$?
+3. ¿Qué pasa cuando $a$ se acerca a $1$? ¿Por qué se excluye $a=1$ de la definición?
+
+::: {.desplegable titulo="Respuestas"}
+1. Las exponenciales pasan por $(0,1)$ y los logaritmos por $(1,0)$, su reflejo respecto a $y=x$.
+2. La exponencial decrece y el logaritmo también. Observe que $\left(\frac12\right)^x=2^{-x}$: la gráfica de base $\frac12$ es el reflejo de la de base $2$ respecto al eje vertical.
+3. La exponencial se aplana hacia la recta $y=1$ y el logaritmo se vuelve casi vertical. Con $a=1$, $1^x=1$ es constante, no es inyectiva y no tiene inversa.
+:::
+
+## El logaritmo como inversa de la exponencial
+
+Como $a^x$ es estrictamente creciente o decreciente, es inyectiva y tiene inversa. Esa inversa es el **logaritmo**:
+$$y=\log_ax\iff a^y=x,\qquad\ln x=\log_ex,$$
+$$e^{\ln x}=x\ \ (x>0),\qquad\ln e^x=x\ \ (x\in\mathbb R).$$
+Su dominio es $(0,\infty)$, el rango de la exponencial; su rango es $\mathbb R$; pasa por $(1,0)$ y tiene al eje vertical como asíntota.
+
+El escocés John Napier publicó en 1614 sus tablas de logaritmos para convertir las multiplicaciones de la astronomía en sumas, y fue Euler quien entendió, en 1748, que el logaritmo es la función inversa de la exponencial. Las leyes de los logaritmos son las de los exponentes leídas al revés:
+$$\ln(xy)=\ln x+\ln y,\qquad\ln\frac xy=\ln x-\ln y,\qquad\ln x^r=r\ln x,\qquad\log_ax=\frac{\ln x}{\ln a}.$$
+
+El logaritmo crece muy despacio: $\ln x$ pasa de $0$ a $2.3$ cuando $x$ va de $1$ a $10$, y apenas a $4.6$ cuando $x$ llega a $100$. Esa capacidad de "comprimir" números muy distintos es la que lo hace útil en las escalas de pH, de absorbancia y de reducción microbiana.
+
+### Ejemplo resuelto: leyes de los logaritmos y ecuaciones
+
+**(a)** Escriba $\ln\dfrac{x^2\sqrt{x+1}}{x-2}$ como suma y resta de logaritmos simples.
+
+El logaritmo del cociente es la diferencia, y el del producto, la suma:
+$$\ln\left(x^2\sqrt{x+1}\right)-\ln(x-2)=\ln x^2+\ln(x+1)^{1/2}-\ln(x-2).$$
+Las potencias pasan a multiplicar:
+$$2\ln x+\tfrac12\ln(x+1)-\ln(x-2),\qquad x>2.$$
+La restricción $x>2$ es necesaria: las leyes sólo valen cuando cada logaritmo está definido.
+
+**(b)** Resuelva $5e^{0.2t}=40$.
+
+Se aísla la exponencial dividiendo entre 5: $e^{0.2t}=8$. Se aplica $\ln$ a ambos lados, usando que $\ln e^u=u$: $0.2t=\ln8$. Así, $t=5\ln8\approx10.4$. Si la ecuación describe un cultivo que se multiplica por ocho, $t$ es el tiempo para tres duplicaciones: cada una dura $5\ln2\approx3.47$.
+
+## Crecimiento y decaimiento exponencial
+
+Si una cantidad cambia en una proporción fija por unidad de tiempo, entonces
+$$Q(t)=Q_0e^{kt},\qquad Q_0=Q(0);$$
+si $k>0$ hay crecimiento y si $k<0$, decaimiento. Dos números resumen la rapidez del proceso y son más fáciles de interpretar que $k$:
+
+- el **tiempo de duplicación**, $t_d=\frac{\ln2}k$ (si $k>0$);
+- la **vida media**, $t_{1/2}=\frac{\ln2}{|k|}$ (si $k<0$).
+
+::: {.desplegable titulo="¿De dónde sale la fórmula de la vida media?"}
+Con $Q(t)=Q_0e^{-kt}$ y $k>0$, la vida media es el tiempo $t_{1/2}$ en que $Q=\frac{Q_0}2$:
+$$Q_0e^{-kt_{1/2}}=\frac{Q_0}2\ \Longrightarrow\ e^{-kt_{1/2}}=\frac12\ \Longrightarrow\ -kt_{1/2}=\ln\frac12=-\ln2\ \Longrightarrow\ t_{1/2}=\frac{\ln2}k.$$
+$Q_0$ se canceló: la vida media **no depende de la cantidad inicial**. Partiendo de cualquier instante, la cantidad tarda lo mismo en bajar a la mitad.
+:::
+
+Con estos números, el modelo también se escribe $Q=Q_0\,2^{t/t_d}$ o $Q=Q_0\left(\frac12\right)^{t/t_{1/2}}$.
+
+## Aplicación: la constante de eliminación a partir de dos muestras
+
+**Problema.** Tras un bolo intravenoso se miden 12 mg/L a la hora 1 y 3 mg/L a la hora 5. Suponiendo eliminación de primer orden, encuentre la constante $k$, la vida media y la concentración inicial $C_0$.
+
+**Paso 1. Eliminar $C_0$ dividiendo las mediciones.** Con $C(t)=C_0e^{-kt}$,
+$$\frac{C(5)}{C(1)}=\frac{C_0e^{-5k}}{C_0e^{-k}}=e^{-4k}=\frac3{12}=\frac14.$$
+
+**Paso 2. Despejar $k$.** Al tomar logaritmos, $-4k=\ln\frac14=-\ln4$:
+$$k=\frac{\ln4}4\approx0.347\ \text{h}^{-1}.$$
+
+**Paso 3. Vida media.** Usando $\ln4=2\ln2$:
+$$t_{1/2}=\frac{\ln2}k=\frac{4\ln2}{2\ln2}=2\ \text{h}.$$
+
+**Paso 4. Concentración inicial.** De $C(1)=C_0e^{-k}=12$:
+$$C_0=12e^{k}=12e^{0.347}\approx17.0\ \text{mg/L}.$$
+
+**Comprobación rápida.** De 12 a 3 la concentración se dividió entre 4: pasaron dos vidas medias en cuatro horas, así que $t_{1/2}=2$ h. Y una hora antes de la primera muestra (media vida media), la concentración era $12\sqrt2\approx17$ mg/L.
+
+## Explore 2. Ajuste con dos muestras
+
+Los puntos son las dos mediciones. Ajuste $C_0$ y $k$ para que la curva pase por ambos.
+
+::: {.grafica f="C*exp(-k*x)" puntos="1,12; 5,3" controles="C: 5, 10, 25, 0.1; k: 0.05, 0.2, 1, 0.001" etiquetas="C: Concentración inicial en mg/L, C₀; k: Constante de eliminación por hora, k" x="-0.5,12" y="-1,26" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. ¿Qué valores obtiene? Compárelos con los del ejemplo.
+2. Con esos valores, ¿cuándo baja la concentración de 1 mg/L?
+
+::: {.desplegable titulo="Respuestas"}
+1. $C_0\approx17.0$ mg/L y $k\approx0.347$ h$^{-1}$.
+2. $17e^{-0.347t}=1$ da $t=\frac{\ln17}{0.347}\approx8.2$ h.
+:::
+
+## Aplicación: la ley de Beer–Lambert
+
+Pierre Bouguer observó en 1729 que capas iguales de un material absorben la misma fracción de la luz. Lambert le dio forma matemática en 1760 y August Beer añadió en 1852 la dependencia con la concentración. Cuando un haz atraviesa una celda con una disolución coloreada, cada milímetro de recorrido absorbe la misma fracción de la luz que le llega, y la intensidad que sale decae exponencialmente con el camino óptico $b$ y con la concentración $c$:
+$$I=I_0\,10^{-\varepsilon bc},$$
+donde $\varepsilon$ es la absortividad molar, propia de la sustancia y de la longitud de onda. La **transmitancia** es la fracción de luz que pasa, $T=\frac I{I_0}$, y la **absorbancia** es $A=-\log_{10}T$.
+
+**Problema.** Calcule $T$ para $A=0.30$ y $A=1$, y $A$ para una transmitancia del 25 %. Muestre que $A$ es lineal en $c$.
+
+**Paso 1. Despejar $T$.** De $A=-\log_{10}T$ se obtiene $T=10^{-A}$:
+$$T(0.30)=10^{-0.30}\approx0.50,\qquad T(1)=10^{-1}=0.10.$$
+
+**Paso 2. Absorbancia para $T=0.25$.**
+$$A=-\log_{10}0.25=\log_{10}4\approx0.60.$$
+
+**Paso 3. Linealidad.** Al sustituir la ley:
+$$A=-\log_{10}\frac I{I_0}=-\log_{10}10^{-\varepsilon bc}=\varepsilon bc.$$
+
+**Interpretación.** La transmitancia decae exponencialmente con la concentración, y su logaritmo, la absorbancia, es lineal en ella. Con $A=0.30$ pasa la mitad de la luz; con $A=1$, sólo una décima parte. Por eso los espectrofotómetros reportan absorbancia y no transmitancia, y por eso las curvas de calibración son rectas.
+
+## Explore 3. Transmitancia y absorbancia
+
+Las dos curvas dependen de la concentración: la oscura es la transmitancia, $T=10^{-\varepsilon bc}$ (en %), y la clara, la absorbancia $A=\varepsilon bc$ multiplicada por 50 para que quepa en la misma escala.
+
+::: {.grafica f="100*10^(-ep*b*x)" g="50*ep*b*x" controles="ep: 0.02, 0.05, 0.2, 0.005; b: 0.5, 1, 2, 0.1" etiquetas="ep: Absortividad en L/(mg·cm), ε; b: Camino óptico en cm, b" x="-1,40" y="-5,105" desde="0" ejes="c (mg/L), T (%) y 50·A"}
+:::
+
+1. Con $\varepsilon=0.05$ y $b=1$, ¿a qué concentración pasa la mitad de la luz? ¿Cuánto vale ahí la absorbancia?
+2. ¿Qué pasa al duplicar el camino óptico?
+
+::: {.desplegable titulo="Respuestas"}
+1. $T=50\ \%$ cuando $\varepsilon bc=\log_{10}2\approx0.30$, es decir, $c\approx6$ mg/L; ahí $A=0.30$ (la curva clara vale 15).
+2. Es como duplicar la concentración: la transmitancia cae el doble de rápido y la recta de absorbancia tiene el doble de pendiente. Una celda más larga sirve para medir muestras más diluidas.
 :::
 
 ## Escalas semilogarítmicas
 
-Si $C=C_0e^{-kt}$, entonces $\ln C=\ln C_0-kt$: **el logaritmo de una exponencial es una recta**. En papel semilogarítmico (eje vertical logarítmico), una eliminación de primer orden se ve como una recta de pendiente $-k$. Así se decide con datos si un fármaco sigue cinética de primer orden.
+Una curva exponencial es difícil de leer en una gráfica ordinaria: los valores pequeños se pegan al eje y no se distingue si la caída es realmente exponencial. El remedio es graficar el **logaritmo** de la cantidad. Si $C=C_0e^{-kt}$, entonces
+$$\ln C=\ln C_0-kt,$$
+que es una **función lineal de $t$ con pendiente $-k$**. En una gráfica semilogarítmica, los datos de un proceso de primer orden quedan alineados, y la pendiente da directamente la constante.
 
-En química analítica, la absorbancia es $A=-\log_{10}T$, donde $T$ es la transmitancia: si la muestra deja pasar el 25 % de la luz, $A=-\log_{10}0.25\approx0.60$.
+### Aplicación: ¿es de primer orden la eliminación?
 
-## Explore. La vida media no depende de la dosis
+**Problema.** Se midió la concentración plasmática de un fármaco: 8.2 mg/L a la hora 1, 4.5 a la hora 3 y 2.5 a la hora 5. Decida si el modelo exponencial es razonable y, en tal caso, estime $k$, $t_{1/2}$ y $C_0$.
 
-::: {.grafica f="C*exp(-k*x)" controles="C: 1, 10, 20, 0.5; k: 0.05, 0.3, 1, 0.01" etiquetas="C: Concentración inicial en mg/L, C₀; k: Constante de eliminación por hora, k" x="-1,24" y="-1,21" desde="0" ejes="t (h), C (mg/L)"}
+**Paso 1. Tomar logaritmos.**
+$$\ln8.2\approx2.104,\qquad\ln4.5\approx1.504,\qquad\ln2.5\approx0.916.$$
+
+**Paso 2. Pendientes entre puntos consecutivos.**
+$$\frac{1.504-2.104}{3-1}=-0.300,\qquad\frac{0.916-1.504}{5-3}=-0.294.$$
+Son casi iguales: los puntos $(t,\ln C)$ están prácticamente alineados, y el modelo exponencial es razonable.
+
+**Paso 3. Constante y vida media.** Con la pendiente entre el primero y el último:
+$$k\approx\frac{2.104-0.916}{4}\approx0.297\ \text{h}^{-1},\qquad t_{1/2}=\frac{\ln2}{0.297}\approx2.3\ \text{h}.$$
+
+**Paso 4. Ordenada al origen.** La recta pasa por $(1,2.104)$ con pendiente $-0.297$, así que en $t=0$:
+$$\ln C_0\approx2.104+0.297=2.401\ \Longrightarrow\ C_0=e^{2.401}\approx11.0\ \text{mg/L}.$$
+
+**Conclusión.** $C(t)\approx11.0\,e^{-0.30t}$ describe bien los datos. Con más mediciones, la recta se ajusta por mínimos cuadrados.
+
+## Explore 4. La recta en escala logarítmica
+
+Los puntos son $(t,\ln C)$ para las tres muestras. Ajuste la recta $\ln C=b-mt$.
+
+::: {.grafica f="b-m*x" puntos="1,2.104; 3,1.504; 5,0.916" controles="b: 1.5, 2.2, 3, 0.001; m: 0.1, 0.2, 0.5, 0.001" etiquetas="b: Ordenada al origen, ln C₀; m: Pendiente con signo contrario, k" x="-0.3,7" y="0,3" ejes="t (h), ln C"}
 :::
 
-1. Con $k=0.3$, ¿cuánto tarda la concentración en bajar a la mitad? ¿Cambia si mueve $C_0$?
-2. ¿Qué pasa con la vida media si duplica $k$?
+Con $b\approx2.401$ y $m\approx0.297$ la recta pasa por los tres puntos. Si un cuarto dato a la hora 8 diera $\ln C=0.80$ (en lugar de los $0.03$ que predice la recta), ¿qué indicaría?
 
-::: {.desplegable titulo="Respuestas"}
-1. $t_{1/2}=\frac{\ln2}{0.3}\approx2.31$ h, sin importar $C_0$: todas las curvas tardan lo mismo en bajar a la mitad.
-2. Se reduce a la mitad, porque $t_{1/2}=\frac{\ln2}k$.
+::: {.desplegable titulo="Respuesta"}
+Que la eliminación se vuelve más lenta a concentraciones bajas, lo que es típico de un modelo con dos fases (una distribución rápida seguida de una eliminación lenta, en un modelo de dos compartimentos). En escala ordinaria esa desviación sería casi invisible; en escala logarítmica salta a la vista.
 :::
+
+Si se toman logaritmos en **ambos** ejes se obtiene una gráfica **log–log**, que convierte las potencias en rectas: si $y=kx^r$, entonces $\ln y=\ln k+r\ln x$, con pendiente $r$. Así se descubren las leyes alométricas. La regla práctica: si los datos forman una recta en escala ordinaria, el modelo es lineal; en escala semilogarítmica, exponencial; en log–log, una potencia.
 
 ## Ejercicios
 
-1.  Resuelva $5e^{0.2t}=40$ y $\ln(x+1)-\ln x=\ln3$.
+1.  Un cultivo pasa de $2\times10^3$ a $5\times10^5$ células/mL en 6 horas. Encuentre la constante de crecimiento y el tiempo de duplicación.
 
     ::: {.desplegable titulo="Solución"}
-    $e^{0.2t}=8$, así que $t=\frac{\ln8}{0.2}=5\ln8\approx10.4$. Para la segunda, $\ln\frac{x+1}x=\ln3$, es decir, $x+1=3x$ y $x=\frac12$ (que es positivo, así que es válido).
+    $\frac{N(6)}{N(0)}=e^{6k}=\frac{5\times10^5}{2\times10^3}=250$. Entonces $k=\frac{\ln250}6\approx0.920$ h$^{-1}$ y $t_d=\frac{\ln2}k\approx0.75$ h, es decir, unos 45 minutos. Comprobación: en 6 horas caben 8 duplicaciones, y $2^8=256\approx250$.
     :::
 
-2.  Un fármaco tiene una vida media de 6 h. ¿Qué fracción de la dosis queda a las 24 h?
+2.  Un radiofármaco de tecnecio-99m tiene una vida media de 6 h. Se prepara una dosis de 800 MBq a las 7:00. ¿Qué actividad tiene a las 13:00 y a las 16:00? ¿A qué hora baja de 100 MBq?
 
     ::: {.desplegable titulo="Solución"}
-    24 h son cuatro vidas medias: queda $\left(\frac12\right)^4=\frac1{16}$, es decir, 6.25 %.
+    $A(t)=800\left(\frac12\right)^{t/6}$. A las 13:00 ($t=6$): 400 MBq. A las 16:00 ($t=9$): $800\left(\frac12\right)^{1.5}\approx283$ MBq. Baja de 100 MBq cuando $\left(\frac12\right)^{t/6}=\frac18$, es decir, $\frac t6=3$ y $t=18$ h: a la 1:00 del día siguiente.
     :::
 
-3.  Un cultivo pasa de $10^3$ a $10^6$ células/mL en 4 h. Encuentre la constante $k$ y el tiempo de duplicación.
+3.  Resuelva $\ln(x+3)+\ln(x-1)=\ln5$.
 
     ::: {.desplegable titulo="Solución"}
-    $e^{4k}=1000$, así que $k=\frac{\ln1000}4\approx1.73$ h$^{-1}$. El tiempo de duplicación es $\frac{\ln2}k\approx0.40$ h, unos 24 minutos.
+    Por la ley del producto, $\ln\big((x+3)(x-1)\big)=\ln5$, y como $\ln$ es inyectiva, $(x+3)(x-1)=5$. Así, $x^2+2x-8=0$, es decir, $(x+4)(x-2)=0$. Los candidatos son $x=-4$ y $x=2$, pero $x=-4$ hace negativos los argumentos de los logaritmos originales. La única solución es $x=2$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-La exponencial describe cambios proporcionales a la cantidad presente, y el logaritmo despeja el tiempo. En escala semilogarítmica, una exponencial es una recta.
+La exponencial describe cambios en una proporción fija por unidad de tiempo: al avanzar un paso, la cantidad se multiplica por el mismo factor. El logaritmo, su inversa, despeja el tiempo y convierte las exponenciales en rectas; por eso la absorbancia es lineal en la concentración y la eliminación de primer orden se reconoce en escala semilogarítmica.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

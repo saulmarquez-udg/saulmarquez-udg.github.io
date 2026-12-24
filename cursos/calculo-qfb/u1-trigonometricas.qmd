@@ -1,86 +1,227 @@
 ---
 title: "1.9. Funciones trigonométricas e hiperbólicas"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "Periodicidad y funciones sinusoidales, ritmos biológicos, trigonométricas inversas y la tangente hiperbólica como curva en forma de S."
+description: "Periodicidad y sinusoides para los ritmos biológicos, las trigonométricas inversas y el refractómetro, y las funciones hiperbólicas con la tangente hiperbólica como plantilla de la fracción ionizada de un fármaco."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
+Las funciones trigonométricas, conocidas como razones entre los lados de un triángulo, interesan aquí como **funciones** de una variable real medida en radianes, y por una razón concreta: son las funciones **periódicas** más simples. Muchos fenómenos fisiológicos se repiten en ciclos, como el latido cardiaco, la respiración, la temperatura corporal a lo largo del día o la secreción de cortisol y de melatonina, y la primera aproximación a cualquiera de ellos es un seno o un coseno. Sus inversas aparecerán en la unidad 4 como resultado de integrales muy frecuentes, y el instrumento con que se mide el índice de refracción, el refractómetro, funciona gracias a una de ellas.
+
+## Gráficas y periodicidad
+
+Una función es **periódica** de periodo $p>0$ si $f(x+p)=f(x)$ para todo $x$. Las funciones $\operatorname{sen}x$ y $\cos x$ tienen periodo $2\pi$, dominio $\mathbb R$ y rango $[-1,1]$, y la gráfica del coseno es la del seno desplazada $\frac\pi2$ a la izquierda, porque $\cos x=\operatorname{sen}\left(x+\frac\pi2\right)$. La tangente, $\tan x=\frac{\operatorname{sen}x}{\cos x}$, tiene periodo $\pi$, rango $\mathbb R$ y asíntotas verticales donde el coseno se anula, en $x=\frac\pi2+n\pi$.
+
+Recuerde que el **radián** mide un ángulo por la longitud del arco que recorta en una circunferencia de radio 1: una vuelta completa son $2\pi$ radianes, así que $180°=\pi$ y $1\text{ rad}\approx57.3°$. En cálculo se usan siempre radianes, porque sólo con ellos las derivadas del seno y del coseno tienen la forma simple que se verá en la unidad 3.
+
 ## Funciones sinusoidales
 
-El seno y el coseno son **periódicos**: se repiten cada $2\pi$. Cualquier fenómeno que oscile con regularidad se describe con una **función sinusoidal**
-$$y=M+A\cos\left(\frac{2\pi}P(t-t_0)\right),$$
-donde $M$ es el nivel medio, $A$ la **amplitud**, $P$ el **periodo** y $t_0$ el instante del máximo.
+Con las transformaciones de la entrada 1.5, el seno y el coseno producen una familia de cuatro parámetros, las **sinusoides**:
+$$y=A\cos\big(b(t-c)\big)+d.$$
+Cada parámetro tiene un significado directo:
 
-La temperatura corporal sigue un ritmo circadiano. Un modelo razonable es
-$$T(t)=36.8+0.4\cos\left(\frac{2\pi}{24}(t-17)\right),$$
-con $t$ en horas del día: el máximo, 37.2 °C, ocurre hacia las 17 h y el mínimo, 36.4 °C, hacia las 5 h.
+- la **línea media** $y=d$ es el valor alrededor del cual se oscila, igual al promedio entre el máximo y el mínimo;
+- la **amplitud** $|A|$ es la mitad de la distancia entre el máximo y el mínimo;
+- el **periodo** $\frac{2\pi}{|b|}$ es la duración de un ciclo completo, y su recíproco es la frecuencia;
+- el **desfase** $c$ es el instante en que ocurre un máximo (con el coseno y $A>0$). En cronobiología se llama **acrofase**.
+
+### Aplicación: el ritmo circadiano de la temperatura
+
+**Problema.** La temperatura corporal de una persona sana oscila entre 36.5 y 37.5 °C a lo largo del día, con el máximo hacia las 17 h. Escriba un modelo sinusoidal con $t$ en horas.
+
+**Paso 1. Línea media y amplitud.**
+$$d=\frac{36.5+37.5}2=37,\qquad A=\frac{37.5-36.5}2=0.5.$$
+
+**Paso 2. Periodo.** Un día: $\frac{2\pi}b=24$, así que $b=\frac{2\pi}{24}=\frac\pi{12}$.
+
+**Paso 3. Desfase.** Con coseno, el máximo ocurre cuando el argumento es $0$, es decir, en $t=c$: $c=17$.
+$$T(t)=37+0.5\cos\left(\frac\pi{12}(t-17)\right).$$
+
+**Comprobación.** $T(17)=37+0.5\cos0=37.5$ ✓. El mínimo ocurre medio periodo después, a las $17+12=29$, es decir, a las 5 de la mañana: $T(5)=37+0.5\cos(-\pi)=36.5$ ✓.
+
+**Interpretación.** Este ritmo es una de las razones por las que la hora de administración de algunos fármacos influye en su efecto, objeto de estudio de la **cronofarmacología**.
 
 ## Explore 1. Los cuatro parámetros de una sinusoide
 
-::: {.grafica f="M+A*cos(6.283185/P*(x-c))" controles="M: 36, 36.8, 37.5, 0.1; A: 0, 0.4, 1, 0.05; P: 6, 24, 30, 1; c: 0, 17, 24, 0.5" etiquetas="M: Nivel medio, M; A: Amplitud, A; P: Periodo en horas, P; c: Hora del máximo, t₀" x="-1,49" y="35,38.6" ejes="t (h), T (°C)"}
+::: {.grafica f="M+A*cos(6.283185/P*(x-c))" controles="M: 36, 37, 38, 0.1; A: 0, 0.5, 1, 0.05; P: 6, 24, 30, 1; c: 0, 17, 24, 0.5" etiquetas="M: Línea media en °C, d; A: Amplitud en °C, A; P: Periodo en horas, P; c: Hora del máximo, c" x="-1,49" y="35.5,39" ejes="t (h), T (°C)"}
 :::
 
 1. Cambie un parámetro a la vez y describa qué hace cada uno con la gráfica.
-2. ¿Qué periodo tendría un ritmo que se repite dos veces al día?
+2. ¿Qué periodo tendría un ritmo que se repite dos veces al día? ¿Qué valor de $b$ le corresponde?
+3. Si el máximo se adelanta a las 15 h, ¿a qué hora ocurre el mínimo?
 
 ::: {.desplegable titulo="Respuestas"}
-1. $M$ sube o baja la curva, $A$ la estira verticalmente, $P$ la estira horizontalmente y $t_0$ la desplaza a la derecha o a la izquierda.
-2. $P=12$ h.
+1. $d$ sube o baja la curva, $A$ la estira verticalmente, el periodo la estira horizontalmente y $c$ la desplaza.
+2. $P=12$ h y $b=\frac{2\pi}{12}=\frac\pi6$.
+3. Doce horas después: a las 3 de la mañana.
 :::
 
-## Trigonométricas inversas
+## Funciones trigonométricas inversas
 
-El seno no es inyectivo, pero lo es en $\left[-\frac\pi2,\frac\pi2\right]$. Su inversa en ese intervalo es el **arcoseno**: $y=\operatorname{arcsen}x$ si y sólo si $\operatorname{sen}y=x$ y $-\frac\pi2\leq y\leq\frac\pi2$. Del mismo modo, $\arccos$ toma valores en $[0,\pi]$ y $\arctan$ en $\left(-\frac\pi2,\frac\pi2\right)$.
+Para resolver $\operatorname{sen}x=0.5$ hace falta una inversa, pero el seno no es inyectivo: toma cada valor de $[-1,1]$ una infinidad de veces. Como en la entrada 1.6, la solución es **restringir el dominio** a un intervalo en que sea inyectivo y tome todos sus valores.
 
-En un refractómetro, la luz pasa de un prisma de índice $n_1$ a una muestra de índice $n_2<n_1$; el **ángulo crítico** cumple $\operatorname{sen}\theta_c=\frac{n_2}{n_1}$. Con $n_1=1.52$ y agua ($n_2=1.333$), $\theta_c=\operatorname{arcsen}\frac{1.333}{1.52}\approx61.3°$. Medir $\theta_c$ permite calcular $n_2$ y, con él, la concentración de azúcar de una solución.
-
-## Funciones hiperbólicas y curvas en forma de S
-
-Las **funciones hiperbólicas** se definen con exponenciales:
-$$\operatorname{senh}x=\frac{e^x-e^{-x}}2,\qquad\cosh x=\frac{e^x+e^{-x}}2,\qquad\tanh x=\frac{\operatorname{senh}x}{\cosh x}.$$
-Cumplen $\cosh^2x-\operatorname{senh}^2x=1$. La **tangente hiperbólica** es una curva en forma de S que va de $-1$ a $1$, y sus transformaciones aparecen en muchos modelos.
-
-La fracción ionizada de un ácido débil en función del pH es
-$$f(\mathrm{pH})=\frac1{1+10^{\,\mathrm{p}K_a-\mathrm{pH}}}=\frac12\left(1+\tanh\left(\frac{\ln10}2(\mathrm{pH}-\mathrm{p}K_a)\right)\right),$$
-una tanh desplazada y escalada. Para el ácido acetilsalicílico ($\mathrm{p}K_a\approx3.5$), casi todo está ionizado en la sangre ($\mathrm{pH}=7.4$) y una parte apreciable no lo está en el estómago ($\mathrm{pH}\approx2$).
-
-## Explore 2. La fracción ionizada
-
-::: {.grafica f="1/(1+10^(p-x))" controles="p: 2, 3.5, 10, 0.1" etiquetas="p: pKa del fármaco, pKa" x="0,14" y="-0.1,1.15" ejes="pH, fracción ionizada"}
+::: {#def-trig-inversas}
+## Funciones trigonométricas inversas
+- $y=\operatorname{arcsen}x$ si y sólo si $\operatorname{sen}y=x$ y $-\frac\pi2\leq y\leq\frac\pi2$, con dominio $[-1,1]$.
+- $y=\arccos x$ si y sólo si $\cos y=x$ y $0\leq y\leq\pi$, con dominio $[-1,1]$.
+- $y=\arctan x$ si y sólo si $\tan y=x$ y $-\frac\pi2<y<\frac\pi2$, con dominio $\mathbb R$.
 :::
 
-1. ¿Qué fracción está ionizada cuando $\mathrm{pH}=\mathrm{p}K_a$?
-2. ¿Entre qué valores de pH pasa la fracción de 10 % a 90 %?
+Así, $\operatorname{arcsen}x$ es "el ángulo entre $-\frac\pi2$ y $\frac\pi2$ cuyo seno es $x$". La calculadora da estos **valores principales**, y las demás soluciones de una ecuación trigonométrica se obtienen con la periodicidad y la simetría. La función $\arctan x$ es creciente, con asíntotas horizontales $y=\pm\frac\pi2$. La notación $\operatorname{sen}^{-1}x$ significa $\operatorname{arcsen}x$, **no** $\frac1{\operatorname{sen}x}$.
+
+## Explore 2. El arcoseno como reflejo
+
+La curva oscura es el seno restringido a $\left[-\frac\pi2,\frac\pi2\right]$ y la clara, el arcoseno; la recta gris es $y=x$.
+
+::: {.grafica f="sin(x)*sqrt((x+1.5708)*(1.5708-x))/sqrt((x+1.5708)*(1.5708-x))" g="asin(x)" tenue="x" x="-2,2" y="-2,2" iguales="si" ejes="x, y"}
+:::
+
+¿Por qué se eligió el intervalo $\left[-\frac\pi2,\frac\pi2\right]$ y no, por ejemplo, $[0,\pi]$? Observe que en $[0,\pi]$ el seno sube y luego baja.
+
+::: {.desplegable titulo="Respuesta"}
+En $[0,\pi]$ el seno no es inyectivo (vale lo mismo en $\frac\pi6$ y en $\frac{5\pi}6$) y sólo toma valores en $[0,1]$. En $\left[-\frac\pi2,\frac\pi2\right]$ es creciente y toma todos los valores de $[-1,1]$, que es lo que se necesita para que la inversa tenga dominio $[-1,1]$. Para el coseno, en cambio, el intervalo adecuado es $[0,\pi]$, donde es decreciente.
+:::
+
+### Ejemplo resuelto: valores de las inversas
+
+**(a)** $\operatorname{arcsen}\frac12$. Se busca el ángulo de $\left[-\frac\pi2,\frac\pi2\right]$ con seno $\frac12$: $\operatorname{sen}\frac\pi6=\frac12$, así que $\operatorname{arcsen}\frac12=\frac\pi6$. (También $\operatorname{sen}\frac{5\pi}6=\frac12$, pero $\frac{5\pi}6$ no está en el intervalo.)
+
+**(b)** $\arccos\left(-\frac{\sqrt2}2\right)$. Se busca el ángulo de $[0,\pi]$ con coseno $-\frac{\sqrt2}2$. El coseno es negativo en el segundo cuadrante, y $\cos\frac{3\pi}4=-\frac{\sqrt2}2$: el resultado es $\frac{3\pi}4$.
+
+**(c)** $\cos\left(\operatorname{arcsen}\frac35\right)$. Sea $\theta=\operatorname{arcsen}\frac35$, de modo que $\operatorname{sen}\theta=\frac35$ y $\theta\in\left[-\frac\pi2,\frac\pi2\right]$, donde el coseno es no negativo. Por la identidad pitagórica,
+$$\cos\theta=\sqrt{1-\operatorname{sen}^2\theta}=\sqrt{1-\frac9{25}}=\frac45.$$
+Se ve también en un triángulo rectángulo con cateto opuesto 3 e hipotenusa 5: el adyacente es 4.
+
+### Aplicación: el refractómetro y el ángulo crítico
+
+Cuando la luz pasa de un medio de índice $n_1$ a otro de índice menor $n_2$, se refleja totalmente si el ángulo de incidencia supera el **ángulo crítico**
+$$\theta_c=\operatorname{arcsen}\frac{n_2}{n_1}.$$
+
+**Problema.** Un refractómetro de Abbe usa un prisma de índice 1.75. Calcule el ángulo crítico frente al agua ($n=1.333$) y frente a un jarabe ($n=1.450$).
+
+**Paso 1. Agua.** $\frac{1.333}{1.75}=0.7617$ y $\theta_c=\operatorname{arcsen}0.7617\approx49.6°$.
+
+**Paso 2. Jarabe.** $\frac{1.450}{1.75}=0.8286$ y $\theta_c=\operatorname{arcsen}0.8286\approx55.9°$.
+
+**Interpretación.** Cada índice de refracción produce un ángulo crítico distinto, y el instrumento convierte ese ángulo en una lectura de índice o de grados Brix. Así se controla la concentración de jarabes y se verifica la identidad de aceites y disolventes. El arcoseno sólo está definido si $n_2\leq n_1$, y por eso el prisma debe tener un índice mayor que el de cualquier muestra.
+
+::: {.grafica f="57.29578*asin(x/N)" tangente="n" controles="N: 1.6, 1.75, 1.9, 0.01; n: 1.3, 1.333, 1.6, 0.001" etiquetas="N: Índice del prisma, n₁; n: Índice de la muestra, n₂" nombre="θc" unidades=", °" x="1.28,1.92" y="38,92" ejes="índice n₂, θc (°)"}
+:::
+
+La lectura da el ángulo crítico para la muestra elegida. Observe que la curva es creciente (a cada ángulo le corresponde un solo índice) y que se vuelve casi vertical cuando $n_2$ se acerca al índice del prisma: ahí el instrumento es muy sensible, pero deja de funcionar si la muestra lo supera.
+
+## Funciones hiperbólicas
+
+Ciertas combinaciones de exponenciales aparecen con tanta frecuencia que reciben un nombre propio. Se llaman **hiperbólicas** porque desempeñan, respecto a la hipérbola $x^2-y^2=1$, el mismo papel que el seno y el coseno respecto a la circunferencia.
+
+::: {#def-hiperbolicas}
+## Funciones hiperbólicas
+$$\operatorname{senh}x=\frac{e^x-e^{-x}}2,\qquad\cosh x=\frac{e^x+e^{-x}}2,\qquad\tanh x=\frac{\operatorname{senh}x}{\cosh x}=\frac{e^x-e^{-x}}{e^x+e^{-x}}.$$
+:::
+
+- El **coseno hiperbólico** es par, vale 1 en el origen y es siempre mayor o igual que 1. Su gráfica es la forma que toma una cadena colgada de sus extremos, la **catenaria**.
+- El **seno hiperbólico** es impar, creciente y toma todos los valores reales.
+- La **tangente hiperbólica** es impar, creciente y acotada entre $-1$ y $1$: cuando $x$ crece, $e^{-x}$ se vuelve despreciable y $\tanh x\to1$; cuando $x$ decrece, $\tanh x\to-1$. Esa forma de S, con dos asíntotas horizontales, la hace útil como modelo de transiciones entre dos estados.
+
+La identidad fundamental, análoga a $\cos^2x+\operatorname{sen}^2x=1$, es
+$$\cosh^2x-\operatorname{senh}^2x=1,$$
+y se demuestra desarrollando los cuadrados: $\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{(e^{2x}+2+e^{-2x})-(e^{2x}-2+e^{-2x})}4=\frac44=1$. Dice que el punto $(\cosh t,\operatorname{senh}t)$ recorre la hipérbola $x^2-y^2=1$, de donde viene el nombre.
+
+### Ejemplo resuelto
+
+**Problema.** Calcule $\operatorname{senh}(\ln2)$, $\cosh(\ln2)$ y $\tanh(\ln2)$, y verifique la identidad fundamental.
+
+**Paso 1.** Con $e^{\ln2}=2$ y $e^{-\ln2}=\frac12$:
+$$\operatorname{senh}(\ln2)=\frac{2-\frac12}2=\frac34,\qquad\cosh(\ln2)=\frac{2+\frac12}2=\frac54.$$
+
+**Paso 2.** $\tanh(\ln2)=\frac{3/4}{5/4}=\frac35$.
+
+**Paso 3.** $\left(\frac54\right)^2-\left(\frac34\right)^2=\frac{25-9}{16}=1$ ✓.
+
+## Explore 3. Las tres funciones hiperbólicas
+
+La curva oscura es $\cosh x$, la anaranjada $\operatorname{senh}x$ y la tercera $\tanh x$. La tangente recorre la curva del coseno hiperbólico.
+
+::: {.grafica f="(exp(x)+exp(-x))/2" g="(exp(x)-exp(-x))/2" h="(exp(x)-exp(-x))/(exp(x)+exp(-x))" tangente="t" controles="t: -2, 0.693, 2, 0.001" etiquetas="t: Punto, x" nombre="cosh" x="-3,3" y="-3,4" ejes="x, y"}
+:::
+
+1. Con $x=\ln2\approx0.693$, compruebe los valores del ejemplo.
+2. Compare la pendiente de la tangente al coseno hiperbólico con la altura del seno hiperbólico en el mismo punto. ¿Qué observa?
 
 ::: {.desplegable titulo="Respuestas"}
-1. La mitad, porque $10^0=1$.
-2. De $\mathrm{p}K_a-1$ a $\mathrm{p}K_a+1$: con $10^{1}=10$ la fracción es $\frac1{11}\approx9$ %, y con $10^{-1}$ es $\frac{10}{11}\approx91$ %.
+1. $\cosh(\ln2)=1.25$, $\operatorname{senh}(\ln2)=0.75$ y $\tanh(\ln2)=0.6$.
+2. Coinciden: la pendiente de $\cosh x$ es $\operatorname{senh}x$. En la unidad 3 se verá que $(\cosh x)'=\operatorname{senh}x$ y $(\operatorname{senh}x)'=\cosh x$, sin el cambio de signo que aparece con las trigonométricas.
 :::
+
+## La tangente hiperbólica y las curvas en forma de S
+
+La función logística $\sigma(x)=\frac1{1+e^{-x}}$, que crece de 0 a 1 en forma de S, está estrechamente relacionada con la tangente hiperbólica. Multiplicando numerador y denominador por $e^{x/2}$:
+$$\sigma(x)=\frac{e^{x/2}}{e^{x/2}+e^{-x/2}}=\frac12\cdot\frac{\left(e^{x/2}+e^{-x/2}\right)+\left(e^{x/2}-e^{-x/2}\right)}{e^{x/2}+e^{-x/2}}=\frac12\left(1+\tanh\frac x2\right).$$
+La logística es la tangente hiperbólica estirada horizontalmente por 2, comprimida verticalmente por $\frac12$ y subida $\frac12$. Esto explica que el crecimiento logístico de un cultivo, la curva de una titulación ácido–base y las curvas dosis–respuesta compartan la misma forma.
+
+### Aplicación: la fracción ionizada de un fármaco
+
+Las moléculas no ionizadas atraviesan mejor las membranas, así que el $\mathrm pK_a$ y el pH del medio deciden dónde se absorbe un fármaco. Según la ecuación de **Henderson–Hasselbalch**, la fracción ionizada de un ácido débil es
+$$\alpha=\frac1{1+10^{\,\mathrm pK_a-\mathrm{pH}}}.$$
+
+**Problema.** Escriba $\alpha$ con la tangente hiperbólica y calcule la fracción ionizada del ácido acetilsalicílico ($\mathrm pK_a=3.5$) en el estómago (pH 1.5) y en el plasma (pH 7.4).
+
+**Paso 1. Pasar a base $e$.** Con $10^u=e^{u\ln10}$ y $u=\mathrm pK_a-\mathrm{pH}$:
+$$\alpha=\frac1{1+e^{-\ln10\,(\mathrm{pH}-\mathrm pK_a)}}=\sigma\big(\ln10\,(\mathrm{pH}-\mathrm pK_a)\big).$$
+
+**Paso 2. Usar la relación con $\tanh$.**
+$$\alpha=\frac12\left[1+\tanh\left(\frac{\ln10}2(\mathrm{pH}-\mathrm pK_a)\right)\right].$$
+
+**Paso 3. Estómago.** $\mathrm{pH}-\mathrm pK_a=-2$: $\alpha=\frac1{1+10^2}\approx0.0099$.
+
+**Paso 4. Plasma.** $\mathrm{pH}-\mathrm pK_a=3.9$: $\alpha=\frac1{1+10^{-3.9}}\approx0.9999$.
+
+**Interpretación.** En el estómago sólo el 1 % del fármaco está ionizado, y la forma neutra atraviesa con facilidad las membranas; en el plasma está ionizado casi por completo. La transición ocurre en forma de S alrededor de $\mathrm{pH}=\mathrm pK_a$, donde $\alpha=\frac12$.
+
+## Explore 4. La fracción ionizada
+
+::: {.grafica f="1/(1+10^(p-x))" tangente="pH" controles="p: 2, 3.5, 10, 0.1; pH: 0, 1.5, 14, 0.1" etiquetas="p: pKa del fármaco, pKa; pH: pH del medio, pH" nombre="α" x="0,14" y="-0.1,1.15" ejes="pH, fracción ionizada"}
+:::
+
+1. Con $\mathrm pK_a=3.5$, lea la fracción ionizada en el estómago (pH 1.5), en el intestino (pH 6.5) y en el plasma (pH 7.4).
+2. ¿Entre qué valores de pH pasa la fracción del 10 % al 90 %?
+3. ¿Dónde es más empinada la curva? ¿Qué significa eso para un fármaco cuyo $\mathrm pK_a$ está cerca del pH del medio?
+
+::: {.desplegable titulo="Respuestas"}
+1. Aproximadamente 0.01, 0.999 y 0.9999.
+2. De $\mathrm pK_a-1$ a $\mathrm pK_a+1$: con $10^{1}$ la fracción es $\frac1{11}\approx9\ \%$, y con $10^{-1}$ es $\frac{10}{11}\approx91\ \%$.
+3. En $\mathrm{pH}=\mathrm pK_a$. Ahí un pequeño cambio de pH cambia mucho la fracción ionizada, y con ella la absorción del fármaco.
+:::
+
+## Funciones hiperbólicas inversas
+
+El seno y la tangente hiperbólicos son estrictamente crecientes, y tienen inversas. A diferencia de las trigonométricas inversas, éstas se escriben con logaritmos. Para el seno hiperbólico, $y=\operatorname{senh}x$ equivale a $e^{2x}-2ye^x-1=0$, una cuadrática en $e^x$ cuya raíz positiva es $e^x=y+\sqrt{y^2+1}$. Así,
+$$\operatorname{arcsenh}x=\ln\left(x+\sqrt{x^2+1}\right),\qquad\operatorname{arctanh}x=\frac12\ln\frac{1+x}{1-x}\quad(-1<x<1).$$
+El coseno hiperbólico no es inyectivo, porque es par; restringido a $[0,\infty)$, su inversa es $\operatorname{arccosh}x=\ln\left(x+\sqrt{x^2-1}\right)$ para $x\geq1$. Estas fórmulas reaparecerán en la unidad 4, al integrar expresiones con $\sqrt{x^2\pm a^2}$.
 
 ## Ejercicios
 
-1.  Escriba una función sinusoidal para la presión sistólica, que oscila entre 110 y 130 mmHg con un periodo de 24 h y máximo a las 10 h.
+1.  La presión arterial sistólica de un paciente oscila entre 110 y 130 mmHg con un periodo de 24 h y el máximo a las 10 h. Escriba un modelo sinusoidal y calcule la presión a las 16 h.
 
     ::: {.desplegable titulo="Solución"}
-    $M=120$, $A=10$: $P(t)=120+10\cos\left(\frac{2\pi}{24}(t-10)\right)$.
+    $d=120$, $A=10$, $b=\frac\pi{12}$, $c=10$: $P(t)=120+10\cos\left(\frac\pi{12}(t-10)\right)$. A las 16 h, el argumento es $\frac\pi{12}\cdot6=\frac\pi2$ y $\cos\frac\pi2=0$: $P(16)=120$ mmHg, la línea media (seis horas, un cuarto de periodo, después del máximo).
     :::
 
-2.  Calcule $\operatorname{arcsen}\left(-\frac12\right)$, $\arccos\left(-\frac12\right)$ y $\arctan1$.
+2.  Calcule $\tan\left(\arccos\frac5{13}\right)$.
 
     ::: {.desplegable titulo="Solución"}
-    $-\frac\pi6$, $\frac{2\pi}3$ y $\frac\pi4$.
+    Sea $\theta=\arccos\frac5{13}\in[0,\pi]$; como el coseno es positivo, $\theta$ está en el primer cuadrante y el seno es positivo: $\operatorname{sen}\theta=\sqrt{1-\frac{25}{169}}=\frac{12}{13}$. Así, $\tan\theta=\frac{12/13}{5/13}=\frac{12}5$. (Es el triángulo 5–12–13.)
     :::
 
-3.  Demuestre que $\cosh^2x-\operatorname{senh}^2x=1$.
+3.  Una base débil está protonada en la fracción $\beta=\dfrac1{1+10^{\,\mathrm{pH}-\mathrm pK_a}}$. Para la lidocaína ($\mathrm pK_a=7.9$), ¿qué fracción está protonada en el plasma (pH 7.4) y en un tejido inflamado (pH 6.4)? ¿Por qué los anestésicos locales funcionan peor en tejidos inflamados?
 
     ::: {.desplegable titulo="Solución"}
-    $\cosh^2x-\operatorname{senh}^2x=\frac{(e^x+e^{-x})^2-(e^x-e^{-x})^2}4=\frac{4e^xe^{-x}}4=1$.
+    En el plasma, $\beta=\frac1{1+10^{-0.5}}\approx0.76$; en el tejido inflamado, $\beta=\frac1{1+10^{-1.5}}\approx0.97$. En el tejido ácido casi todo el anestésico está protonado (con carga) y atraviesa mal la membrana del nervio, que es donde debe actuar. Por eso su efecto disminuye en tejidos inflamados o infectados.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Lo que oscila se modela con sinusoides, cuyos cuatro parámetros tienen significado. Las inversas trigonométricas despejan ángulos, y la tangente hiperbólica es la plantilla de las curvas en forma de S.
+Lo que oscila se modela con sinusoides, cuyos cuatro parámetros (línea media, amplitud, periodo y desfase) tienen significado. Las inversas trigonométricas despejan ángulos en intervalos donde las funciones son inyectivas. Las funciones hiperbólicas son combinaciones de exponenciales, y la tangente hiperbólica es la plantilla de todas las curvas en forma de S.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

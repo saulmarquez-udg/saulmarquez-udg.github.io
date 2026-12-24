@@ -1,91 +1,241 @@
 ---
-title: "1.10. Modelos en forma de S: logístico, Gompertz y Hill"
+title: "1.10. Modelos matemáticos: logístico, Gompertz, Hill y linealización"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "Crecimiento limitado, curvas dosis-respuesta, linealización de datos e interpolación."
+description: "El ciclo del modelado, el crecimiento logístico y el de Gompertz, las curvas dosis-respuesta de Hill, la gráfica de Lineweaver–Burk, la interpolación en tablas y las diluciones seriadas."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-El crecimiento exponencial no dura: un cultivo agota los nutrientes, un efecto farmacológico tiene un máximo. Los modelos de esta entrada empiezan despacio, se aceleran y se saturan.
+Un **modelo matemático** es una descripción de un fenómeno real mediante funciones o ecuaciones. Construirlo es un ciclo:
+
+1. Se observa el fenómeno y se identifican las variables.
+2. Se propone una función, basada en un principio ("la velocidad de eliminación es proporcional a la cantidad presente") o en la forma de los datos.
+3. Se estiman los parámetros.
+4. Se comparan las predicciones con observaciones nuevas y, si no coinciden, se corrige el modelo.
+
+Ningún modelo es exacto. El buen modelo es el más simple que describe los datos con la precisión que se necesita y cuyos parámetros tienen un significado químico o biológico. Esta entrada reúne tres modelos que aparecen constantemente en microbiología y farmacología (el logístico, el de Gompertz y el de Hill) y una herramienta para elegir entre modelos: la linealización de los datos.
 
 ## El modelo logístico
 
+El crecimiento exponencial no puede durar: un cultivo en un matraz agota los nutrientes y acumula desechos, y su crecimiento se frena hasta detenerse. El **modelo logístico** describe ese comportamiento:
 $$N(t)=\frac K{1+Ae^{-rt}},\qquad A=\frac{K-N_0}{N_0}.$$
-Al principio crece casi exponencialmente con tasa $r$; después se frena y se acerca a la **capacidad de carga** $K$, que es una asíntota horizontal. El crecimiento es más rápido cuando $N=\frac K2$.
 
-::: {.desplegable titulo="Ejemplo: ¿cuándo llega el cultivo a la mitad?"}
-Con $K=2000$, $N_0=100$ y $r=0.5$ h$^{-1}$, $A=19$. $N(t)=1000$ exige $1+19e^{-0.5t}=2$, es decir, $e^{-0.5t}=\frac1{19}$ y $t=\frac{\ln19}{0.5}\approx5.9$ h.
+- Al principio, cuando $N$ es pequeño frente a $K$, el denominador es aproximadamente $Ae^{-rt}$ y $N\approx\frac KAe^{rt}$: el crecimiento es **casi exponencial** con tasa $r$.
+- Después se frena, y $N$ se acerca a la **capacidad de carga** $K$, que es una asíntota horizontal.
+- El crecimiento es más rápido cuando $N=\frac K2$, como se demostrará en la unidad 3.
+
+Por la entrada 1.9, la logística es una tangente hiperbólica transformada, y por eso tiene su forma de S.
+
+::: {.desplegable titulo="¿De dónde sale la fórmula de A?"}
+Al evaluar en $t=0$: $N(0)=\frac K{1+A}$. Para que valga $N_0$, se necesita $1+A=\frac K{N_0}$, es decir, $A=\frac K{N_0}-1=\frac{K-N_0}{N_0}$.
 :::
+
+### Ejemplo resuelto: un cultivo logístico
+
+**Problema.** Un cultivo tiene $K=2000$ células/µL, $N_0=50$ y $r=0.6$ h$^{-1}$. Escriba $N(t)$ y calcule cuándo alcanza la mitad de la capacidad de carga.
+
+**Paso 1. Calcular $A$.**
+$$A=\frac{2000-50}{50}=39,\qquad N(t)=\frac{2000}{1+39e^{-0.6t}}.$$
+
+**Paso 2. Plantear $N=1000$.**
+$$\frac{2000}{1+39e^{-0.6t}}=1000\ \Longrightarrow\ 1+39e^{-0.6t}=2\ \Longrightarrow\ e^{-0.6t}=\frac1{39}.$$
+
+**Paso 3. Despejar $t$.** Tomando logaritmos, $-0.6t=-\ln39$:
+$$t=\frac{\ln39}{0.6}\approx6.1\ \text{h}.$$
+
+**Generalización.** El mismo cálculo con letras da $t_{K/2}=\frac{\ln A}r$: el punto medio de la subida depende de qué tan lejos empieza el cultivo de su capacidad ($A$) y de qué tan rápido crece ($r$).
 
 ## El modelo de Gompertz
 
-$$N(t)=K\exp\left(-b\,e^{-ct}\right).$$
-También tiende a $K$, pero no es simétrico: se acerca a la capacidad de carga más despacio que la logística. Se usa para el crecimiento de tumores y de algunos cultivos.
+La logística no es la única curva en forma de S. En muchos cultivos, y sobre todo en el crecimiento de tumores sólidos, el frenado empieza mucho antes de que la población llegue a la mitad de su valor máximo. Para esos casos se usa el **modelo de Gompertz**,
+$$N(t)=K\,e^{-Be^{-ct}},\qquad B=\ln\frac K{N_0},$$
+donde $K$ es el valor máximo y $c$ controla la rapidez. Es una **composición de dos exponenciales**, y se lee de dentro hacia fuera: la interior, $e^{-ct}$, decae de 1 a 0; por lo tanto el exponente $-Be^{-ct}$ sube de $-B$ a $0$, y $N$ crece de $Ke^{-B}=N_0$ a $K$.
 
-## Explore 1. Logística frente a Gompertz
+### Ejemplo resuelto: un cultivo con crecimiento de Gompertz
 
-Las dos curvas empiezan en 100 y tienden a 2000.
+**Problema.** Un cultivo sigue el modelo de Gompertz con $K=2000$ células/µL, $N_0=50$ y $c=0.6$ h$^{-1}$. ¿Cuándo alcanza la mitad de su valor máximo?
 
-::: {.grafica f="2000/(1+19*exp(-r*x))" g="2000*exp(-2.995732*exp(-r*x))" controles="r: 0.2, 0.5, 1.5, 0.05" etiquetas="r: Tasa de crecimiento, r" x="-1,25" y="-100,2300" desde="0" ejes="t (h), N"}
+**Paso 1. Calcular $B$.** $B=\ln\frac{2000}{50}=\ln40\approx3.689$.
+
+**Paso 2. Plantear $N=1000$.** $2000e^{-Be^{-0.6t}}=1000$, es decir, $e^{-Be^{-0.6t}}=\frac12$. Tomando logaritmos:
+$$-Be^{-0.6t}=-\ln2\ \Longrightarrow\ e^{-0.6t}=\frac{\ln2}{\ln40}.$$
+
+**Paso 3. Despejar $t$.** Otra vez con logaritmos:
+$$t=\frac1{0.6}\ln\frac{\ln40}{\ln2}=\frac{\ln5.32}{0.6}\approx2.8\ \text{h}.$$
+
+**Comparación.** Con los mismos valores inicial y máximo, la curva de Gompertz llega a la mitad en 2.8 h; la logística, en 6.1 h. La de Gompertz sube rápido desde el principio y se curva pronto hacia su asíntota; la logística tarda más en despegar y es simétrica alrededor de su punto medio. En la unidad 3 se demostrará que la curva de Gompertz crece más rápido cuando $N=\frac Ke\approx0.37K$.
+
+## Explore 1. Logística contra Gompertz
+
+Las dos curvas empiezan en $N_0$ y tienden a $K=2000$. La oscura es la logística y la clara, la de Gompertz, con la misma tasa.
+
+::: {.grafica f="2000/(1+(2000-N)/N*exp(-r*x))" g="2000*exp(-log(2000/N)*exp(-r*x))" h="1000" controles="N: 5, 50, 500, 5; r: 0.2, 0.6, 1.5, 0.05" etiquetas="N: Población inicial en células/µL, N₀; r: Tasa, r o c" x="-0.5,20" y="-50,2150" desde="0" ejes="t (h), N (células/µL)"}
 :::
 
-1. ¿Cuál de las dos alcanza antes la mitad de la capacidad de carga?
-2. ¿Dónde parece crecer más rápido cada curva?
+1. ¿Dónde cruza cada curva la recta $N=1000$? Compare con los ejemplos.
+2. Aumente $N_0$ a 500. ¿Qué curva cambia más?
+3. ¿Cuál de las dos describiría mejor un cultivo que, a las 3 h, ya está a la mitad de su máximo?
 
 ::: {.desplegable titulo="Respuestas"}
-1. La de Gompertz: su punto de inflexión está en $N=\frac Ke\approx736$, por debajo de la mitad, y la logística lo tiene en $N=1000$.
-2. Donde la curva es más empinada, en su punto de inflexión: a la altura $\frac K2$ para la logística y $\frac Ke$ para la de Gompertz.
+1. La logística en $6.1$ h y la de Gompertz en $2.8$ h.
+2. Las dos llegan antes a la mitad; con $N_0=500$ la logística tarda $\frac{\ln3}{0.6}\approx1.8$ h y la de Gompertz $\frac1{0.6}\ln\frac{\ln4}{\ln2}=\frac{\ln2}{0.6}\approx1.2$ h.
+3. La de Gompertz, cuyo frenado empieza antes.
 :::
 
-## Curvas dosis-respuesta: el modelo de Hill
+## Explore 2. ¿Qué modelo describe estos datos?
 
+Los puntos son conteos de *E. coli* en caldo nutritivo a 37 °C (en millones de UFC/mL). La curva es un modelo logístico que usted puede ajustar.
+
+::: {.grafica f="K/(1+(K-N)/N*exp(-r*x))" puntos="0,1; 1,1.1; 2,1.6; 3,3.2; 4,6.4; 5,12.8; 6,24; 8,38; 10,40" controles="K: 20, 40, 60, 0.5; N: 0.05, 1, 3, 0.05; r: 0.2, 0.7, 1.5, 0.01" etiquetas="K: Capacidad, K; N: Población inicial, N₀; r: Tasa por hora, r" x="-0.5,12" y="-2,48" desde="0" ejes="t (h), N (10⁶ UFC/mL)"}
+:::
+
+1. Entre las horas 2 y 5 la población se duplica cada hora. ¿Qué tasa $r$ corresponde a esa fase?
+2. Intente ajustar los tres parámetros. ¿Puede la logística pasar a la vez por los primeros puntos y por la subida?
+3. ¿Qué fenómeno biológico explica la discrepancia al principio?
+
+::: {.desplegable titulo="Respuestas"}
+1. Duplicarse cada hora significa $e^r=2$, es decir, $r=\ln2\approx0.69$ h$^{-1}$.
+2. No del todo: si la curva sigue la subida, queda por debajo de los primeros puntos; si pasa por ellos, se separa de la subida. Con $K\approx41$, $N_0\approx0.15$ y $r\approx1$ el error total es pequeño, pero el valor inicial ajustado no se parece al medido.
+3. La **fase de latencia**: al inocular, las bacterias tardan en adaptarse al medio antes de empezar a dividirse. El modelo logístico no la incluye; los modelos de crecimiento microbiano más usados (como el de Baranyi) le añaden un parámetro de latencia. Ésta es la cuarta etapa del ciclo del modelado: comparar, detectar la falla y corregir.
+:::
+
+## Curvas dosis–respuesta: el modelo de Hill
+
+El modelo de saturación de la entrada 1.7 describe el efecto de muchos fármacos, pero algunas respuestas son más abruptas: pasan de casi nada a casi el máximo en un intervalo estrecho de concentraciones. El **modelo de Hill** agrega un exponente $n$, el coeficiente de Hill:
 $$E(C)=\frac{E_{\max}C^n}{EC_{50}^{\,n}+C^n}.$$
-$E_{\max}$ es el efecto máximo (la **eficacia**), $EC_{50}$ la concentración que produce la mitad de ese efecto (la **potencia**) y $n$, el coeficiente de Hill, controla qué tan empinada es la curva. Con $n=1$ se recupera la forma de Michaelis–Menten.
+Para cualquier $n$, $E(EC_{50})=\frac{E_{\max}}2$, así que $EC_{50}$ mide la **potencia** del fármaco y $E_{\max}$ su **eficacia**. Cuanto mayor es $n$, más pronunciada es la transición. La unión del oxígeno a la hemoglobina, con $n\approx2.8$, es el ejemplo clásico de esa **cooperatividad**: cada molécula de oxígeno que se une facilita la unión de la siguiente.
 
-Para el 90 % del efecto, $\frac{C^n}{EC_{50}^n+C^n}=0.9$ da $C_{90}=EC_{50}\,9^{1/n}$: con $n=1$ se necesita nueve veces la $EC_{50}$, y con $n=2$ sólo tres.
+### Aplicación: la concentración para el 90 % del efecto
 
-## Explore 2. La curva dosis-respuesta
+**Problema.** Un fármaco tiene $E_{\max}=100$ %, $EC_{50}=4$ mg/L y $n=2$. Calcule el efecto a 2 y a 8 mg/L, y la concentración que produce el 90 % del efecto máximo.
 
-::: {.grafica f="E*x^n/(c^n+x^n)" g="E/2" controles="E: 20, 100, 100, 5; c: 1, 5, 20, 0.5; n: 0.5, 1, 5, 0.1" etiquetas="E: Efecto máximo, Emáx; c: Concentración del 50 %, EC50; n: Coeficiente de Hill, n" x="-1,40" y="-5,110" desde="0" ejes="C (mg/L), E (%)"}
+**Paso 1. Evaluar.**
+$$E(2)=\frac{100\cdot4}{16+4}=20\ \%,\qquad E(8)=\frac{100\cdot64}{16+64}=80\ \%.$$
+Duplicar la concentración desde la $EC_{50}$ lleva el efecto de 50 a 80 %; reducirla a la mitad, de 50 a 20 %.
+
+**Paso 2. Despejar $C^2$.** De $E=\frac{100C^2}{16+C^2}$: $E(16+C^2)=100C^2$, así que
+$$C^2=\frac{16E}{100-E}.$$
+
+**Paso 3. Con $E=90$.** $C^2=\frac{16\cdot90}{10}=144$ y $C=12$ mg/L.
+
+**Generalización.** Con letras, $C_{90}=EC_{50}\cdot9^{1/n}$: con $n=1$ harían falta 36 mg/L, pero con $n=2$ bastan 12. Un coeficiente de Hill grande significa que pequeños cambios de concentración tienen grandes consecuencias, y exige una dosificación cuidadosa.
+
+## Explore 3. La curva dosis–respuesta
+
+La curva es el modelo de Hill; la recta clara marca el 50 % del efecto máximo. La tangente muestra cuánto efecto adicional da cada mg/L extra.
+
+::: {.grafica f="E*x^n/(c^n+x^n)" g="E/2" tangente="C" controles="E: 20, 100, 100, 5; c: 1, 4, 20, 0.5; n: 0.5, 2, 5, 0.1; C: 0, 8, 40, 0.1" etiquetas="E: Efecto máximo, Emáx; c: Concentración del 50 %, EC50; n: Coeficiente de Hill, n; C: Concentración, C" nombre="E" x="-1,40" y="-5,110" desde="0" ejes="C (mg/L), E (%)"}
 :::
 
-1. ¿Dónde corta la curva a la recta $E=\frac{E_{\max}}2$? ¿Depende de $n$?
-2. ¿Qué cambia al aumentar $n$?
+1. ¿Dónde corta la curva a la recta del 50 %? ¿Depende de $n$?
+2. Con $n=2$ y $EC_{50}=4$, compare la pendiente de la tangente en $C=4$ con la pendiente en $C=12$.
+3. ¿Qué cambia al aumentar $n$?
 
 ::: {.desplegable titulo="Respuestas"}
 1. Siempre en $C=EC_{50}$, para cualquier $n$.
-2. La curva se hace más empinada: el efecto pasa de bajo a alto en un intervalo de concentraciones más corto, como un interruptor.
+2. En $C=4$ la pendiente es de unos $12.5$ % por mg/L; en $C=12$, de unos $1.5$ %. Pasar del 80 al 90 % exige aumentar la concentración un 50 %: cada punto porcentual adicional cuesta cada vez más fármaco.
+3. La curva se hace más empinada: el efecto pasa de bajo a alto en un intervalo de concentraciones más corto, como un interruptor.
 :::
 
-## Linealizar para elegir un modelo
+## Elegir un modelo linealizando los datos
 
-Muchos modelos se convierten en rectas con un cambio de variables, y entonces sus parámetros se obtienen con una regresión lineal. Michaelis–Menten, $v=\frac{V_{\max}S}{K_m+S}$, al invertirse da la recta de **Lineweaver–Burk**:
-$$\frac1v=\frac{K_m}{V_{\max}}\cdot\frac1S+\frac1{V_{\max}}.$$
-La ordenada al origen es $\frac1{V_{\max}}$ y la pendiente es $\frac{K_m}{V_{\max}}$. Del mismo modo, una exponencial se linealiza con $\ln y$ y una potencia con $\ln y$ frente a $\ln x$.
+El ojo distingue bien una recta, pero no una exponencial de una potencia o de una logística. Por eso la estrategia clásica consiste en **transformar las variables para que el modelo se convierta en una recta**, y ver si los datos transformados quedan alineados:
+
+- si $y=y_0e^{kt}$, los puntos $(t,\ln y)$ forman una recta de pendiente $k$;
+- si $y=kx^r$, los puntos $(\ln x,\ln y)$ forman una recta de pendiente $r$;
+- si $v=\frac{V_{\max}S}{K_m+S}$, al tomar recíprocos,
+$$\frac1v=\frac{K_m+S}{V_{\max}S}=\frac{K_m}{V_{\max}}\cdot\frac1S+\frac1{V_{\max}},$$
+de modo que los puntos $\left(\frac1S,\frac1v\right)$ forman una recta: la gráfica de **Lineweaver–Burk**.
+
+Además de decidir el modelo, la recta da los parámetros.
+
+### Aplicación: parámetros cinéticos con la gráfica de Lineweaver–Burk
+
+**Problema.** En un experimento con una enzima, la recta de $\frac1v$ contra $\frac1S$ tiene ordenada al origen 0.05 min/µmol y pendiente 0.25 min·mM/µmol. Encuentre $V_{\max}$ y $K_m$.
+
+**Paso 1. La ordenada al origen es $\frac1{V_{\max}}$.** $V_{\max}=\frac1{0.05}=20$ µmol/min.
+
+**Paso 2. La pendiente es $\frac{K_m}{V_{\max}}$.** $K_m=0.25\cdot20=5$ mM.
+
+**Conclusión.** El modelo es $v=\frac{20S}{5+S}$. La misma gráfica permite distinguir tipos de inhibición enzimática, según cambie la pendiente, la ordenada o ambas.
+
+**Una advertencia.** Al tomar recíprocos, los errores de las mediciones con $S$ pequeño se amplifican mucho. Hoy se prefiere ajustar el modelo no lineal directamente con software; la linealización sigue siendo útil para elegir el modelo y para obtener valores iniciales de los parámetros.
+
+## Explore 4. Lineweaver–Burk con datos
+
+Los puntos son $\left(\frac1S,\frac1v\right)$ para cinco mediciones de una enzima. Ajuste la recta $\frac1v=m\cdot\frac1S+b$.
+
+::: {.grafica f="m*x+b" puntos="0.1,0.0752; 0.2,0.1004; 0.5,0.1748; 1,0.3005; 2,0.5490" controles="m: 0.1, 0.2, 0.4, 0.001; b: 0, 0.03, 0.1, 0.001" etiquetas="m: Pendiente, Km/Vmáx; b: Ordenada al origen, 1/Vmáx" x="-0.3,2.3" y="-0.05,0.65" ejes="1/S (1/mM), 1/v (min/µmol)"}
+:::
+
+Con $m\approx0.25$ y $b\approx0.05$ la recta pasa por los puntos, y se recuperan $V_{\max}=20$ y $K_m=5$. ¿Dónde corta la recta al eje horizontal? Ese punto es $-\frac1{K_m}$: otra forma de leer la constante de Michaelis.
+
+## Interpolación lineal en tablas
+
+Muchos datos del laboratorio vienen en tablas: densidades, presiones de vapor, factores de corrección o valores críticos estadísticos. Cuando el valor buscado cae entre dos renglones, se supone que la función es aproximadamente lineal en ese intervalo y se usa la recta que une los dos puntos. Si se conocen $(x_0,y_0)$ y $(x_1,y_1)$, para $x_0\leq x\leq x_1$,
+$$y\approx y_0+\frac{y_1-y_0}{x_1-x_0}(x-x_0).$$
+La aproximación es buena si la función se curva poco en el intervalo; en la unidad 3 se verá que su error depende de la segunda derivada.
+
+| Etanol (% en peso) | 30 | 40 | 50 | 60 | 70 |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| Densidad a 20 °C (g/mL) | 0.9539 | 0.9352 | 0.9139 | 0.8911 | 0.8676 |
+
+### Ejemplo resuelto: interpolación inversa
+
+**Problema.** ¿Qué porcentaje de etanol tiene una mezcla cuya densidad es de 0.9250 g/mL?
+
+**Paso 1. Localizar el intervalo.** 0.9250 está entre 0.9352 (40 %) y 0.9139 (50 %). Ahora se conoce $y$ y se busca $x$: se usa la misma recta, despejando $x$.
+
+**Paso 2. Interpolar.**
+$$x\approx40+10\cdot\frac{0.9250-0.9352}{0.9139-0.9352}=40+10\cdot\frac{-0.0102}{-0.0213}\approx40+4.8=44.8\ \%.$$
+
+**Verificación.** La densidad 0.9250 está un poco más cerca de 0.9352 que de 0.9139, así que el porcentaje debe estar un poco más cerca de 40 que de 50: 44.8 % es razonable.
+
+## Diluciones seriadas y escalas logarítmicas
+
+Una **dilución seriada** repite la misma dilución varias veces: se toma 1 mL de una suspensión, se lleva a 10 mL, se mezcla, se toma 1 mL de esta nueva suspensión, y así sucesivamente. Si la concentración inicial es $c_0$ y cada paso diluye por un factor $f$, tras $n$ pasos
+$$c_n=c_0\,f^{-n},$$
+una exponencial cuya variable sólo toma valores enteros. Con diluciones 1:10, cada paso resta una unidad al logaritmo decimal de la concentración, y por eso los resultados microbiológicos se expresan como $\log_{10}$ UFC/mL y las desinfecciones se miden en "reducciones decimales".
+
+En microbiología, una placa es **contable** si tiene entre 30 y 300 colonias. Con menos de 30, el error relativo del conteo es grande; con más de 300, las colonias se enciman y se cuentan de menos. Por eso se siembran varias diluciones consecutivas y se cuenta la que cae en ese intervalo.
+
+### Ejemplo resuelto: recuento en placa
+
+**Problema.** Una suspensión bacteriana tiene unas $10^8$ UFC/mL. Se hacen diluciones seriadas 1:10 y de cada una se siembran 0.1 mL. ¿Qué dilución da una placa contable? Si en ella se cuentan 142 colonias, ¿cuál es la concentración original?
+
+**Paso 1. Colonias esperadas en la dilución $n$.** Se siembran 0.1 mL de una suspensión con $10^8\cdot10^{-n}$ UFC/mL:
+$$0.1\cdot10^8\cdot10^{-n}=10^{7-n}\ \text{colonias}.$$
+
+**Paso 2. Elegir la dilución.** Entre 30 y 300 colonias sólo cae $10^{7-n}=100$, es decir, $n=5$: la dilución $10^{-5}$.
+
+**Paso 3. Deshacer la dilución y el volumen.** 142 colonias en 0.1 mL de la dilución $10^{-5}$:
+$$c_0=\frac{142}{0.1}\cdot10^5=1.42\times10^8\ \text{UFC/mL}.$$
+
+**Observación.** La franja contable abarca un factor de 10, y cada dilución baja la concentración exactamente un factor de 10: por eso siempre cae una sola dilución en la franja (salvo en los bordes).
 
 ## Ejercicios
 
-1.  En una gráfica de Lineweaver–Burk, la recta tiene ordenada al origen $0.05$ min/µmol y pendiente $0.15$ min·mM/µmol. Encuentre $V_{\max}$ y $K_m$.
+1.  Un cultivo logístico tiene $K=5\times10^6$ células/mL, $N_0=10^5$ y llega a $10^6$ células/mL en 4 h. Encuentre $r$.
 
     ::: {.desplegable titulo="Solución"}
-    $V_{\max}=\frac1{0.05}=20$ µmol/min y $K_m=0.15\cdot V_{\max}=3$ mM.
+    $A=\frac{5\times10^6-10^5}{10^5}=49$. De $10^6=\frac{5\times10^6}{1+49e^{-4r}}$: $1+49e^{-4r}=5$, así que $e^{-4r}=\frac4{49}$ y $r=\frac14\ln\frac{49}4\approx0.626$ h$^{-1}$.
     :::
 
-2.  Un fármaco tiene $EC_{50}=4$ mg/L y $n=2$. ¿Qué porcentaje del efecto máximo produce con 8 mg/L?
+2.  Para un fármaco con $EC_{50}=10$ mg/L y $n=1$, ¿qué concentración produce el 75 % del efecto máximo? ¿Y si $n=3$?
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{64}{16+64}=0.8$: el 80 %.
+    En general, $\frac{C^n}{EC_{50}^n+C^n}=0.75$ da $C^n=3\,EC_{50}^n$, es decir, $C=EC_{50}\cdot3^{1/n}$. Con $n=1$: 30 mg/L. Con $n=3$: $10\cdot3^{1/3}\approx14.4$ mg/L.
     :::
 
-3.  En una dilución seriada 1:10, una placa sembrada con la dilución $10^{-6}$ da 47 colonias con 0.1 mL. ¿Cuántas UFC/mL había en la muestra original?
+3.  En una prueba de concentración mínima inhibitoria se hacen diluciones 1:2 a partir de 128 µg/mL. ¿Qué concentración tiene el séptimo tubo? ¿Cuánto baja su logaritmo decimal en cada paso?
 
     ::: {.desplegable titulo="Solución"}
-    $\frac{47}{0.1}\cdot10^6=4.7\times10^8$ UFC/mL.
+    El primer tubo tiene 128 µg/mL y cada uno la mitad del anterior: el séptimo tiene $128\cdot2^{-6}=2$ µg/mL. En cada paso, $\log_{10}c$ baja $\log_{10}2\approx0.30$.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Las curvas en forma de S describen crecimientos y efectos limitados. Sus parámetros tienen significado (capacidad, tasa, potencia, eficacia) y, al linealizar el modelo, se pueden estimar con una recta.
+Un modelo es una función con parámetros que tienen significado, y se juzga por cómo describe los datos. La logística y la curva de Gompertz describen crecimientos limitados; el modelo de Hill, respuestas que se saturan con más o menos brusquedad. Linealizar los datos permite elegir el modelo y estimar sus parámetros con una recta.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*

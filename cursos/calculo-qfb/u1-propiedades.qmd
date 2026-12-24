@@ -1,81 +1,236 @@
 ---
 title: "1.4. Propiedades de las gráficas"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
-description: "Intersecciones con los ejes, simetría, crecimiento y extremos, valor absoluto y tolerancias, y funciones por tramos."
+description: "Intersecciones, simetría, la curva normal, crecimiento y extremos de una curva de concentración, valor absoluto y tolerancias, y funciones por tramos como la curva de calentamiento del agua."
 date: 2026-12-24
 categories: [Cálculo para QFB]
 ---
 
-Leer una gráfica es extraer de ella preguntas con respuesta: ¿cuándo se anula?, ¿es simétrica?, ¿dónde crece?, ¿cuál es su valor más alto? Esta entrada reúne las propiedades que se buscan primero.
+Describir una gráfica con precisión es una habilidad que se usará en todo el curso y que culminará en el trazado de curvas de la unidad 3. Las propiedades más importantes son dónde corta los ejes, si tiene alguna simetría, dónde crece y dónde decrece, cuáles son sus valores máximos y mínimos y cómo se comporta en los extremos de su dominio.
 
-## Intersecciones y simetría
+En una aplicación, cada propiedad tiene un significado concreto. En una curva de concentración tras una dosis oral, el intervalo en que la concentración crece es la fase de absorción; el máximo es la concentración más alta que alcanza el paciente; el intervalo de decrecimiento es la fase de eliminación, y el hecho de que la curva se acerque a cero sin tocarlo dice que el fármaco nunca desaparece del todo. En una curva de calibración, la intersección con el eje vertical es la señal del blanco; en una curva de titulación, el tramo de crecimiento más rápido señala el punto de equivalencia. Aprender a nombrar estas propiedades es aprender a leer un experimento.
 
-Las **intersecciones con el eje $x$** son las soluciones de $f(x)=0$; la **intersección con el eje $y$** es $f(0)$, si $0$ está en el dominio.
+## Intersecciones con los ejes
+
+La intersección con el eje $y$ es el punto $(0,f(0))$, si $0$ pertenece al dominio; en un modelo que depende del tiempo, es el **valor inicial** de la cantidad. Las intersecciones con el eje $x$ son los puntos $(x,0)$ en los que $f(x)=0$, y esos valores de $x$ se llaman **ceros** o **raíces** de $f$. Entre dos ceros consecutivos, una función cuya gráfica no se interrumpe conserva su signo: es la idea que se usó para resolver desigualdades y que se precisará con el teorema del valor intermedio en la unidad 2.
+
+## Simetría: funciones pares e impares
+
+Algunas gráficas se ven iguales al reflejarlas. Reconocer esa simetría ahorra la mitad del trabajo, porque basta estudiar la función para $x\geq0$ y completar el resto por reflexión.
 
 ::: {#def-paridad}
 ## Funciones pares e impares
-$f$ es **par** si $f(-x)=f(x)$ para todo $x$ del dominio: su gráfica es simétrica respecto al eje $y$. Es **impar** si $f(-x)=-f(x)$: su gráfica es simétrica respecto al origen.
+Una función $f$ es **par** si $f(-x)=f(x)$ para todo $x$ de su dominio; su gráfica es simétrica respecto al eje $y$. Es **impar** si $f(-x)=-f(x)$; su gráfica es simétrica respecto al origen.
 :::
 
-La curva normal estándar, $\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}$, es par: por eso la mitad del área queda a cada lado del cero.
+Son pares $x^2$, $x^4$, $|x|$ y $\cos x$; son impares $x$, $x^3$, $\frac1x$ y $\operatorname{sen}x$. Los nombres provienen de las potencias: $x^n$ es par si $n$ es par e impar si $n$ es impar. La mayoría de las funciones no son ni pares ni impares, como $x^2+x$ o $e^x$, y para demostrarlo basta encontrar **un solo** valor de $x$ en el que falle la igualdad. El procedimiento consiste siempre en calcular $f(-x)$ y compararlo con $f(x)$ y con $-f(x)$.
+
+### Ejemplo resuelto: paridad
+
+**Problema.** Determine la paridad de $f(x)=x^4-3x^2$, $g(x)=x^3+\operatorname{sen}x$ y $h(x)=x^2+x$.
+
+**Para $f$.** Se sustituye $x$ por $-x$; las potencias pares eliminan el signo:
+$$f(-x)=(-x)^4-3(-x)^2=x^4-3x^2=f(x).$$
+$f$ es **par**.
+
+**Para $g$.** Las potencias impares y el seno conservan el signo:
+$$g(-x)=(-x)^3+\operatorname{sen}(-x)=-x^3-\operatorname{sen}x=-\left(x^3+\operatorname{sen}x\right)=-g(x).$$
+$g$ es **impar**.
+
+**Para $h$.** Basta un contraejemplo: $h(1)=2$ y $h(-1)=1-1=0$. Como $h(-1)\neq h(1)$, no es par; como $h(-1)\neq-h(1)$, no es impar. $h$ **no es par ni impar**.
+
+## Explore 1. Simetría de un polinomio
+
+La curva oscura es $f(x)=ax^3+bx^2+cx+d$ y la clara es $f(-x)$, el reflejo de la gráfica respecto al eje vertical.
+
+::: {.grafica f="a*x^3+b*x^2+c*x+d" g="-a*x^3+b*x^2-c*x+d" controles="a: -1, 0.5, 1, 0.1; b: -2, 0, 2, 0.1; c: -3, -2, 3, 0.1; d: -2, 0, 2, 0.1" x="-3.5,3.5" y="-5,5" ejes="x, y"}
+:::
+
+1. ¿Qué coeficientes debe anular para que las dos curvas coincidan, es decir, para que $f$ sea par?
+2. ¿Qué coeficientes debe anular para que la curva clara sea el reflejo de la oscura **respecto al eje horizontal**, es decir, para que $f$ sea impar?
+3. ¿Puede una función ser par e impar a la vez?
+
+::: {.desplegable titulo="Respuestas"}
+1. $a=0$ y $c=0$: quedan sólo las potencias pares, $bx^2+d$.
+2. $b=0$ y $d=0$: quedan sólo las potencias impares, $ax^3+cx$. Observe que una función impar definida en $0$ pasa por el origen, porque $f(0)=-f(0)$ obliga a $f(0)=0$.
+3. Sólo la función cero: si $f(-x)=f(x)$ y $f(-x)=-f(x)$, entonces $f(x)=-f(x)$, es decir, $f(x)=0$.
+:::
+
+## Aplicación: la simetría de la curva normal
+
+La curva que usted encontrará en casi todas las asignaturas de la carrera es la **densidad normal estándar**
+$$\varphi(z)=\frac1{\sqrt{2\pi}}e^{-z^2/2}.$$
+Abraham de Moivre la encontró en 1733 como aproximación de las probabilidades de lanzar muchas monedas, y Gauss la convirtió en 1809 en la ley de los errores de medición. Aparece en todas partes por el **teorema central del límite**: el peso de una tableta, el volumen que entrega una pipeta o la lectura de un espectrofotómetro resultan de sumar muchas pequeñas variaciones independientes, y una suma así tiende a distribuirse normalmente.
+
+Una densidad no da probabilidades directamente: la probabilidad de que una medición caiga en un intervalo es el **área** bajo la curva sobre ese intervalo, y el área total vale $1$. En la unidad 4 se verá que esas áreas son integrales.
+
+**La campana es par.** Al sustituir $-z$, el cuadrado elimina el signo:
+$$\varphi(-z)=\frac1{\sqrt{2\pi}}e^{-(-z)^2/2}=\frac1{\sqrt{2\pi}}e^{-z^2/2}=\varphi(z).$$
+Por la simetría, la probabilidad de obtener un valor menor que $-a$ es igual a la de obtener uno mayor que $a$. Por eso las tablas de la normal sólo dan valores para $z\geq0$, y el intervalo $[-1.96,1.96]$, que deja 2.5 % en cada cola, es la base de los intervalos de confianza del 95 %.
+
+## Explore 2. La regla 68–95–99.7
+
+El área sombreada bajo la campana entre $a$ y $b$ es la probabilidad de que una medición estandarizada caiga en ese intervalo.
+
+::: {.grafica f="exp(-x^2/2)/2.506628" integral="a, b" controles="a: -4, -1, 0, 0.01; b: 0, 1, 4, 0.01" etiquetas="a: Extremo izquierdo, a; b: Extremo derecho, b" nombre="φ" x="-4.2,4.2" y="-0.05,0.48" ejes="z, densidad"}
+:::
+
+1. Con $a=-1$ y $b=1$, ¿qué área se obtiene? Repita con $\pm2$ y con $\pm3$.
+2. Con $a=0$, ¿qué área hay entre $0$ y $b$ cuando $b$ es muy grande? ¿Por qué?
+3. Encuentre $b$ tal que el área entre $-b$ y $b$ sea $0.95$.
+
+::: {.desplegable titulo="Respuestas"}
+1. Aproximadamente $0.68$, $0.95$ y $0.997$: en cualquier normal, el 68 % de los valores cae a menos de una desviación estándar de la media, el 95 % a menos de dos y el 99.7 % a menos de tres. Un valor con $|z|>3$ ocurre en menos de 3 de cada 1000 mediciones: si aparece, lo más probable es que algo haya cambiado en el proceso.
+2. Se acerca a $0.5$: el área total es $1$ y, por simetría, la mitad está a cada lado del cero.
+3. $b\approx1.96$.
+:::
 
 ## Crecimiento, decrecimiento y extremos
 
-$f$ es **creciente** en un intervalo si $x_1<x_2$ implica $f(x_1)<f(x_2)$, y **decreciente** si implica $f(x_1)>f(x_2)$. Un **máximo relativo** es un valor $f(c)$ mayor o igual que los valores cercanos; un **mínimo relativo**, menor o igual.
+Las palabras "crece" y "decrece" tienen un significado preciso, que conviene fijar porque la unidad 3 dará un método para determinarlas con la derivada.
 
-En una curva de concentración tras una dosis oral, la concentración crece mientras domina la absorción, alcanza un máximo $C_{\max}$ en el instante $t_{\max}$ y después decrece mientras domina la eliminación.
-
-## Explore 1. Leer una curva de concentración
-
-::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" tangente="t" controles="t: 0, 1, 24, 0.1" etiquetas="t: Tiempo en horas, t" nombre="C" unidades="h, mg/L" x="-1,25" y="-2,22" desde="0" ejes="t (h), C (mg/L)"}
+::: {#def-monotonia}
+## Monotonía y extremos relativos
+$f$ es **creciente** en un intervalo $I$ si $x_1<x_2$ implica $f(x_1)<f(x_2)$ para todos $x_1,x_2\in I$, y **decreciente** si $x_1<x_2$ implica $f(x_1)>f(x_2)$. El valor $f(c)$ es un **máximo relativo** si $f(c)\geq f(x)$ para todo $x$ cercano a $c$, y un **mínimo relativo** si $f(c)\leq f(x)$ para todo $x$ cercano a $c$.
 :::
 
-1. ¿En qué intervalo crece la concentración y en cuál decrece?
-2. Estime $t_{\max}$ y $C_{\max}$.
+### Aplicación: leer una curva de concentración
+
+La concentración de un fármaco administrado por vía oral es $C(t)=10\left(e^{-0.2t}-e^{-t}\right)$ mg/L, con $t$ en horas.
+
+**Paso 1. Valor inicial.** $C(0)=10(1-1)=0$: al tomar la tableta todavía no hay fármaco en la sangre.
+
+**Paso 2. Comportamiento a largo plazo.** Las dos exponenciales tienden a cero, así que $C(t)\to0$. Pero $e^{-t}$ se apaga mucho antes que $e^{-0.2t}$; a partir de unas horas, $C(t)\approx10e^{-0.2t}$, una eliminación exponencial.
+
+**Paso 3. Máximo.** En la gráfica se lee $C_{\max}\approx5.35$ mg/L hacia $t_{\max}\approx2$ h. Con la tangente de la gráfica siguiente puede localizarlo con más precisión: es el instante en que la tangente es horizontal.
+
+**Paso 4. Monotonía y rango.** Crece en $(0,t_{\max})$ y decrece en $(t_{\max},\infty)$; para $t\geq0$, el rango es $[0,C_{\max}]$.
+
+**Interpretación.** La fase creciente corresponde a la **absorción**, cuando entra más fármaco del que se elimina; la decreciente, a la **eliminación**. $C_{\max}$ y $t_{\max}$, junto con el área bajo la curva, son los parámetros con los que se compara la absorción de dos formulaciones.
+
+## Explore 3. El máximo de la curva
+
+::: {.grafica f="10*(exp(-k*x)-exp(-a*x))" tangente="t" controles="k: 0.05, 0.2, 0.5, 0.01; a: 0.6, 1, 3, 0.05; t: 0, 2, 24, 0.01" etiquetas="k: Constante de eliminación por hora, k; a: Constante de absorción por hora, ka; t: Tiempo en horas, t" nombre="C" unidades="h, mg/L" x="-0.5,24" y="-0.5,9" desde="0" ejes="t (h), C (mg/L)"}
+:::
+
+1. Con $k=0.2$ y $k_a=1$, mueva $t$ hasta que la pendiente de la tangente sea cero. ¿Cuánto valen $t_{\max}$ y $C_{\max}$?
+2. Aumente la constante de absorción. ¿Qué pasa con $t_{\max}$ y con $C_{\max}$?
+3. Aumente la constante de eliminación. ¿Qué pasa con el máximo y con la duración del efecto?
 
 ::: {.desplegable titulo="Respuestas"}
-1. Crece en $[0,2.26]$ y decrece después (la tangente pasa de pendiente positiva a negativa).
-2. $t_{\max}\approx2.26$ h y $C_{\max}\approx18.3$ mg/L. En la unidad 3 se calculan con la derivada.
+1. $t_{\max}\approx2.01$ h y $C_{\max}\approx5.35$ mg/L. (En la unidad 3 se obtendrá la fórmula exacta, $t_{\max}=\frac{\ln(k_a/k)}{k_a-k}=\frac{\ln5}{0.8}$.)
+2. Con absorción más rápida, el máximo llega antes y es más alto.
+3. El máximo baja y llega un poco antes, y la curva cae más rápido: el efecto dura menos.
 :::
 
 ## Valor absoluto y tolerancias
 
-$|x|$ es la distancia de $x$ al cero, y $|x-a|$ la distancia entre $x$ y $a$. Por eso una **tolerancia** se escribe con valor absoluto: si una tableta debe contener 500 mg con una tolerancia del 5 %, el contenido $m$ cumple
-$$|m-500|\leq25\iff475\leq m\leq525.$$
+El valor absoluto aparece cada vez que interesa el tamaño de una desviación sin importar su sentido: cuánto se aparta el peso de una tableta del valor declarado, o el pH de una disolución del valor deseado.
 
-## Funciones por tramos
-
-Una función **por tramos** usa fórmulas distintas en partes distintas del dominio. Si una infusión administra 2 mg/min durante 30 minutos y luego 1 mg/min, la cantidad total administrada es
-$$A(t)=\begin{cases}2t,&0\leq t\leq30,\\60+(t-30),&t>30.\end{cases}$$
-
-::: {.grafica f="min(2*x, 30+x)" x="-3,62" y="-5,100" desde="0" ejes="t (min), A (mg)"}
+::: {#def-valor-absoluto}
+## Valor absoluto
+El **valor absoluto** de un número real $a$ es $|a|=a$ si $a\geq0$ y $|a|=-a$ si $a<0$.
 :::
 
-La gráfica no se rompe en $t=30$ (ambos tramos valen 60), pero cambia de pendiente: la pendiente de cada tramo es la velocidad de infusión.
+La interpretación más útil es geométrica: **$|a-b|$ es la distancia entre $a$ y $b$** en la recta numérica. Con ella, las desigualdades con valor absoluto se resuelven sin memorizar casos: $|x-a|\leq c$ dice que $x$ está a lo más a distancia $c$ de $a$, es decir, que $x\in[a-c,a+c]$. Para $c>0$,
+$$|u|\leq c\iff-c\leq u\leq c,\qquad|u|\geq c\iff u\leq-c\ \text{ o }\ u\geq c.$$
+Otras propiedades útiles son $|ab|=|a||b|$, $\sqrt{a^2}=|a|$ y la **desigualdad del triángulo**, $|a+b|\leq|a|+|b|$. La segunda es fuente de errores frecuentes: $\sqrt{(-3)^2}=3$, no $-3$.
+
+### Aplicación: tolerancia del contenido de una tableta
+
+**Problema.** Una tableta declara 500 mg de principio activo, con una tolerancia de $\pm5$ %. Exprese el contenido aceptable $m$ con valor absoluto y como intervalo. De un lote se analizan tabletas de 470, 492 y 521 mg. ¿Cuáles cumplen?
+
+**Paso 1. La tolerancia en miligramos.** El 5 % de 500 es 25: la desviación no debe exceder 25 mg,
+$$|m-500|\leq25.$$
+
+**Paso 2. Como intervalo.** $-25\leq m-500\leq25$, es decir, $475\leq m\leq525$, o $m\in[475,525]$.
+
+**Paso 3. Comparar.**
+$$|470-500|=30>25,\qquad|492-500|=8\leq25,\qquad|521-500|=21\leq25.$$
+
+**Conclusión.** Cumplen las tabletas de 492 y 521 mg; la de 470 mg queda fuera. La forma con valor absoluto expresa directamente el criterio de las farmacopeas: lo que importa es el tamaño de la desviación, no su signo.
+
+::: {.grafica f="abs(x-500)" g="T" puntos="470,30; 492,8; 521,21" controles="T: 5, 25, 40, 1" etiquetas="T: Tolerancia en mg, T" x="440,560" y="-3,62" ejes="m (mg), |m − 500| (mg)"}
+:::
+
+La gráfica de $|m-500|$ es una "V" con vértice en el valor declarado; los puntos son las tres tabletas y la recta clara, la tolerancia. Una tableta cumple si su punto queda por debajo de la recta. ¿Con qué tolerancia mínima cumplirían las tres?
+
+## Funciones definidas por tramos
+
+Una función por tramos usa fórmulas distintas en distintos intervalos de su dominio. Aparecen cada vez que un proceso cambia de régimen: una infusión que cambia de velocidad, una dosis que depende del intervalo en que cae la función renal del paciente o una sustancia que cambia de fase al calentarse. Para evaluarlas, primero se identifica el tramo al que pertenece $x$; en los puntos de unión hay que fijarse si la desigualdad es estricta o no, porque eso decide qué fórmula se usa. El valor absoluto es el primer ejemplo: $|x-2|=x-2$ si $x\geq2$ y $|x-2|=2-x$ si $x<2$.
+
+### Ejemplo resuelto: una infusión por etapas
+
+**Problema.** Un fármaco se infunde a 50 mg/h durante las primeras 2 horas y después a 20 mg/h. Escriba la cantidad total administrada $Q(t)$ y calcule $Q(5)$.
+
+**Paso 1. Primer tramo.** Durante las primeras 2 horas la cantidad crece 50 mg cada hora:
+$$Q(t)=50t,\qquad0\leq t\leq2,\qquad\text{así que}\qquad Q(2)=100\text{ mg}.$$
+
+**Paso 2. Segundo tramo.** A los 100 mg ya administrados se agregan 20 mg por cada hora **adicional**, es decir, por cada una de las $t-2$ horas posteriores:
+$$Q(t)=100+20(t-2),\qquad t>2.$$
+
+**Paso 3. Evaluar en el tramo correcto.** $t=5$ está en el segundo tramo:
+$$Q(5)=100+20\cdot3=160\text{ mg}.$$
+
+**Observaciones.** Los dos tramos dan el mismo valor en $t=2$, de modo que la gráfica no se interrumpe; sólo cambia su inclinación. La pendiente de cada tramo es la velocidad de infusión. Si los tramos dieran valores distintos en el punto de unión, la gráfica tendría un salto.
+
+::: {.grafica f="min(r*x, r*T+s*(x-T))" controles="r: 30, 50, 80, 1; s: 5, 20, 29, 1; T: 0.5, 2, 6, 0.5" etiquetas="r: Velocidad inicial en mg/h, r₁; s: Velocidad posterior en mg/h, r₂; T: Duración de la primera etapa en horas, T" x="-0.3,8" y="-10,420" desde="0" ejes="t (h), Q (mg)"}
+:::
+
+Cambie las velocidades y la duración de la primera etapa: el quiebre de la gráfica se mueve, pero la curva nunca salta, porque la cantidad administrada no puede cambiar de golpe. (La fórmula de la gráfica usa que, si $r_1>r_2$, el tramo correcto es siempre el **menor** de los dos.)
+
+### Aplicación: la curva de calentamiento del agua
+
+**Problema.** Se suministra calor a ritmo constante a 100 g de hielo a $-20$ °C. Con los calores específicos del hielo (2.09 J/(g·°C)) y del agua líquida (4.18 J/(g·°C)) y los calores latentes de fusión (334 J/g) y de vaporización (2260 J/g), escriba la temperatura $T$ como función del calor suministrado $Q$, en joules.
+
+**Paso 1. Calentar el hielo hasta 0 °C** requiere $100(2.09)(20)=4180$ J. En ese tramo, cada 209 J elevan un grado:
+$$T=-20+\frac Q{209},\qquad0\leq Q\leq4180.$$
+
+**Paso 2. Fundir el hielo** requiere $100(334)=33\,400$ J, sin cambio de temperatura:
+$$T=0,\qquad4180\leq Q\leq37\,580.$$
+
+**Paso 3. Calentar el agua hasta 100 °C** requiere $100(4.18)(100)=41\,800$ J; ahora cada 418 J elevan un grado:
+$$T=\frac{Q-37\,580}{418},\qquad37\,580\leq Q\leq79\,380.$$
+
+**Paso 4. Vaporizar el agua** requiere $100(2260)=226\,000$ J a temperatura constante:
+$$T=100,\qquad79\,380\leq Q\leq305\,380.$$
+
+**Interpretación.** La función es continua y tiene cuatro tramos lineales. Las mesetas son los cambios de fase: el calor se usa para separar moléculas, no para elevar la temperatura. La vaporización consume casi tres cuartas partes del calor total.
+
+::: {.grafica f="min(100, max(min(-20+1000*x/(2.09*m), 0), (1000*x-m*(41.8+334))/(4.18*m)))" controles="m: 20, 100, 150, 5" etiquetas="m: Masa de agua en gramos, m" x="-10,470" y="-28,115" desde="0" hasta="460" ejes="Q (kJ), T (°C)"}
+:::
+
+La gráfica muestra la curva en kilojoules. Con 100 g, la meseta de 100 °C termina a los 305 kJ, cuando se ha vaporizado toda el agua; a partir de ahí la fórmula ya no describe el proceso, porque el vapor seguiría calentándose. Cambie la masa: ¿qué tramos se alargan? ¿Cambia la pendiente de los tramos inclinados?
+
+::: {.desplegable titulo="Respuesta"}
+Todos los tramos se alargan en proporción a la masa, porque todo el calor necesario es proporcional a ella; las pendientes de los tramos inclinados, $\frac1{2.09m}$ y $\frac1{4.18m}$, disminuyen. El tramo del agua líquida tiene la mitad de pendiente que el del hielo porque el calor específico del agua es el doble.
+:::
 
 ## Ejercicios
 
-1.  Determine si son pares, impares o ninguna de las dos: $f(x)=x^3-x$, $g(x)=x^2+\cos x$, $h(x)=x+1$.
+1.  Determine la paridad de $f(x)=\dfrac{x}{x^2+1}$ y de $g(x)=e^{x}+e^{-x}$.
 
     ::: {.desplegable titulo="Solución"}
-    $f(-x)=-x^3+x=-f(x)$: impar. $g(-x)=x^2+\cos x=g(x)$: par. $h(-x)=-x+1$, que no es $h(x)$ ni $-h(x)$: ninguna.
+    $f(-x)=\frac{-x}{(-x)^2+1}=-\frac x{x^2+1}=-f(x)$: es impar. $g(-x)=e^{-x}+e^{x}=g(x)$: es par. (La función $\frac{g(x)}2$ es el coseno hiperbólico, que aparecerá en la entrada 1.9.)
     :::
 
-2.  El pH de una formulación debe ser $6.8\pm0.3$. Escríbalo con valor absoluto y como intervalo.
+2.  Resuelva $|2x-5|>3$ y exprese la solución con intervalos.
 
     ::: {.desplegable titulo="Solución"}
-    $|\mathrm{pH}-6.8|\leq0.3$, es decir, $6.5\leq\mathrm{pH}\leq7.1$.
+    $|u|>3$ significa $u<-3$ o $u>3$. Con $u=2x-5$: $2x-5<-3$ da $x<1$, y $2x-5>3$ da $x>4$. La solución es $(-\infty,1)\cup(4,\infty)$: los puntos cuya distancia a $\frac52$ es mayor que $\frac32$.
     :::
 
-3.  El agua a $-20$ °C se calienta: sube 2 °C/min hasta 0 °C, permanece 10 minutos en 0 °C mientras se funde y después sube 1 °C/min. Escriba la temperatura como función por tramos.
+3.  Un antibiótico se dosifica según la depuración de creatinina $CL$ (en mL/min): 500 mg cada 6 h si $CL\geq50$; 250 mg cada 6 h si $10\leq CL<50$, y 250 mg cada 12 h si $CL<10$. Escriba la dosis diaria $D(CL)$ como función por tramos y evalúela en $CL=50$, $CL=30$ y $CL=8$.
 
     ::: {.desplegable titulo="Solución"}
-    Tarda 10 min en llegar a 0 °C. $T(t)=-20+2t$ si $0\leq t\leq10$; $T(t)=0$ si $10<t\leq20$; $T(t)=t-20$ si $t>20$.
+    Con cuatro tomas diarias cada 6 h y dos cada 12 h:
+    $$D(CL)=\begin{cases}2000\text{ mg}, & CL\geq50,\\ 1000\text{ mg}, & 10\leq CL<50,\\ 500\text{ mg}, & CL<10.\end{cases}$$
+    $D(50)=2000$ mg (el extremo $50$ pertenece al primer tramo por el "$\geq$"), $D(30)=1000$ mg y $D(8)=500$ mg. Esta función tiene saltos: un cambio pequeño en la depuración cerca de 50 cambia la dosis a la mitad.
     :::
 
 ::: {.callout-important icon=false}
 ## Idea clave
-Ceros, simetrías, intervalos de crecimiento y extremos resumen una gráfica. El valor absoluto mide distancias, y por eso expresa tolerancias.
+Las propiedades de una gráfica (intersecciones, simetría, monotonía, extremos y comportamiento en los extremos) tienen significado en cada aplicación: valor inicial, absorción, concentración máxima, eliminación. El valor absoluto mide desviaciones sin importar el signo, y las funciones por tramos describen procesos que cambian de régimen.
 :::
 
 *Adaptado de* Cálculo diferencial e integral para Química Farmacéutico Biológica, *de Saúl René Márquez Sosa.*
