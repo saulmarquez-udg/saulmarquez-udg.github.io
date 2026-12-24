@@ -1,0 +1,146 @@
+---
+title: "Sumar por columnas o por renglones: de Riemann a Lebesgue"
+description: "La integral de Riemann corta el eje horizontal; la de Lebesgue corta el vertical. Ese cambio de punto de vista obliga a medir conjuntos complicados y da una integral mucho más flexible."
+date: 2026-12-24
+categories: [Análisis]
+---
+
+Lebesgue explicaba la diferencia entre su integral y la de Riemann con una imagen. Alguien debe contar las monedas que tiene en el bolsillo. Puede sacarlas una por una e ir sumando sus valores en el orden en que salen; o puede primero agruparlas por denominación, contar cuántas hay de cada tipo y multiplicar. El resultado es el mismo, pero el segundo método es más ordenado, y sigue funcionando aunque las monedas salgan en un orden caótico.
+
+## Dos maneras de cortar el área
+
+La integral de Riemann **divide el dominio**. Se parte $[a,b]$ en intervalos pequeños, en cada uno se aproxima la función por una constante y se suman rectángulos verticales:
+$$\int_a^bf\approx\sum_i f(x_i^*)\,\Delta x_i.$$
+
+La integral de Lebesgue **divide el rango**. Se cortan los valores de $f$ en niveles $0=y_0<y_1<\dots<y_n$ y, para cada nivel, se pregunta *qué tan grande es el conjunto de puntos donde $f$ lo supera*. Si $\mu$ denota la medida (la "longitud") de un conjunto,
+$$\int_a^bf\approx\sum_{k=1}^{n}(y_k-y_{k-1})\;\mu\{x: f(x)\geq y_k\}.$$
+Cada sumando es una franja horizontal: su altura es $y_k-y_{k-1}$ y su anchura, la medida del conjunto donde la función sobrepasa ese nivel. Ese conjunto puede estar formado por varios pedazos, y no importa: sólo se necesita su medida total.
+
+Compare las dos construcciones con la misma función.
+
+```{=html}
+<div class="widget dosintegrales">
+  <canvas id="rl-lienzo" width="760" height="330" role="img" aria-label="Sumas de Riemann y de Lebesgue para la misma función"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="rl-et">Número de cortes, n = 6</span><input id="rl-n" type="range" min="1" max="60" step="1" value="6" aria-label="Número de cortes"></label>
+  </div>
+  <p class="lectura" id="rl-lectura"></p>
+</div>
+<style>.dosintegrales canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('rl-lienzo'),cx=c.getContext('2d'),rn=document.getElementById('rl-n'),et=document.getElementById('rl-et'),le=document.getElementById('rl-lectura');
+  var W=c.width,H=c.height,M=12,P=(W-3*M)/2,alto=H-60;
+  function f(x){return 0.55+0.3*Math.sin(2*Math.PI*x)+0.12*Math.sin(9*x)+0.05*Math.cos(23*x);}
+  var N=4000,exacta=0,max=0;for(var i=0;i<N;i++){var v=f((i+0.5)/N);exacta+=v/N;if(v>max)max=v;}
+  max=Math.ceil(max*10)/10;
+  function panel(ox,titulo,dib){
+    var X=function(t){return ox+t*P;},Y=function(v){return 30+alto*(1-v/max);};
+    cx.save();dib(X,Y);
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(var i=0;i<=400;i++){var t=i/400;i?cx.lineTo(X(t),Y(f(t))):cx.moveTo(X(t),Y(f(t)));}cx.stroke();
+    cx.strokeStyle='#8b9296';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(X(1),Y(0));cx.moveTo(X(0),Y(0));cx.lineTo(X(0),Y(max));cx.stroke();
+    cx.fillStyle='#333';cx.font='14px sans-serif';cx.fillText(titulo,ox,18);cx.restore();
+  }
+  function dibujar(){
+    var n=+rn.value;et.textContent='Número de cortes, n = '+n;cx.clearRect(0,0,W,H);
+    var sR=0,sL=0;
+    panel(M,'Riemann: se corta el eje x',function(X,Y){
+      for(var i=0;i<n;i++){var a=i/n,b=(i+1)/n,m=Infinity;for(var j=0;j<=40;j++){m=Math.min(m,f(a+(b-a)*j/40));}sR+=m/n;
+        cx.fillStyle='rgba(192,128,26,0.35)';cx.fillRect(X(a),Y(m),X(b)-X(a),Y(0)-Y(m));cx.strokeStyle='#c0801a';cx.strokeRect(X(a),Y(m),X(b)-X(a),Y(0)-Y(m));}
+    });
+    panel(2*M+P,'Lebesgue: se corta el eje y',function(X,Y){
+      for(var k=1;k<=n;k++){var yk=max*k/n,yp=max*(k-1)/n,dentro=false,ini=0,med=0;
+        for(var i=0;i<=N;i++){var t=i/N,ok=i<N&&f(t)>=yk;
+          if(ok&&!dentro){dentro=true;ini=t;}
+          if(!ok&&dentro){dentro=false;med+=t-ini;cx.fillStyle='rgba(47,107,91,0.33)';cx.fillRect(X(ini),Y(yk),X(t)-X(ini),Y(yp)-Y(yk));}}
+        sL+=(yk-yp)*med;
+        cx.strokeStyle='rgba(47,107,91,0.5)';cx.setLineDash([3,3]);cx.beginPath();cx.moveTo(X(0),Y(yk));cx.lineTo(X(1),Y(yk));cx.stroke();cx.setLineDash([]);}
+    });
+    le.textContent='Suma inferior de Riemann: '+sR.toFixed(4)+'. Suma de Lebesgue: '+sL.toFixed(4)+'. Integral: '+exacta.toFixed(4)+'.';
+  }
+  rn.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+Con pocas divisiones las dos sumas se quedan cortas, y al aumentar $n$ ambas se acercan a la integral. Para una función continua como ésta, las dos integrales coinciden. La diferencia aparece cuando la función es tan irregular que los rectángulos verticales ya no tienen sentido.
+
+## Una función que Riemann no puede integrar
+
+La **función de Dirichlet** vale $1$ en los racionales y $0$ en los irracionales. En cualquier subintervalo de $[0,1]$, por pequeño que sea, hay racionales e irracionales; así que toda suma inferior de Riemann vale $0$ y toda suma superior vale $1$. Las sumas nunca se acercan entre sí: **la función no es integrable según Riemann**.
+
+Para Lebesgue la pregunta es otra: ¿cuánto mide el conjunto donde la función vale $1$, es decir, el conjunto de los racionales? Si mide cero, la integral es $0\cdot1+1\cdot0=0$.
+
+## Los racionales no ocupan espacio
+
+Un conjunto $A\subseteq\mathbb R$ tiene **medida cero** si, para cada $\varepsilon>0$, se puede cubrir con una sucesión de intervalos cuyas longitudes suman menos que $\varepsilon$.
+
+Los racionales de $[0,1]$ se pueden poner en una lista $q_1,q_2,q_3,\dots$ (por ejemplo, ordenados por denominador). Cubramos $q_k$ con un intervalo de longitud $\varepsilon/2^k$. La longitud total es a lo más
+$$\frac\varepsilon2+\frac\varepsilon4+\frac\varepsilon8+\cdots=\varepsilon.$$
+Como $\varepsilon$ es arbitrario, **los racionales tienen medida cero**, aunque estén en todas partes. Vea cómo quedan cubiertos los primeros de la lista.
+
+```{=html}
+<div class="widget cubierta">
+  <canvas id="cb-lienzo" width="760" height="170" role="img" aria-label="Intervalos que cubren a los primeros racionales del intervalo unitario"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="cb-et-n">Racionales cubiertos, N = 20</span><input id="cb-n" type="range" min="1" max="200" step="1" value="20" aria-label="Racionales cubiertos"></label>
+    <label class="larga"><span id="cb-et-e">Longitud total permitida, ε = 0.50</span><input id="cb-e" type="range" min="0.02" max="1" step="0.01" value="0.5" aria-label="Longitud total permitida"></label>
+  </div>
+  <p class="lectura" id="cb-lectura"></p>
+</div>
+<style>.cubierta canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('cb-lienzo'),cx=c.getContext('2d'),rn=document.getElementById('cb-n'),re=document.getElementById('cb-e');
+  var en=document.getElementById('cb-et-n'),ee=document.getElementById('cb-et-e'),le=document.getElementById('cb-lectura');
+  var W=c.width,H=c.height,izq=30,der=30,q=[];
+  function mcd(a,b){return b?mcd(b,a%b):a;}
+  for(var d=1;q.length<200;d++)for(var p=0;p<=d&&q.length<200;p++)if(mcd(p,d)===1)q.push([p,d]);
+  function X(t){return izq+t*(W-izq-der);}
+  function dibujar(){
+    var N=+rn.value,e=+re.value;en.textContent='Racionales cubiertos, N = '+N;ee.textContent='Longitud total permitida, ε = '+e.toFixed(2);
+    cx.clearRect(0,0,W,H);var y=95,tot=0,ints=[];
+    for(var k=0;k<N;k++){var v=q[k][0]/q[k][1],l=e/Math.pow(2,k+1);tot+=l;ints.push([v-l/2,v+l/2]);
+      var alto=Math.max(6,60*Math.pow(0.92,k));cx.fillStyle='rgba(47,107,91,'+(0.15+0.5*Math.pow(0.95,k))+')';
+      cx.fillRect(X(Math.max(0,v-l/2)),y-alto/2,Math.max(1,X(Math.min(1,v+l/2))-X(Math.max(0,v-l/2))),alto);}
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2;cx.beginPath();cx.moveTo(X(0),y);cx.lineTo(X(1),y);cx.stroke();
+    for(var k=0;k<N;k++){var v=q[k][0]/q[k][1];cx.fillStyle='#5a2a1e';cx.beginPath();cx.arc(X(v),y,2.2,0,6.3);cx.fill();}
+    cx.fillStyle='#333';cx.font='13px sans-serif';cx.fillText('0',X(0)-4,y+50);cx.fillText('1',X(1)-4,y+50);
+    var u=q[N-1];cx.fillText('Último racional cubierto: '+u[0]+'/'+u[1],izq,22);
+    le.textContent='Suma de las longitudes de los '+N+' intervalos: ε(1 − 2^(−'+N+')) = '+tot.toPrecision(8)+', menor que ε = '+e.toFixed(2)+'. Cada racional nuevo recibe un intervalo de la mitad de largo que el anterior.';
+  }
+  rn.addEventListener('input',dibujar);re.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+Lo sorprendente es que medida cero no significa "pocos puntos". El **conjunto de Cantor**, que se obtiene quitando el tercio central de $[0,1]$ y repitiendo el proceso en cada pedazo, tiene tantos puntos como el intervalo completo y, sin embargo, mide cero: en la etapa $k$ quedan $2^k$ intervalos de longitud $3^{-k}$, que suman $\left(\frac23\right)^k\to0$.
+
+## Por qué vale la pena el esfuerzo
+
+Para dividir el rango hace falta medir conjuntos como $\{x:f(x)\geq y\}$, que pueden ser muy complicados. Construir una medida que lo haga de forma coherente es el trabajo técnico de la teoría. A cambio, la integral de Lebesgue:
+
+- integra muchas más funciones, entre ellas la de Dirichlet;
+- ignora lo que ocurre en conjuntos de medida cero, de modo que dos funciones que difieren sólo ahí tienen la misma integral;
+- permite intercambiar límites e integrales con hipótesis cómodas, como en los teoremas de convergencia monótona y dominada, que se discuten en [otra entrada](limite-integral.qmd);
+- da lugar a espacios completos, como $L^1$ y $L^2$, que son la base del análisis funcional y, a través de la teoría de la medida, de la probabilidad moderna: una probabilidad es una medida que asigna $1$ al espacio completo, y una esperanza es una integral de Lebesgue.
+
+## Para practicar
+
+1. Demuestre que todo conjunto finito tiene medida cero.
+
+   ::: {.desplegable titulo="Solución"}
+   Si $A=\{a_1,\dots,a_m\}$ y $\varepsilon>0$, cubra cada $a_i$ con un intervalo de longitud $\frac\varepsilon{2m}$. La longitud total es $\frac\varepsilon2<\varepsilon$.
+   :::
+
+2. Calcule con la fórmula de Lebesgue la integral en $[0,1]$ de $f(x)=1$ si $x\in\left[0,\frac13\right]$, $f(x)=3$ si $x\in\left(\frac13,\frac12\right]$ y $f(x)=2$ si $x\in\left(\frac12,1\right]$.
+
+   ::: {.desplegable titulo="Solución"}
+   Con los niveles $y_1=1$, $y_2=2$, $y_3=3$: $\mu\{f\geq1\}=1$, $\mu\{f\geq2\}=\frac16+\frac12=\frac23$ y $\mu\{f\geq3\}=\frac16$. La integral es $1\cdot1+1\cdot\frac23+1\cdot\frac16=\frac{11}6$. Por columnas: $1\cdot\frac13+3\cdot\frac16+2\cdot\frac12=\frac{11}6$.
+   :::
+
+3. ¿Cuánto mide lo que se quita del intervalo $[0,1]$ al construir el conjunto de Cantor?
+
+   ::: {.desplegable titulo="Solución"}
+   En la etapa $k$ se quitan $2^{k-1}$ intervalos de longitud $3^{-k}$. El total es $\sum_{k\geq1}\frac{2^{k-1}}{3^k}=\frac13\cdot\frac1{1-\frac23}=1$: se quita "todo el largo", y lo que queda mide cero.
+   :::

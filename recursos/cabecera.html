@@ -9,6 +9,7 @@
         var h = a.getAttribute('href');
         if (!h || h.charAt(0) === '#' || h.indexOf('javascript:') === 0) return;
         if (a.closest('#quarto-header, .navbar, #TOC, nav[role="doc-toc"], .sidebar-navigation, .aa-Panel')) return;
+        if (a.host === location.host || !/^https?:$/.test(a.protocol)) return;
         a.setAttribute('target', '_blank');
         a.setAttribute('rel', 'noopener');
       });
@@ -17,7 +18,7 @@
     new MutationObserver(function (m) { m.forEach(function (r) { r.addedNodes.forEach(function (n) { if (n.nodeType === 1 && !(n.namespaceURI || '').includes('svg')) pestana(n); }); }); })
       .observe(document.body, { childList: true, subtree: true });
     // Al cambiar graficas.js o cuestionario.js, aumente este número para que nadie reciba la versión vieja.
-    var VERSION = '?v=5';
+    var VERSION = '?v=6';
     var raiz = (document.querySelector('meta[name="quarto:offset"]') || {}).content || './';
     if (document.querySelector('.cuestionario')) {
       var q = document.createElement('script'); q.src = raiz + 'recursos/cuestionario.js' + VERSION; document.head.appendChild(q);

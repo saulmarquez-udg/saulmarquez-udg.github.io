@@ -10,7 +10,7 @@ Cada página es un archivo `.qmd`: Markdown con fórmulas de LaTeX. Al guardar u
 | La página de inicio | `index.qmd` |
 | Un curso | `cursos/<curso>/index.qmd` |
 | Entradas del blog | carpeta `blog/` |
-| Actividad académica, CV, Acerca de | `actividad.qmd`, `cv.qmd`, `acerca.qmd` |
+| Actividad académica, Acerca de | `actividad.qmd`, `acerca.qmd` |
 | Archivos PDF | carpeta `pdf/` |
 
 No hace falta tocar la carpeta `recursos/`.

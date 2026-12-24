@@ -122,19 +122,19 @@ div.callout.callout-style-default.callout-important { border: 0; border-left: 4p
 div.callout.callout-important > .callout-header { color: $verde; padding-bottom: 0; }
 
 /* Gráficas */
-.grafica { border-top: 1px solid $regla; border-bottom: 1px solid $regla; padding: 1rem 0; margin: 1.75rem 0; font-family: $sans; font-size: .85rem; }
-.grafica .tablero { width: 100%; border: 0; }
-.grafica .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem 1.5rem; margin-top: .75rem; align-items: end; }
-.grafica label { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
-.grafica label.larga { grid-template-columns: 1fr; gap: 0; }
-.grafica input[type=range] { width: 100%; accent-color: $marino; min-height: 28px; }
-.grafica .eje { font-size: .8rem; color: #4d5660; }
-.grafica .eje-x { text-align: right; }
-.grafica .lectura { margin: .75rem 0 0; padding-left: .75rem; border-left: 3px solid $verde; font-variant-numeric: tabular-nums; }
-.grafica .lectura.alerta { border-left-color: $carmin; }
-.grafica .error { color: $carmin; margin: 0; }
-.grafica > p { margin: .75rem 0 0; color: #3b434c; }
-.grafica .moleculas { display: block; width: 100%; height: auto; border: 1px solid $regla; margin-bottom: .25rem; }
+:is(.grafica, .widget) { border-top: 1px solid $regla; border-bottom: 1px solid $regla; padding: 1rem 0; margin: 1.75rem 0; font-family: $sans; font-size: .85rem; }
+:is(.grafica, .widget) .tablero { width: 100%; border: 0; }
+:is(.grafica, .widget) .controles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem 1.5rem; margin-top: .75rem; align-items: end; }
+:is(.grafica, .widget) label { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+:is(.grafica, .widget) label.larga { grid-template-columns: 1fr; gap: 0; }
+:is(.grafica, .widget) input[type=range] { width: 100%; accent-color: $marino; min-height: 28px; }
+:is(.grafica, .widget) .eje { font-size: .8rem; color: #4d5660; }
+:is(.grafica, .widget) .eje-x { text-align: right; }
+:is(.grafica, .widget) .lectura { margin: .75rem 0 0; padding-left: .75rem; border-left: 3px solid $verde; font-variant-numeric: tabular-nums; }
+:is(.grafica, .widget) .lectura.alerta { border-left-color: $carmin; }
+:is(.grafica, .widget) .error { color: $carmin; margin: 0; }
+:is(.grafica, .widget) > p { margin: .75rem 0 0; color: #3b434c; }
+:is(.grafica, .widget) .moleculas { display: block; width: 100%; height: auto; border: 1px solid $regla; margin-bottom: .25rem; }
 .grafica .leyenda { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0 0 .75rem; font-variant-numeric: tabular-nums; }
 .boton { font: 600 .85rem/1.2 $sans; color: $marino; background: #fff; border: 1.5px solid $marino; padding: .5rem 1rem; min-height: 40px; min-width: 7.5rem; justify-self: start; cursor: pointer; }
 .boton:hover { background: $marino; color: #fff; }

@@ -19,7 +19,7 @@ Me llama mucho la atención el momento que vive la inteligencia artificial, y lo
 
 Fuera de las matemáticas, me gusta leer, tocar el piano y, a veces, cocinar.
 
-Mis intereses académicos y mis publicaciones están en [Actividad académica](actividad.qmd), y mi trayectoria, en el [curriculum vitae](cv.qmd).
+Mis intereses académicos, mis publicaciones y mis tesis están en [Actividad académica](actividad.qmd).
 
 - Correo: <saul.marquez@academicos.udg.mx>
 - ORCID: [0009-0002-3866-7620](https://orcid.org/0009-0002-3866-7620)

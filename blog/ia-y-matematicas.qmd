@@ -1,0 +1,63 @@
+---
+title: "Un multiplicador no sirve si el otro factor es cero"
+description: "Una reflexión desde el aula sobre la inteligencia artificial y las matemáticas: por qué la veo con entusiasmo, por qué con cautela y por qué creo que entender vale hoy más que nunca."
+date: 2026-12-24
+categories: [Divulgación, Docencia]
+---
+
+Cada semestre, algún estudiante me pregunta, a veces en broma y a veces muy en serio, si todavía vale la pena aprender a derivar o a demostrar un teorema cuando una máquina lo hace en segundos. Es una buena pregunta y merece una respuesta mejor que un "sí, porque viene en el examen". Esta entrada es mi intento de darla.
+
+## Lo que me entusiasma
+
+Sería deshonesto empezar por las advertencias. Las herramientas de inteligencia artificial que tenemos hoy hacen cosas que hace muy poco parecían lejanas: proponen estrategias para atacar un problema, sugieren ejemplos y contraejemplos, escriben y depuran código para explorar una conjetura numéricamente, traducen un argumento informal al lenguaje de un asistente de demostración como Lean, encuentran en minutos un resultado que uno habría tardado días en localizar en la literatura. Para quien investiga o enseña, eso es un regalo.
+
+Una forma útil de pensarlo es como un **multiplicador**. Lo que una persona puede hacer en una tarde se multiplica: más ideas ensayadas, más casos revisados, más caminos descartados a tiempo. En la docencia también: puedo preparar gráficas interactivas, ejercicios con solución y explicaciones alternativas para un mismo tema con una rapidez que antes era impensable. Buena parte de este sitio existe gracias a eso.
+
+## El otro factor
+
+Pero un multiplicador sólo es tan útil como aquello que multiplica. Si el otro factor es pequeño, el producto es pequeño; si es cero, el producto es cero, por grande que sea el multiplicador.
+
+En matemáticas, ese otro factor es el criterio humano, y se compone de cosas que no se delegan:
+
+- **Saber qué preguntar.** Una buena pregunta ya contiene la mitad de la solución. Elegir qué problema vale la pena, qué hipótesis son razonables y qué caso particular conviene mirar primero es un juicio que se forma con años de práctica.
+- **Juzgar si una respuesta es correcta.** Una demostración puede leerse con fluidez, usar la notación adecuada y citar los teoremas correctos, y aun así tener un hueco. Detectarlo exige entender el tema por dentro.
+- **Entender por qué.** En matemáticas, la respuesta casi nunca es lo más valioso. Lo valioso es la razón por la que es cierta, porque esa razón se puede reutilizar, generalizar y conectar con otras ideas.
+
+Hay una manera precisa de decir lo que puede salir mal: **sin una formación sólida, la IA permite recorrer muy rápido caminos equivocados**. Un error que antes costaba una semana de trabajo, y que en esa semana uno terminaba por descubrir, ahora puede producirse, pulirse y difundirse en una tarde.
+
+## ¿Dónde está el error?
+
+Un ejemplo pequeño, del tipo de argumento que suena perfecto. Se quiere calcular
+$$\lim_{n\to\infty}\int_0^1 n^2x\,e^{-nx}\,dx.$$
+
+::: {.desplegable titulo="Un argumento convincente"}
+Para cada $x\in(0,1]$ fijo, la exponencial domina a la potencia y $n^2xe^{-nx}\to0$; en $x=0$ la función vale $0$ siempre. Así que el integrando tiende a cero en todo el intervalo y, por lo tanto,
+$$\lim_{n\to\infty}\int_0^1n^2xe^{-nx}\,dx=\int_0^1 0\,dx=0.$$
+:::
+
+::: {.desplegable titulo="Lo que en realidad pasa"}
+Con la sustitución $u=nx$,
+$$\int_0^1n^2xe^{-nx}\,dx=\int_0^nue^{-u}\,du\xrightarrow[n\to\infty]{}\int_0^\infty ue^{-u}\,du=1.$$
+El límite es $1$, no $0$. El argumento anterior intercambió el límite y la integral sin justificarlo: la función forma un pico cada vez más alto y angosto cerca de $x=0$, y ninguna función integrable la domina. Cada frase del argumento es cierta salvo la última, y es justamente ésa la que decide. En [otra entrada](limite-integral.qmd) se explica cuándo el intercambio sí es válido.
+:::
+
+Una herramienta puede producir el primer argumento. Una persona con formación lo lee y siente que algo no cuadra: ¿por qué habría de valer el intercambio? Esa incomodidad no se puede subcontratar.
+
+## Por qué estudiar matemáticas vale más que nunca
+
+Mi respuesta a la pregunta de los estudiantes es, entonces, que **sí vale la pena, y quizá más que antes**. No porque haya que competir con las máquinas en hacer cuentas, sino porque las cuentas se volvieron baratas y el juicio se volvió caro. Quien entiende el cálculo puede usar estas herramientas para llegar mucho más lejos; quien no lo entiende queda a merced de lo que le digan, sin manera de distinguir un resultado correcto de uno que sólo lo parece.
+
+Para mis estudiantes, eso se traduce en algunas sugerencias concretas:
+
+1. **Primero intente usted.** La solución de un ejercicio sirve poco si no se pasó antes por el esfuerzo de buscarla. Por eso en estas notas las soluciones están ocultas.
+2. **Pida explicaciones, no respuestas.** Pregunte por qué, pida otro ejemplo, pida que le muestren dónde se usa cada hipótesis.
+3. **Verifique siempre.** Derive el resultado de una integral, sustituya la solución en la ecuación, pruebe un caso particular, haga una gráfica. Las gráficas interactivas de este sitio están pensadas justamente para eso.
+4. **Busque el contraejemplo.** Si una afirmación es demasiado general, intente romperla. Es la mejor manera de entender sus límites.
+
+## Lo que me preocupa
+
+También hay cosas que me inquietan y que no dependen de cada uno de nosotros. Me preocupa que herramientas tan poderosas estén concentradas en pocas manos, y que el acceso a ellas sea desigual: entre países, entre universidades y entre estudiantes. Me preocupa la presión sobre la revisión cuidadosa, que es lenta por naturaleza: si producir un texto matemático plausible cuesta casi nada, revisar con rigor se vuelve el cuello de botella, y la tentación de saltarse ese paso crece. Y me preocupa que, en el aula, la facilidad para obtener respuestas haga creer que se ha aprendido algo que en realidad no se ha entendido.
+
+Por eso creo que la docencia, la divulgación y los espacios donde la comunidad conversa, discute y se explica las cosas son hoy más importantes que nunca. Las matemáticas no son sólo un conjunto de resultados: son una manera de pensar que se transmite de persona a persona. Ése es, al final, el propósito de este sitio y del canal.
+
+Si usted es estudiante y llegó hasta aquí, le dejo la misma invitación que hago en clase: use todas las herramientas que tenga a su alcance, pero no renuncie a entender. El multiplicador ya lo tenemos. El otro factor depende de usted.

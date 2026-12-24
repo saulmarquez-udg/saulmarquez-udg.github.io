@@ -1,0 +1,114 @@
+---
+title: "Dos maneras de converger: el orden y la norma"
+description: "En un retículo de Banach una sucesión puede acercarse a su límite midiendo distancias o comparando tamaños. Las dos ideas no coinciden, y la máquina de escribir lo muestra."
+date: 2026-12-24
+categories: [Análisis, Investigación]
+---
+
+En un curso de cálculo, decir que $x_n\to x$ significa que la distancia $|x_n-x|$ se hace tan pequeña como se quiera. En los números reales hay otra manera de decir lo mismo: $x_n\to x$ si podemos **encerrar** el error entre cotas que se encogen. Si existe una sucesión decreciente $y_n\downarrow0$ con
+$$|x_n-x|\leq y_n\quad\text{para todo }n,$$
+la sucesión converge, y viceversa (basta tomar $y_n=\sup_{k\geq n}|x_k-x|$). En $\mathbb R$ medir y comparar dan el mismo resultado. En los espacios de funciones, no.
+
+## Espacios con orden y con norma
+
+Un **retículo vectorial** es un espacio vectorial con un orden parcial compatible con las operaciones (si $f\leq g$, entonces $f+h\leq g+h$ y $\lambda f\leq\lambda g$ para $\lambda\geq0$) en el que cada par de elementos tiene un supremo $f\vee g$ y un ínfimo $f\wedge g$. Con ellos se define el valor absoluto, $|f|=f\vee(-f)$.
+
+El ejemplo que hay que tener en mente es un espacio de funciones con el orden punto a punto: $f\leq g$ si $f(x)\leq g(x)$ para todo $x$. Ahí $f\vee g$ es la función que en cada punto toma el mayor de los dos valores.
+
+::: {.grafica f="sin(3*x)" g="0.6*cos(2*x)+0.2" h="max(sin(3*x), 0.6*cos(2*x)+0.2)" x="-3.2,3.2" y="-1.4,1.4" ejes="x, y"}
+:::
+
+En la gráfica, $f(x)=\operatorname{sen}3x$ es la curva oscura, $g$ la anaranjada y $f\vee g$ la tercera, que sigue siempre a la de arriba. Observe que $f\vee g$ tiene esquinas aunque $f$ y $g$ sean suaves: el supremo de dos funciones derivables no tiene por qué ser derivable, pero sí sigue siendo continuo. Por eso $C[0,1]$ es un retículo y $C^1[0,1]$ no lo es.
+
+Un **retículo de Banach** es un retículo vectorial con una norma completa que respeta el orden:
+$$|f|\leq|g|\quad\Longrightarrow\quad\|f\|\leq\|g\|.$$
+Son retículos de Banach $\mathbb R^n$ con el orden por coordenadas, $C[0,1]$ con la norma del supremo, los espacios $L^p$ con el orden casi en todas partes y el espacio $\ell^\infty$ de las sucesiones acotadas.
+
+## Las dos convergencias
+
+En un retículo de Banach hay entonces dos maneras de decir que $f_n\to f$:
+
+- **En norma**: $\|f_n-f\|\to0$.
+- **En el orden**: existe una sucesión $g_n\downarrow0$ (decreciente y con ínfimo $0$) tal que $|f_n-f|\leq g_n$ para todo $n$.
+
+En $L^1[0,1]$ la convergencia en el orden de una sucesión significa, concretamente, que $f_n(x)\to f(x)$ casi en todas partes **y** que hay una función integrable que domina a todas las $|f_n-f|$. Es exactamente la hipótesis del teorema de la convergencia dominada, que aparece en [otra entrada de este blog](limite-integral.qmd).
+
+## La máquina de escribir
+
+La sucesión más famosa para separar las dos ideas recorre el intervalo $[0,1]$ como el carro de una máquina de escribir: primero lo cubre con un bloque, luego con dos mitades, luego con cuatro cuartos, y así sucesivamente. Si $n=2^j+k$ con $0\leq k<2^j$,
+$$f_n=\chi_{\left[\frac k{2^j},\frac{k+1}{2^j}\right]}.$$
+Mueva el control y observe dos cosas: la anchura del bloque y lo que pasa en el punto marcado.
+
+```{=html}
+<div class="widget maquina">
+  <canvas id="maq-lienzo" width="720" height="300" role="img" aria-label="Gráfica de la sucesión de la máquina de escribir"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="maq-et-n">Índice de la sucesión, n = 5</span><input id="maq-n" type="range" min="1" max="63" step="1" value="5" aria-label="Índice de la sucesión"></label>
+    <label class="larga"><span id="maq-et-x">Punto observado, x₀ = 0.30</span><input id="maq-x" type="range" min="0" max="1" step="0.01" value="0.3" aria-label="Punto observado"></label>
+  </div>
+  <p class="lectura" id="maq-lectura"></p>
+</div>
+<style>.maquina canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('maq-lienzo'),cx=c.getContext('2d'),rn=document.getElementById('maq-n'),rx=document.getElementById('maq-x');
+  var en=document.getElementById('maq-et-n'),ex=document.getElementById('maq-et-x'),le=document.getElementById('maq-lectura');
+  var W=c.width,H=c.height,izq=40,der=20,arr=20,aba=200;
+  function bloque(n){var j=Math.floor(Math.log2(n)),k=n-Math.pow(2,j);return [k/Math.pow(2,j),(k+1)/Math.pow(2,j),j];}
+  function X(t){return izq+t*(W-izq-der);}
+  function dibujar(){
+    var n=+rn.value,x0=+rx.value,b=bloque(n);
+    en.textContent='Índice de la sucesión, n = '+n; ex.textContent='Punto observado, x₀ = '+x0.toFixed(2);
+    cx.clearRect(0,0,W,H); cx.font='13px sans-serif';
+    var y0=aba,y1=arr+20;
+    cx.strokeStyle='#8b9296';cx.lineWidth=1;cx.beginPath();cx.moveTo(izq,y0);cx.lineTo(W-der,y0);cx.moveTo(izq,y0+8);cx.lineTo(izq,arr);cx.stroke();
+    cx.fillStyle='#555';cx.fillText('0',izq-4,y0+18);cx.fillText('1',X(1)-4,y0+18);cx.fillText('1',izq-16,y1+4);
+    cx.fillStyle='rgba(90,42,30,0.18)';cx.fillRect(X(b[0]),y1,X(b[1])-X(b[0]),y0-y1);
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=3;cx.beginPath();cx.moveTo(izq,y0);cx.lineTo(X(b[0]),y0);cx.lineTo(X(b[0]),y1);cx.lineTo(X(b[1]),y1);cx.lineTo(X(b[1]),y0);cx.lineTo(X(1),y0);cx.stroke();
+    cx.strokeStyle='#2f6b5b';cx.lineWidth=1.5;cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(X(x0),arr);cx.lineTo(X(x0),y0);cx.stroke();cx.setLineDash([]);
+    var vals=[],unos=0;for(var m=1;m<=63;m++){var bb=bloque(m),v=(x0>=bb[0]&&x0<=bb[1])?1:0;vals.push(v);if(m<=n&&v)unos++;}
+    var tope=y0+40,ancho=(W-izq-der)/63;
+    cx.fillStyle='#555';cx.fillText('Valores f₁(x₀), f₂(x₀), …, f₆₃(x₀):',izq,tope-8);
+    for(var m=0;m<63;m++){cx.fillStyle=m<n?(vals[m]?'#c0801a':'#e7dfd2'):'#f5f1ea';cx.fillRect(izq+m*ancho+1,tope,ancho-2,vals[m]?36:12);if(m===n-1){cx.strokeStyle='#5a2a1e';cx.lineWidth=2;cx.strokeRect(izq+m*ancho,tope-2,ancho,40);}}
+    le.textContent='Bloque ['+b[0].toFixed(4)+', '+b[1].toFixed(4)+']. Norma en L¹: ‖fₙ‖ = '+(b[1]-b[0]).toFixed(4)+'. En x₀ la sucesión ha valido 1 en '+unos+' de los primeros '+n+' términos.';
+  }
+  rn.addEventListener('input',dibujar);rx.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+La norma en $L^1$ de $f_n$ es la anchura del bloque, $2^{-j}$, que tiende a cero: **la sucesión converge a $0$ en norma**. Pero en cualquier punto $x_0$ que se elija, cada barrido completo pasa por encima de él al menos una vez, así que $f_n(x_0)$ vale $1$ infinitas veces y $0$ infinitas veces. La sucesión no converge en **ningún** punto y, por lo tanto, **no converge en el orden**.
+
+## Y al revés
+
+También puede fallar la otra implicación. En $\ell^\infty$, sea $e^{(n)}$ la sucesión que vale $0$ en las primeras $n$ coordenadas y $1$ en las demás:
+$$e^{(1)}=(0,1,1,1,\dots),\qquad e^{(2)}=(0,0,1,1,\dots),\qquad\dots$$
+Es decreciente y, en cada coordenada, termina siendo $0$: su ínfimo es la sucesión cero, así que $e^{(n)}\downarrow0$ **converge a cero en el orden**. Pero cada $e^{(n)}$ tiene una coordenada igual a $1$, y su norma del supremo es siempre $1$: **no converge en norma**.
+
+## Lo que sí se puede rescatar
+
+Aunque las dos convergencias no coinciden, no son independientes. Un resultado clásico dice que, en un retículo de Banach, **toda sucesión que converge en norma tiene una subsucesión que converge en el orden** al mismo límite. En la máquina de escribir basta quedarse con los primeros bloques de cada barrido, $\chi_{[0,2^{-j}]}$: esa subsucesión tiende a $0$ en todo punto $x>0$ y está dominada por la función constante $1$.
+
+La pregunta natural es en qué espacios las dos convergencias son, de hecho, la misma. En $\mathbb R^n$ lo son. En los ejemplos anteriores, no. Los espacios con esa propiedad se llaman **espacios OS**, y caracterizarlos en términos de cómo se relacionan la norma y el orden fue el tema de mi tesis de maestría y de un artículo de exposición en las *Memorias* de la Sociedad Matemática Mexicana. El siguiente paso fue estudiar estas convergencias en los espacios de funciones Bochner integrables, cuyos valores viven a su vez en un espacio de Banach; las referencias están en [Actividad académica](../actividad.qmd).
+
+## Para practicar
+
+1. En $C[0,1]$, calcule $f\vee g$ y $f\wedge g$ para $f(x)=x$ y $g(x)=1-x$.
+
+   ::: {.desplegable titulo="Solución"}
+   Las rectas se cortan en $x=\frac12$. Entonces $f\vee g$ vale $1-x$ en $\left[0,\frac12\right]$ y $x$ en $\left[\frac12,1\right]$, es decir, $f\vee g=\frac12+\left|x-\frac12\right|$. Del mismo modo, $f\wedge g=\frac12-\left|x-\frac12\right|$. Observe que $f\vee g+f\wedge g=f+g$, una identidad que vale en todo retículo.
+   :::
+
+2. Demuestre que en todo retículo vectorial $f=f^+-f^-$ y $|f|=f^++f^-$, donde $f^+=f\vee0$ y $f^-=(-f)\vee0$.
+
+   ::: {.desplegable titulo="Solución"}
+   Con la identidad $f\vee g+f\wedge g=f+g$ del ejercicio anterior, tomando $g=0$, se obtiene $f^++f\wedge0=f$. Como $f\wedge0=-\big((-f)\vee0\big)=-f^-$, resulta $f=f^+-f^-$.
+
+   Para el valor absoluto, sumar $-f$ preserva el orden y, por lo tanto, los supremos: $f\vee(-f)=\big(2f\vee0\big)-f$. Además $2f\vee0=2(f\vee0)=2f^+$, porque multiplicar por un número positivo también preserva el orden. Así, $|f|=2f^+-f=2f^+-(f^+-f^-)=f^++f^-$.
+   :::
+
+3. En la máquina de escribir, ¿en qué punto $x_0$ se anota el primer $1$ del barrido $j=3$? ¿Cuántos términos tiene ese barrido?
+
+   ::: {.desplegable titulo="Solución"}
+   El barrido $j=3$ corresponde a $n=8,\dots,15$: ocho bloques de anchura $\frac18$. El punto $x_0$ cae en el bloque $k=\lfloor8x_0\rfloor$ (y en dos bloques si $8x_0$ es entero), es decir, en el término $n=8+\lfloor8x_0\rfloor$.
+   :::

@@ -1,6 +1,6 @@
 ---
-title: "Lagrange al revés: los teoremas de Sylow"
-description: "El recíproco del teorema de Lagrange es falso, pero los teoremas de Sylow recuperan una parte. Con ellos se demuestra en unas líneas que todo grupo de quince elementos es cíclico."
+title: "Lagrange al revés: los teoremas de Sylow contando órbitas"
+description: "El recíproco del teorema de Lagrange es falso, pero los teoremas de Sylow recuperan una parte. Aquí se obtienen todos de una sola idea: contar las órbitas de una acción."
 date: 2026-12-20
 categories: [Álgebra]
 ---
@@ -11,58 +11,184 @@ El **teorema de Lagrange** dice que, en un grupo finito $G$, el orden de todo su
 
 La pregunta natural es la inversa: si $d$ divide a $|G|$, ¿existe un subgrupo con $d$ elementos? En general, **no**. El grupo alternante $A_4$, formado por las permutaciones pares de cuatro objetos, tiene $12$ elementos y ningún subgrupo de orden $6$.
 
-::: {.desplegable titulo="¿Por qué $A_4$ no tiene subgrupos de orden 6?"}
-Un subgrupo $H$ de orden $6$ tendría índice $2$ y, por lo tanto, sería normal; además, para todo $g\in A_4$ se tendría $g^2\in H$ (en el cociente de orden $2$, todo elemento al cuadrado es la identidad). $A_4$ tiene ocho $3$-ciclos, y cada $3$-ciclo $\sigma$ cumple $\sigma=(\sigma^2)^2$, así que todos estarían en $H$. Pero ocho elementos no caben en un grupo de seis.
+::: {.desplegable titulo="¿Por qué A4 no tiene subgrupos de orden 6?"}
+Un subgrupo $H$ de orden $6$ tendría índice $2$ y sería normal. En el grupo cociente $A_4/H$, que tiene dos elementos, todo elemento al cuadrado es la identidad, así que $g^2\in H$ para todo $g\in A_4$. Ahora bien, $A_4$ tiene ocho $3$-ciclos, y cada $3$-ciclo $\sigma$ cumple $\sigma=\sigma^4=(\sigma^2)^2$, así que los ocho estarían en $H$. Pero ocho elementos no caben en un grupo de seis.
 :::
 
-## Los teoremas de Sylow
+Hay, sin embargo, divisores para los que el recíproco sí vale: las potencias de primos. Ésa es la primera parte de los teoremas de Sylow. Lo que sigue presenta una ruta para demostrarlos en la que **todo se obtiene contando órbitas**: una sola ecuación, aplicada a acciones bien escogidas, da la existencia, la conjugación y el número de subgrupos de Sylow. Es la ruta de unas notas que escribí con Jesús Fernando Gómez Brito y Juan Manuel Márquez Bobadilla, revisadas recientemente.
 
-Hay, sin embargo, divisores para los que el recíproco sí vale: las potencias de primos. Escribamos $|G|=p^am$ con $p$ primo y $p\nmid m$. Un **$p$-subgrupo de Sylow** es un subgrupo de orden $p^a$, la mayor potencia de $p$ que permite Lagrange.
+## La herramienta: la ecuación de clases
+
+Un grupo $G$ **actúa** sobre un conjunto $X$ si a cada $g\in G$ y $x\in X$ se les asigna un elemento $g\cdot x\in X$ de modo que $e\cdot x=x$ y $g_1\cdot(g_2\cdot x)=(g_1g_2)\cdot x$. La **órbita** y el **estabilizador** de $x$ son
+$$\operatorname{Orb}(x)=\{g\cdot x:g\in G\},\qquad \operatorname{St}(x)=\{g\in G:g\cdot x=x\}.$$
+Las órbitas forman una partición de $X$, y el **lema de la órbita y el estabilizador** dice que la órbita de $x$ tiene tantos elementos como clases laterales tiene su estabilizador:
+$$|\operatorname{Orb}(x)|=[G:\operatorname{St}(x)].$$
+En efecto, $g_1\cdot x=g_2\cdot x$ si y sólo si $g_2^{-1}g_1\in\operatorname{St}(x)$, es decir, si y sólo si $g_1\operatorname{St}(x)=g_2\operatorname{St}(x)$.
+
+Si $X$ es finito y $x_1,\dots,x_t$ son representantes de las órbitas, uno de cada una, al sumar se obtiene la **ecuación de clases**
+$$|X|=\sum_{i=1}^{t}[G:\operatorname{St}(x_i)].$$
+Un detalle importa: la suma corre sobre **un representante de cada órbita**, no sobre todos los elementos de $X$. Los puntos fijos, cuya órbita tiene un solo elemento, aportan $1$ cada uno; todas las demás órbitas aportan índices mayores que $1$, y por lo tanto divisores de $|G|$ mayores que $1$.
+
+Dos acciones bastan para todo lo que sigue.
+
+**Conjugación.** $G$ actúa sobre sí mismo mediante $g\cdot x=gxg^{-1}$. El estabilizador de $a$ es su centralizador $C_G(a)$ y los puntos fijos forman el centro $Z(G)$:
+$$|G|=|Z(G)|+\sum_i[G:C_G(a_i)],$$
+donde los $a_i$ representan las clases de conjugación con más de un elemento.
+
+**Clases laterales.** Si $H,K\le G$, el subgrupo $H$ actúa sobre el conjunto $G/K$ de clases laterales izquierdas mediante $h\cdot aK=haK$. El estabilizador de $aK$ es $H\cap aKa^{-1}$, y la ecuación de clases queda
+$$[G:K]=\sum_{i=1}^{t}[H:H\cap a_iKa_i^{-1}].$$
+
+## Existencia
+
+Escribamos $|G|=p^m r$ con $p$ primo y $p\nmid r$. Un **$p$-subgrupo de Sylow** es un subgrupo de orden $p^m$, la mayor potencia de $p$ que permite Lagrange; equivalentemente, un subgrupo cuyo orden es potencia de $p$ y cuyo índice no es divisible por $p$. Denotamos por $n_p(G)$ el número de $p$-subgrupos de Sylow de $G$.
 
 ::: {.theorem}
-**Teoremas de Sylow.** Sea $G$ un grupo finito con $|G|=p^am$ y $p\nmid m$.
-
-1. $G$ tiene al menos un $p$-subgrupo de Sylow.
-2. Dos $p$-subgrupos de Sylow cualesquiera son conjugados: si $P$ y $Q$ lo son, existe $g\in G$ con $Q=gPg^{-1}$.
-3. El número $n_p$ de $p$-subgrupos de Sylow cumple $n_p\equiv1\pmod p$ y $n_p\mid m$.
+**Teorema (Sylow I).** Si $p^k$ divide a $|G|$, entonces $G$ tiene un subgrupo de orden $p^k$. En particular, $G$ tiene $p$-subgrupos de Sylow.
 :::
 
-La tercera parte es la que hace el trabajo en los ejemplos: restringe tanto los valores posibles de $n_p$ que a menudo sólo queda $n_p=1$. Y si un $p$-subgrupo de Sylow es único, por la segunda parte es igual a todos sus conjugados, es decir, es **normal**.
+::: {.desplegable titulo="Idea de la demostración"}
+Por inducción sobre $|G|$, con la ecuación de clases de la conjugación. Hay dos casos.
 
-## Todo grupo de orden 15 es cíclico
+Si $p$ no divide a $|Z(G)|$, como $p$ divide a $|G|$, algún índice $[G:C_G(a)]$ de un elemento no central no es divisible por $p$. Entonces toda la potencia $p^k$ divide a $|C_G(a)|$, que es menor que $|G|$, y la hipótesis de inducción da el subgrupo dentro de $C_G(a)$.
 
-Sea $|G|=15=3\cdot5$.
+Si $p$ divide a $|Z(G)|$, el teorema de Cauchy para grupos abelianos da un elemento central $c$ de orden $p$. El subgrupo $\langle c\rangle$ es normal, el cociente $G/\langle c\rangle$ tiene orden $|G|/p$ y, por inducción, un subgrupo de orden $p^{k-1}$; su preimagen en $G$ tiene orden $p^k$.
 
-- $n_3$ divide a $5$ y es $\equiv1\pmod3$. Los divisores de $5$ son $1$ y $5$, y $5\equiv2\pmod3$; así $n_3=1$.
-- $n_5$ divide a $3$ y es $\equiv1\pmod5$. Los divisores de $3$ son $1$ y $3$; así $n_5=1$.
+El caso $k=1$ de este argumento es el **teorema de Cauchy**: si $p$ divide a $|G|$, hay un elemento de orden $p$.
+:::
 
-Hay entonces un único subgrupo $P$ de orden $3$ y uno único $Q$ de orden $5$, ambos normales. Por Lagrange, $P\cap Q=\{e\}$. Si $x\in P$ y $y\in Q$, el conmutador $xyx^{-1}y^{-1}$ está en $Q$ (porque $Q$ es normal) y en $P$ (porque $P$ es normal), así que es $e$: los elementos de $P$ conmutan con los de $Q$. Si $x$ genera $P$ y $y$ genera $Q$, entonces $xy$ tiene orden $15$, y $G$ es cíclico.
+## Un solo teorema para la conjugación y el conteo
 
-El mismo argumento demuestra que si $p<q$ son primos y $p\nmid q-1$, todo grupo de orden $pq$ es cíclico. La hipótesis importa: hay un grupo no abeliano de orden $21=3\cdot7$, porque $3\mid6$.
+Aquí está el corazón de la ruta. Sea $Q$ un $p$-subgrupo de Sylow y sea $H$ un subgrupo cualquiera. Hagamos actuar a $H$ sobre $G/Q$:
+$$r=[G:Q]=\sum_{i=1}^{t}[H:H\cap a_iQa_i^{-1}].$$
+Como $p\nmid r$, **al menos un sumando no es divisible por $p$**. Ese sumando corresponde a un subgrupo $H\cap aQa^{-1}$ cuyo orden es potencia de $p$ (está dentro del conjugado $aQa^{-1}$) y cuyo índice en $H$ no es divisible por $p$: es un $p$-subgrupo de Sylow de $H$.
+
+::: {.theorem}
+**Teorema.** Si $H\le G$ y $Q$ es un $p$-subgrupo de Sylow de $G$, existe $a\in G$ tal que $H\cap aQa^{-1}$ es un $p$-subgrupo de Sylow de $H$.
+:::
+
+Si en lugar de quedarnos con un sumando contamos **todos** los que no son divisibles por $p$, se obtiene más. Las órbitas que no cumplen la condición tienen tamaño múltiplo de $p$, así que, módulo $p$, el número de clases $aQ$ que la cumplen es congruente con $r$. Al pasar de clases laterales a conjugados (cada conjugado $aQa^{-1}$ proviene de exactamente $[N_G(Q):Q]$ clases, donde $N_G(Q)$ es el normalizador, y este número no es divisible por $p$) se llega a:
+
+::: {.theorem}
+**Teorema (versión de conteo).** Sea $\mathcal C$ el conjunto de conjugados de $Q$. Para todo $H\le G$,
+$$\#\{R\in\mathcal C:\ H\cap R \text{ es de Sylow en } H\}\equiv|\mathcal C|\pmod p,$$
+y $|\mathcal C|$ no es divisible por $p$.
+:::
+
+Los otros dos teoremas de Sylow son ahora casos particulares.
+
+**Sylow II.** Si $H$ es un subgrupo cuyo orden es potencia de $p$, su único $p$-subgrupo de Sylow es él mismo, y el teorema da $H\le aQa^{-1}$ para algún $a$: **todo $p$-subgrupo está contenido en un conjugado de $Q$**. Si $H$ es de Sylow, tiene el mismo orden que $aQa^{-1}$ y son iguales: **todos los $p$-subgrupos de Sylow son conjugados**.
+
+**Sylow III.** Por Sylow II, los $p$-subgrupos de Sylow son exactamente los conjugados de $Q$, así que $n_p(G)=|\mathcal C|=[G:N_G(Q)]$, que divide a $[G:Q]=r$. Ahora tomemos $H=Q$ en la versión de conteo: la condición "$Q\cap R$ es de Sylow en $Q$" significa $Q\cap R=Q$, es decir, $R=Q$. Un solo conjugado la cumple, y la congruencia dice $1\equiv n_p(G)\pmod p$.
+
+::: {.theorem}
+**Teorema (Sylow III).** $n_p(G)=[G:N_G(Q)]$, $\ n_p(G)\mid r\ $ y $\ n_p(G)\equiv1\pmod p$.
+:::
+
+Como $n_p(G)=[G:N_G(Q)]$, un $p$-subgrupo de Sylow es normal si y sólo si es el único: $n_p(G)=1$. La misma congruencia, aplicada a un $p$-subgrupo $H$ arbitrario, da algo que no suele aparecer en los textos: **el número de $p$-subgrupos de Sylow que contienen a un $p$-subgrupo dado también es $\equiv1\pmod p$**.
+
+::: {.desplegable titulo="Un ejemplo en S4"}
+En $S_4$, con $p=2$, hay tres $2$-subgrupos de Sylow, grupos diédricos de orden $8$, y los tres contienen al subgrupo $V=\{e,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}$.
+
+- El subgrupo $H=\langle(1\,2)\rangle$ está en uno solo de ellos. Al hacerlo actuar sobre las tres clases de ese Sylow, la ecuación de clases es $3=1+2$.
+- El subgrupo $H=\langle(1\,2)(3\,4)\rangle$ está en los tres, y la ecuación es $3=1+1+1$.
+
+En ambos casos el número de Sylow que contienen a $H$ es impar, como predice la congruencia.
+:::
+
+## Un criterio de normalidad
+
+La acción de $H$ sobre sus propias clases laterales da también un criterio de normalidad que incluye un resultado clásico.
+
+::: {.theorem}
+**Proposición.** Sea $H\le G$ con índice $n=[G:H]$. Si todo primo que divide a $|H|$ es mayor o igual que $n$, entonces $H$ es normal en $G$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Hagamos actuar a $H$ sobre $G/H$:
+$$n=\sum_{i=1}^{t}[H:H\cap a_iHa_i^{-1}].$$
+La clase $H$ es un punto fijo y aporta $1$, así que cada una de las demás órbitas tiene a lo más $n-1$ elementos. Por otro lado, el tamaño de una órbita, $[H:H\cap aHa^{-1}]$, divide a $|H|$. Si fuera mayor que $1$, tendría un divisor primo $q$ que divide a $|H|$ y cumple $q\leq n-1$, contra la hipótesis. Por lo tanto, todas las órbitas tienen un elemento: $H\subseteq aHa^{-1}$ para todo $a$ y, como ambos tienen el mismo orden, $H=aHa^{-1}$.
+:::
+
+El caso clásico: **un subgrupo cuyo índice es el menor primo que divide a $|G|$ es normal**, porque todos los primos que dividen a $|H|$ dividen a $|G|$ y son, por lo tanto, al menos ese índice. Pero el índice no tiene que ser primo: en un grupo de orden $20$, todo subgrupo de orden $5$ es normal, porque su índice es $4\leq5$. Y la cota no se puede debilitar a $n-1$: en $S_3$, el subgrupo $\langle(1\,2)\rangle$ tiene orden $2$ e índice $3$, y no es normal.
+
+## Aplicaciones
+
+**Grupos de orden $pq$.** Sean $p<q$ primos y $|G|=pq$. Un subgrupo $Q$ de orden $q$ existe por Sylow I, y es normal por el criterio anterior, porque su índice es $p$, el menor primo. Si además $p\nmid q-1$, entonces $n_p\in\{1,q\}$ y $n_p\equiv1\pmod p$ obligan a $n_p=1$, y el $p$-subgrupo de Sylow $P$ también es normal. Como $P\cap Q=\{e\}$, el conmutador $xyx^{-1}y^{-1}$ de $x\in P$ y $y\in Q$ está en ambos y es $e$: los elementos de $P$ y $Q$ conmutan. Si $x$ y $y$ son generadores, $xy$ tiene orden $pq$ y **$G$ es cíclico**. Así, todo grupo de orden $15$, $33$ o $35$ es cíclico. La hipótesis importa: hay un grupo no abeliano de orden $21=3\cdot7$, porque $3\mid6$.
+
+**Grupos de orden $p^2q$.** Sean $p\neq q$ primos. Si ni $n_p$ ni $n_q$ fueran $1$, de $n_p\mid q$ saldría $n_p=q$ y, de $q\equiv1\pmod p$, que $q>p$. Entonces $n_q\mid p^2$ y $n_q\equiv1\pmod q$ descartan $n_q=p$ y dejan $n_q=p^2$. Dos subgrupos distintos de orden $q$ sólo comparten la identidad, así que hay $p^2(q-1)$ elementos de orden $q$. Quedan exactamente $p^2$ elementos, y todo $p$-subgrupo de Sylow, de orden $p^2$, tiene que estar formado justamente por ellos: $n_p=1$, una contradicción. **Todo grupo de orden $p^2q$ tiene un subgrupo de Sylow normal**; en particular, no es simple.
+
+## Explore: los valores posibles de $n_p$
+
+Escriba un orden y vea qué valores de $n_p$ permiten las condiciones $n_p\mid r$ y $n_p\equiv1\pmod p$. Cuando sólo queda $n_p=1$, el $p$-subgrupo de Sylow es normal en **cualquier** grupo de ese orden.
+
+```{=html}
+<div class="widget sylow-calc">
+  <label>Orden del grupo: <input type="number" id="sylow-n" min="2" max="100000" value="60"></label>
+  <table class="sylow-tabla"><thead><tr><th>Primo p</th><th>|G| = p<sup>m</sup> · r</th><th>Valores posibles de n<sub>p</sub></th></tr></thead><tbody id="sylow-cuerpo"></tbody></table>
+  <p id="sylow-nota" class="lectura"></p>
+</div>
+<style>
+.sylow-calc input{width:8rem;margin-left:.5rem;padding:.2rem .4rem;font:inherit}
+.sylow-tabla{margin-top:.8rem;border-collapse:collapse;width:100%}
+.sylow-tabla th,.sylow-tabla td{border-bottom:1px solid #d9cdb8;padding:.35rem .5rem;text-align:left}
+.sylow-tabla td.uno{font-weight:600;color:#2f6b5b}
+</style>
+<script>
+(function(){
+  var ent=document.getElementById('sylow-n'),cu=document.getElementById('sylow-cuerpo'),no=document.getElementById('sylow-nota');
+  function factores(n){var f=[],p=2;while(p*p<=n){var m=0;while(n%p===0){n/=p;m++;}if(m)f.push([p,m]);p++;}if(n>1)f.push([n,1]);return f;}
+  function divisores(n){var d=[];for(var i=1;i*i<=n;i++)if(n%i===0){d.push(i);if(i*i!==n)d.push(n/i);}return d.sort(function(a,b){return a-b;});}
+  function act(){
+    var n=Math.floor(Number(ent.value));cu.innerHTML='';
+    if(!(n>=2&&n<=100000)){no.textContent='Escriba un entero entre 2 y 100 000.';return;}
+    var fs=factores(n),normales=[];
+    fs.forEach(function(f){
+      var p=f[0],m=f[1],r=n/Math.pow(p,m),v=divisores(r).filter(function(d){return d%p===1%p;});
+      var tr=document.createElement('tr');
+      [String(p),p+(m>1?String(m).split('').map(function(d){return '⁰¹²³⁴⁵⁶⁷⁸⁹'[d];}).join(''):'')+' · '+r,v.join(', ')].forEach(function(t,i){var td=document.createElement('td');td.textContent=t;if(i===2&&v.length===1)td.className='uno';tr.appendChild(td);});
+      cu.appendChild(tr);if(v.length===1)normales.push(p);
+    });
+    no.textContent=fs.length===1?'El grupo es un p-grupo: es su propio subgrupo de Sylow.':
+      normales.length?'Todo grupo de orden '+n+' tiene un '+normales.join('-, un ')+'-subgrupo de Sylow normal; en particular, no es simple.':
+      'Las condiciones de Sylow no obligan, por sí solas, a que haya un subgrupo de Sylow normal.';
+  }
+  ent.addEventListener('input',act);act();
+})();
+</script>
+```
+
+Pruebe con $15$, $20$, $12$ y $60$. En $60$ las condiciones dejan varias posibilidades para cada primo, y de hecho el grupo alternante $A_5$, de orden $60$, tiene $n_5=6$, $n_3=10$ y $n_2=5$, y es simple: no tiene subgrupos normales propios.
 
 ## Para practicar
 
 ::: {.cuestionario}
 1. ¿Cuántos $5$-subgrupos de Sylow tiene un grupo de orden $20$?
 
-   - [x] Exactamente uno [$n_5$ divide a $4$ y es $\equiv1\pmod5$; sólo $n_5=1$ cumple ambas condiciones.]{.retro}
+   - [x] Exactamente uno [$n_5$ divide a $4$ y es $\equiv1\pmod5$; sólo $n_5=1$ cumple ambas condiciones. También lo da el criterio de normalidad, porque el índice es $4\leq5$.]{.retro}
    - [ ] Uno o cuatro [Cuatro divide a $4$, pero $4\not\equiv1\pmod5$.]{.retro}
    - [ ] No se puede saber sin conocer el grupo [Las condiciones de Sylow bastan en este caso.]{.retro}
 
 2. En un grupo de orden $12$, ¿qué valores puede tomar $n_3$?
 
    - [ ] Sólo $1$ [En $A_4$ hay cuatro subgrupos de orden $3$.]{.retro}
-   - [x] $1$ o $4$ [$n_3$ divide a $4$ y es $\equiv1\pmod3$: los divisores $1,2,4$ dejan sólo $1$ y $4$.]{.retro}
+   - [x] $1$ o $4$ [$n_3$ divide a $4$ y es $\equiv1\pmod3$: de los divisores $1,2,4$ quedan $1$ y $4$.]{.retro}
    - [ ] $1$, $2$ o $4$ [$2\not\equiv1\pmod3$.]{.retro}
 
 3. ¿Es cíclico todo grupo de orden $35$?
 
-   - [x] Sí [$35=5\cdot7$ y $5\nmid6$; el argumento del orden $15$ se aplica sin cambios.]{.retro}
+   - [x] Sí [$35=5\cdot7$ y $5\nmid6$; el argumento para grupos de orden $pq$ se aplica sin cambios.]{.retro}
    - [ ] No, porque $35$ no es primo [Hay órdenes compuestos, como $15$ y $35$, para los que todo grupo es cíclico.]{.retro}
    - [ ] Sólo si es abeliano [Las condiciones de Sylow obligan a que sea abeliano y cíclico.]{.retro}
+
+4. ¿Puede ser simple un grupo de orden $18=2\cdot3^2$?
+
+   - [ ] Sí, si $n_3=4$ [$4$ no divide a $2$.]{.retro}
+   - [x] No [Es de la forma $p^2q$; de hecho, $n_3$ divide a $2$ y es $\equiv1\pmod3$, así que $n_3=1$.]{.retro}
+   - [ ] Depende del grupo [Las condiciones de Sylow bastan.]{.retro}
 :::
 
 ## Referencias
 
-- S. R. Márquez Sosa, J. F. Gómez Brito y J. M. Márquez Bobadilla, *Numbers and Sylow's Theorems*. Preprint, junio de 2019. [doi:10.13140/RG.2.2.29710.64322](https://doi.org/10.13140/RG.2.2.29710.64322). Notas con demostraciones elementales de los teoremas de Sylow, a partir de resultados aritméticos.
-- J. A. Gallian, *Contemporary Abstract Algebra*. Cengage, capítulo 24.
+- S. R. Márquez Sosa, J. F. Gómez Brito y J. M. Márquez Bobadilla, *Numbers and Sylow's Theorems*. Preprint, junio de 2019, revisado en diciembre de 2026. [doi:10.13140/RG.2.2.29710.64322](https://doi.org/10.13140/RG.2.2.29710.64322).
+- J. S. Milne, *Group Theory*, notas de curso. El teorema sobre la intersección $H\cap aQa^{-1}$ aparece como su teorema 5.12.
+- K. Conrad, *The Sylow theorems*, notas expositivas.
