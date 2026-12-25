@@ -17,7 +17,7 @@ La divulgación es algo que me gusta hacer. El canal de YouTube *Matemático An�
 
 Me llama mucho la atención el momento que vive la inteligencia artificial, y lo veo con entusiasmo y con cautela a la vez. Estas herramientas multiplican lo que una persona puede hacer en matemáticas: proponen ideas, ensayan caminos y verifican cálculos a una velocidad que hace poco era impensable. Pero el multiplicador sólo es útil si el otro factor, el humano, es grande. Hay que saber qué preguntar, reconocer qué problemas valen la pena, juzgar si una respuesta es correcta y, sobre todo, entender por qué lo es. Sin una formación sólida, la IA también permite recorrer muy rápido caminos equivocados. Por eso creo que estudiar matemáticas vale la pena hoy más que nunca, y que la comprensión, no sólo la respuesta, sigue siendo lo que hace avanzar la disciplina. También me preocupan la concentración de estas herramientas en pocas manos, la desigualdad en el acceso a ellas y la presión sobre la revisión cuidadosa que exige el trabajo matemático. La docencia, la divulgación y los espacios donde la comunidad conversa y se entiende me parecen ahora más importantes que nunca.
 
-Fuera de las matemáticas, me gusta leer, tocar el piano y, a veces, cocinar.
+Fuera de las matemáticas, me gusta leer, tocar el piano, tomar fotografías y, a veces, cocinar.
 
 Mis intereses académicos, mis publicaciones y mis tesis están en [Actividad académica](actividad.qmd).
 
@@ -34,3 +34,5 @@ Márquez Sosa, S. R. (2026). *Título de la entrada*. Matemático Anónimo. http
 ## Herramientas
 
 Las gráficas interactivas usan [JSXGraph](https://jsxgraph.uni-bayreuth.de/share/). También son útiles [GeoGebra](https://www.geogebra.org) y sus construcciones.
+
+[Sobre mí](rincon/index.qmd){.escondido}

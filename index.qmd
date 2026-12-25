@@ -1,43 +1,70 @@
 ---
-title: "Bienvenidos"
+title: "Matemáticas para mover con las manos"
 pagetitle: "Matemático Anónimo"
 toc: false
 listing:
   id: recientes
-  contents:
-    - "blog/nudos.qmd"
-    - "blog/limite-integral.qmd"
-    - "cursos/calculo-matematicos/4-14-*.qmd"
-    - "cursos/calculo-matematicos/4-6-*.qmd"
-    - "cursos/calculo-matematicos/3-16-*.qmd"
-    - "cursos/calculo-matematicos/2-9-*.qmd"
-    - "cursos/calculo-matematicos/1-5-*.qmd"
-    - "blog/sylow.qmd"
-    - "blog/mezclas.qmd"
-    - "cursos/calculo-qfb/problema-5-arritmia.qmd"
-    - "cursos/calculo-qfb/problema-4-bioequivalencia.qmd"
-    - "cursos/calculo-qfb/problema-2-lidocaina.qmd"
-  sort: false
+  contents: "blog/*.qmd"
+  sort: "date desc"
   type: default
-  fields: [title, description, categories]
-  max-items: 12
-  page-size: 50
+  fields: [date, title, description, categories]
+  max-items: 4
   feed: false
   sort-ui: false
   filter-ui: false
 ---
 
-Este sitio reúne notas de mis cursos de matemáticas: teoría, ejemplos, demostraciones y ejercicios, con gráficas que usted puede modificar. Puede recorrer el material por curso en [Docencia](docencia.qmd) o empezar por alguna de estas entradas.
+Soy Saúl René Márquez Sosa, profesor de matemáticas en el CUCEI de la Universidad de Guadalajara. Este sitio reúne las notas completas de mis cursos y un blog de matemáticas y docencia. Casi todas las páginas tienen gráficas y construcciones que usted puede mover: cambie un parámetro, arrastre un punto, acerque la lupa, y vea qué pasa. Las matemáticas se entienden mejor cuando se les puede dar vuelta.
 
-## Entradas destacadas
+## Cursos
+
+::: {.grid .cursos-portada}
+
+::: {.g-col-12 .g-col-md-4}
+### [Teoría del Cálculo I](cursos/calculo-matematicos/index.qmd)
+
+Licenciatura en Matemáticas. Números reales, límites, continuidad, derivada e integral de Riemann, con demostraciones completas, contraejemplos y ejercicios resueltos.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### [Cálculo para QFB](cursos/calculo-qfb/index.qmd)
+
+Licenciatura en Química Farmacéutico Biológica. El cálculo diferencial e integral a partir de problemas reales de farmacia, química y biología, en 43 entradas con exploraciones.
+:::
+
+::: {.g-col-12 .g-col-md-4}
+### [Geometrías I](cursos/geometria-analitica/index.qmd)
+
+Licenciatura en Matemáticas. El plano construido con álgebra lineal: rectas, cónicas, transformaciones y la clasificación de las curvas de segundo grado.
+:::
+
+:::
+
+## Lo más reciente del blog
 
 ::: {#recientes}
 :::
 
+[Todas las entradas del blog](blog.qmd)
+
+## Para estudiantes
+
+[Galería de gráficas interactivas](galeria.qmd)
+:   Las más de doscientas exploraciones del sitio, en un solo lugar.
+
+[Escriba sus tareas en LaTeX](latex.qmd)
+:   Una guía para empezar con Overleaf, con una plantilla para las tareas.
+
+[La inteligencia artificial en mis cursos](ia-en-los-cursos.qmd)
+:   Cómo usar estas herramientas para aprender más, y no menos.
+
 ## Actividad reciente
 
 25 de diciembre de 2026
-:   Seis [entradas del blog](blog.qmd#category=QFB) para estudiantes de QFB, una [galería de gráficas interactivas](galeria.qmd), lineamientos sobre [la inteligencia artificial en mis cursos](ia-en-los-cursos.qmd) y una página de [erratas](erratas.qmd).
+:   Una [guía de LaTeX y Overleaf](latex.qmd), seis [entradas del blog](blog.qmd#category=QFB) para estudiantes de QFB, la [galería de gráficas interactivas](galeria.qmd), lineamientos sobre [la inteligencia artificial en mis cursos](ia-en-los-cursos.qmd) y una página de [erratas](erratas.qmd).
+
+24 de diciembre de 2026
+:   El curso completo de [Introducción Analítica a las Geometrías I](cursos/geometria-analitica/index.qmd), en 20 entradas, y las notas de [Cálculo para QFB](cursos/calculo-qfb/index.qmd) ampliadas con nuevas exploraciones.
 
 20 de diciembre de 2026
 :   Nuevas entradas en el [Blog](blog.qmd) y soluciones de los ejercicios de [Teoría del Cálculo I](cursos/calculo-matematicos/index.qmd).

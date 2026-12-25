@@ -1,0 +1,88 @@
+---
+title: "¿Hay infinitos más grandes que otros?"
+description: "Los naturales, los pares y los racionales tienen el mismo tamaño; los números reales, no. El argumento diagonal de Cantor, que cabe en una página, y una lista que usted puede intentar completar."
+date: 2026-01-31
+categories: [Análisis, Divulgación]
+---
+
+Hay preguntas que parecen de niños y que resultan profundas. Una de ellas: ¿hay más números naturales que números pares? La respuesta intuitiva es que sí, el doble, porque los pares son sólo la mitad de los naturales. La respuesta de Georg Cantor, a finales del siglo XIX, fue que no: hay exactamente tantos pares como naturales. Y luego dio un paso más audaz, que muchos de sus contemporáneos rechazaron: hay infinitos más grandes que otros.
+
+## Contar sin contar
+
+¿Qué significa que dos conjuntos tengan el mismo tamaño? Para conjuntos finitos, la respuesta obvia es contar sus elementos. Pero hay otra respuesta, más primitiva, que no necesita números: dos conjuntos tienen el mismo tamaño si sus elementos se pueden **emparejar** uno a uno, sin que sobre ni falte ninguno. Un niño que no sabe contar puede saber que hay tantas tazas como platos si pone cada taza sobre un plato.
+
+Cantor tomó esta segunda idea como definición, también para conjuntos infinitos. Los naturales y los pares se emparejan así:
+$$1\leftrightarrow2,\quad2\leftrightarrow4,\quad3\leftrightarrow6,\quad\dots,\quad n\leftrightarrow2n.$$
+Cada natural tiene su par y cada par tiene su natural. Tienen el mismo tamaño, aunque uno esté contenido en el otro. Ésa es justamente la marca de un conjunto infinito: se puede emparejar con una parte propia de sí mismo.
+
+Un conjunto que se puede emparejar con los naturales se llama **numerable**: sus elementos se pueden poner en una lista, primero, segundo, tercero, sin que falte ninguno. Los enteros son numerables: $0,1,-1,2,-2,3,-3,\dots$ Más sorprendente, los racionales también. Se acomodan las fracciones $\frac pq$ en una tabla infinita, con $p$ en las columnas y $q$ en los renglones, y se recorre la tabla en diagonales, saltando las fracciones repetidas. Toda fracción aparece, tarde o temprano, en la lista.
+
+## El argumento diagonal
+
+En este punto uno podría sospechar que todos los conjuntos infinitos son numerables. Cantor demostró en 1891 que no, con un argumento de una elegancia notable.
+
+Piense en las sucesiones infinitas de ceros y unos, como $0110100\dots$ Cada una es, por ejemplo, la expansión binaria de un número entre $0$ y $1$. Suponga que alguien afirma tener una lista con **todas** ellas:
+
+$$\begin{aligned}
+s_1&=\mathbf{0}\,1\,1\,0\,1\,0\,0\,\dots\\
+s_2&=1\,\mathbf{1}\,0\,0\,1\,1\,0\,\dots\\
+s_3&=0\,0\,\mathbf{0}\,1\,1\,0\,1\,\dots\\
+s_4&=1\,0\,1\,\mathbf{1}\,0\,0\,0\,\dots\\
+&\ \ \vdots
+\end{aligned}$$
+
+Construya una sucesión nueva $t$ así: su primer dígito es el contrario del primer dígito de $s_1$; su segundo dígito, el contrario del segundo dígito de $s_2$; y en general, su dígito $n$ es el contrario del dígito $n$ de $s_n$. En el ejemplo, $t=1\,0\,1\,0\,\dots$
+
+La sucesión $t$ no puede estar en la lista. No es $s_1$, porque difiere de ella en el primer dígito. No es $s_2$, porque difiere en el segundo. No es ninguna $s_n$, porque difiere de ella en el dígito $n$. La lista, que pretendía tenerlas todas, deja fuera al menos una. Como el argumento funciona para **cualquier** lista, ninguna lista las contiene todas: el conjunto de sucesiones binarias no es numerable. Por la correspondencia con las expansiones binarias, tampoco lo son los números reales.
+
+## Explore: intente hacer la lista completa
+
+La tabla muestra los primeros dígitos de una lista de sucesiones. Puede cambiar cualquier dígito con un clic, o pedir una lista nueva. Abajo aparece la sucesión diagonal invertida, y la comprobación de que no coincide con ninguna de las sucesiones de la lista.
+
+```{=html}
+<div class="widget diagonal">
+  <canvas id="dg-lienzo" width="760" height="380" role="img" aria-label="Lista de sucesiones binarias con la diagonal resaltada"></canvas>
+  <div class="botones"><button type="button" id="dg-nueva">Otra lista al azar</button></div>
+  <p class="lectura" id="dg-lectura" aria-live="polite"></p>
+</div>
+<style>.diagonal canvas{width:100%;height:auto;display:block;cursor:pointer}.diagonal .botones{margin:.5rem 0}.diagonal button{font:inherit;padding:.35rem .9rem;border:1px solid #5a2a1e;background:#fffdf9;color:#5a2a1e;border-radius:3px;cursor:pointer}.diagonal button:hover,.diagonal button:focus-visible{background:#5a2a1e;color:#fff}</style>
+<script>
+(function(){
+  var c=document.getElementById('dg-lienzo'),cx=c.getContext('2d'),le=document.getElementById('dg-lectura'),W=c.width,H=c.height;
+  var N=10,M=14,lado=36,x0=70,y0=12,s=[];
+  function nueva(){s=[];for(var i=0;i<N;i++){var r=[];for(var j=0;j<M;j++)r.push(Math.random()<0.5?0:1);s.push(r);}dibujar();}
+  function dibujar(){
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);cx.textAlign='center';cx.textBaseline='middle';
+    for(var i=0;i<N;i++){cx.fillStyle='#555';cx.font='14px sans-serif';cx.fillText('s'+(i+1),x0-34,y0+i*28+14);
+      for(var j=0;j<M;j++){var x=x0+j*lado,y=y0+i*28;if(i===j){cx.fillStyle='#f1dfbf';cx.fillRect(x+2,y+2,lado-4,24);}
+        cx.fillStyle=i===j?'#5a2a1e':'#333';cx.font=(i===j?'bold ':'')+'17px monospace';cx.fillText(s[i][j],x+lado/2,y+14);}
+      cx.fillStyle='#999';cx.font='16px sans-serif';cx.fillText('…',x0+M*lado+14,y0+i*28+14);}
+    var yt=y0+N*28+22;cx.fillStyle='#2f6b5b';cx.font='bold 14px sans-serif';cx.fillText('t',x0-34,yt+14);
+    for(var j=0;j<M;j++){var x=x0+j*lado;cx.fillStyle=j<N?'#2f6b5b':'#bbb';cx.font='bold 17px monospace';cx.fillText(j<N?1-s[j][j]:'?',x+lado/2,yt+14);}
+    cx.textAlign='left';
+    var t=[];for(var k=0;k<N;k++)t.push(1-s[k][k]);
+    le.textContent='La sucesión t empieza '+t.join('')+'… y difiere de s₁ en el dígito 1, de s₂ en el dígito 2, y así sucesivamente: no está en la lista. Cambie los dígitos que quiera para incluirla; la diagonal cambia con usted.';
+  }
+  c.addEventListener('click',function(ev){var r=c.getBoundingClientRect(),x=(ev.clientX-r.left)*W/r.width,y=(ev.clientY-r.top)*H/r.height;
+    var j=Math.floor((x-x0)/lado),i=Math.floor((y-y0)/28);if(i>=0&&i<N&&j>=0&&j<M){s[i][j]=1-s[i][j];dibujar();}});
+  document.getElementById('dg-nueva').addEventListener('click',nueva);nueva();
+})();
+</script>
+```
+
+Vale la pena hacer el intento de «arreglar» la lista: copie la sucesión $t$ en uno de los renglones. En cuanto lo hace, la diagonal cambia en ese renglón y la nueva $t$ vuelve a quedar fuera. No es mala suerte, es el teorema: cada intento de completar la lista produce una nueva sucesión que falta.
+
+## Una jerarquía sin fin
+
+El mismo argumento, en una versión más abstracta, demuestra que ningún conjunto se puede emparejar con el conjunto de todos sus subconjuntos. Así, a partir de cualquier infinito se obtiene otro más grande, y luego otro, sin final. Los naturales son el infinito más pequeño; los reales, uno estrictamente mayor.
+
+Queda una pregunta que Cantor no pudo responder: ¿hay algún infinito entre el de los naturales y el de los reales? Su conjetura de que no lo hay, la **hipótesis del continuo**, resultó tener un destino extraño. Kurt Gödel en 1940 y Paul Cohen en 1963 demostraron que no se puede probar ni refutar a partir de los axiomas usuales de la teoría de conjuntos. Es independiente de ellos.
+
+## Por qué importa en análisis
+
+Estas ideas no son una curiosidad. En los cursos de análisis aparecen todo el tiempo: los racionales, aunque son densos en la recta, forman un conjunto numerable y por eso tienen **medida cero**: se pueden cubrir con intervalos cuya longitud total es tan pequeña como se quiera, y eso es lo que permite a la integral de Lebesgue ignorarlos. Que los reales no sean numerables es, en el fondo, otra cara de su completitud, la propiedad que en el curso de Teoría del Cálculo se enuncia como el [axioma del supremo](../cursos/calculo-matematicos/1-5-el-axioma-del-supremo.qmd).
+
+## Para leer más
+
+- G. Cantor, «Über eine elementare Frage der Mannigfaltigkeitslehre», *Jahresbericht der Deutschen Mathematiker-Vereinigung* 1 (1891), 75–78. El artículo del argumento diagonal.
+- J. W. Dauben, *Georg Cantor: His Mathematics and Philosophy of the Infinite*, Princeton University Press, 1990.

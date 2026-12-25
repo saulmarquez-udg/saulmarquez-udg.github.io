@@ -1,0 +1,32 @@
+---
+pagetitle: "Fotografía"
+---
+
+```{=html}
+<nav class="rincon-nav" aria-label="Secciones">
+  <a class="rincon-nombre" href="index.html">Saúl René</a>
+  <a href="fotografia.html">Fotografía</a>
+  <a href="escritos.html">Escritos</a>
+  <a href="proyectos.html">Proyectos</a>
+</nav>
+<h1 class="rincon-titulo">Fotografía</h1>
+```
+
+La fotografía es uno de mis pasatiempos. Aquí irán algunas imágenes, con una nota breve sobre cada una.
+
+*Galería provisional: los marcos se reemplazarán por fotografías.*
+
+```{=html}
+<div class="rincon-galeria">
+  <figure class="ancha"><div class="marco"></div><figcaption>Título pendiente</figcaption></figure>
+  <figure><div class="marco alta"></div><figcaption>Título pendiente</figcaption></figure>
+  <figure><div class="marco"></div><figcaption>Título pendiente</figcaption></figure>
+  <figure><div class="marco"></div><figcaption>Título pendiente</figcaption></figure>
+  <figure><div class="marco alta"></div><figcaption>Título pendiente</figcaption></figure>
+  <figure class="ancha"><div class="marco"></div><figcaption>Título pendiente</figcaption></figure>
+</div>
+```
+
+```{=html}
+<p class="rincon-salida"><a href="../index.html">Volver a Matemático Anónimo</a></p>
+```

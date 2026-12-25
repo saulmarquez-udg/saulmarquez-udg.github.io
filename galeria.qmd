@@ -153,9 +153,12 @@ Cada nota aparece con los nombres de sus exploraciones.
 
 ### Blog
 
+- [¿Hay infinitos más grandes que otros?](blog/tamanos-del-infinito.qmd).
 - [La elipse que se vuelve círculo](blog/elipse.qmd).
+- [Calcular π tirando agujas](blog/aguja-de-buffon.qmd).
 - [¿Se puede meter el límite dentro de la integral?](blog/limite-integral.qmd).
 - [Dos maneras de converger: el orden y la norma](blog/orden-y-norma.qmd).
+- [Uno más un cuarto más un noveno: el problema de Basilea](blog/problema-de-basilea.qmd).
 - [Continua en todas partes, derivable en ninguna](blog/weierstrass.qmd).
 - [La calculadora no acabó con la aritmética](blog/calculadoras.qmd).
 - [Sumar por columnas o por renglones: de Riemann a Lebesgue](blog/riemann-lebesgue.qmd).

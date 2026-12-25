@@ -1,0 +1,28 @@
+---
+pagetitle: "Proyectos"
+---
+
+```{=html}
+<nav class="rincon-nav" aria-label="Secciones">
+  <a class="rincon-nombre" href="index.html">Saúl René</a>
+  <a href="fotografia.html">Fotografía</a>
+  <a href="escritos.html">Escritos</a>
+  <a href="proyectos.html">Proyectos</a>
+</nav>
+<h1 class="rincon-titulo">Proyectos</h1>
+```
+
+Cosas que hago por gusto, fuera de la docencia y la investigación.
+
+Proyecto uno
+:   Descripción pendiente.
+
+Proyecto dos
+:   Descripción pendiente.
+
+Proyecto tres
+:   Descripción pendiente.
+
+```{=html}
+<p class="rincon-salida"><a href="../index.html">Volver a Matemático Anónimo</a></p>
+```

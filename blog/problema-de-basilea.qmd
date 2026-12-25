@@ -1,0 +1,80 @@
+---
+title: "Uno más un cuarto más un noveno: el problema de Basilea"
+description: "La suma de los recíprocos de los cuadrados vale π²/6. Cómo la encontró Euler con un argumento audaz, por qué la serie converge tan despacio, y un truco para acelerarla."
+date: 2026-04-26
+categories: [Análisis, Divulgación]
+---
+
+$$1+\frac14+\frac19+\frac1{16}+\frac1{25}+\cdots=\;?$$
+
+La pregunta parece inocente. La planteó Pietro Mengoli en 1650, y durante casi un siglo resistió a los mejores matemáticos de Europa, entre ellos los hermanos Jakob y Johann Bernoulli, de Basilea, que dieron nombre al problema. Se sabía que la suma es finita, porque los términos decrecen lo bastante rápido, y que es un poco menor que $\frac53$. Pero nadie sabía qué número era. En 1734, un joven Leonhard Euler, alumno de Johann Bernoulli, encontró la respuesta:
+$$\sum_{n=1}^\infty\frac1{n^2}=\frac{\pi^2}6.$$
+
+Otra vez $\pi$ donde no se le espera: en una suma de fracciones de números enteros, sin un solo círculo a la vista.
+
+## Por qué converge, y qué tan despacio
+
+Que la serie converge se ve comparándola con una integral, como en el curso de cálculo. Cada término $\frac1{n^2}$ es menor que el área bajo la curva $\frac1{x^2}$ entre $n-1$ y $n$, así que
+$$\sum_{n=2}^\infty\frac1{n^2}\leq\int_1^\infty\frac{dx}{x^2}=1,$$
+y la suma completa es a lo más $2$.
+
+La misma comparación dice algo menos agradable: lo que falta después de sumar $N$ términos es aproximadamente
+$$\sum_{n=N+1}^\infty\frac1{n^2}\approx\int_N^\infty\frac{dx}{x^2}=\frac1N.$$
+Con cien términos se tienen apenas dos cifras correctas; con un millón, seis. Sumar a mano para adivinar el valor era una tarea desesperante, y Euler, que calculaba como pocos, lo sabía. Por eso, antes de encontrar la fórmula, encontró una manera de **acelerar** la suma: si el error es casi $\frac1N$, basta sumarlo. Con refinamientos de esa idea, que hoy forman la fórmula de Euler y Maclaurin, calculó la suma con veinte cifras, y reconoció en ellas el número $\frac{\pi^2}6=1.6449340668\dots$
+
+## Explore: sumar y corregir
+
+La curva ocre son las sumas parciales $S_N=\sum_{n\leq N}\frac1{n^2}$; la verde, la suma corregida $S_N+\frac1N-\frac1{2N^2}$. La línea punteada es $\frac{\pi^2}6$. El número de términos está en escala logarítmica.
+
+```{=html}
+<div class="widget basilea">
+  <div class="controles">
+    <label class="larga"><span id="bs-et">Número de términos, N = 10</span><input id="bs-k" type="range" min="0" max="60" step="1" value="10" aria-label="Número de términos en escala logarítmica"></label>
+  </div>
+  <canvas id="bs-lienzo" width="760" height="300" role="img" aria-label="Sumas parciales de la serie de los recíprocos de los cuadrados"></canvas>
+  <p class="lectura" id="bs-lectura" aria-live="polite"></p>
+</div>
+<style>.basilea canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var rk=document.getElementById('bs-k'),et=document.getElementById('bs-et'),c=document.getElementById('bs-lienzo'),cx=c.getContext('2d'),le=document.getElementById('bs-lectura');
+  var W=c.width,H=c.height,iz=60,de=20,ar=14,ab=36,Z=Math.PI*Math.PI/6,MAX=1e6,S=[0];
+  for(var n=1;n<=MAX;n++)S.push(S[n-1]+1/(n*n));
+  function X(N){return iz+Math.log10(N)/6*(W-iz-de);} function Y(v){return ar+(1-(v-1)/(1.7-1))*(H-ar-ab);}
+  function dibujar(){
+    var N=Math.round(Math.pow(10,(+rk.value)/10));et.textContent='Número de términos, N = '+N.toLocaleString('es-MX');
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);cx.font='12px sans-serif';
+    [1,1.2,1.4,1.6].forEach(function(v){cx.strokeStyle='#eee6d8';cx.beginPath();cx.moveTo(iz,Y(v));cx.lineTo(W-de,Y(v));cx.stroke();cx.fillStyle='#666';cx.fillText(v.toFixed(1),iz-30,Y(v)+4);});
+    for(var k=0;k<=6;k++){cx.fillStyle='#666';cx.fillText('10'+'⁰¹²³⁴⁵⁶'[k],X(Math.pow(10,k))-8,H-14);}
+    cx.strokeStyle='#5a2a1e';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(iz,Y(Z));cx.lineTo(W-de,Y(Z));cx.stroke();cx.setLineDash([]);
+    function curva(f,col){cx.strokeStyle=col;cx.lineWidth=2.2;cx.beginPath();for(var i=0;i<=400;i++){var m=Math.max(1,Math.round(Math.pow(10,6*i/400)));if(m>N)break;var v=f(m);i?cx.lineTo(X(m),Y(v)):cx.moveTo(X(m),Y(v));}cx.stroke();}
+    curva(function(m){return S[m];},'#c0801a');curva(function(m){return S[m]+1/m-1/(2*m*m);},'#2f6b5b');cx.lineWidth=1;
+    var s=S[N],sc=s+1/N-1/(2*N*N);
+    le.textContent='S_N = '+s.toFixed(10)+'  (error '+(Z-s).toExponential(2)+').   Corregida: '+sc.toFixed(10)+'  (error '+Math.abs(Z-sc).toExponential(2)+').   π²/6 = '+Z.toFixed(10)+'.';
+  }
+  rk.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+Con diez términos, la suma parcial todavía está en $1.55$ y le falta casi una décima para llegar; la suma corregida ya se equivoca sólo en la cuarta cifra decimal. Con mil términos, la suma parcial apenas tiene dos decimales correctos y la corregida, nueve. El término de corrección no cuesta nada y vale por millones de sumandos.
+
+## El argumento de Euler
+
+La demostración que Euler presentó en 1735 es una de las más audaces de la historia, y no era del todo rigurosa. Partió de la función
+$$\frac{\operatorname{sen}x}x=1-\frac{x^2}{6}+\frac{x^4}{120}-\cdots,$$
+que se anula exactamente en $x=\pm\pi,\pm2\pi,\pm3\pi,\dots$ Un polinomio que vale $1$ en el origen y tiene raíces $\pm a_1,\pm a_2,\dots$ se escribe como $\left(1-\frac{x^2}{a_1^2}\right)\left(1-\frac{x^2}{a_2^2}\right)\cdots$ Euler supuso, sin más, que lo mismo vale para esta «serie infinita de potencias»:
+$$\frac{\operatorname{sen}x}x=\left(1-\frac{x^2}{\pi^2}\right)\left(1-\frac{x^2}{4\pi^2}\right)\left(1-\frac{x^2}{9\pi^2}\right)\cdots$$
+Al multiplicar los paréntesis, el coeficiente de $x^2$ es $-\frac1{\pi^2}\left(1+\frac14+\frac19+\cdots\right)$. Comparándolo con el $-\frac16$ de la serie de Taylor,
+$$\frac1{\pi^2}\sum_{n=1}^\infty\frac1{n^2}=\frac16.$$
+
+El paso dudoso es el producto infinito: una función puede tener las mismas raíces que otra y no ser igual a ella; por ejemplo, $e^x\frac{\operatorname{sen}x}x$ tiene las mismas raíces. Euler lo sabía y buscó durante años confirmaciones; la coincidencia con sus veinte cifras numéricas fue la más convincente. La justificación completa llegó un siglo después, con el teorema de factorización de Weierstrass. Hoy hay decenas de demostraciones, entre ellas una muy elegante con series de Fourier y otra con una integral doble.
+
+## Un epílogo probabilístico
+
+El número $\frac6{\pi^2}\approx0.61$, el recíproco de la suma, tiene una interpretación sorprendente: es la probabilidad de que dos enteros elegidos al azar no tengan divisores comunes. La idea es que dos números son ambos pares con probabilidad $\frac14$, ambos múltiplos de $3$ con probabilidad $\frac19$, y así para cada primo; multiplicando las probabilidades de **no** compartir cada primo y usando la factorización en primos, aparece el recíproco de la suma de Basilea. El problema que empezó como un juego con fracciones resultó ser la puerta a la función zeta de Riemann, uno de los objetos centrales de la teoría de números.
+
+## Para leer más
+
+- W. Dunham, *Euler: The Master of Us All*, Mathematical Association of America, 1999. El capítulo 3 cuenta el problema de Basilea.
+- R. Chapman, «Evaluating ζ(2)», notas, Universidad de Exeter. Catorce demostraciones distintas.

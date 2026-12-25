@@ -188,3 +188,42 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 .preguntas h2 { font-size: 1.3rem; margin-top: 0; border-bottom: 0; }
 .preguntas p { font-size: .98rem; }
 .preguntas .giscus { margin-top: 1rem; }
+
+/* Enlace discreto al rincón personal, al final de Acerca de */
+a.escondido { display: block; width: max-content; margin: 4rem 0 0 auto; font-size: .78rem; color: #e2d6bf; text-decoration: none; letter-spacing: .02em; transition: color .4s; }
+a.escondido:hover, a.escondido:focus-visible { color: $marino; }
+
+/* El rincón: un lugar aparte, de noche */
+body.rincon { background: #1f1a17; color: #e8dfd0; }
+body.rincon #quarto-header, body.rincon #quarto-margin-sidebar, body.rincon .nav-footer, body.rincon #quarto-sidebar, body.rincon #title-block-header .quarto-title-meta { display: none; }
+body.rincon #quarto-content { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; grid-template-columns: [screen-start body-start page-start] 1fr [body-end page-end screen-end]; display: block; }
+body.rincon main.content { display: flex; flex-direction: column; padding-top: 3.5rem; padding-bottom: 4rem; }
+body.rincon .rincon-nav { order: -1; display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; align-items: baseline; margin-bottom: 3rem; font-family: $sans; font-size: .95rem; }
+body.rincon .rincon-nav a { color: #a69a88; text-decoration: none; }
+body.rincon .rincon-nav a:hover, body.rincon .rincon-nav a:focus-visible { color: #e8b56a; }
+body.rincon .rincon-nav .rincon-nombre { color: #e8dfd0; font-family: "Crimson Text", Georgia, serif; font-size: 1.35rem; margin-right: auto; }
+body.rincon h1.title { color: #e8dfd0; font-weight: 400; font-size: 2.6rem; letter-spacing: -.01em; }
+body.rincon h2 { color: #e8dfd0; font-weight: 400; border-bottom: 0; margin-top: 2.5rem; }
+body.rincon p, body.rincon dd, body.rincon dt { font-size: 1.12rem; line-height: 1.7; }
+body.rincon a { color: #e8b56a; }
+body.rincon em { color: #a69a88; }
+body.rincon .rincon-galeria { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.2rem; margin: 2rem 0; }
+body.rincon .rincon-galeria figure { margin: 0; }
+body.rincon .rincon-galeria .ancha { grid-column: 1 / -1; }
+body.rincon .rincon-galeria .marco { aspect-ratio: 3 / 2; background: #2a2420; border: 1px solid #3a322c; }
+body.rincon .rincon-galeria .marco.alta { aspect-ratio: 4 / 5; }
+body.rincon .rincon-galeria figcaption { margin-top: .5rem; font-family: $sans; font-size: .85rem; color: #a69a88; }
+body.rincon .rincon-salida { margin-top: 4rem; font-family: $sans; font-size: .85rem; }
+body.rincon .rincon-salida a { color: #a69a88; }
+@media (max-width: 600px) { body.rincon .rincon-galeria { grid-template-columns: 1fr; } body.rincon h1.title { font-size: 2.1rem; } }
+
+/* Portada: los tres cursos */
+.cursos-portada { margin: 1rem 0 2rem; row-gap: 1.5rem; }
+.cursos-portada > div { border-top: 2px solid $marino; padding-top: .7rem; }
+.cursos-portada h3 { margin-top: 0; font-size: 1.15rem; line-height: 1.3; }
+.cursos-portada h3 a { text-decoration: none; }
+.cursos-portada p { font-size: .97rem; margin-bottom: 0; }
+body.rincon #title-block-header { display: none; }
+body.rincon h1.rincon-titulo { color: #e8dfd0; font-weight: 400; font-size: 2.6rem; letter-spacing: -.01em; margin: 0 0 1.5rem; border: 0; }
+@media (max-width: 600px) { body.rincon h1.rincon-titulo { font-size: 2.1rem; } }
+body.rincon .quarto-margin-footer, body.rincon .margin-sidebar, body.rincon .margin-footer-item { display: none !important; }

@@ -1,0 +1,38 @@
+---
+pagetitle: "Sobre mí"
+---
+
+```{=html}
+<nav class="rincon-nav" aria-label="Secciones">
+  <a class="rincon-nombre" href="index.html">Saúl René</a>
+  <a href="fotografia.html">Fotografía</a>
+  <a href="escritos.html">Escritos</a>
+  <a href="proyectos.html">Proyectos</a>
+</nav>
+<h1 class="rincon-titulo">Sobre mí</h1>
+```
+
+Si llegó hasta aquí, es porque buscó un poco. Bienvenido.
+
+Este es un rincón aparte del sitio, sin cursos ni teoremas. Aquí guardo lo que no cabe en una página académica: fotografías, algunos escritos personales y proyectos que hago por gusto.
+
+*Texto provisional. Esta sección se escribirá con calma más adelante.*
+
+## Lo que hay aquí
+
+[Fotografía](fotografia.qmd)
+:   Imágenes que he tomado. Provisional.
+
+[Escritos](escritos.qmd)
+:   Textos no académicos: reflexiones, notas sueltas. Provisional.
+
+[Proyectos](proyectos.qmd)
+:   Cosas que hago fuera del trabajo. Provisional.
+
+## En otros lugares
+
+Enlaces a redes personales, pendientes de agregar.
+
+```{=html}
+<p class="rincon-salida"><a href="../index.html">Volver a Matemático Anónimo</a></p>
+```

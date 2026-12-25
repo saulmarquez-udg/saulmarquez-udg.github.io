@@ -1,0 +1,27 @@
+---
+pagetitle: "Escritos"
+---
+
+```{=html}
+<nav class="rincon-nav" aria-label="Secciones">
+  <a class="rincon-nombre" href="index.html">Saúl René</a>
+  <a href="fotografia.html">Fotografía</a>
+  <a href="escritos.html">Escritos</a>
+  <a href="proyectos.html">Proyectos</a>
+</nav>
+<h1 class="rincon-titulo">Escritos</h1>
+```
+
+Textos que no son de matemáticas, o no del todo.
+
+## Primer escrito
+
+*Texto provisional.* Aquí irá un escrito personal. Este párrafo sólo ocupa el lugar mientras tanto, para ver cómo se lee la página con un texto de cierta extensión: un par de líneas más, sin contenido que importe.
+
+## Segundo escrito
+
+*Texto provisional.* Otro espacio reservado para un texto futuro.
+
+```{=html}
+<p class="rincon-salida"><a href="../index.html">Volver a Matemático Anónimo</a></p>
+```

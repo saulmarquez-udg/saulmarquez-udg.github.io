@@ -1,5 +1,6 @@
 ---
 preguntas: false
+description: "Geometría analítica del plano con las herramientas del álgebra lineal: vectores, rectas, cónicas, transformaciones y la clasificación de las curvas de segundo grado, en 20 entradas con construcciones interactivas."
 title: "Introducción Analítica a las Geometrías I"
 subtitle: "Licenciatura en Matemáticas, CUCEI, Universidad de Guadalajara"
 toc: false
@@ -7,13 +8,20 @@ toc: false
 
 ## Bienvenida
 
-La geometría analítica nació en 1637, cuando Descartes propuso identificar los puntos del plano con parejas de números. Este curso toma esa idea en serio: en lugar de aceptar los postulados de Euclides, **define** el plano como el conjunto de parejas de números reales y **demuestra** los postulados como teoremas, con las herramientas del álgebra lineal. Después estudia las cónicas, primero con sus definiciones métricas y luego con el lenguaje de las transformaciones, siguiendo la idea de Felix Klein: una geometría es el estudio de lo que no cambia bajo un grupo de transformaciones.
+Éste es un curso de geometría analítica para la Licenciatura en Matemáticas. La geometría analítica nació en 1637, cuando Descartes propuso identificar los puntos del plano con parejas de números. El curso toma esa idea en serio: en lugar de aceptar los postulados de Euclides, **define** el plano como el conjunto de parejas de números reales y **demuestra**, con las herramientas del álgebra lineal, los resultados que en la escuela se aceptaban como evidentes. Después estudia las cónicas, primero por sus focos y directrices y luego con el lenguaje de las transformaciones, siguiendo la idea de Felix Klein: una geometría es el estudio de lo que no cambia bajo un grupo de transformaciones.
 
-El curso tiene cuatro unidades. La primera construye el plano euclidiano: vectores, rectas, producto interior, distancias y ángulos. La segunda presenta las cónicas por sus focos y directrices, con sus propiedades de reflexión. La tercera estudia las transformaciones del plano (isometrías, funciones lineales, matrices, transformaciones afines) y sus grupos. La cuarta usa todo lo anterior para clasificar las curvas de segundo grado.
+El curso tiene cuatro unidades:
+
+1. **El plano euclidiano.** Vectores, rectas, producto interior, distancias, ángulos y los teoremas clásicos de concurrencia del triángulo, demostrados con coordenadas.
+2. **Cónicas I.** Círculos, elipses, hipérbolas y parábolas por sus propiedades métricas, sus propiedades de reflexión y la excentricidad.
+3. **Transformaciones.** Isometrías, funciones lineales y matrices, el determinante, las transformaciones afines y sus grupos.
+4. **Cónicas II.** La clasificación de todas las curvas de segundo grado, con lo aprendido en las unidades anteriores.
+
+No se necesita más que el álgebra y la geometría del bachillerato; las herramientas de álgebra lineal se introducen conforme se usan.
 
 ## Notas del curso
 
-Cada entrada desarrolla un tema con definiciones, teoremas, demostraciones, ejemplos resueltos paso a paso y construcciones interactivas: en la mayoría puede arrastrar los puntos con el ratón o con el dedo y ver cómo cambia la figura. Las demostraciones largas y las soluciones de los ejercicios se abren con un clic, para que usted las intente primero.
+Cada entrada desarrolla un tema con definiciones, teoremas, demostraciones, ejemplos resueltos paso a paso, ejercicios y una construcción interactiva: en la mayoría puede arrastrar los puntos con el ratón o con el dedo y ver qué cambia y qué se conserva. Las soluciones de los ejercicios se abren con un clic, para que usted las intente primero. Todas las construcciones están reunidas también en la [galería](../../galeria.qmd).
 
 ### Unidad 1. El plano euclidiano
 

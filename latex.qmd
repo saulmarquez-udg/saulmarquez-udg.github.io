@@ -1,0 +1,352 @@
+---
+title: "Escriba sus tareas en LaTeX"
+subtitle: "Una guía para empezar con Overleaf, desde crear la cuenta hasta su primera fórmula"
+description: "Por qué vale la pena aprender LaTeX, cómo crear una cuenta en Overleaf paso a paso, y todo lo necesario para escribir una tarea, un reporte o una tesis con fórmulas impecables."
+toc: true
+---
+
+Todas las notas de este sitio, todos mis artículos y casi todos los libros y artículos de matemáticas, física, química y estadística que usted va a leer en la carrera están escritos con la misma herramienta: **LaTeX** (se pronuncia «látej» o «la-tec»). Esta guía es una invitación a que usted también la use para sus tareas, reportes de laboratorio y presentaciones. Le aseguro que en un par de semanas no querrá volver a escribir una integral en un procesador de textos.
+
+## Por qué vale la pena
+
+Compare. Para escribir esta fórmula en un procesador de textos hay que abrir el editor de ecuaciones, buscar el símbolo de la integral, colocar los límites, insertar una fracción y acomodar el exponente con el ratón:
+$$\int_0^\infty\frac{x^2}{e^x-1}\,dx=2\,\zeta(3).$$
+En LaTeX se escribe así, sin quitar las manos del teclado:
+
+```latex
+\int_0^\infty \frac{x^2}{e^x - 1}\, dx = 2\,\zeta(3)
+```
+
+Al principio parece más difícil, pero en realidad es más rápido, y el resultado es siempre impecable. Éstas son las razones para aprenderlo:
+
+- **Las fórmulas se ven profesionales.** Es la tipografía de los libros y artículos científicos. Una tarea escrita en LaTeX se lee mejor y da una impresión de cuidado.
+- **Usted escribe el contenido; LaTeX se encarga del formato.** No hay que pelear con márgenes, numeración de ecuaciones ni figuras que se mueven solas. Se dice qué es cada cosa («esto es una sección», «esto es una ecuación») y LaTeX decide cómo se ve.
+- **Escala.** La misma herramienta sirve para una tarea de una página y para una tesis de doscientas, con índice, referencias cruzadas y bibliografía automáticos.
+- **Es gratuito y es el estándar.** Lo usan las revistas científicas, las tesis de posgrado y muchos reportes técnicos. Lo que aprenda ahora le va a servir toda la carrera y después.
+- **Escribir fórmulas ayuda a entenderlas.** Para escribir $\frac{d}{dx}\left(\int_a^x f(t)\,dt\right)$ hay que saber qué es cada pieza. Es una pequeña ventaja inesperada.
+
+## Qué es Overleaf
+
+LaTeX se puede instalar en la computadora, pero la manera más sencilla de empezar es **Overleaf**, un editor en línea. No hay que instalar nada: se escribe en el navegador, el documento se guarda solo en la nube y se puede abrir desde cualquier computadora, incluidas las del centro de cómputo. El plan gratuito basta de sobra para tareas y reportes; tiene un tiempo de compilación limitado y permite invitar a un colaborador por proyecto, lo cual alcanza para trabajar en pareja.
+
+## Paso 1. Crear la cuenta
+
+1. Entre a [overleaf.com](https://www.overleaf.com). Si prefiere la interfaz en español, puede usar [es.overleaf.com](https://es.overleaf.com) o cambiar el idioma más tarde desde la configuración de su cuenta.
+2. Haga clic en **Register** (*Registrarse*), en la esquina superior derecha.
+3. Elija cómo registrarse. Hay tres opciones habituales:
+   - con su **cuenta de Google**, que es lo más rápido;
+   - con su **ORCID**, si ya tiene uno;
+   - con su **correo electrónico** y una contraseña. Le recomiendo usar su correo institucional, para tener separadas las cosas de la escuela.
+4. Si se registró con correo, Overleaf le enviará un mensaje para **confirmar la dirección**. Abra el enlace del mensaje.
+5. Es posible que Overleaf le haga unas preguntas breves sobre su uso (estudiante, área de estudio). Puede contestarlas o saltarlas.
+
+Eso es todo. Al terminar verá su **panel de proyectos**, vacío por ahora.
+
+## Paso 2. Su primer proyecto
+
+1. En el panel, haga clic en **New Project** (*Nuevo proyecto*) y elija **Blank Project** (*Proyecto en blanco*).
+2. Escriba un nombre, por ejemplo `Tarea 1 de cálculo`, y haga clic en **Create** (*Crear*).
+
+Se abre el editor, que tiene tres partes:
+
+- **A la izquierda**, la lista de archivos del proyecto. Por ahora sólo hay uno, `main.tex`. Aquí también se suben imágenes.
+- **En el centro**, el código del documento, que es donde usted escribe.
+- **A la derecha**, el PDF que resulta.
+
+Arriba del PDF está el botón **Recompile** (*Recompilar*). Cada vez que lo presione, Overleaf convierte el código en PDF. También puede usar el atajo `Ctrl` + `S` (`Cmd` + `S` en Mac). Pruebe ahora: cambie el texto del título en el código, recompile y vea cómo cambia el PDF. Acaba de usar LaTeX.
+
+## Paso 3. La estructura de un documento
+
+Borre lo que trae `main.tex` y copie esto:
+
+```latex
+\documentclass[12pt]{article}
+
+% --- Preámbulo: paquetes y datos del documento ---
+\usepackage[spanish]{babel}   % títulos, fechas y guiones en español
+\usepackage{amsmath, amssymb} % fórmulas y símbolos matemáticos
+
+\title{Tarea 1: Límites}
+\author{Su nombre}
+\date{\today}
+
+% --- Cuerpo del documento ---
+\begin{document}
+
+\maketitle
+
+\section{Primer ejercicio}
+
+Hola, mundo. Ésta es mi primera tarea en \LaTeX.
+
+\end{document}
+```
+
+Recompile. Debe ver un título, su nombre, la fecha y una sección numerada.
+
+Todo documento tiene dos partes. El **preámbulo**, antes de `\begin{document}`, dice qué tipo de documento es y qué paquetes se usan; los paquetes agregan funciones, como `amsmath` para las fórmulas. El **cuerpo**, entre `\begin{document}` y `\end{document}`, es lo que aparece en el PDF. Lo que va después de un signo `%` es un comentario: LaTeX lo ignora, y sirve para dejarse notas.
+
+Observe que las instrucciones empiezan con una diagonal invertida, `\`. Se llaman **comandos**: `\section{...}` crea una sección, `\today` escribe la fecha de hoy. Las llaves `{ }` encierran lo que el comando recibe.
+
+## Paso 4. Escribir texto
+
+Lo más importante: **un renglón en blanco separa párrafos**. Un solo salto de línea en el código no hace nada; LaTeX acomoda el texto solo.
+
+```latex
+\section{Introducción}
+Éste es el primer párrafo. Aunque lo escriba
+en varias líneas, saldrá como un solo párrafo.
+
+Éste es el segundo párrafo.
+
+\subsection{Una subsección}
+Texto en \textbf{negritas}, en \emph{cursivas} y en \texttt{máquina de escribir}.
+```
+
+Las listas se hacen así:
+
+```latex
+\begin{itemize}          % lista con viñetas
+  \item Primer punto.
+  \item Segundo punto.
+\end{itemize}
+
+\begin{enumerate}        % lista numerada
+  \item Primer paso.
+  \item Segundo paso.
+\end{enumerate}
+```
+
+Los acentos y la ñ se escriben directamente con el teclado. Algunos caracteres tienen un significado especial en LaTeX y, para escribirlos como texto, se antepone una diagonal: `\%`, `\$`, `\&`, `\#`, `\_`, `\{`, `\}`.
+
+## Paso 5. Fórmulas
+
+Aquí está la magia. Hay dos maneras de escribir matemáticas:
+
+- **En el texto**, entre signos de pesos: `La función $f(x)=x^2$ es par.` produce «La función $f(x)=x^2$ es par.»
+- **Centrada, en su propio renglón**, entre `\[` y `\]`:
+
+```latex
+La fórmula general es
+\[
+  x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}.
+\]
+```
+
+$$x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.$$
+
+Si quiere que la ecuación lleve número para citarla después, use el entorno `equation` con una etiqueta:
+
+```latex
+\begin{equation}\label{eq:cuadratica}
+  ax^2 + bx + c = 0
+\end{equation}
+Las soluciones de \eqref{eq:cuadratica} son...
+```
+
+LaTeX numera la ecuación y escribe el número correcto en `\eqref`, aunque después agregue otras ecuaciones antes.
+
+### Lo esencial, en una tabla
+
+| Escribe | Obtiene |
+|:--|:--:|
+| `x^2`, `x^{10}` | $x^2$, $x^{10}$ |
+| `a_n`, `a_{n+1}` | $a_n$, $a_{n+1}$ |
+| `\frac{a}{b}` | $\frac ab$ |
+| `\sqrt{x}`, `\sqrt[3]{x}` | $\sqrt x$, $\sqrt[3]x$ |
+| `\alpha, \beta, \pi, \theta, \Delta` | $\alpha,\beta,\pi,\theta,\Delta$ |
+| `\sin x`, `\ln x`, `e^{-kt}` | $\sin x$, $\ln x$, $e^{-kt}$ |
+| `\lim_{x \to 0} \frac{\sin x}{x}` | $\lim_{x\to0}\frac{\sin x}x$ |
+| `\sum_{n=1}^{\infty} \frac{1}{n^2}` | $\sum_{n=1}^\infty\frac1{n^2}$ |
+| `\int_a^b f(x)\, dx` | $\int_a^bf(x)\,dx$ |
+| `f'(x)`, `\frac{dy}{dx}` | $f'(x)$, $\frac{dy}{dx}$ |
+| `\leq, \geq, \neq, \approx` | $\leq,\geq,\neq,\approx$ |
+| `\in, \subseteq, \mathbb{R}` | $\in,\subseteq,\mathbb R$ |
+| `\to, \infty, \pm, \cdot` | $\to,\infty,\pm,\cdot$ |
+| `\left( \frac{a}{b} \right)` | $\left(\frac ab\right)$ |
+
+Dos detalles que distinguen un documento cuidado:
+
+- Las funciones conocidas llevan diagonal: `\sin x` produce $\sin x$, mientras que `sin x` produce $sin x$, que se lee como el producto de $s$, $i$, $n$ y $x$.
+- `\left(` y `\right)` hacen que los paréntesis crezcan con lo que encierran.
+
+### Varias líneas alineadas
+
+Para un cálculo de varios pasos, el entorno `align*` alinea los signos de igual en la posición marcada con `&`. Cada renglón termina con `\\`:
+
+```latex
+\begin{align*}
+  \int_0^1 x\,e^{x}\,dx &= \Big[x\,e^{x}\Big]_0^1 - \int_0^1 e^{x}\,dx \\
+                        &= e - (e - 1) \\
+                        &= 1.
+\end{align*}
+```
+
+$$\begin{aligned}
+\int_0^1x\,e^x\,dx&=\Big[x\,e^x\Big]_0^1-\int_0^1e^x\,dx\\
+&=e-(e-1)\\
+&=1.
+\end{aligned}$$
+
+### Funciones por partes y matrices
+
+```latex
+\[
+  |x| = \begin{cases}
+          x  & \text{si } x \geq 0, \\
+          -x & \text{si } x < 0,
+        \end{cases}
+  \qquad
+  A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}.
+\]
+```
+
+$$|x|=\begin{cases}x&\text{si }x\geq0,\\-x&\text{si }x<0,\end{cases}\qquad A=\begin{pmatrix}1&2\\3&4\end{pmatrix}.$$
+
+## Pruebe aquí mismo
+
+Escriba una fórmula en el recuadro, con la misma sintaxis que usaría en Overleaf, y vea el resultado al instante. Empiece por modificar la del ejemplo.
+
+```{=html}
+<div class="widget probador">
+  <label for="pr-codigo">Código de la fórmula</label>
+  <textarea id="pr-codigo" rows="3" spellcheck="false">\lim_{h \to 0} \frac{f(x+h) - f(x)}{h} = f'(x)</textarea>
+  <div class="botones">
+    <button type="button" data-f="\int_0^{\infty} e^{-x^2}\, dx = \frac{\sqrt{\pi}}{2}">Una integral</button>
+    <button type="button" data-f="C(t) = \frac{D}{V}\, e^{-kt}, \qquad t_{1/2} = \frac{\ln 2}{k}">Farmacocinética</button>
+    <button type="button" data-f="\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}">Una serie</button>
+    <button type="button" data-f="\begin{pmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{pmatrix}">Una matriz</button>
+  </div>
+  <div id="pr-resultado" class="probador-resultado" aria-live="polite"></div>
+</div>
+<style>.probador label{display:block;font-size:.9rem;margin-bottom:.3rem}.probador textarea{width:100%;font-family:SFMono-Regular,Menlo,Consolas,monospace;font-size:.95rem;padding:.6rem;border:1px solid #d8ccb4;border-radius:3px;background:#fff;resize:vertical}.probador .botones{margin:.5rem 0}.probador button{font:inherit;font-size:.88rem;padding:.25rem .7rem;margin:0 .3rem .3rem 0;border:1px solid #5a2a1e;background:#fffdf9;color:#5a2a1e;border-radius:3px;cursor:pointer}.probador button:hover,.probador button:focus-visible{background:#5a2a1e;color:#fff}.probador-resultado{min-height:4.5rem;padding:.6rem 1rem;background:#fffdf9;border:1px solid #eee6d8;overflow-x:auto}</style>
+<script>
+(function(){
+  var ta=document.getElementById('pr-codigo'),out=document.getElementById('pr-resultado'),t=null;
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function pintar(){
+    var M=window.MathJax;
+    if(!M||!M.typesetPromise){out.textContent='Cargando el visor de fórmulas...';setTimeout(pintar,400);return;}
+    if(M.typesetClear)M.typesetClear([out]);
+    out.innerHTML='\\['+esc(ta.value)+'\\]';
+    M.typesetPromise([out]).catch(function(){out.textContent='No se pudo interpretar la fórmula. Revise las llaves y los comandos.';});
+  }
+  ta.addEventListener('input',function(){clearTimeout(t);t=setTimeout(pintar,250);});
+  document.querySelectorAll('.probador button[data-f]').forEach(function(b){b.addEventListener('click',function(){ta.value=b.getAttribute('data-f');pintar();});});
+  pintar();
+})();
+</script>
+```
+
+Si escribe un comando que no existe o deja una llave sin cerrar, el resultado se marca en rojo: es exactamente lo que pasa en Overleaf, y aprender a encontrar ese tipo de error es parte del oficio.
+
+## Paso 6. Imágenes y tablas
+
+Para incluir una imagen, por ejemplo una gráfica o una foto de su montaje de laboratorio:
+
+1. En el panel de archivos, haga clic en el ícono de **subir** (*Upload*) y suba la imagen, digamos `grafica.png`.
+2. Agregue `\usepackage{graphicx}` en el preámbulo.
+3. En el lugar donde quiere la imagen, escriba:
+
+```latex
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.7\textwidth]{grafica.png}
+  \caption{Concentración del fármaco contra el tiempo.}
+  \label{fig:concentracion}
+\end{figure}
+
+Como se ve en la figura~\ref{fig:concentracion}, ...
+```
+
+LaTeX numera la figura y escribe el número en `\ref`. Una tabla sencilla, como la de los datos de una práctica, se hace con `tabular`; las columnas se separan con `&` y los renglones terminan con `\\`:
+
+```latex
+\begin{table}[h]
+  \centering
+  \begin{tabular}{ccc}
+    \hline
+    $t$ (h) & $C$ (mg/L) & $\ln C$ \\
+    \hline
+    1 & 15.1 & 2.71 \\
+    2 & 12.3 & 2.51 \\
+    4 &  8.2 & 2.10 \\
+    \hline
+  \end{tabular}
+  \caption{Concentraciones medidas.}
+\end{table}
+```
+
+Las letras `ccc` indican tres columnas centradas; `l` y `r` las alinean a la izquierda o a la derecha.
+
+## Cuando algo sale mal
+
+Los errores son normales, sobre todo al principio. Cuando hay uno, Overleaf muestra un aviso rojo junto al botón de recompilar, con el número de línea. Los más comunes son:
+
+- **Una llave sin cerrar.** Cada `{` necesita su `}`, y cada `\begin{...}` su `\end{...}`.
+- **Matemáticas fuera de los signos de pesos.** Si escribe `x^2` en el texto, sin `$`, LaTeX protesta con un mensaje que dice *Missing $ inserted*.
+- **Un comando mal escrito.** `\frac` funciona; `\farc` no. El mensaje dice *Undefined control sequence* y marca la línea.
+- **Un paquete que falta.** Si usa `\mathbb{R}` sin `amssymb`, o `\includegraphics` sin `graphicx`.
+
+Un buen hábito es recompilar seguido. Si recompila cada pocas líneas, cuando aparezca un error sabrá que está en lo último que escribió.
+
+## Una plantilla para sus tareas
+
+Esta plantilla tiene todo lo necesario para una tarea de cálculo. Cópiela en un proyecto nuevo, cambie los datos y empiece a escribir. Las soluciones se ven ordenadas y cada ejercicio queda claramente separado.
+
+```latex
+\documentclass[11pt]{article}
+\usepackage[spanish]{babel}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+
+\newtheorem*{ejercicio}{Ejercicio}
+
+\title{Cálculo: Tarea 3}
+\author{Nombre Apellido \\ Código 000000000}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{ejercicio}[1]
+Calcule $\displaystyle\lim_{x \to 0} \frac{1 - \cos x}{x^2}$.
+\end{ejercicio}
+
+\begin{proof}[Solución]
+Multiplicando por el conjugado,
+\begin{align*}
+  \frac{1 - \cos x}{x^2}
+    &= \frac{1 - \cos^2 x}{x^2 (1 + \cos x)}
+     = \left(\frac{\sin x}{x}\right)^2 \frac{1}{1 + \cos x}
+     \xrightarrow[x \to 0]{} 1 \cdot \frac{1}{2} = \frac{1}{2}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{ejercicio}[2]
+Enunciado del segundo ejercicio.
+\end{ejercicio}
+
+\begin{proof}[Solución]
+Su solución aquí.
+\end{proof}
+
+\end{document}
+```
+
+Para entregar, descargue el PDF con el botón de descarga, arriba del visor, y súbalo a la plataforma del curso.
+
+## Ventajas que descubrirá después
+
+- **Trabajo en equipo.** Con el botón **Share** (*Compartir*) puede invitar a un compañero a editar el mismo documento al mismo tiempo, útil para los reportes de laboratorio en pareja.
+- **Plantillas.** En la galería de Overleaf hay plantillas para reportes, presentaciones con `beamer`, carteles y tesis, incluidas las de muchas universidades.
+- **Buscar un símbolo por su dibujo.** En [Detexify](https://detexify.kirelabs.org/classify.html) dibuja el símbolo con el ratón y le dice cómo se escribe.
+- **Documentación.** La [documentación de Overleaf](https://www.overleaf.com/learn) tiene guías claras sobre cada tema, desde lo más básico hasta la bibliografía con BibTeX.
+- **Ayuda con la inteligencia artificial.** Las herramientas de inteligencia artificial escriben LaTeX con soltura y pueden ayudarle a encontrar un error o recordar un comando. Úselas como apoyo, y revise lo que le proponen; la página sobre [la IA en mis cursos](ia-en-los-cursos.qmd) explica cómo me gustaría que las usara.
+
+## Un reto para empezar
+
+Le propongo esto: escriba en LaTeX su próxima tarea, aunque sea una sola página. La primera vez le tomará más tiempo que a mano; la segunda, menos; para la cuarta será más rápido que cualquier otra herramienta, y el resultado se verá como un artículo de verdad. Si se atora, tráigame el código a la asesoría y lo revisamos juntos.
+
+Escribir bien las matemáticas es parte de entenderlas y de comunicarlas. LaTeX es la herramienta con la que se ha escrito la ciencia de los últimos cuarenta años. Vale mucho la pena que también sea la suya.

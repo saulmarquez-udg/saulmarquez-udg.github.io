@@ -32,6 +32,11 @@ function Pandoc(doc)
       '<script data-goatcounter="https://' .. gc .. '.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>')
   end
 
+  local oc = m['oculta']
+  if (oc == true or texto(oc) == 'true') and quarto and quarto.doc then
+    quarto.doc.include_text('in-header', '<meta name="robots" content="noindex, nofollow">')
+  end
+
   local p = m['preguntas']
   if not (p == true or texto(p) == 'true') then return doc end
 

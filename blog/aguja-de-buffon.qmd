@@ -1,0 +1,77 @@
+---
+title: "Calcular π tirando agujas"
+description: "En 1777, el conde de Buffon calculó la probabilidad de que una aguja lanzada al azar cruce una raya del piso. La respuesta contiene a π, y eso convierte un juego en un experimento, y en una lección sobre lo lento que converge el azar."
+date: 2026-03-01
+categories: [Estadística, Divulgación]
+---
+
+Tome un piso de duela, con rayas paralelas separadas por una distancia $d$, y una aguja de longitud $\ell\leq d$. Lance la aguja al azar muchas veces y cuente cuántas veces cruza una raya. El naturalista Georges-Louis Leclerc, conde de Buffon, planteó el problema en el siglo XVIII y lo publicó resuelto en 1777. La respuesta es inesperada: la probabilidad de cruzar es
+$$P=\frac{2\ell}{\pi d}.$$
+Aparece $\pi$, aunque no hay ningún círculo a la vista. Y si aparece $\pi$ en la probabilidad, se puede despejar: lanzando agujas se puede estimar $\pi$.
+
+## De dónde sale
+
+La posición de la aguja queda determinada por dos números: la distancia $x$ de su centro a la raya más cercana, entre $0$ y $\frac d2$, y el ángulo agudo $\theta$ que forma con las rayas, entre $0$ y $\frac\pi2$. «Al azar» significa que los dos son uniformes e independientes.
+
+La aguja cruza la raya cuando la mitad de su proyección vertical alcanza a la raya, es decir, cuando
+$$x\leq\frac\ell2\operatorname{sen}\theta.$$
+
+En el rectángulo $\left[0,\frac\pi2\right]\times\left[0,\frac d2\right]$ de los posibles valores de $(\theta,x)$, los lanzamientos que cruzan forman la región bajo la curva $x=\frac\ell2\operatorname{sen}\theta$. La probabilidad es el cociente de las áreas, y el área bajo la curva es una integral del curso de cálculo:
+$$P=\frac{\displaystyle\int_0^{\pi/2}\frac\ell2\operatorname{sen}\theta\,d\theta}{\dfrac\pi2\cdot\dfrac d2}=\frac{\dfrac\ell2}{\dfrac{\pi d}4}=\frac{2\ell}{\pi d}.$$
+
+La $\pi$ viene del ángulo: los giros de la aguja recorren medio círculo, y el promedio de $\operatorname{sen}\theta$ sobre ese recorrido es $\frac2\pi$.
+
+## Explore: lance agujas
+
+En la simulación la aguja mide lo mismo que la separación entre rayas, $\ell=d$, así que la probabilidad de cruzar es $\frac2\pi\approx0.6366$. Si de $n$ agujas cruzan $c$, la estimación es $\hat\pi=\frac{2n}{c}$. Las agujas que cruzan aparecen en verde.
+
+```{=html}
+<div class="widget buffon">
+  <canvas id="bf-lienzo" width="760" height="340" role="img" aria-label="Piso con rayas y agujas lanzadas al azar"></canvas>
+  <div class="botones"><button type="button" data-n="1">Lanzar 1</button> <button type="button" data-n="10">Lanzar 10</button> <button type="button" data-n="100">Lanzar 100</button> <button type="button" data-n="1000">Lanzar 1000</button> <button type="button" id="bf-rein">Empezar de nuevo</button></div>
+  <canvas id="bf-traza" width="760" height="170" role="img" aria-label="Estimación de pi según el número de agujas"></canvas>
+  <p class="lectura" id="bf-lectura" aria-live="polite"></p>
+</div>
+<style>.buffon canvas{width:100%;height:auto;display:block}.buffon .botones{margin:.5rem 0}.buffon button{font:inherit;padding:.3rem .8rem;margin:0 .2rem .3rem 0;border:1px solid #5a2a1e;background:#fffdf9;color:#5a2a1e;border-radius:3px;cursor:pointer}.buffon button:hover,.buffon button:focus-visible{background:#5a2a1e;color:#fff}</style>
+<script>
+(function(){
+  var c=document.getElementById('bf-lienzo'),cx=c.getContext('2d'),t=document.getElementById('bf-traza'),tx=t.getContext('2d'),le=document.getElementById('bf-lectura');
+  var W=c.width,H=c.height,d=68,L=68,n=0,cr=0,hist=[],agujas=[];
+  function piso(){cx.fillStyle='#fbf3e4';cx.fillRect(0,0,W,H);cx.strokeStyle='#b08c5a';cx.lineWidth=2;for(var y=d/2;y<H;y+=d){cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke();}}
+  function lanzar(k){for(var i=0;i<k;i++){var x=Math.random()*W,y=Math.random()*H,th=Math.random()*Math.PI;
+      var y1=y-L/2*Math.sin(th),y2=y+L/2*Math.sin(th),a=Math.floor((y1-d/2)/d),b=Math.floor((y2-d/2)/d),cruza=a!==b;
+      n++;if(cruza)cr++;agujas.push([x,y,th,cruza]);if(agujas.length>1500)agujas.shift();if(cr>0)hist.push([n,2*n/cr]);}
+    dibujar();}
+  function dibujar(){piso();cx.lineWidth=1.6;agujas.forEach(function(a){cx.strokeStyle=a[3]?'#2f6b5b':'#8b3a2b';cx.beginPath();cx.moveTo(a[0]-L/2*Math.cos(a[2]),a[1]-L/2*Math.sin(a[2]));cx.lineTo(a[0]+L/2*Math.cos(a[2]),a[1]+L/2*Math.sin(a[2]));cx.stroke();});
+    var TW=t.width,TH=t.height,iz=50,lo=2.6,hi=3.8;tx.fillStyle='#fffdf9';tx.fillRect(0,0,TW,TH);tx.font='12px sans-serif';
+    function Y(v){return 10+(1-(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo))*(TH-34);}
+    [2.8,3.2,3.6].forEach(function(v){tx.fillStyle='#777';tx.fillText(v.toFixed(1),12,Y(v)+4);});
+    tx.strokeStyle='#5a2a1e';tx.setLineDash([5,4]);tx.beginPath();tx.moveTo(iz,Y(Math.PI));tx.lineTo(TW-10,Y(Math.PI));tx.stroke();tx.setLineDash([]);tx.fillStyle='#5a2a1e';tx.fillText('π',TW-22,Y(Math.PI)-5);
+    if(hist.length){var N=Math.max(10,n);function X(m){return iz+Math.log(m)/Math.log(N)*(TW-iz-20);}
+      tx.strokeStyle='#c0801a';tx.lineWidth=1.6;tx.beginPath();var paso=Math.max(1,Math.floor(hist.length/1500));
+      for(var i=0;i<hist.length;i+=paso){var h=hist[i];i?tx.lineTo(X(h[0]),Y(h[1])):tx.moveTo(X(h[0]),Y(h[1]));}tx.stroke();
+      tx.fillStyle='#777';tx.fillText('número de agujas (escala logarítmica), hasta '+n.toLocaleString('es-MX'),iz,TH-8);}
+    le.textContent=n?('Agujas lanzadas: '+n.toLocaleString('es-MX')+'. Cruzaron: '+cr.toLocaleString('es-MX')+'. Estimación: π ≈ '+(cr?(2*n/cr).toFixed(4):'sin dato')+(cr?', con un error de '+Math.abs(2*n/cr-Math.PI).toFixed(4)+'.':'.')):'Lance algunas agujas.';}
+  document.querySelectorAll('.buffon button[data-n]').forEach(function(bt){bt.addEventListener('click',function(){lanzar(+bt.getAttribute('data-n'));});});
+  document.getElementById('bf-rein').addEventListener('click',function(){n=0;cr=0;hist=[];agujas=[];dibujar();});
+  dibujar();
+})();
+</script>
+```
+
+Después de unas cuantas decenas de agujas la estimación todavía brinca mucho. Con mil agujas suele quedar a menos de una décima de $\pi$, y con diez mil, a dos o tres centésimas. La gráfica inferior, con el número de agujas en escala logarítmica, muestra cómo se va asentando la estimación, cada vez más despacio.
+
+## Lo lento que converge el azar
+
+Esa lentitud no es un defecto de la simulación, sino una ley general. El número de cruces sigue una distribución binomial, y el error típico de la proporción observada es del orden de $\frac1{\sqrt n}$. Para ganar **una** cifra decimal correcta hay que multiplicar el número de lanzamientos por cien. Para obtener seis cifras decimales de $\pi$ harían falta decenas de billones de agujas.
+
+Por eso desconfían los historiadores de un experimento famoso. En 1901, el matemático italiano Mario Lazzarini informó haber lanzado $3408$ agujas y obtenido $\pi\approx3.1415929$, seis cifras correctas. Con ese número de lanzamientos, lo esperable es acertar una o dos. El análisis posterior sugiere que el número de lanzamientos se eligió para que saliera la conocida aproximación $\frac{355}{113}$, y que el experimento se detuvo en el momento oportuno.
+
+## Del juego al método
+
+La aguja de Buffon es el antepasado de los **métodos de Monte Carlo**: estimar una cantidad difícil de calcular simulando un experimento aleatorio cuyo resultado promedio es esa cantidad. Se usan hoy para calcular integrales en muchas dimensiones, para simular el transporte de partículas en física, para valuar instrumentos financieros y, en la estadística bayesiana que estudio en el doctorado, para explorar distribuciones a posteriori que no tienen fórmula. La regla del $\frac1{\sqrt n}$ los acompaña siempre: son lentos, pero su lentitud no depende de la dimensión del problema, y por eso ganan cuando las demás técnicas fracasan.
+
+## Para leer más
+
+- G.-L. Leclerc, conde de Buffon, *Essai d'arithmétique morale*, en el suplemento a la *Histoire naturelle*, tomo IV, 1777.
+- L. Badger, «Lazzarini's lucky approximation of π», *Mathematics Magazine* 67 (1994), 83–91.

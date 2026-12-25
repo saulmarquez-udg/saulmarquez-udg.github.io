@@ -1,0 +1,42 @@
+---
+title: "Equivocarse es parte del oficio"
+description: "Una demostración del teorema de los cuatro colores que fue aceptada durante once años, un hueco en la prueba de Wiles que tardó un año en cerrarse. Lo que los errores de los grandes enseñan sobre cómo se hacen las matemáticas, y sobre cómo se aprenden."
+date: 2026-05-24
+categories: [Docencia, Divulgación]
+---
+
+Cuando devuelvo un examen, muchos estudiantes miran primero la calificación y después guardan la hoja sin leer los comentarios. Lo entiendo: un error duele, y nadie tiene ganas de volver sobre lo que salió mal. Pero me gustaría convencerlos de que en matemáticas el error no es lo contrario del conocimiento. Es una de las formas en que se produce.
+
+## Dos historias
+
+En 1879, el abogado y matemático Alfred Kempe publicó una demostración de que todo mapa se puede colorear con cuatro colores sin que dos regiones vecinas compartan color. La demostración fue aceptada por la comunidad durante once años. En 1890, Percy Heawood encontró un error en un paso del argumento: un caso que Kempe creyó haber resuelto no estaba resuelto. El teorema volvió a ser conjetura y siguió siéndolo hasta 1976. Lo interesante es lo que quedó: las ideas de Kempe, sus «cadenas» de dos colores, fueron la base de la demostración definitiva, y Heawood, con ellas mismas, demostró que cinco colores siempre bastan.
+
+En junio de 1993, Andrew Wiles anunció en Cambridge la demostración del último teorema de Fermat, un problema abierto desde el siglo XVII. Durante la revisión, uno de los árbitros encontró un hueco en una parte crucial del argumento. Wiles pasó más de un año tratando de repararlo, con la ayuda de su antiguo alumno Richard Taylor, y en septiembre de 1994 encontró la manera, combinando un método que había abandonado años antes con el que estaba usando. La demostración corregida se publicó en 1995.
+
+## Lo que muestran
+
+Las dos historias tienen algo en común: el error fue encontrado por otra persona que leyó con cuidado. La revisión por pares, a pesar de sus defectos, es la manera que tiene la comunidad matemática de equivocarse en público y corregirse.
+
+Y en las dos el error fue productivo. Imre Lakatos, en su libro *Pruebas y refutaciones*, describió las matemáticas como un diálogo entre conjeturas, demostraciones y contraejemplos: se propone un teorema, se encuentra un caso en que falla, y en lugar de abandonarlo se precisan las definiciones o las hipótesis hasta que el teorema y su demostración quedan más claros que antes. Muchas de las definiciones que hoy aprendemos en los cursos, como la de continuidad o la de convergencia uniforme, tienen detrás una historia de teoremas «demostrados» que resultaron falsos.
+
+## En el salón de clases
+
+Si los mejores matemáticos se equivocan, con más razón quienes empiezan. Lo que distingue a alguien que aprende bien no es que no se equivoque, sino lo que hace con el error.
+
+**Buscar el paso exacto.** «Me salió mal» no es un diagnóstico. Entre el enunciado y la respuesta hay una cadena de pasos, y casi siempre el error está en uno solo. Encontrarlo enseña más que rehacer el ejercicio desde cero, porque obliga a revisar cada paso y preguntarse si está justificado.
+
+**Clasificar el error.** No es lo mismo un descuido aritmético que usar un teorema sin verificar sus hipótesis, o no haber entendido una definición. El primero se corrige con atención; los otros dos piden volver a la teoría.
+
+**Comprobar con un caso.** Un resultado general se puede probar con un ejemplo sencillo. Si la fórmula que obtuvo para la derivada da un valor absurdo en $x=0$, algo está mal, y el ejemplo suele indicar dónde.
+
+**Decirlo en voz alta.** En clase valoro mucho que alguien diga «no entiendo este paso» o «creo que aquí hay un error». Casi siempre hay otras diez personas con la misma duda, y a veces el error es mío. Un salón donde nadie se atreve a equivocarse en público es un salón donde se aprende poco.
+
+## Lo que le pido
+
+La próxima vez que reciba un examen o una tarea corregida, le pido que lea los comentarios y busque, para cada error, el paso exacto en que se equivocó. Si no lo encuentra, venga a preguntarme. Ese rato vale más que muchas horas de ejercicios nuevos, y es, en pequeño, lo mismo que hicieron Heawood con Kempe y Wiles con su propia demostración.
+
+## Para leer más
+
+- I. Lakatos, *Pruebas y refutaciones: la lógica del descubrimiento matemático*, Alianza Editorial, 1978.
+- S. Singh, *El enigma de Fermat*, Planeta, 1998. La historia de Wiles, contada para el público general.
+- R. Wilson, *Four Colors Suffice: How the Map Problem Was Solved*, Princeton University Press, 2002.

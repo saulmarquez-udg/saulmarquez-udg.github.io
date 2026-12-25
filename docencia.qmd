@@ -11,7 +11,7 @@ Aquí están organizadas las páginas de los cursos que imparto en el CUCEI de l
 :   Números reales, límites, continuidad, derivada e integral de Riemann, con demostraciones y contraejemplos.
 
 [Introducción Analítica a las Geometrías I](cursos/geometria-analitica/index.qmd)
-:   Vectores en el plano, rectas, producto interior, cónicas, transformaciones y la clasificación de las curvas cuadráticas, en 20 entradas con construcciones que se pueden arrastrar.
+:   La geometría del plano construida con las herramientas del álgebra lineal: vectores, rectas, producto interior, cónicas, transformaciones y la clasificación de las curvas de segundo grado. Veinte entradas con construcciones que se pueden arrastrar.
 
 ## Licenciatura en Química Farmacéutico Biológica
 
@@ -22,6 +22,9 @@ Aquí están organizadas las páginas de los cursos que imparto en el CUCEI de l
 
 [Galería de gráficas interactivas](galeria.qmd)
 :   Todas las exploraciones de los cursos en un solo lugar, para repasar o para encontrar una gráfica que vio en clase.
+
+[Escriba sus tareas en LaTeX](latex.qmd)
+:   Una guía para empezar con Overleaf: cómo crear la cuenta, escribir un documento y redactar fórmulas, con una plantilla para las tareas.
 
 [La inteligencia artificial en mis cursos](ia-en-los-cursos.qmd)
 :   Qué usos de estas herramientas recomiendo, cuáles no, y cómo declarar su uso en las tareas.

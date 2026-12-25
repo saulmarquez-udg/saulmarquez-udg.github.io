@@ -1,0 +1,43 @@
+---
+title: "Leer matemáticas con lápiz"
+description: "Un libro de matemáticas no se lee como una novela. Algunas costumbres que me ayudaron a leer textos difíciles, y que recomiendo a mis estudiantes desde el primer semestre."
+date: 2026-06-28
+categories: [Docencia]
+---
+
+En el primer semestre de la licenciatura, una de las sorpresas más comunes es descubrir que una página de un libro de cálculo puede tomar una hora. Uno lee las palabras, entiende cada una, llega al final del párrafo y no sabe qué acaba de leer. La reacción natural es pensar que el problema es de uno. Casi nunca lo es: es que los textos de matemáticas están escritos para leerse de otra manera.
+
+Un libro de matemáticas es muy denso. Cada palabra de una definición está ahí por una razón, y una demostración de cinco renglones puede esconder tres argumentos que el autor consideró evidentes. Leerlo bien es una habilidad, y como toda habilidad se aprende. Éstas son algunas costumbres que me han servido.
+
+## Tener el lápiz en la mano
+
+La regla más importante: no se lee matemáticas sin papel. Cuando el texto dice «se sigue fácilmente que», hay que comprobarlo en la hoja. Cuando dice «análogamente», hay que hacer el caso análogo. Cuando aparece una igualdad con tres pasos, hay que llenar los pasos intermedios. Si sólo se lee con los ojos, uno acepta lo que dice el texto; con el lápiz, uno lo verifica, y la diferencia entre aceptar y verificar es la diferencia entre creer que entendió y haber entendido.
+
+## Detenerse en las definiciones
+
+Las definiciones son el centro de todo, y suelen leerse demasiado rápido. Cuando encuentre una, haga tres cosas antes de seguir:
+
+1. **Busque un ejemplo.** Un objeto concreto que cumpla la definición. Si la definición es de función continua, piense en $x^2$.
+2. **Busque un contraejemplo.** Un objeto que **no** la cumpla, y vea exactamente qué parte falla. La función que vale $0$ en los negativos y $1$ en los demás no es continua en $0$: ¿qué parte de la definición no se cumple?
+3. **Quite una condición.** Pregúntese qué pasaría si la definición no incluyera una de sus partes. Muchas veces la condición está ahí para excluir un ejemplo molesto, y encontrarlo explica la definición.
+
+## Leer el enunciado antes que la demostración
+
+Ante un teorema, lea primero sólo el enunciado y pregúntese si le parece razonable. Dibuje un caso. Busque por qué podría ser cierto. Después, antes de leer la demostración, identifique las hipótesis: ¿qué pasaría si se quitara cada una? En el [teorema del valor medio](../cursos/calculo-matematicos/3-12-los-teoremas-de-rolle-y-del-valor-medio.qmd), por ejemplo, la función tiene que ser continua en el intervalo cerrado y derivable en el abierto; la función $|x|$ en $[-1,1]$ muestra qué sale mal si falta la derivabilidad en un solo punto.
+
+Sólo entonces lea la demostración, y léala buscando la idea, no sólo la cadena de pasos. Al terminar, intente resumirla en una frase: «se aplica Rolle a la función menos la recta secante». Si puede hacerlo, la entendió. Si no, todavía no.
+
+## Saber que está bien no entender todo a la primera
+
+Hay textos que se entienden en la segunda o tercera lectura, y está bien. Una estrategia útil es leer primero una sección completa rápido, para saber hacia dónde va, sin detenerse en los detalles; después, una segunda vez, despacio y con lápiz. A veces un paso que parecía oscuro se aclara al ver para qué se usa después.
+
+También está bien detenerse y marcar con un signo de interrogación lo que no entendió, seguir adelante y volver más tarde. Lo que no conviene es fingir que se entendió.
+
+## Y una advertencia sobre los resúmenes
+
+Hoy es muy fácil pedirle a una herramienta que resuma un capítulo o explique una demostración. Puede ser útil, sobre todo para tener otro punto de vista. Pero un resumen elimina justamente lo que obliga a pensar: los detalles, los casos especiales, los pasos que uno tiene que llenar. Úselo después de haber leído con lápiz, no en lugar de hacerlo.
+
+## Para leer más
+
+- K. Houston, *How to Think Like a Mathematician*, Cambridge University Press, 2009. Los primeros capítulos tratan precisamente de cómo leer matemáticas.
+- G. Pólya, *Cómo plantear y resolver problemas*, Trillas. Un clásico sobre la otra mitad del oficio.
