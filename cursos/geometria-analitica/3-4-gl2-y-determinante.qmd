@@ -1,0 +1,150 @@
+---
+title: "3.4. El grupo general lineal y el determinante"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
+description: "Las matrices invertibles y el grupo GL(2), la fórmula de la inversa, el determinante y su multiplicatividad, el determinante como factor de cambio de área y de orientación, y las condiciones equivalentes para que un sistema de ecuaciones tenga solución única."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+No toda función lineal es una transformación: algunas aplastan el plano sobre una recta o sobre un punto, y entonces no tienen inversa. Las que sí la tienen forman un grupo, el más importante de este curso. Un solo número, el determinante, decide a cuál de los dos casos pertenece una matriz, y además mide cuánto cambian las áreas.
+
+## Matrices invertibles
+
+::: {#def-gl2}
+## El grupo general lineal
+Una matriz $A$ es **invertible** si existe una matriz $A^{-1}$ con $AA^{-1}=A^{-1}A=I$. El conjunto de matrices invertibles de $2\times2$ se denota $\mathrm{GL}(2)$ y se llama **grupo general lineal**.
+:::
+
+Es un grupo: la identidad es invertible, el producto de invertibles es invertible con $(AB)^{-1}=B^{-1}A^{-1}$, y la inversa de una invertible es invertible. Contiene a las rotaciones, las reflexiones y las homotecias $kI$ con $k\neq0$.
+
+::: {#thm-inversa}
+## Fórmula de la inversa
+La matriz $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ es invertible si y sólo si $\det A=ad-bc\neq0$, y en ese caso
+$$A^{-1}=\frac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}.$$
+:::
+
+::: {.desplegable titulo="Demostración"}
+Un cálculo directo da $\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}=\begin{pmatrix}ad-bc&0\\0&ad-bc\end{pmatrix}=(ad-bc)I$, y lo mismo en el otro orden. Si $ad-bc\neq0$, al dividir entre él se obtiene la inversa. Si $ad-bc=0$, las columnas son paralelas (o alguna es cero), y la imagen de $A$ queda contenida en una recta por el origen; entonces $A$ no es suprayectiva y no puede tener inversa.
+:::
+
+La regla para recordar la fórmula: se intercambian las entradas de la diagonal, se cambia el signo de las otras dos y se divide entre el determinante.
+
+### Ejemplo resuelto: invertir y resolver
+
+**Problema.** Invierta $A=\begin{pmatrix}3&1\\5&2\end{pmatrix}$ y úsela para resolver $3x+y=4$, $5x+2y=9$.
+
+**Paso 1. Determinante.** $3\cdot2-1\cdot5=1$.
+
+**Paso 2. Inversa.** $A^{-1}=\begin{pmatrix}2&-1\\-5&3\end{pmatrix}$. Comprobación: $AA^{-1}=\begin{pmatrix}6-5&-3+3\\10-10&-5+6\end{pmatrix}=I$.
+
+**Paso 3. Resolver.** El sistema es $A\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}4\\9\end{pmatrix}$; multiplicando por $A^{-1}$ por la izquierda, $\begin{pmatrix}x\\y\end{pmatrix}=A^{-1}\begin{pmatrix}4\\9\end{pmatrix}=\begin{pmatrix}-1\\7\end{pmatrix}$. Comprobación: $-3+7=4$ y $-5+14=9$.
+
+## El determinante
+
+::: {#lem-multiplicativo}
+## Multiplicatividad
+Para cualesquiera matrices $A$ y $B$ de $2\times2$, $\det(AB)=\det A\cdot\det B$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Con $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ y $B=\begin{pmatrix}p&q\\r&s\end{pmatrix}$, $AB=\begin{pmatrix}ap+br&aq+bs\\cp+dr&cq+ds\end{pmatrix}$ y
+$$\det(AB)=(ap+br)(cq+ds)-(aq+bs)(cp+dr).$$
+Al desarrollar, los términos $apcq$, $brds$ se cancelan con $aqcp$, $bsdr$, y queda $apds+brcq-aqdr-bscp=(ad-bc)(ps-qr)$.
+:::
+
+Consecuencias inmediatas: $\det(A^{-1})=\frac1{\det A}$; el producto de matrices de determinante 1 tiene determinante 1, así que forman un subgrupo, $\mathrm{SL}(2)$; y una matriz ortogonal tiene determinante $\pm1$, porque $\det(A^{\mathsf T})=\det A$ y $\det(A^{\mathsf T}A)=\det I=1$. Las rotaciones tienen determinante $1$ y las reflexiones $-1$.
+
+::: {#thm-area-det}
+## El determinante mide áreas
+Si $A$ es una matriz y $F$ una figura de área $\mathcal A$, la imagen $A(F)$ tiene área $|\det A|\,\mathcal A$. Además, $A$ conserva la orientación si $\det A>0$ y la invierte si $\det A<0$.
+:::
+
+::: {.desplegable titulo="Idea de la demostración"}
+El cuadrado unitario, con lados $e_1$ y $e_2$, va al paralelogramo con lados $Ae_1$ y $Ae_2$, las columnas, cuya área es $|\det(Ae_1,Ae_2)|=|\det A|$ (sección 1.7). Por linealidad, cualquier cuadrado pequeño de lado $h$ va a un paralelogramo de área $|\det A|\,h^2$. Una figura cualquiera se aproxima con cuadrados pequeños, como en una integral doble, y el factor $|\det A|$ sale de la suma. El signo es el de $\det(Ae_1,Ae_2)$: positivo si el giro de $Ae_1$ a $Ae_2$ es contrario a las manecillas, como el de $e_1$ a $e_2$.
+:::
+
+Esto explica la multiplicatividad: si $B$ multiplica las áreas por $|\det B|$ y luego $A$ por $|\det A|$, la composición las multiplica por el producto.
+
+## Sistemas de ecuaciones, segunda vista
+
+Con todo lo anterior se puede juntar en un solo teorema lo que se ha dicho, desde distintos ángulos, sobre los sistemas de dos ecuaciones.
+
+::: {#thm-equivalencias}
+## Condiciones equivalentes
+Para una matriz $A$ de $2\times2$, son equivalentes:
+
+1. $\det A\neq0$;
+2. $A$ es invertible;
+3. el sistema $Ax=b$ tiene solución única para todo $b$;
+4. el sistema $Ax=0$ sólo tiene la solución $x=0$;
+5. la función $x\mapsto Ax$ es biyectiva;
+6. las columnas de $A$ no son paralelas (forman una base de $\mathbb R^2$);
+7. los renglones de $A$ no son paralelos.
+:::
+
+La condición 7 es la lectura «por renglones»: cada ecuación del sistema es una recta, con vector normal igual a un renglón, y las dos rectas se cortan en un solo punto si sus normales no son paralelas (sección 1.5). La condición 6 es la lectura «por columnas»: el sistema pregunta cómo escribir $b$ como combinación de las columnas, y eso es posible de manera única si forman una base (sección 1.3).
+
+## Explore 1. El determinante como factor de área
+
+Arrastre las puntas de las columnas $Ae_1$ y $Ae_2$. El paralelogramo es la imagen del cuadrado unitario; el círculo unitario va a una elipse. La lectura compara las áreas.
+
+```{=html}
+<div class="widget escena" data-x="-4.5,4.5" data-y="-3.5,3.5" data-descripcion="Imagen del cuadrado unitario y del círculo unitario bajo una matriz">
+<script type="text/plain" class="guion">
+var O = fijo([0, 0], '', { visible: false });
+var u = punto(2, 0.5, 'Ae₁'), v = punto(0.7, 1.5, 'Ae₂', { fillColor: colores.fijo, strokeColor: colores.fijo });
+var w = fijo([function () { return u.X() + v.X(); }, function () { return u.Y() + v.Y(); }], '', { visible: false });
+poligono([O, u, w, v], { fillColor: colores.linea2, fillOpacity: 0.3 });
+poligono([[0, 0], [1, 0], [1, 1], [0, 1]], { fillOpacity: 0.05, borders: { strokeColor: colores.tenue, strokeWidth: 1 } });
+circulo([0, 0], 1, { strokeColor: colores.tenue, strokeWidth: 1, dash: 2 });
+curva(function (t) { return u.X() * Math.cos(t) + v.X() * Math.sin(t); }, function (t) { return u.Y() * Math.cos(t) + v.Y() * Math.sin(t); }, 0, 2 * Math.PI, { strokeColor: colores.punto, strokeWidth: 2 });
+vector(O, u, { strokeColor: colores.punto }); vector(O, v, { strokeColor: colores.fijo });
+lectura(function () { var D = u.X() * v.Y() - v.X() * u.Y(); return 'det A = ' + num(D) + '.  Área del paralelogramo = |det A| × 1 = ' + num(Math.abs(D)) + ';  área de la elipse = |det A| × π = ' + num(Math.abs(D) * Math.PI) + '.  ' + (D > 0 ? 'Orientación conservada.' : D < 0 ? 'Orientación invertida.' : 'La imagen es plana: A no es invertible.'); });
+</script>
+</div>
+```
+
+1. Mueva $Ae_2$ a lo largo de una recta paralela a $Ae_1$. ¿Cambia el determinante? ¿Por qué?
+2. ¿Qué pasa al pasar $Ae_2$ al otro lado de la recta de $Ae_1$?
+
+::: {.desplegable titulo="Respuestas"}
+1. No: el paralelogramo cambia de forma pero conserva la base y la altura. Es un cizallamiento, de determinante 1, seguido de la transformación original.
+2. El determinante pasa por cero (la imagen se aplasta) y cambia de signo: la orientación se invierte.
+:::
+
+## Ejercicios
+
+1.  Encuentre la inversa de $\begin{pmatrix}2&-3\\4&1\end{pmatrix}$ y compruébela.
+
+    ::: {.desplegable titulo="Solución"}
+    $\det=2+12=14$; la inversa es $\frac1{14}\begin{pmatrix}1&3\\-4&2\end{pmatrix}$. Al multiplicar: $\frac1{14}\begin{pmatrix}2+12&6-6\\4-4&12+2\end{pmatrix}=I$.
+    :::
+
+2.  ¿Para qué valores de $k$ es invertible $\begin{pmatrix}k&2\\3&k-1\end{pmatrix}$?
+
+    ::: {.desplegable titulo="Solución"}
+    $\det=k^2-k-6=(k-3)(k+2)$: es invertible si $k\neq3$ y $k\neq-2$.
+    :::
+
+3.  Un triángulo tiene área 5. ¿Qué área tiene su imagen bajo $\begin{pmatrix}3&1\\-2&4\end{pmatrix}$?
+
+    ::: {.desplegable titulo="Solución"}
+    $\det=12+2=14$, así que el área es $70$.
+    :::
+
+4.  Demuestre que si $A$ es invertible y $A^2=A$, entonces $A=I$. Dé un ejemplo de $A^2=A$ con $A\neq I$, $A\neq0$, e interprételo.
+
+    ::: {.desplegable titulo="Solución"}
+    Multiplicando $A^2=A$ por $A^{-1}$: $A=I$. Ejemplo: $\begin{pmatrix}1&0\\0&0\end{pmatrix}$, la **proyección** sobre el eje $x$; aplicarla dos veces es lo mismo que una. Tiene determinante 0.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Una matriz es invertible si y sólo si su determinante no es cero; la inversa se obtiene intercambiando la diagonal, cambiando de signo lo demás y dividiendo entre $ad-bc$. El determinante es multiplicativo, mide cuánto se multiplican las áreas y su signo dice si se conserva la orientación. Las matrices invertibles forman el grupo $\mathrm{GL}(2)$.
+:::
+
+::: {.pasos}
+[Anterior: 3.3. Funciones lineales y matrices](3-3-funciones-lineales-y-matrices.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.5. Transformaciones afines y el teorema de 3 en 3](3-5-transformaciones-afines.qmd){.siguiente}
+:::

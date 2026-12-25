@@ -1,0 +1,170 @@
+---
+title: "3.2. Isometrías y transformaciones ortogonales"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
+description: "Las transformaciones que conservan distancias: traslaciones, rotaciones y reflexiones; el grupo de simetrías de una figura; las transformaciones ortogonales, que conservan el producto interior; y la descomposición de toda isometría como una ortogonal seguida de una traslación."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+En la geometría de Euclides, dos figuras son congruentes si una se puede «mover» hasta coincidir con la otra. Los griegos nunca precisaron qué significa mover. En la geometría analítica la respuesta es exacta: un movimiento rígido es una transformación del plano que conserva las distancias.
+
+## Isometrías
+
+::: {#def-isometria}
+## Isometría
+Una función $f:\mathbb R^2\to\mathbb R^2$ es una **isometría** si conserva distancias: $d(f(x),f(y))=d(x,y)$ para todos $x$, $y$. El conjunto de isometrías se denota $\mathrm{Iso}(2)$.
+:::
+
+Una isometría es inyectiva: si $f(x)=f(y)$, entonces $d(x,y)=d(f(x),f(y))=0$. También es suprayectiva (se verá abajo), así que es una transformación. La composición de isometrías y la inversa de una isometría son isometrías, y la identidad lo es: $\mathrm{Iso}(2)$ es un grupo.
+
+### Los tres ejemplos básicos
+
+**Traslaciones.** Para un vector fijo $b$, $\tau_b(x)=x+b$. Conserva distancias porque $(x+b)-(y+b)=x-y$.
+
+**Rotaciones.** La rotación de ángulo $\theta$ alrededor del origen, $\rho_\theta$, manda el punto con coordenadas polares $(r,\alpha)$ al punto $(r,\alpha+\theta)$. Por las fórmulas del coseno y el seno de una suma,
+$$\rho_\theta(x,y)=(x\cos\theta-y\operatorname{sen}\theta,\ x\operatorname{sen}\theta+y\cos\theta).$$
+Una rotación alrededor de otro punto $c$ se obtiene **conjugando**: se traslada $c$ al origen, se rota y se regresa, $\tau_c\circ\rho_\theta\circ\tau_{-c}$, es decir, $x\mapsto c+\rho_\theta(x-c)$.
+
+**Reflexiones.** La reflexión en la recta $\ell:u\cdot x=c$, con $|u|=1$, manda cada punto al otro lado de la recta, a la misma distancia. Como el pie de la perpendicular desde $x$ es $x+(c-u\cdot x)u$ (sección 1.7), el reflejo está el doble de lejos:
+$$\varphi_\ell(x)=x+2(c-u\cdot x)\,u.$$
+Los puntos de la recta quedan fijos, y $\varphi_\ell\circ\varphi_\ell=\mathrm{id}$.
+
+### Ejemplo resuelto: una rotación alrededor de un punto
+
+**Problema.** Encuentre la imagen de $x=(5,2)$ al rotarlo $90°$ alrededor de $c=(3,1)$.
+
+**Paso 1. Trasladar.** $x-c=(2,1)$.
+
+**Paso 2. Rotar $90°$.** Con $\theta=\frac\pi2$, $\rho(x,y)=(-y,x)$: es el compadre ortogonal. $(2,1)^\perp=(-1,2)$.
+
+**Paso 3. Regresar.** $c+(-1,2)=(2,3)$.
+
+**Comprobación.** $d(x,c)=\sqrt5=d((2,3),c)$, y $(x-c)\cdot((2,3)-c)=(2,1)\cdot(-1,2)=0$: el ángulo es recto.
+
+### Ejemplo resuelto: una reflexión
+
+**Problema.** Refleje $x=(4,1)$ en la recta $x+2y=1$.
+
+**Paso 1. Ecuación unitaria.** $u=\frac1{\sqrt5}(1,2)$, $c=\frac1{\sqrt5}$.
+
+**Paso 2. Fórmula.** $c-u\cdot x=\frac1{\sqrt5}-\frac6{\sqrt5}=-\frac5{\sqrt5}$, así que $\varphi(x)=(4,1)+2\left(-\frac5{\sqrt5}\right)\frac1{\sqrt5}(1,2)=(4,1)-2(1,2)=(2,-3)$.
+
+**Comprobación.** El punto medio $(3,-1)$ está en la recta: $3-2=1$. Y $x-\varphi(x)=(2,4)$ es paralelo a la normal $(1,2)$.
+
+## Grupos de simetría
+
+La **simetría** de una figura $F$ se mide con el conjunto de isometrías que la dejan en su lugar:
+$$\mathrm{Sim}(F)=\{f\in\mathrm{Iso}(2)\mid f(F)=F\}.$$
+Es un grupo. Para un polígono regular de $n$ lados es el grupo diédrico $D_n$ de la sección 3.1; para una figura con simetría sólo de rotación (como un rehilete), un grupo cíclico $C_n$; para un círculo centrado en el origen, el grupo de todas las rotaciones y reflexiones por el origen, que es infinito. Una franja decorativa infinita tiene traslaciones en su grupo; si la franja es, por ejemplo, $\dots\wedge\vee\wedge\vee\dots$, su grupo incluye además reflexiones, y se llama diédrico infinito $D_\infty$.
+
+## Transformaciones ortogonales
+
+Las rotaciones alrededor del origen y las reflexiones en rectas que pasan por el origen tienen algo en común: fijan el origen. Hay una caracterización algebraica de las isometrías con esta propiedad.
+
+::: {#def-ortogonal}
+## Transformación ortogonal
+Una función $g:\mathbb R^2\to\mathbb R^2$ es **ortogonal** si conserva el producto interior: $g(x)\cdot g(y)=x\cdot y$ para todos $x$, $y$. Su conjunto se denota $\mathrm O(2)$.
+:::
+
+::: {#thm-ortogonales-isometrias}
+## Ortogonales e isometrías
+1. Toda transformación ortogonal es una isometría que fija el origen.
+2. Toda isometría que fija el origen es ortogonal.
+:::
+
+::: {.desplegable titulo="Demostración"}
+**1.** Si $g$ conserva el producto interior, $|g(x)-g(y)|^2=g(x)\cdot g(x)-2g(x)\cdot g(y)+g(y)\cdot g(y)=x\cdot x-2x\cdot y+y\cdot y=|x-y|^2$. Y $|g(0)|^2=g(0)\cdot g(0)=0\cdot0=0$.
+
+**2.** Sea $g$ una isometría con $g(0)=0$. Entonces $|g(x)|=d(g(x),g(0))=d(x,0)=|x|$. Por otro lado, $|g(x)-g(y)|^2=|x-y|^2$; desarrollando los dos lados, $|g(x)|^2-2g(x)\cdot g(y)+|g(y)|^2=|x|^2-2x\cdot y+|y|^2$, y como las normas coinciden, $g(x)\cdot g(y)=x\cdot y$.
+:::
+
+::: {#thm-descomposicion}
+## Descomposición de las isometrías
+Toda isometría $f$ se escribe de manera única como $f(x)=g(x)+b$, con $g$ ortogonal y $b$ un vector: una transformación ortogonal seguida de una traslación.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $b=f(0)$ y $g(x)=f(x)-b$. Entonces $g$ es una isometría (composición de $f$ con la traslación $\tau_{-b}$) y $g(0)=0$, así que es ortogonal. Si $f(x)=g'(x)+b'$ es otra descomposición, evaluando en el origen $b'=f(0)=b$, y entonces $g'=g$.
+:::
+
+### Cómo son las ortogonales del plano
+
+Una transformación ortogonal manda la base $e_1=(1,0)$, $e_2=(0,1)$ en dos vectores $g(e_1)$, $g(e_2)$ que son unitarios y perpendiculares, porque conserva el producto interior: otra base ortonormal. Además, $g$ queda determinada por ellos: si $x=x_1e_1+x_2e_2$, la sección 1.6 da $g(x)=(g(x)\cdot g(e_1))\,g(e_1)+(g(x)\cdot g(e_2))\,g(e_2)=x_1\,g(e_1)+x_2\,g(e_2)$.
+
+Si $g(e_1)=u(\theta)=(\cos\theta,\operatorname{sen}\theta)$, el vector $g(e_2)$ es unitario y perpendicular a él: o bien $u(\theta)^\perp$ o bien $-u(\theta)^\perp$. Hay entonces exactamente dos tipos:
+
+- si $g(e_2)=u(\theta)^\perp$, $g$ es la **rotación** $\rho_\theta$;
+- si $g(e_2)=-u(\theta)^\perp$, $g$ es la **reflexión** en la recta por el origen que forma un ángulo $\frac\theta2$ con el eje $x$.
+
+En particular, toda ortogonal es suprayectiva (tiene inversa, otra ortogonal), y por el teorema de descomposición, también toda isometría. Combinando todo: **toda isometría del plano es una rotación o una reflexión seguida de una traslación**. En la sección 3.6 se verá que esas composiciones son, de nuevo, rotaciones, traslaciones, reflexiones, o un cuarto tipo: el paso (reflexión seguida de una traslación paralela al eje).
+
+## Explore 1. La imagen de un triángulo
+
+Arrastre los vértices del triángulo claro. El oscuro es su imagen bajo una ortogonal (de ángulo $\theta$, rotación o reflexión) seguida de la traslación por $b=(b_1,b_2)$. La lectura compara los lados de los dos triángulos.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4.5,4.5" data-descripcion="Un triángulo y su imagen bajo una isometría">
+<script type="text/plain" class="guion">
+var p1 = punto(0.5, 0.5, '1'), p2 = punto(3, 0.8, '2'), p3 = punto(1, 2.5, '3');
+var th = deslizador('th', 'Ángulo θ (grados)', -180, 60, 180, 1);
+var tipo = deslizador('r', 'Tipo (0 rotación, 1 reflexión)', 0, 0, 1, 1);
+var b1 = deslizador('b1', 'Traslación b₁', -4, -2, 4, 0.1), b2 = deslizador('b2', 'Traslación b₂', -4, -1, 4, 0.1);
+function f(q) { var t = th.Value() * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), x = q.X(), y = q.Y(), gx, gy;
+  if (Math.round(tipo.Value()) === 0) { gx = c * x - s * y; gy = s * x + c * y; } else { gx = c * x + s * y; gy = s * x - c * y; }
+  return [gx + b1.Value(), gy + b2.Value()]; }
+poligono([p1, p2, p3], { fillOpacity: 0.08 });
+var q = [p1, p2, p3].map(function (p, i) { return fijo([function () { return f(p)[0]; }, function () { return f(p)[1]; }], String(i + 1) + '′', { size: 3 }); });
+poligono(q, { fillColor: colores.punto, fillOpacity: 0.25 });
+b.create('line', [[0, 0], [function () { return Math.cos(th.Value() * Math.PI / 360); }, function () { return Math.sin(th.Value() * Math.PI / 360); }]], { strokeColor: colores.tenue, dash: 2, strokeWidth: 1, highlight: false, visible: function () { return Math.round(tipo.Value()) === 1; } });
+function L(u, v) { return Math.hypot(u.X() - v.X(), u.Y() - v.Y()); }
+function D(u, v) { return u.X() * v.Y() - u.Y() * v.X(); }
+lectura(function () { var a1 = (p2.X() - p1.X()) * (p3.Y() - p1.Y()) - (p2.Y() - p1.Y()) * (p3.X() - p1.X()), a2 = (q[1].X() - q[0].X()) * (q[2].Y() - q[0].Y()) - (q[1].Y() - q[0].Y()) * (q[2].X() - q[0].X());
+  return 'Lados del original: ' + num(L(p1, p2)) + ', ' + num(L(p2, p3)) + ', ' + num(L(p3, p1)) + '.  Lados de la imagen: ' + num(L(q[0], q[1])) + ', ' + num(L(q[1], q[2])) + ', ' + num(L(q[2], q[0])) + '.  Orientación: ' + (a1 * a2 > 0 ? 'se conserva.' : 'se invierte.'); });
+</script>
+</div>
+```
+
+1. Con el tipo «reflexión», ¿en qué recta se refleja antes de trasladar? (aparece punteada). ¿Qué le pasa a la orientación de los vértices 1, 2, 3?
+2. ¿Puede encontrar ángulos y traslaciones para los que la imagen coincida con el original?
+
+::: {.desplegable titulo="Respuestas"}
+1. En la recta por el origen con ángulo $\frac\theta2$. Las reflexiones invierten la orientación: si 1, 2, 3 están en sentido contrario a las manecillas, sus imágenes quedan en el sentido de las manecillas. Las rotaciones y las traslaciones la conservan.
+2. Sólo la identidad ($\theta=0$, rotación, $b=0$), salvo que el triángulo tenga alguna simetría: un triángulo isósceles coincide con su reflejo en el eje de simetría; uno equilátero, además, con sus rotaciones de $120°$ alrededor del centro.
+:::
+
+## Ejercicios
+
+1.  Escriba la fórmula de la rotación de $60°$ alrededor de $(1,2)$ y calcule la imagen de $(3,2)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $f(x)=(1,2)+\rho_{60°}(x-(1,2))$. Con $x=(3,2)$, $x-c=(2,0)$, $\rho(2,0)=(2\cos60°,2\operatorname{sen}60°)=(1,\sqrt3)$, y $f(x)=(2,2+\sqrt3)$.
+    :::
+
+2.  Encuentre la fórmula de la reflexión en la recta $y=x$ y en la recta $y=2$.
+
+    ::: {.desplegable titulo="Solución"}
+    En $y=x$: $(x,y)\mapsto(y,x)$. En $y=2$: con $u=(0,1)$ y $c=2$, $\varphi(x,y)=(x,y)+2(2-y)(0,1)=(x,4-y)$.
+    :::
+
+3.  Demuestre que la composición de las reflexiones en dos rectas paralelas es una traslación, y calcule el vector.
+
+    ::: {.desplegable titulo="Solución"}
+    Sean $u\cdot x=c_1$ y $u\cdot x=c_2$ con $|u|=1$. Primero $y=x+2(c_1-u\cdot x)u$; luego $y+2(c_2-u\cdot y)u$. Como $u\cdot y=u\cdot x+2(c_1-u\cdot x)=2c_1-u\cdot x$, el resultado es $x+2(c_1-u\cdot x)u+2(c_2-2c_1+u\cdot x)u=x+2(c_2-c_1)u$: la traslación por el doble del vector que va de la primera recta a la segunda.
+    :::
+
+4.  Describa el grupo de simetrías de un rectángulo que no es cuadrado.
+
+    ::: {.desplegable titulo="Solución"}
+    Tiene cuatro elementos: la identidad, la rotación de $180°$ alrededor del centro y las reflexiones en los dos ejes de simetría (las mediatrices de los lados). Es el grupo diédrico $D_2$; a diferencia de $D_4$, es conmutativo.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Las isometrías son las transformaciones que conservan distancias: traslaciones, rotaciones, reflexiones y sus composiciones. Las que fijan el origen son exactamente las ortogonales, que conservan el producto interior, y en el plano son rotaciones o reflexiones. Toda isometría es una ortogonal seguida de una traslación.
+:::
+
+::: {.pasos}
+[Anterior: 3.1. Transformaciones y grupos](3-1-transformaciones-y-grupos.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.3. Funciones lineales y matrices](3-3-funciones-lineales-y-matrices.qmd){.siguiente}
+:::

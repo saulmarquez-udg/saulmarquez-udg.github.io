@@ -1,0 +1,158 @@
+---
+title: "4.2. Reducción de polinomios cuadráticos: el centro y los ejes"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 4: cónicas II"
+description: "La forma matricial de un polinomio cuadrático, cómo una traslación elimina los términos lineales (el centro), cómo una rotación elimina el término mixto (los ejes), y los valores y vectores propios de una matriz simétrica."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+Para identificar una curva cuadrática hay que deshacerse de lo que estorba. Los términos lineales $dx+ey$ indican que la curva no está centrada en el origen; el término mixto $bxy$, que sus ejes están inclinados. Una traslación elimina los primeros y una rotación el segundo. La herramienta para hacerlo con orden es escribir el polinomio con matrices.
+
+## La forma matricial
+
+Un polinomio cuadrático $P(x,y)=ax^2+bxy+cy^2+dx+ey+f$ se escribe, con $x=\begin{pmatrix}x\\y\end{pmatrix}$, como
+$$P(x)=x\cdot Ax+k\cdot x+f,\qquad A=\begin{pmatrix}a&b/2\\b/2&c\end{pmatrix},\quad k=\begin{pmatrix}d\\e\end{pmatrix}.$$
+En efecto, $x\cdot Ax=(x,y)\cdot(ax+\frac b2y,\ \frac b2x+cy)=ax^2+bxy+cy^2$. El término mixto se reparte por mitades entre las dos entradas fuera de la diagonal, y así la matriz $A$ es **simétrica**: $A^{\mathsf T}=A$. Para una matriz simétrica vale la identidad $x\cdot Ay=Ax\cdot y$, que se usará varias veces.
+
+## Traslaciones: el centro
+
+Al trasladar por un vector $h$, es decir, al sustituir $x$ por $x+h$:
+$$P(x+h)=(x+h)\cdot A(x+h)+k\cdot(x+h)+f=x\cdot Ax+(2Ah+k)\cdot x+P(h).$$
+(Se usó $x\cdot Ah+h\cdot Ax=2Ah\cdot x$, por la simetría.) **La parte cuadrática no cambia**; la parte lineal pasa a ser $2Ah+k$, y la constante, el valor $P(h)$.
+
+::: {#lem-centro}
+## El centro
+Si $\det A\neq0$, la traslación por $c=-\frac12A^{-1}k$ elimina los términos lineales: $P(x+c)=x\cdot Ax+P(c)$. El punto $c$ es el **centro** de la cónica: la curva es simétrica respecto a él.
+:::
+
+En efecto, $2Ac+k=-k+k=0$. La simetría se debe a que, sin términos lineales, $P(c+x)=P(c-x)$. Las elipses y las hipérbolas tienen centro ($\det A\neq0$); las parábolas no ($\det A=0$).
+
+### Ejemplo resuelto: encontrar el centro
+
+**Problema.** Encuentre el centro de $P=8x^2+12xy+17y^2-16x-12y-12$ y escriba el polinomio trasladado.
+
+**Paso 1. Matrices.** $A=\begin{pmatrix}8&6\\6&17\end{pmatrix}$, $k=\begin{pmatrix}-16\\-12\end{pmatrix}$, $f=-12$. $\det A=136-36=100$.
+
+**Paso 2. Centro.** $A^{-1}=\frac1{100}\begin{pmatrix}17&-6\\-6&8\end{pmatrix}$ y
+$$c=-\frac12A^{-1}k=-\frac1{200}\begin{pmatrix}17(-16)-6(-12)\\-6(-16)+8(-12)\end{pmatrix}=-\frac1{200}\begin{pmatrix}-200\\0\end{pmatrix}=\begin{pmatrix}1\\0\end{pmatrix}.$$
+
+**Paso 3. Constante.** $P(1,0)=8-16-12=-20$.
+
+**Paso 4. Resultado.** $P(x+c)=8x^2+12xy+17y^2-20$. Todavía tiene término mixto.
+
+Una forma alternativa, sin matrices, es resolver el sistema $\frac{\partial P}{\partial x}=0$, $\frac{\partial P}{\partial y}=0$: aquí $16x+12y-16=0$ y $12x+34y-12=0$, que da $(1,0)$. El centro es el punto donde la «pendiente» del polinomio se anula en todas direcciones.
+
+## Rotaciones: los ejes
+
+Si se sustituye $x$ por $Bx$, con $B$ ortogonal, la parte cuadrática se transforma así:
+$$Bx\cdot A(Bx)=x\cdot(B^{\mathsf T}AB)x.$$
+Se busca una rotación $B$ que haga **diagonal** a la matriz $B^{\mathsf T}AB$, porque una matriz diagonal $\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}$ corresponde al polinomio $\lambda_1x^2+\lambda_2y^2$, sin término mixto.
+
+Si las columnas de $B$ son $u_1$ y $u_2$, la condición $B^{\mathsf T}AB=\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}$ equivale, multiplicando por $B$ (que cumple $BB^{\mathsf T}=I$), a $AB=B\begin{pmatrix}\lambda_1&0\\0&\lambda_2\end{pmatrix}$, es decir,
+$$Au_1=\lambda_1u_1,\qquad Au_2=\lambda_2u_2.$$
+
+::: {#def-valores-propios}
+## Valores y vectores propios
+Un número $\lambda$ es un **valor propio** de $A$ si existe un vector $u\neq0$ con $Au=\lambda u$; el vector $u$ es un **vector propio**. Los valores propios son las raíces del **polinomio característico** $\det(A-\lambda I)$.
+:::
+
+La última afirmación se debe a que $Au=\lambda u$ con $u\neq0$ significa que $(A-\lambda I)u=0$ tiene una solución no nula, lo cual ocurre si y sólo si $A-\lambda I$ no es invertible (sección 3.4).
+
+::: {#thm-espectral}
+## Diagonalización de matrices simétricas
+Si $A=\begin{pmatrix}a&b\\b&c\end{pmatrix}$ es simétrica:
+
+1. sus valores propios son reales;
+2. vectores propios de valores propios distintos son perpendiculares;
+3. existe una rotación $B$ con $B^{\mathsf T}AB$ diagonal: sus columnas son vectores propios unitarios.
+:::
+
+::: {.desplegable titulo="Demostración"}
+**1.** El polinomio característico es $\lambda^2-(a+c)\lambda+(ac-b^2)$, con discriminante $(a+c)^2-4(ac-b^2)=(a-c)^2+4b^2\geq0$.
+
+**2.** Si $Au_1=\lambda_1u_1$ y $Au_2=\lambda_2u_2$, por la simetría $\lambda_1(u_1\cdot u_2)=Au_1\cdot u_2=u_1\cdot Au_2=\lambda_2(u_1\cdot u_2)$. Si $\lambda_1\neq\lambda_2$, entonces $u_1\cdot u_2=0$.
+
+**3.** Si los valores propios son distintos, se toman vectores propios unitarios $u_1$ y $u_2=u_1^\perp$ (que también es propio, por 2 y porque en el plano la perpendicular es única salvo un factor). Si son iguales, el discriminante es cero: $a=c$ y $b=0$, y $A$ ya es diagonal.
+:::
+
+### Ejemplo resuelto: encontrar los ejes
+
+**Problema.** Diagonalice la parte cuadrática $8x^2+12xy+17y^2$ del ejemplo anterior.
+
+**Paso 1. Polinomio característico.** $\det\begin{pmatrix}8-\lambda&6\\6&17-\lambda\end{pmatrix}=\lambda^2-25\lambda+100=(\lambda-5)(\lambda-20)$.
+
+**Paso 2. Vectores propios.** Para $\lambda=5$: $(A-5I)u=\begin{pmatrix}3&6\\6&12\end{pmatrix}u=0$ da $u=(2,-1)$. Para $\lambda=20$: su compadre ortogonal, $(1,2)$. Comprobación: $A(1,2)=(20,40)=20(1,2)$.
+
+**Paso 3. Rotación.** Normalizando, $B=\frac1{\sqrt5}\begin{pmatrix}2&1\\-1&2\end{pmatrix}$, con determinante $1$: es una rotación. En las nuevas coordenadas, la parte cuadrática es $5x^2+20y^2$.
+
+**Paso 4. Juntar con la traslación.** El polinomio queda $5x^2+20y^2-20$, es decir, $\frac{x^2}4+y^2=1$: una elipse de semiejes 2 y 1, con centro $(1,0)$ y eje mayor en la dirección $(2,-1)$, la del valor propio menor.
+
+**Interpretación.** Los vectores propios de $A$ son las direcciones de los **ejes** de la cónica; los valores propios, los coeficientes en esas direcciones. Para una elipse, el semieje en la dirección de $u_i$ es $\sqrt{-P(c)/\lambda_i}$: a mayor valor propio, eje más corto.
+
+## Explore 1. Centro y ejes de una cónica
+
+Los deslizadores son los coeficientes de $ax^2+bxy+cy^2+dx+ey+f=0$; los iniciales son los del ejemplo. La lectura da el centro, los valores propios y las direcciones de los ejes, que se dibujan.
+
+```{=html}
+<div class="widget escena" data-x="-4,6" data-y="-4,4" data-descripcion="Una curva cuadrática con su centro y sus ejes">
+<script type="text/plain" class="guion">
+var K = [deslizador('a', 'a', -10, 8, 20, 1), deslizador('bb', 'b', -20, 12, 20, 1), deslizador('c', 'c', -10, 17, 20, 1), deslizador('d', 'd', -30, -16, 30, 1), deslizador('ee', 'e', -30, -12, 30, 1), deslizador('ff', 'f', -40, -12, 40, 1)];
+function v(i) { return K[i].Value(); }
+implicita(function (x, y) { return v(0) * x * x + v(1) * x * y + v(2) * y * y + v(3) * x + v(4) * y + v(5); }, { strokeWidth: 3 });
+function datos() {
+  var a = v(0), h = v(1) / 2, c = v(2), D = a * c - h * h, tr = a + c, disc = Math.sqrt((a - c) * (a - c) + 4 * h * h);
+  var l1 = (tr - disc) / 2, l2 = (tr + disc) / 2, u;
+  if (Math.abs(h) > 1e-9) u = [h, l1 - a]; else u = a <= c ? [1, 0] : [0, 1];
+  var m = Math.hypot(u[0], u[1]); u = [u[0] / m, u[1] / m];
+  var cen = null; if (Math.abs(D) > 1e-9) { var kx = v(3), ky = v(4); cen = [-(c * kx - h * ky) / (2 * D), -(-h * kx + a * ky) / (2 * D)]; }
+  return { D: D, l1: l1, l2: l2, u: u, cen: cen };
+}
+var C = fijo([function () { var r = datos(); return r.cen ? r.cen[0] : NaN; }, function () { var r = datos(); return r.cen ? r.cen[1] : NaN; }], 'centro', { fillColor: colores.linea2, strokeColor: colores.linea2 });
+[0, 1].forEach(function (j) {
+  b.create('line', [[function () { return C.X(); }, function () { return C.Y(); }], [function () { var r = datos(); var w = j ? [-r.u[1], r.u[0]] : r.u; return C.X() + w[0]; }, function () { var r = datos(); var w = j ? [-r.u[1], r.u[0]] : r.u; return C.Y() + w[1]; }]], { strokeColor: j ? colores.punto : colores.linea2, dash: 2, strokeWidth: 1.5, highlight: false });
+});
+lectura(function () { var r = datos(); return 'Matriz A = [[' + num(v(0)) + ', ' + num(v(1) / 2) + '], [' + num(v(1) / 2) + ', ' + num(v(2)) + ']],  det A = ' + num(r.D) + '.  Valores propios: ' + num(r.l1) + ' (eje ocre, dirección (' + num(r.u[0]) + ', ' + num(r.u[1]) + ')) y ' + num(r.l2) + ' (eje verde).  ' + (r.cen ? 'Centro: (' + num(r.cen[0]) + ', ' + num(r.cen[1]) + ').' : 'det A = 0: no hay centro único.'); });
+</script>
+</div>
+```
+
+1. Cambie $b$ de 12 a 0. ¿Qué les pasa a los ejes? ¿Y a los valores propios?
+2. Haga $c$ negativo. ¿Qué curva se obtiene? ¿Qué signo tiene ahora el determinante?
+3. Busque coeficientes con $\det A=0$ (por ejemplo $a=1$, $b=2$, $c=1$). ¿Qué curva aparece?
+
+::: {.desplegable titulo="Respuestas"}
+1. Con $b=0$ la matriz ya es diagonal, los ejes se vuelven horizontal y vertical, y los valores propios son 8 y 17, los coeficientes de $x^2$ y $y^2$.
+2. Una hipérbola, con $\det A<0$: los valores propios tienen signos opuestos.
+3. Con $\det A=0$ uno de los valores propios es cero: aparece una parábola (o un par de rectas paralelas), y no hay centro.
+:::
+
+## Ejercicios
+
+1.  Encuentre el centro de $x^2+4xy+y^2-2x+2y-6=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Derivadas: $2x+4y-2=0$ y $4x+2y+2=0$. Resolviendo, $x=-1$, $y=1$. El centro es $(-1,1)$.
+    :::
+
+2.  Encuentre los valores y vectores propios de $\begin{pmatrix}2&2\\2&-1\end{pmatrix}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\lambda^2-\lambda-6=(\lambda-3)(\lambda+2)$. Para $\lambda=3$: $\begin{pmatrix}-1&2\\2&-4\end{pmatrix}u=0$ da $u=(2,1)$. Para $\lambda=-2$: $(-1,2)$. Son perpendiculares.
+    :::
+
+3.  ¿Qué rotación elimina el término mixto de $xy=1$? Escriba la ecuación resultante.
+
+    ::: {.desplegable titulo="Solución"}
+    $A=\begin{pmatrix}0&1/2\\1/2&0\end{pmatrix}$, con valores propios $\pm\frac12$ y vectores propios $(1,1)$ y $(-1,1)$: la rotación de $45°$. La ecuación queda $\frac12x^2-\frac12y^2=1$, es decir, $x^2-y^2=2$: una hipérbola equilátera de semieje $\sqrt2$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Un polinomio cuadrático se escribe $x\cdot Ax+k\cdot x+f$ con $A$ simétrica. Trasladar al centro $c=-\frac12A^{-1}k$ elimina la parte lineal; rotar a los vectores propios de $A$ elimina el término mixto. Los vectores propios son los ejes de la cónica, y los valores propios, los coeficientes que quedan.
+:::
+
+::: {.pasos}
+[Anterior: 4.1. ¿Qué es clasificar? Triángulos y cónicas canónicas](4-1-que-es-clasificar.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.3. Clasificación de las curvas cuadráticas](4-3-clasificacion-de-conicas.qmd){.siguiente}
+:::

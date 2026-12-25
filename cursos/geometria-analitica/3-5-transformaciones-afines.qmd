@@ -1,0 +1,141 @@
+---
+title: "3.5. Transformaciones afines y el teorema de 3 en 3"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
+description: "Las transformaciones afines x ↦ Ax + b, su caracterización como las que conservan combinaciones afines, lo que conservan y lo que no, y el teorema de 3 en 3: hay una única afín que manda un triángulo dado en otro."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+Las funciones lineales fijan el origen, y las traslaciones lo mueven pero no deforman nada. Al combinarlas se obtiene un grupo más amplio que el de las isometrías: el de las transformaciones que pueden estirar, encoger, inclinar y reflejar, pero mandan rectas en rectas y conservan el paralelismo. Es el grupo de la **geometría afín**, y es el que se usará para clasificar las cónicas.
+
+## Definición
+
+::: {#def-afin}
+## Transformación afín
+Una **transformación afín** del plano es una función de la forma
+$$f(x)=Ax+b,$$
+con $A\in\mathrm{GL}(2)$ (una matriz invertible) y $b\in\mathbb R^2$. Su conjunto se denota $\mathrm{Af}(2)$.
+:::
+
+Es un grupo. Si $f(x)=Ax+b$ y $g(x)=Bx+c$, entonces $(g\circ f)(x)=B(Ax+b)+c=(BA)x+(Bb+c)$, otra afín; y la inversa de $f$ es $f^{-1}(y)=A^{-1}y-A^{-1}b$, que se obtiene despejando $x$ de $y=Ax+b$. Contiene a las isometrías ($A$ ortogonal) y a las funciones lineales invertibles ($b=0$).
+
+## Combinaciones afines
+
+En la sección 1.2 se vio que los puntos de una recta son las combinaciones $sp+tq$ con $s+t=1$, y los de un plano, las combinaciones $\alpha a+\beta b+\gamma c$ con $\alpha+\beta+\gamma=1$. Una combinación con coeficientes que suman 1 se llama **combinación afín**. Las transformaciones afines son exactamente las que las respetan.
+
+::: {#thm-combinaciones}
+## Caracterización de las afines
+Una transformación $f$ del plano es afín si y sólo si conserva las combinaciones afines:
+$$f(\alpha_1x_1+\cdots+\alpha_kx_k)=\alpha_1f(x_1)+\cdots+\alpha_kf(x_k)\quad\text{siempre que}\quad\alpha_1+\cdots+\alpha_k=1.$$
+:::
+
+::: {.desplegable titulo="Demostración de una dirección"}
+Si $f(x)=Ax+b$ y $\sum\alpha_i=1$,
+$$f\left(\sum\alpha_ix_i\right)=A\sum\alpha_ix_i+b=\sum\alpha_iAx_i+\sum\alpha_ib=\sum\alpha_i(Ax_i+b)=\sum\alpha_if(x_i).$$
+El truco es escribir $b=\left(\sum\alpha_i\right)b$, lo que sólo se puede porque los coeficientes suman 1. (Para la recíproca, se define $g(x)=f(x)-f(0)$ y se comprueba que $g$ es lineal.)
+:::
+
+De aquí salen las propiedades que hacen útiles a las afines:
+
+- **mandan rectas en rectas** y segmentos en segmentos;
+- **conservan el paralelismo**: $f(p+td)=f(p)+t\,Ad$, así que rectas con la misma dirección van a rectas con la misma dirección;
+- **conservan las razones a lo largo de una recta**: los puntos medios van a puntos medios, y el baricentro de un triángulo al baricentro de su imagen;
+- **multiplican todas las áreas por el mismo factor** $|\det A|$, así que conservan las razones de áreas.
+
+En cambio, **no conservan distancias ni ángulos**. Un círculo puede ir a una elipse, un cuadrado a un paralelogramo cualquiera, un triángulo equilátero a uno escaleno. Por eso los conceptos de la geometría afín son los que sobreviven: «punto medio» y «paralela» sí; «perpendicular», «círculo» e «isósceles», no.
+
+## El teorema de 3 en 3
+
+En la recta, una afín queda determinada por las imágenes de dos puntos (sección 3.1). En el plano hacen falta tres, y no deben estar alineados.
+
+::: {#thm-tres-en-tres}
+## Tres en tres
+Sean $a,b,c$ tres puntos no alineados y $a',b',c'$ otros tres no alineados. Existe una única transformación afín $f$ con $f(a)=a'$, $f(b)=b'$ y $f(c)=c'$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Una afín es $f(x)=Ax+v$. Las condiciones $f(b)-f(a)=b'-a'$ y $f(c)-f(a)=c'-a'$ dicen que $A(b-a)=b'-a'$ y $A(c-a)=c'-a'$. Como $b-a$ y $c-a$ no son paralelos (los puntos no están alineados), forman una base, y por extensión lineal (sección 3.3) hay una única matriz $A$ que los manda donde se pide. Con matrices: si $M$ tiene columnas $b-a$, $c-a$ y $M'$ columnas $b'-a'$, $c'-a'$, entonces $AM=M'$ y $A=M'M^{-1}$, que es invertible porque $M'$ también lo es. Finalmente, $v=a'-Aa$ queda determinado por $f(a)=a'$.
+:::
+
+**Corolario: todos los triángulos son afínmente equivalentes.** Para la geometría afín no hay triángulos equiláteros, rectángulos ni escalenos: hay sólo «triángulos». Por eso, para demostrar un teorema afín sobre triángulos (como el de las medianas), basta demostrarlo para un triángulo cómodo, por ejemplo el de vértices $(0,0)$, $(1,0)$, $(0,1)$.
+
+### Ejemplo resuelto: la afín entre dos triángulos
+
+**Problema.** Encuentre la afín que manda $(0,0)\mapsto(1,1)$, $(1,0)\mapsto(3,2)$ y $(0,1)\mapsto(0,4)$, y calcule la imagen de $(2,3)$.
+
+**Paso 1. Traslación.** $f(0)=v=(1,1)$.
+
+**Paso 2. Matriz.** $Ae_1=f(e_1)-v=(2,1)$ y $Ae_2=f(e_2)-v=(-1,3)$: son las columnas. $A=\begin{pmatrix}2&-1\\1&3\end{pmatrix}$, con $\det A=7\neq0$.
+
+**Paso 3. Fórmula.** $f(x)=\begin{pmatrix}2&-1\\1&3\end{pmatrix}x+\begin{pmatrix}1\\1\end{pmatrix}$.
+
+**Paso 4. Imagen.** $f(2,3)=(4-3+1,\ 2+9+1)=(2,12)$.
+
+**Comprobación con combinaciones afines.** $(2,3)=-4\,(0,0)+2\,(1,0)+3\,(0,1)$, con coeficientes $-4+2+3=1$. Por el teorema anterior, $f(2,3)=-4(1,1)+2(3,2)+3(0,4)=(2,12)$.
+
+## Explore 1. Tres en tres
+
+Arrastre los vértices del triángulo de destino. La afín que manda el triángulo gris en él transforma también la cuadrícula, el círculo inscrito (que va a una elipse) y las medianas (que siguen siendo medianas).
+
+```{=html}
+<div class="widget escena" data-x="-5,6" data-y="-3.5,5" data-descripcion="Transformación afín determinada por las imágenes de tres puntos">
+<script type="text/plain" class="guion">
+var A0 = [-4, -3], B0 = [-1, -3], C0 = [-4, 0];
+poligono([A0, B0, C0], { fillOpacity: 0.05, borders: { strokeColor: colores.tenue } });
+var a1 = punto(1, 0, 'a′'), b1 = punto(5, 1, 'b′'), c1 = punto(2, 4, 'c′');
+function f(x, y) { var s = (x - A0[0]) / 3, t = (y - A0[1]) / 3; return [a1.X() + s * (b1.X() - a1.X()) + t * (c1.X() - a1.X()), a1.Y() + s * (b1.Y() - a1.Y()) + t * (c1.Y() - a1.Y())]; }
+for (var k = 0; k <= 3; k++) (function (k) {
+  curva(function (t) { return f(-4 + t, -3 + k)[0]; }, function (t) { return f(-4 + t, -3 + k)[1]; }, -1, 4, { strokeColor: colores.tenue, strokeWidth: 1 });
+  curva(function (t) { return f(-4 + k, -3 + t)[0]; }, function (t) { return f(-4 + k, -3 + t)[1]; }, -1, 4, { strokeColor: colores.tenue, strokeWidth: 1 });
+})(k);
+poligono([a1, b1, c1], { fillColor: colores.punto, fillOpacity: 0.15 });
+var r = 3 / (2 + Math.SQRT2), ci = [A0[0] + r, A0[1] + r];
+circulo(ci, r, { strokeColor: colores.tenue, strokeWidth: 1.5 });
+curva(function (t) { return f(ci[0] + r * Math.cos(t), ci[1] + r * Math.sin(t))[0]; }, function (t) { return f(ci[0] + r * Math.cos(t), ci[1] + r * Math.sin(t))[1]; }, 0, 2 * Math.PI, { strokeColor: colores.linea2 });
+[[A0, [(B0[0] + C0[0]) / 2, (B0[1] + C0[1]) / 2]], [B0, [(A0[0] + C0[0]) / 2, (A0[1] + C0[1]) / 2]], [C0, [(A0[0] + B0[0]) / 2, (A0[1] + B0[1]) / 2]]].forEach(function (m) {
+  segmento(m[0], m[1], { strokeColor: colores.tenue, strokeWidth: 1, dash: 2 });
+  b.create('segment', [[function () { return f(m[0][0], m[0][1])[0]; }, function () { return f(m[0][0], m[0][1])[1]; }], [function () { return f(m[1][0], m[1][1])[0]; }, function () { return f(m[1][0], m[1][1])[1]; }]], { strokeColor: colores.linea2, dash: 2, highlight: false });
+});
+lectura(function () { var m11 = (b1.X() - a1.X()) / 3, m21 = (b1.Y() - a1.Y()) / 3, m12 = (c1.X() - a1.X()) / 3, m22 = (c1.Y() - a1.Y()) / 3; var v = f(0, 0); return 'f(x) = A x + v con A = [[' + num(m11) + ', ' + num(m12) + '], [' + num(m21) + ', ' + num(m22) + ']],  v = (' + num(v[0]) + ', ' + num(v[1]) + ').  det A = ' + num(m11 * m22 - m12 * m21) + ': las áreas se multiplican por ' + num(Math.abs(m11 * m22 - m12 * m21)) + '.'; });
+</script>
+</div>
+```
+
+1. ¿Qué le pasa al círculo inscrito? ¿Sigue siendo tangente a los lados?
+2. Alinee los tres puntos de destino. ¿Qué pasa con la transformación?
+
+::: {.desplegable titulo="Respuestas"}
+1. Se convierte en una elipse, que sigue siendo tangente a los tres lados en las imágenes de los puntos de tangencia: la tangencia es una propiedad afín, aunque «círculo» no lo sea.
+2. El determinante se anula y la cuadrícula se aplasta sobre una recta: ya no es una transformación afín, porque $A$ no es invertible.
+:::
+
+## Ejercicios
+
+1.  Encuentre la afín que manda $(1,0)\mapsto(0,0)$, $(0,1)\mapsto(2,0)$ y $(1,1)\mapsto(1,1)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $a=(1,0)$: $A(b-a)=A(-1,1)=(2,0)$ y $A(c-a)=A(0,1)=(1,1)$. De la segunda, la segunda columna es $(1,1)$; de la primera, $-Ae_1+(1,1)=(2,0)$, así que $Ae_1=(-1,1)$. $A=\begin{pmatrix}-1&1\\1&1\end{pmatrix}$ y $v=(0,0)-A(1,0)=(1,-1)$.
+    :::
+
+2.  Demuestre, usando el teorema de 3 en 3, que las medianas de cualquier triángulo concurren, sabiendo que lo hacen en el triángulo $(0,0)$, $(1,0)$, $(0,1)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $f$ la afín que manda ese triángulo en el triángulo dado. Como $f$ conserva puntos medios, manda medianas en medianas; como manda rectas en rectas y es inyectiva, el punto común de las medianas del triángulo modelo va a un punto común de las medianas del triángulo dado.
+    :::
+
+3.  ¿Qué propiedades de las siguientes son afines (se conservan bajo cualquier afín)?: ser paralelogramo, ser rombo, que un punto divida a un segmento en razón $2:1$, que dos rectas sean perpendiculares, que un punto esté dentro de un triángulo.
+
+    ::: {.desplegable titulo="Solución"}
+    Son afines: ser paralelogramo, la razón $2:1$ sobre una recta, estar dentro de un triángulo (combinación afín con coeficientes positivos). No son afines: ser rombo (los lados pueden dejar de ser iguales) y la perpendicularidad.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Las transformaciones afines $x\mapsto Ax+b$, con $A$ invertible, son las que conservan las combinaciones afines: mandan rectas en rectas y conservan el paralelismo, los puntos medios y las razones de áreas, pero no las distancias ni los ángulos. Por el teorema de 3 en 3, hay exactamente una que manda un triángulo dado en otro: en la geometría afín, todos los triángulos son iguales.
+:::
+
+::: {.pasos}
+[Anterior: 3.4. El grupo general lineal y el determinante](3-4-gl2-y-determinante.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.6. Clasificación de isometrías, semejanzas y simetría plana](3-6-isometrias-semejanzas-y-simetria.qmd){.siguiente}
+:::

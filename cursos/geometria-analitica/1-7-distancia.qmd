@@ -1,0 +1,187 @@
+---
+title: "1.7. Distancia, áreas, mediatrices y bisectrices"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
+description: "La distancia euclidiana y sus propiedades, la distancia de un punto a una recta, el determinante como área dirigida, la mediatriz y el circuncentro, las bisectrices y el incentro."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+Con la norma, la distancia entre dos puntos es la longitud del vector que los une. Con eso se cumple el programa con que empezó la unidad: el plano de parejas de números tiene todo lo que Euclides pedía (puntos, rectas, paralelas, perpendiculares, distancias y ángulos), y sus postulados son teoremas. Esta entrada cierra la unidad con las fórmulas de distancia más útiles y con los otros dos teoremas de concurrencia.
+
+## La distancia euclidiana
+
+::: {#def-distancia}
+## Distancia
+La **distancia** entre dos puntos $p$ y $q$ es $d(p,q)=|p-q|=\sqrt{(p_1-q_1)^2+(p_2-q_2)^2}$.
+:::
+
+::: {#thm-metrica}
+## Propiedades de la distancia
+Para cualesquiera puntos $p$, $q$, $r$:
+
+1. $d(p,q)\geq0$, y $d(p,q)=0$ si y sólo si $p=q$;
+2. $d(p,q)=d(q,p)$;
+3. $d(p,r)\leq d(p,q)+d(q,r)$.
+:::
+
+Las tres se siguen de las propiedades de la norma; la tercera es la desigualdad del triángulo con $u=p-q$ y $v=q-r$. Una función con estas tres propiedades se llama **métrica**, y un conjunto con una métrica, **espacio métrico**. $\mathbb R^2$ con la distancia euclidiana es el **plano euclidiano** $\mathbb E^2$. Hay otras métricas en $\mathbb R^2$; por ejemplo, la del taxista, $d_1(p,q)=|p_1-q_1|+|p_2-q_2|$, que mide la distancia recorrida en una ciudad con calles en cuadrícula. Con ella los «círculos» son cuadrados girados 45°.
+
+## Distancia de un punto a una recta
+
+La distancia de un punto $p$ a una recta $\ell$ es la menor distancia de $p$ a los puntos de $\ell$. Intuitivamente, se alcanza en el pie de la perpendicular. Con la ecuación normal hay una fórmula directa.
+
+::: {#prp-distancia-recta}
+## Distancia de un punto a una recta
+La distancia del punto $p$ a la recta $n\cdot x=c$ es
+$$d(p,\ell)=\frac{|c-n\cdot p|}{|n|},$$
+y se alcanza en el punto $p+\frac{c-n\cdot p}{n\cdot n}\,n$, el pie de la perpendicular.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $q=p+\frac{c-n\cdot p}{n\cdot n}n$. Está en $\ell$: $n\cdot q=n\cdot p+(c-n\cdot p)=c$. Para cualquier otro $x\in\ell$, el vector $x-q$ tiene la dirección de la recta, así que es perpendicular a $n$ y, por lo tanto, a $q-p$ (que es múltiplo de $n$). Por Pitágoras,
+$$|x-p|^2=|x-q|^2+|q-p|^2\geq|q-p|^2,$$
+con igualdad sólo si $x=q$. Así, la distancia mínima es $|q-p|=\frac{|c-n\cdot p|}{|n\cdot n|}|n|=\frac{|c-n\cdot p|}{|n|}$.
+:::
+
+Si $n$ es unitario, la fórmula se simplifica: $d(p,\ell)=|c-n\cdot p|$. Por eso conviene a veces escribir la ecuación de una recta con $|n|=1$; se llama **ecuación unitaria** (o normal de Hesse). Además, el **signo** de $c-n\cdot p$ dice de qué lado de la recta está $p$: la recta divide al plano en dos **semiplanos**, $n\cdot x<c$ y $n\cdot x>c$.
+
+### Ejemplo resuelto: distancia y pie de la perpendicular
+
+**Problema.** Encuentre la distancia de $p=(4,5)$ a la recta $3x+4y=12$ y el pie de la perpendicular.
+
+**Paso 1. Datos.** $n=(3,4)$, $|n|=5$, $c=12$, $n\cdot p=12+20=32$.
+
+**Paso 2. Distancia.** $d=\frac{|12-32|}5=4$.
+
+**Paso 3. Pie.** $q=p+\frac{12-32}{25}(3,4)=(4,5)-\frac45(3,4)=(1.6,\ 1.8)$. Comprobación: $3(1.6)+4(1.8)=12$ y $|p-q|=|(2.4,3.2)|=4$.
+
+## El determinante como área dirigida
+
+::: {#thm-area}
+## Área de un paralelogramo
+El área del paralelogramo con lados $u$ y $v$ es $|\det(u,v)|$. El signo de $\det(u,v)$ es positivo si $v$ está a la izquierda de $u$ (el giro de $u$ a $v$ es contrario a las manecillas) y negativo si está a la derecha.
+:::
+
+::: {.desplegable titulo="Demostración"}
+El área de un paralelogramo es base por altura. Con base $|u|$, la altura es la distancia de $v$ a la recta por el origen con dirección $u$, cuya ecuación es $u^\perp\cdot x=0$. Por la fórmula anterior, esa distancia es $\frac{|u^\perp\cdot v|}{|u^\perp|}=\frac{|\det(u,v)|}{|u|}$. Así, el área es $|u|\cdot\frac{|\det(u,v)|}{|u|}=|\det(u,v)|$. El signo se discutió en la sección 1.4.
+:::
+
+El área del triángulo con vértices $a$, $b$, $c$ es la mitad: $\frac12|\det(b-a,c-a)|$. Y el signo dice si los vértices están en sentido contrario a las manecillas (positivo) o en el de las manecillas (negativo): por eso el determinante se llama **área dirigida**.
+
+## La mediatriz y el circuncentro
+
+La **mediatriz** del segmento $\overline{pq}$ es el conjunto de puntos que equidistan de $p$ y de $q$. La condición $|x-p|^2=|x-q|^2$ se desarrolla:
+$$x\cdot x-2p\cdot x+p\cdot p=x\cdot x-2q\cdot x+q\cdot q\iff(q-p)\cdot x=\tfrac12(q\cdot q-p\cdot p).$$
+Los términos cuadráticos se cancelan, y queda la ecuación de una recta con normal $q-p$:
+$$(q-p)\cdot x=(q-p)\cdot\frac{p+q}2.$$
+Es la recta perpendicular al segmento que pasa por su punto medio, como en la geometría clásica.
+
+::: {#thm-mediatrices}
+## Las mediatrices concurren
+Las tres mediatrices de un triángulo se cortan en un punto, el **circuncentro**, que es el centro del único círculo que pasa por los tres vértices.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Las ecuaciones de las mediatrices de $\overline{ab}$, $\overline{bc}$ y $\overline{ca}$ son $(b-a)\cdot x=\frac12(b\cdot b-a\cdot a)$, $(c-b)\cdot x=\frac12(c\cdot c-b\cdot b)$ y $(a-c)\cdot x=\frac12(a\cdot a-c\cdot c)$. La suma de las tres es $0=0$: la tercera es menos la suma de las dos primeras. Como $b-a$ y $c-b$ no son paralelos, las dos primeras se cortan en un punto, que cumple también la tercera. Ese punto equidista de los tres vértices, y es el centro del círculo que pasa por ellos.
+:::
+
+## Bisectrices e incentro
+
+La **bisectriz** de dos rectas que se cortan es el conjunto de puntos que equidistan de ambas. Si las rectas tienen ecuaciones unitarias $u_1\cdot x=c_1$ y $u_2\cdot x=c_2$, con $|u_1|=|u_2|=1$, la condición es $|u_1\cdot x-c_1|=|u_2\cdot x-c_2|$, que equivale a dos rectas:
+$$(u_1-u_2)\cdot x=c_1-c_2\qquad\text{y}\qquad(u_1+u_2)\cdot x=c_1+c_2.$$
+Son perpendiculares entre sí, porque $(u_1-u_2)\cdot(u_1+u_2)=|u_1|^2-|u_2|^2=0$: dos rectas que se cortan tienen dos bisectrices, una por cada par de ángulos opuestos.
+
+::: {#thm-bisectrices}
+## Las bisectrices interiores concurren
+Las bisectrices de los ángulos interiores de un triángulo se cortan en un punto, el **incentro**, centro del círculo inscrito.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Escriba cada lado con su ecuación unitaria, eligiendo el signo de modo que el interior del triángulo quede en el semiplano $u_i\cdot x<c_i$. Para un punto interior, las distancias a los lados son $c_i-u_i\cdot x$, todas positivas. La bisectriz interior del ángulo entre los lados 1 y 2 es $c_1-u_1\cdot x=c_2-u_2\cdot x$, y la del ángulo entre los lados 2 y 3, $c_2-u_2\cdot x=c_3-u_3\cdot x$. Un punto que cumple las dos cumple $c_1-u_1\cdot x=c_3-u_3\cdot x$: está en la tercera. Las dos primeras se cortan (no son paralelas), y el punto común equidista de los tres lados.
+:::
+
+## Explore 1. Los cuatro puntos notables
+
+Arrastre los vértices. Se muestran el baricentro $g$, el ortocentro $h$, el circuncentro $o$ con su círculo y el incentro $i$ con el suyo.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-5,5.5" data-descripcion="Triángulo con baricentro, ortocentro, circuncentro, incentro, círculo circunscrito e inscrito">
+<script type="text/plain" class="guion">
+var va = punto(-3.5, -2, 'a'), vb = punto(3.5, -1.5, 'b'), vc = punto(-0.5, 3, 'c');
+poligono([va, vb, vc]);
+function P(v) { return [v.X(), v.Y()]; }
+function dist(u, v) { return Math.hypot(u[0] - v[0], u[1] - v[1]); }
+function puntos() {
+  var A = P(va), B = P(vb), C = P(vc);
+  var g = [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3];
+  var D = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1]));
+  var a2 = A[0] * A[0] + A[1] * A[1], b2 = B[0] * B[0] + B[1] * B[1], c2 = C[0] * C[0] + C[1] * C[1];
+  var o = [(a2 * (B[1] - C[1]) + b2 * (C[1] - A[1]) + c2 * (A[1] - B[1])) / D, (a2 * (C[0] - B[0]) + b2 * (A[0] - C[0]) + c2 * (B[0] - A[0])) / D];
+  var h = [A[0] + B[0] + C[0] - 2 * o[0], A[1] + B[1] + C[1] - 2 * o[1]];
+  var la = dist(B, C), lb = dist(C, A), lc = dist(A, B), s = la + lb + lc;
+  var i = [(la * A[0] + lb * B[0] + lc * C[0]) / s, (la * A[1] + lb * B[1] + lc * C[1]) / s];
+  var area = Math.abs((B[0] - A[0]) * (C[1] - A[1]) - (B[1] - A[1]) * (C[0] - A[0])) / 2;
+  return { g: g, o: o, h: h, i: i, R: dist(o, A), r: 2 * area / s, area: area };
+}
+function pt(k, n, col) { return fijo([function () { return puntos()[k][0]; }, function () { return puntos()[k][1]; }], n, { fillColor: col, strokeColor: col, size: 3 }); }
+var G = pt('g', 'g', colores.punto), Hh = pt('h', 'h', colores.linea2), Oo = pt('o', 'o', colores.fijo), I = pt('i', 'i', '#5b6f8a');
+circulo(Oo, function () { return puntos().R; }, { strokeColor: colores.fijo, strokeWidth: 1.5 });
+circulo(I, function () { return puntos().r; }, { strokeColor: '#5b6f8a', strokeWidth: 1.5 });
+segmento(Hh, Oo, { dash: 2, strokeColor: colores.tenue });
+lectura(function () { var q = puntos(); return 'Baricentro g = (' + num(q.g[0]) + ', ' + num(q.g[1]) + '), ortocentro h = (' + num(q.h[0]) + ', ' + num(q.h[1]) + '), circuncentro o = (' + num(q.o[0]) + ', ' + num(q.o[1]) + '), incentro i = (' + num(q.i[0]) + ', ' + num(q.i[1]) + ').  Radios: R = ' + num(q.R) + ', r = ' + num(q.r) + '.  Área = ' + num(q.area) + '.'; });
+</script>
+</div>
+```
+
+1. Observe la recta punteada de $h$ a $o$. ¿Está $g$ en ella? ¿En qué proporción la divide?
+2. ¿Cuándo coinciden los cuatro puntos? ¿Cuándo queda el circuncentro fuera del triángulo?
+3. ¿El incentro puede quedar fuera del triángulo?
+
+::: {.desplegable titulo="Respuestas"}
+1. Sí: $g$ está siempre en el segmento de $h$ a $o$, y $d(h,g)=2\,d(g,o)$. Es la **recta de Euler**. En coordenadas: $h=a+b+c-2o$, de modo que $g=\frac{a+b+c}3=\frac{h+2o}3$, el punto que está a un tercio del camino de $o$ a $h$.
+2. Coinciden en un triángulo equilátero. El circuncentro queda fuera cuando hay un ángulo obtuso, y sobre la hipotenusa (en su punto medio) si el triángulo es rectángulo.
+3. No: el incentro es una combinación baricéntrica de los vértices con pesos positivos (las longitudes de los lados opuestos), así que siempre está dentro.
+:::
+
+## Ejercicios
+
+1.  Encuentre la distancia entre las rectas paralelas $2x-y=3$ y $2x-y=-2$.
+
+    ::: {.desplegable titulo="Solución"}
+    Tome un punto de la primera, por ejemplo $(0,-3)$, y calcule su distancia a la segunda: $\frac{|-2-(0+3)|}{\sqrt5}=\frac5{\sqrt5}=\sqrt5$. En general, la distancia entre $n\cdot x=c_1$ y $n\cdot x=c_2$ es $\frac{|c_1-c_2|}{|n|}$.
+    :::
+
+2.  Calcule el área del triángulo con vértices $(1,2)$, $(5,3)$, $(2,7)$ y diga si están en sentido contrario a las manecillas.
+
+    ::: {.desplegable titulo="Solución"}
+    $\det((4,1),(1,5))=20-1=19$. El área es $\frac{19}2$, y el signo positivo indica sentido contrario a las manecillas.
+    :::
+
+3.  Encuentre el circuncentro y el radio del círculo que pasa por $(0,0)$, $(4,0)$ y $(0,6)$.
+
+    ::: {.desplegable titulo="Solución"}
+    La mediatriz de $(0,0)$ y $(4,0)$ es $x=2$; la de $(0,0)$ y $(0,6)$ es $y=3$. El circuncentro es $(2,3)$, el punto medio de la hipotenusa, y el radio es $\sqrt{13}$.
+    :::
+
+4.  Encuentre las bisectrices de las rectas $3x+4y=5$ y $5x-12y=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Ecuaciones unitarias: $\frac35x+\frac45y=1$ y $\frac5{13}x-\frac{12}{13}y=0$. Las bisectrices son $\left(\frac35\mp\frac5{13}\right)x+\left(\frac45\pm\frac{12}{13}\right)y=1$, es decir, multiplicando por 65: $14x+112y=65$ y $64x-8y=65$. Son perpendiculares: $(14,112)\cdot(64,-8)=896-896=0$.
+    :::
+
+5.  Demuestre que el incentro es $i=\frac{\alpha a+\beta b+\gamma c}{\alpha+\beta+\gamma}$, donde $\alpha=d(b,c)$, $\beta=d(c,a)$, $\gamma=d(a,b)$.
+
+    ::: {.desplegable titulo="Solución"}
+    La bisectriz desde $a$ corta al lado opuesto en el punto que lo divide en la razón de los lados adyacentes (teorema de la bisectriz): $\frac{\beta b+\gamma c}{\beta+\gamma}$. El punto $i$ es combinación baricéntrica de $a$ y de ese punto, así que está en la bisectriz desde $a$; por simetría, está en las otras dos.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La distancia $d(p,q)=|p-q|$ es una métrica. La distancia de un punto a una recta $n\cdot x=c$ es $\frac{|c-n\cdot p|}{|n|}$, y el determinante es el área dirigida del paralelogramo. La mediatriz y las bisectrices son rectas cuyas ecuaciones, sumadas, muestran que el circuncentro y el incentro existen: con las medianas y las alturas, los cuatro teoremas de concurrencia de Euclides son ahora cuentas.
+:::
+
+::: {.pasos}
+[Anterior: 1.6. Norma, ángulos y coordenadas polares](1-6-norma-y-angulos.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.1. Círculos, tangentes y polares](2-1-circulos.qmd){.siguiente}
+:::

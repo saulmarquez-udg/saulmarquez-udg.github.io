@@ -1,0 +1,167 @@
+---
+title: "1.1. Puntos y parejas de números: el espacio vectorial R²"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
+description: "De la geometría griega a la geometría analítica: los puntos del plano como parejas de números, la suma de vectores, el producto por escalares y las propiedades que hacen de R² un espacio vectorial."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+La geometría griega, la de los *Elementos* de Euclides, parte de unos cuantos objetos que no se definen (punto, recta, plano), de cinco postulados que se aceptan sin demostración y de un razonamiento puramente deductivo. Durante casi dos mil años fue el modelo de lo que debía ser una teoría matemática. Su gran limitación es que cada problema exige una idea nueva: no hay un método general.
+
+En 1637, René Descartes publicó *La Géométrie* como apéndice de su *Discurso del método*. Su propuesta, que Pierre de Fermat había encontrado por su cuenta, consiste en **identificar cada punto del plano con una pareja de números** y traducir los problemas geométricos a problemas algebraicos. Ése es el punto de partida de este curso. Pero la geometría analítica no se limita a dar coordenadas: invierte el orden lógico. En lugar de aceptar los postulados de Euclides, **define** el plano como el conjunto de parejas de números y **demuestra** los postulados como teoremas.
+
+## Puntos y parejas de números
+
+::: {#def-r2}
+## El plano R²
+El plano es el conjunto
+$$\mathbb R^2=\{(x,y)\mid x,y\in\mathbb R\}$$
+de todas las parejas ordenadas de números reales. Sus elementos se llaman **puntos** o **vectores**, indistintamente. Si $x=(x_1,x_2)$, los números $x_1$ y $x_2$ son sus **coordenadas**.
+:::
+
+La palabra «ordenadas» importa: $(1,2)\neq(2,1)$. Dos puntos son iguales si y sólo si sus coordenadas correspondientes son iguales. Para dibujar $\mathbb R^2$ se escogen dos rectas perpendiculares, los **ejes**, que se cortan en el **origen** $0=(0,0)$, y una unidad de longitud; el punto $(x_1,x_2)$ se localiza avanzando $x_1$ unidades en la dirección del primer eje y $x_2$ en la del segundo. Pero conviene no olvidar que el dibujo es una ayuda: el objeto matemático es el conjunto de parejas.
+
+Nada impide usar más coordenadas. El **espacio de dimensión $n$** es
+$$\mathbb R^n=\{(x_1,x_2,\dots,x_n)\mid x_i\in\mathbb R\}.$$
+Con $n=3$ se obtiene el espacio en el que vivimos; con $n=4$, el espacio-tiempo de la relatividad, y con $n$ grande, los espacios en que la estadística acomoda los datos de muchas variables. Casi todo lo que se haga en $\mathbb R^2$ se extiende sin cambios a $\mathbb R^n$, y por eso conviene escribir las definiciones de manera que no dependan del número de coordenadas.
+
+## Las operaciones
+
+En los números reales se suma y se multiplica. En $\mathbb R^2$ se definen dos operaciones análogas, coordenada a coordenada.
+
+::: {#def-operaciones}
+## Suma y producto por escalares
+Si $x=(x_1,x_2)$ y $y=(y_1,y_2)$ son vectores y $t$ es un número real, se definen
+$$x+y=(x_1+y_1,\ x_2+y_2),\qquad t\,x=(tx_1,\ tx_2).$$
+A los números reales se les llama **escalares** para distinguirlos de los vectores.
+:::
+
+Cada operación tiene una interpretación geométrica que conviene tener siempre presente.
+
+- **La suma es la regla del paralelogramo.** Los puntos $0$, $x$, $x+y$ y $y$ son los vértices de un paralelogramo: para llegar a $x+y$ se parte de $x$ y se avanza «lo que indica $y$». Por eso un vector también puede pensarse como una flecha o un desplazamiento, que se puede colocar en cualquier punto de partida.
+- **El producto por un escalar estira o encoge.** El vector $tx$ está en la recta que pasa por el origen y por $x$; si $t>1$ se aleja, si $0<t<1$ se acerca, y si $t<0$ queda del otro lado del origen.
+- **La resta** es $x-y=x+(-1)y$. Geométricamente, $x-y$ es el vector que va de $y$ a $x$: es el que hay que sumarle a $y$ para llegar a $x$.
+
+## Explore 1. La regla del paralelogramo
+
+Arrastre los puntos $x$ y $y$. El punto $x+y$ completa el paralelogramo; el punto $tx$ se mueve con el deslizador.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4.5,5" data-descripcion="Suma de vectores por la regla del paralelogramo y producto por un escalar">
+<script type="text/plain" class="guion">
+var O = fijo([0, 0], '0');
+var x = punto(3, 1, 'x'), y = punto(1, 2.5, 'y');
+var t = deslizador('t', 'Escalar, t', -2, 1.5, 2.5, 0.05);
+var s = fijo([function () { return x.X() + y.X(); }, function () { return x.Y() + y.Y(); }], 'x + y', { fillColor: colores.linea2, strokeColor: colores.linea2 });
+var tx = fijo([function () { return t.Value() * x.X(); }, function () { return t.Value() * x.Y(); }], 't x', { fillColor: '#8a6d3b', strokeColor: '#8a6d3b' });
+vector(O, x, { strokeColor: colores.punto }); vector(O, y, { strokeColor: colores.punto });
+vector(O, s); segmento(x, s, { dash: 2, strokeColor: colores.tenue }); segmento(y, s, { dash: 2, strokeColor: colores.tenue });
+recta(O, x, { strokeColor: colores.tenue, strokeWidth: 1, dash: 1 });
+lectura(function () { return 'x = ' + par(x) + ',  y = ' + par(y) + ',  x + y = ' + par(s) + ',  t x = ' + par(tx) + '.'; });
+</script>
+</div>
+```
+
+1. Coloque $y$ de modo que $x+y$ caiga en el origen. ¿Qué relación hay entre $x$ y $y$?
+2. ¿Para qué valores de $t$ queda $tx$ entre $0$ y $x$? ¿Y del otro lado del origen?
+3. Si $x$ y $y$ están en una misma recta que pasa por el origen, ¿qué le pasa al paralelogramo?
+
+::: {.desplegable titulo="Respuestas"}
+1. $y=-x$: el vector opuesto, del otro lado del origen y a la misma distancia.
+2. Para $0\leq t\leq1$, $tx$ está en el segmento de $0$ a $x$. Para $t<0$ queda del otro lado del origen.
+3. Se aplana: los cuatro vértices quedan en la misma recta, y $x+y$ también está en ella. Es el caso en que $x$ y $y$ son **paralelos** (uno es múltiplo del otro).
+:::
+
+## Las propiedades: R² es un espacio vectorial
+
+Las operaciones de $\mathbb R^2$ heredan, coordenada a coordenada, las propiedades de la suma y el producto de números reales.
+
+::: {#thm-espacio-vectorial}
+## Propiedades de las operaciones
+Para cualesquiera $x,y,z\in\mathbb R^2$ y $s,t\in\mathbb R$:
+
+| | Suma | | Producto por escalares |
+|:--|:--|:--|:--|
+| (i) | $(x+y)+z=x+(y+z)$ | (v) | $s(tx)=(st)x$ |
+| (ii) | $x+y=y+x$ | (vi) | $1\,x=x$ |
+| (iii) | $x+0=x$ | (vii) | $t(x+y)=tx+ty$ |
+| (iv) | $x+(-x)=0$ | (viii) | $(s+t)x=sx+tx$ |
+:::
+
+::: {.desplegable titulo="Demostración de (i) y (vii)"}
+Sean $x=(x_1,x_2)$, $y=(y_1,y_2)$, $z=(z_1,z_2)$. Por la definición de la suma y la asociatividad de los reales,
+$$(x+y)+z=\big((x_1+y_1)+z_1,\ (x_2+y_2)+z_2\big)=\big(x_1+(y_1+z_1),\ x_2+(y_2+z_2)\big)=x+(y+z).$$
+Para (vii), por la distributividad de los reales,
+$$t(x+y)=\big(t(x_1+y_1),\ t(x_2+y_2)\big)=(tx_1+ty_1,\ tx_2+ty_2)=tx+ty.$$
+Las demás se demuestran de la misma manera: se escribe cada lado en coordenadas y se usa la propiedad correspondiente de los números reales.
+:::
+
+Un conjunto con dos operaciones que cumplen estas ocho propiedades se llama **espacio vectorial**. $\mathbb R^2$ y, en general, $\mathbb R^n$ son los ejemplos fundamentales, pero no los únicos: los polinomios, las funciones continuas en un intervalo o las sucesiones convergentes también lo son. Las ocho propiedades son exactamente las reglas que permiten operar con vectores «como con números»: despejar, factorizar, reagrupar.
+
+### Ejemplo resuelto: despejar en una ecuación vectorial
+
+**Problema.** Encuentre el vector $x$ tal que $3x+(1,-2)=x+(5,4)$.
+
+**Paso 1. Pasar los términos con $x$ a un lado.** Sumando $-x$ y $-(1,-2)$ a ambos lados (propiedades (i), (ii) y (iv)):
+$$3x-x=(5,4)-(1,-2).$$
+
+**Paso 2. Simplificar.** Por (viii), $3x-x=(3-1)x=2x$; y $(5,4)-(1,-2)=(4,6)$. Así, $2x=(4,6)$.
+
+**Paso 3. Despejar.** Multiplicando por $\frac12$ y usando (v) y (vi): $x=\frac12(4,6)=(2,3)$.
+
+**Comprobación.** $3(2,3)+(1,-2)=(7,7)$ y $(2,3)+(5,4)=(7,7)$.
+
+::: {#lem-cancelacion}
+## Cancelación
+Si $t\,x=0$, entonces $t=0$ o $x=0$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $t\neq0$, se multiplica por $\frac1t$: $x=1\,x=\left(\frac1tt\right)x=\frac1t(tx)=\frac1t\,0=0$. Se usaron (vi), (v) y el hecho, que se comprueba en coordenadas, de que $\frac1t\,0=0$.
+:::
+
+## ¿Teoremas o axiomas?
+
+La lista de propiedades admite dos lecturas. En este curso son **teoremas**: se demostraron a partir de la definición de $\mathbb R^2$ y de las propiedades de los números reales. Pero en un curso de álgebra lineal se toman como **axiomas**: un espacio vectorial es, por definición, cualquier conjunto con dos operaciones que las cumplan. Es el mismo cambio de punto de vista que separa a la geometría griega de la analítica. Euclides tomaba como axioma que por dos puntos pasa una recta; aquí será un teorema (sección 1.2), consecuencia de la definición de recta y de las propiedades de $\mathbb R^2$.
+
+## Ejercicios
+
+1.  Sean $u=(2,-1)$ y $v=(-1,3)$. Calcule $u+v$, $u-v$, $3u-2v$ y dibuje los cuatro vectores.
+
+    ::: {.desplegable titulo="Solución"}
+    $u+v=(1,2)$, $u-v=(3,-4)$, $3u-2v=(6,-3)-(-2,6)=(8,-9)$. En el dibujo, $u-v$ es paralelo y del mismo tamaño que la flecha que va de $v$ a $u$.
+    :::
+
+2.  Demuestre las propiedades (ii), (iv) y (viii).
+
+    ::: {.desplegable titulo="Solución"}
+    (ii) $x+y=(x_1+y_1,x_2+y_2)=(y_1+x_1,y_2+x_2)=y+x$, por la conmutatividad de los reales. (iv) Con $-x=(-x_1,-x_2)$, $x+(-x)=(0,0)=0$. (viii) $(s+t)x=((s+t)x_1,(s+t)x_2)=(sx_1+tx_1,sx_2+tx_2)=sx+tx$.
+    :::
+
+3.  Encuentre escalares $s$ y $t$ tales que $s(1,2)+t(3,-1)=(5,3)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Igualando coordenadas: $s+3t=5$ y $2s-t=3$. De la segunda, $t=2s-3$; sustituyendo, $s+6s-9=5$, así que $s=2$ y $t=1$. Todo vector del plano se puede escribir así, porque $(1,2)$ y $(3,-1)$ no son paralelos (sección 1.3).
+    :::
+
+4.  Demuestre que si $x+y=x+z$, entonces $y=z$.
+
+    ::: {.desplegable titulo="Solución"}
+    Se suma $-x$ a ambos lados y se usan (i), (iv), (iii): $y=0+y=(-x+x)+y=-x+(x+y)=-x+(x+z)=(-x+x)+z=z$.
+    :::
+
+5.  Sean $a=(1,1)$, $b=(5,2)$ y $c=(2,4)$. Encuentre el cuarto vértice $d$ del paralelogramo $abdc$ (con $a$ y $d$ opuestos). ¿Cuántos paralelogramos hay con vértices $a$, $b$, $c$?
+
+    ::: {.desplegable titulo="Solución"}
+    Si $a$ y $d$ son opuestos, $d=b+c-a=(6,5)$. Hay tres paralelogramos, según cuál de los tres puntos sea opuesto al nuevo vértice: $b+c-a=(6,5)$, $a+c-b=(-2,3)$ y $a+b-c=(4,-1)$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+En la geometría analítica, el plano es el conjunto de parejas de números. La suma de vectores es la regla del paralelogramo y el producto por un escalar estira o encoge. Sus ocho propiedades, que aquí son teoremas, hacen de $\mathbb R^2$ un espacio vectorial: permiten operar con vectores como con números.
+:::
+
+::: {.pasos}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.2. Rectas, segmentos y coordenadas baricéntricas](1-2-rectas.qmd){.siguiente}
+:::

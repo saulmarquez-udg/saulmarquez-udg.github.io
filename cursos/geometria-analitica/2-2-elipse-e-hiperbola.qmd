@@ -1,0 +1,170 @@
+---
+title: "2.2. La elipse y la hipérbola"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 2: cónicas I"
+description: "La elipse como el lugar de los puntos cuya suma de distancias a dos focos es constante, la hipérbola como el de los puntos cuya diferencia es constante, la deducción cuidadosa de sus ecuaciones canónicas, sus elementos y las asíntotas."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+El círculo es el conjunto de puntos a distancia fija de un punto. Las siguientes dos cónicas se definen con **dos** puntos, los **focos**: la elipse con la suma de las distancias a ellos y la hipérbola con la diferencia. De estas definiciones, que caben en una línea, se deducen sus ecuaciones; el cuidado está en que, al elevar al cuadrado, no se cuelen puntos ajenos.
+
+## La elipse
+
+::: {#def-elipse}
+## Elipse
+Sean $p$ y $q$ dos puntos (los **focos**) y $a$ un número con $2a>d(p,q)$. La **elipse** con focos $p$, $q$ y **semieje mayor** $a$ es
+$$\{x\in\mathbb R^2\mid d(x,p)+d(x,q)=2a\}.$$
+:::
+
+La definición es el **método del jardinero**: se clavan dos estacas en los focos, se ata a ellas una cuerda de longitud $2a$ y se recorre con un palo manteniéndola tensa. Si los focos coinciden, se obtiene un círculo de radio $a$. La condición $2a>d(p,q)$ es necesaria: si $2a=d(p,q)$, el conjunto es el segmento entre los focos, y si $2a<d(p,q)$, es vacío, por la desigualdad del triángulo.
+
+### Ejemplo resuelto: la ecuación canónica
+
+Para obtener una ecuación sencilla se colocan los ejes de modo que los focos sean $p=(c,0)$ y $q=(-c,0)$, con $0\leq c<a$.
+
+**Paso 1. Escribir la condición.**
+$$\sqrt{(x-c)^2+y^2}+\sqrt{(x+c)^2+y^2}=2a.$$
+
+**Paso 2. Aislar una raíz y elevar al cuadrado.**
+$$(x+c)^2+y^2=4a^2-4a\sqrt{(x-c)^2+y^2}+(x-c)^2+y^2.$$
+
+**Paso 3. Simplificar.** Los términos $x^2$, $y^2$ y $c^2$ se cancelan, y $(x+c)^2-(x-c)^2=4cx$:
+$$4cx=4a^2-4a\sqrt{(x-c)^2+y^2},\qquad\text{es decir,}\qquad a\sqrt{(x-c)^2+y^2}=a^2-cx.$$
+
+**Paso 4. Elevar otra vez.** $a^2(x^2-2cx+c^2+y^2)=a^4-2a^2cx+c^2x^2$, que se reordena como
+$$(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2).$$
+
+**Paso 5. Definir $b$ y dividir.** Como $a>c$, se puede escribir $b^2=a^2-c^2$ con $b>0$. Dividiendo entre $a^2b^2$:
+$$\frac{x^2}{a^2}+\frac{y^2}{b^2}=1.$$
+
+**Paso 6. El recíproco.** Al elevar al cuadrado podrían haber aparecido soluciones ajenas. Hay que comprobar que todo punto de la ecuación canónica cumple la condición original. Si $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$, entonces $y^2=b^2\left(1-\frac{x^2}{a^2}\right)$ y
+$$(x\mp c)^2+y^2=x^2\mp2cx+c^2+b^2-\frac{b^2}{a^2}x^2=\frac{c^2}{a^2}x^2\mp2cx+a^2=\left(a\mp\frac ca x\right)^2.$$
+Como $|x|\leq a$ y $c<a$, los números $a\mp\frac cax$ son positivos, y las distancias a los focos son $d(x,p)=a-\frac cax$ y $d(x,q)=a+\frac cax$, que suman $2a$.
+
+Los elementos de la elipse se leen en la ecuación:
+
+- corta al eje $x$ en $(\pm a,0)$, los **vértices**, y al eje $y$ en $(0,\pm b)$; $a$ es el **semieje mayor** y $b$ el **semieje menor**;
+- la relación entre los tres números es $a^2=b^2+c^2$: en el extremo $(0,b)$ del eje menor, la distancia a cada foco es $a$, y el triángulo con vértices $(0,0)$, $(c,0)$, $(0,b)$ es rectángulo;
+- es simétrica respecto a los dos ejes y al origen, su **centro**.
+
+La fórmula del paso 6, $d(x,p)=a-\frac cax$, es interesante por sí misma: **la distancia a un foco es una función lineal de la coordenada $x$**. Se usará en la sección 2.4 para definir las directrices.
+
+## Explore 1. El método del jardinero
+
+Arrastre los focos y el punto $x$ sobre la curva. La lectura confirma que la suma de distancias es constante. El deslizador cambia la longitud de la cuerda.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4,4" data-descripcion="Elipse trazada con dos focos y una cuerda de longitud fija">
+<script type="text/plain" class="guion">
+var F1 = punto(2.5, 0, 'p', { fillColor: colores.fijo, strokeColor: colores.fijo }), F2 = punto(-2.5, 0, 'q', { fillColor: colores.fijo, strokeColor: colores.fijo });
+var A = deslizador('a', 'Semieje mayor, a', 1, 4, 5.5, 0.05);
+function c() { return Math.hypot(F1.X() - F2.X(), F1.Y() - F2.Y()) / 2; }
+function cen() { return [(F1.X() + F2.X()) / 2, (F1.Y() + F2.Y()) / 2]; }
+function ang() { return Math.atan2(F1.Y() - F2.Y(), F1.X() - F2.X()); }
+function bb() { var a = A.Value(); return a > c() ? Math.sqrt(a * a - c() * c()) : 0; }
+function pt(s) { var a = A.Value(), k = cen(), t = ang(); var X0 = a * Math.cos(s), Y0 = bb() * Math.sin(s); return [k[0] + X0 * Math.cos(t) - Y0 * Math.sin(t), k[1] + X0 * Math.sin(t) + Y0 * Math.cos(t)]; }
+var E = curva(function (s) { return pt(s)[0]; }, function (s) { return pt(s)[1]; }, 0, 2 * Math.PI);
+var Sx = b.create('glider', [pt(1)[0], pt(1)[1], E], { name: 'x', size: 4, fillColor: colores.linea2, strokeColor: colores.linea2, label: { offset: [8, 8], fontSize: 15 } });
+segmento(Sx, F1, { strokeColor: colores.linea2, strokeWidth: 1.5 }); segmento(Sx, F2, { strokeColor: colores.linea2, strokeWidth: 1.5 });
+lectura(function () { var d1 = Math.hypot(Sx.X() - F1.X(), Sx.Y() - F1.Y()), d2 = Math.hypot(Sx.X() - F2.X(), Sx.Y() - F2.Y()); return A.Value() <= c() ? 'La cuerda es demasiado corta: 2a debe ser mayor que la distancia entre los focos, ' + num(2 * c()) + '.' : 'd(x, p) = ' + num(d1) + ',  d(x, q) = ' + num(d2) + ',  suma = ' + num(d1 + d2) + ' = 2a.  Semiejes: a = ' + num(A.Value()) + ', b = ' + num(bb()) + ';  c = ' + num(c()) + '.'; });
+</script>
+</div>
+```
+
+1. Junte los focos. ¿Qué curva se obtiene?
+2. Separe los focos hasta casi $2a$. ¿Qué forma toma la elipse?
+3. ¿En qué puntos de la elipse son iguales las dos distancias? ¿Cuánto valen?
+
+::: {.desplegable titulo="Respuestas"}
+1. Un círculo de radio $a$: con $c=0$, $b=a$.
+2. Se aplana hacia el segmento entre los focos: $b=\sqrt{a^2-c^2}$ tiende a cero.
+3. En los extremos del eje menor, donde cada distancia vale $a$.
+:::
+
+## La hipérbola
+
+::: {#def-hiperbola}
+## Hipérbola
+Sean $p$ y $q$ dos puntos distintos y $a>0$ con $2a<d(p,q)$. La **hipérbola** con focos $p$, $q$ y semieje $a$ es
+$$\{x\in\mathbb R^2\mid|d(x,p)-d(x,q)|=2a\}.$$
+:::
+
+El valor absoluto hace que la hipérbola tenga dos **ramas**: la de los puntos más cercanos a $p$ ($d(x,q)-d(x,p)=2a$) y la de los más cercanos a $q$. La condición $2a<d(p,q)$ viene otra vez de la desigualdad del triángulo: la diferencia de dos lados de un triángulo es menor que el tercero.
+
+Con los focos en $(\pm c,0)$ y $0<a<c$, el mismo procedimiento que para la elipse (aislar, elevar, simplificar y elevar otra vez) lleva a $(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2)$. Ahora $a^2-c^2<0$; con $b^2=c^2-a^2$ y dividiendo entre $-a^2b^2$:
+$$\frac{x^2}{a^2}-\frac{y^2}{b^2}=1.$$
+La comprobación del recíproco da $d(x,p)=\left|\frac cax-a\right|$ y $d(x,q)=\left|\frac cax+a\right|$; como $|x|\geq a$ y $\frac ca>1$, la diferencia es $2a$ en valor absoluto.
+
+- Corta al eje $x$ en los **vértices** $(\pm a,0)$ y no corta al eje $y$: para $|x|<a$ no hay puntos.
+- La relación es ahora $c^2=a^2+b^2$.
+- Para $|x|$ grande, la hipérbola se acerca a las rectas $y=\pm\frac bax$, sus **asíntotas**.
+
+::: {.desplegable titulo="¿Por qué las asíntotas?"}
+En el primer cuadrante, $y=\frac ba\sqrt{x^2-a^2}$, y la diferencia con la recta es
+$$\frac bax-\frac ba\sqrt{x^2-a^2}=\frac ba\cdot\frac{x^2-(x^2-a^2)}{x+\sqrt{x^2-a^2}}=\frac{ab}{x+\sqrt{x^2-a^2}},$$
+que tiende a cero cuando $x\to\infty$. La curva queda por debajo de la recta y se le pega cada vez más. Las asíntotas son las diagonales del rectángulo de lados $2a$ y $2b$ centrado en el origen.
+:::
+
+### Ejemplo resuelto: identificar los elementos
+
+**Problema.** Encuentre los focos, los vértices y las asíntotas de $9x^2-16y^2=144$.
+
+**Paso 1. Forma canónica.** Dividiendo entre 144: $\frac{x^2}{16}-\frac{y^2}9=1$, con $a=4$ y $b=3$.
+
+**Paso 2. Focos.** $c=\sqrt{a^2+b^2}=5$: $(\pm5,0)$.
+
+**Paso 3. Vértices y asíntotas.** Vértices $(\pm4,0)$; asíntotas $y=\pm\frac34x$.
+
+**Comprobación de la definición.** El punto $\left(5,\frac94\right)$ está en la hipérbola: $\frac{25}{16}-\frac{81/16}9=1$. Sus distancias a los focos son $\frac94$ y $\sqrt{100+\frac{81}{16}}=\frac{41}4$, cuya diferencia es $8=2a$.
+
+## Explore 2. La familia de cónicas con los mismos focos
+
+Con los focos fijos en $(\pm3,0)$, el deslizador elige el semieje $a$. Si $a>3$ se obtiene una elipse, y si $a<3$, una hipérbola. Las dos fórmulas son la misma, $\frac{x^2}{a^2}+\frac{y^2}{a^2-9}=1$.
+
+::: {.grafica implicita="x^2/A^2+y^2/(A^2-9)-1" controles="A: 0.5, 4, 7, 0.05" etiquetas="A: Semieje, a" puntos="3,0; -3,0" x="-8,8" y="-6,6" ejes="x, y"}
+:::
+
+1. ¿Qué pasa cuando $a$ se acerca a 3 por arriba? ¿Y por abajo?
+2. Una elipse y una hipérbola de esta familia siempre se cortan en ángulo recto. ¿Por qué?
+
+::: {.desplegable titulo="Respuestas"}
+1. Por arriba, la elipse se aplana hacia el segmento entre los focos. Por abajo, las dos ramas de la hipérbola se aplanan hacia las dos semirrectas que salen de los focos hacia fuera.
+2. Es un hecho clásico: las cónicas **confocales** forman dos familias ortogonales. Se debe a las propiedades focales de la sección 2.3: la tangente a la elipse es la bisectriz exterior de los radios focales y la tangente a la hipérbola es la interior, y dos bisectrices de un mismo ángulo son perpendiculares.
+:::
+
+## Ejercicios
+
+1.  Encuentre la ecuación de la elipse con focos $(\pm4,0)$ que pasa por $(0,3)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $b=3$ (el punto es un extremo del eje menor) y $c=4$, así que $a^2=b^2+c^2=25$: $\frac{x^2}{25}+\frac{y^2}9=1$.
+    :::
+
+2.  Encuentre los focos y los semiejes de $4x^2+9y^2-16x+18y=11$.
+
+    ::: {.desplegable titulo="Solución"}
+    Completando cuadrados: $4(x-2)^2+9(y+1)^2=11+16+9=36$, es decir, $\frac{(x-2)^2}9+\frac{(y+1)^2}4=1$. Centro $(2,-1)$, $a=3$, $b=2$, $c=\sqrt5$; focos $(2\pm\sqrt5,-1)$.
+    :::
+
+3.  Encuentre la hipérbola con vértices $(\pm2,0)$ y asíntotas $y=\pm\frac32x$.
+
+    ::: {.desplegable titulo="Solución"}
+    $a=2$ y $\frac ba=\frac32$, así que $b=3$: $\frac{x^2}4-\frac{y^2}9=1$, con focos en $(\pm\sqrt{13},0)$.
+    :::
+
+4.  ¿Qué conjunto describe $|d(x,p)-d(x,q)|=d(p,q)$? ¿Y $|d(x,p)-d(x,q)|=0$?
+
+    ::: {.desplegable titulo="Solución"}
+    El primero es la recta que pasa por $p$ y $q$ menos el segmento abierto entre ellos: la igualdad en la desigualdad del triángulo exige que los tres puntos estén alineados con $x$ fuera del segmento. El segundo es la mediatriz de $\overline{pq}$: el caso $a=0$ de la hipérbola.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La elipse es el conjunto de puntos cuya suma de distancias a los focos es $2a$, y su ecuación canónica es $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ con $a^2=b^2+c^2$. La hipérbola usa la diferencia, y su ecuación es $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ con $c^2=a^2+b^2$ y asíntotas $y=\pm\frac bax$. Al deducirlas hay que elevar al cuadrado dos veces y comprobar el recíproco.
+:::
+
+::: {.pasos}
+[Anterior: 2.1. Círculos, tangentes y polares](2-1-circulos.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.3. La parábola y las propiedades focales](2-3-parabola-y-propiedades-focales.qmd){.siguiente}
+:::

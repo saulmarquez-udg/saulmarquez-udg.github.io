@@ -1,0 +1,163 @@
+---
+title: "1.2. Rectas, segmentos y coordenadas baricéntricas"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
+description: "La recta como conjunto de puntos p + td, el axioma de Euclides convertido en teorema, segmentos, coordenadas baricéntricas, el teorema de las medianas y los planos en el espacio."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+El primer postulado de Euclides dice que por dos puntos distintos pasa una recta. En la geometría griega «recta» es un término primitivo, que no se define. En la geometría analítica se define, y el postulado se convierte en un teorema. La definición se inspira en la física: una recta es la trayectoria de un objeto que parte de un punto y se mueve siempre en la misma dirección y con la misma rapidez.
+
+## La recta como conjunto de puntos
+
+::: {#def-recta}
+## Recta
+Sean $p$ y $d$ vectores de $\mathbb R^2$ (o de $\mathbb R^n$), con $d\neq0$. La **recta** que pasa por $p$ con **dirección** $d$ es el conjunto
+$$\ell=\{p+t\,d\mid t\in\mathbb R\}.$$
+:::
+
+La función $\varphi(t)=p+td$ es una **parametrización** de la recta: a cada número real $t$, el «tiempo», le asocia el punto en que se encuentra el móvil. En $t=0$ está en $p$; en $t=1$, en $p+d$; en $t=-1$, del otro lado de $p$. Como $d\neq0$, la función $\varphi$ es una biyección entre $\mathbb R$ y $\ell$: puntos distintos corresponden a tiempos distintos. Así, una recta es una copia de la recta real, con su orden y sus distancias, colocada en el plano.
+
+Una misma recta tiene muchas parametrizaciones. Si se cambia el punto de partida por otro punto de la recta, o la dirección por un múltiplo no nulo de $d$, el conjunto no cambia: sólo cambia el «horario» con que se recorre.
+
+::: {#lem-dos-puntos}
+## Por dos puntos pasa una única recta
+Si $p\neq q$, la recta $\{p+t(q-p)\mid t\in\mathbb R\}$ pasa por $p$ y por $q$, y es la única recta que pasa por ambos.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Con $t=0$ se obtiene $p$, y con $t=1$, $p+(q-p)=q$. Para la unicidad, suponga que $\ell=\{a+sd\}$ es una recta que contiene a $p$ y a $q$: $p=a+s_1d$ y $q=a+s_2d$ con $s_1\neq s_2$ (porque $p\neq q$). Entonces $q-p=(s_2-s_1)d$, de modo que la dirección $q-p$ es un múltiplo no nulo de $d$. Un punto $p+t(q-p)=a+(s_1+t(s_2-s_1))d$ está en $\ell$, y recíprocamente, $a+sd=p+\frac{s-s_1}{s_2-s_1}(q-p)$. Los dos conjuntos coinciden.
+:::
+
+### Ejemplo resuelto: ¿está el punto en la recta?
+
+**Problema.** Sea $\ell$ la recta que pasa por $p=(1,2)$ y $q=(4,-1)$. ¿Están $a=(7,-4)$ y $b=(2,2)$ en $\ell$?
+
+**Paso 1. Parametrizar.** Con dirección $d=q-p=(3,-3)$: $\ell=\{(1+3t,\ 2-3t)\}$.
+
+**Paso 2. Punto $a$.** Se busca $t$ con $1+3t=7$ y $2-3t=-4$. La primera da $t=2$, y la segunda también: $a=p+2d$, está en $\ell$ (más allá de $q$, que corresponde a $t=1$).
+
+**Paso 3. Punto $b$.** De $1+3t=2$ sale $t=\frac13$, pero entonces $2-3t=1\neq2$. Las dos ecuaciones no tienen solución común: $b$ no está en $\ell$.
+
+## Segmentos y coordenadas baricéntricas
+
+La parametrización $p+t(q-p)$ puede reescribirse de una forma más simétrica:
+$$p+t(q-p)=(1-t)\,p+t\,q.$$
+Con $s=1-t$, los puntos de la recta son los de la forma $s\,p+t\,q$ con $s+t=1$. Los números $(s,t)$ son las **coordenadas baricéntricas** del punto respecto a $p$ y $q$. El nombre viene de la física: $sp+tq$ es el centro de masa (baricentro) de dos masas $s$ y $t$ colocadas en $p$ y $q$.
+
+- El **segmento** $\overline{pq}$ es el conjunto de puntos con $s,t\geq0$, es decir, $\{(1-t)p+tq\mid0\leq t\leq1\}$.
+- El **punto medio** es $\frac12p+\frac12q=\frac{p+q}2$.
+- En general, el punto con coordenadas $(s,t)$ divide al segmento en la razón $t:s$: su distancia a $p$ es $t$ veces la longitud del segmento.
+
+## Explore 1. Coordenadas baricéntricas
+
+Arrastre $p$ y $q$ y mueva el parámetro $t$. El punto $x=(1-t)p+tq$ recorre la recta; queda en el segmento exactamente cuando $0\leq t\leq1$.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-3.5,4.5" data-descripcion="Punto de una recta en coordenadas baricéntricas respecto a dos puntos">
+<script type="text/plain" class="guion">
+var p = punto(-3, -1, 'p'), q = punto(2, 2, 'q');
+var t = deslizador('t', 'Parámetro, t', -1.5, 0.3, 2.5, 0.01);
+recta(p, q, { strokeColor: colores.tenue, strokeWidth: 1.5 });
+segmento(p, q, { strokeWidth: 3 });
+var x = fijo([function () { return (1 - t.Value()) * p.X() + t.Value() * q.X(); }, function () { return (1 - t.Value()) * p.Y() + t.Value() * q.Y(); }], 'x', { fillColor: colores.linea2, strokeColor: colores.linea2, size: 5 });
+var m = fijo([function () { return (p.X() + q.X()) / 2; }, function () { return (p.Y() + q.Y()) / 2; }], 'punto medio', { size: 2 });
+lectura(function () { var tt = t.Value(); return 'x = (1 − t)p + t q = ' + num(1 - tt) + ' p + ' + num(tt) + ' q = ' + par(x) + '.  ' + (tt >= 0 && tt <= 1 ? 'Está en el segmento.' : 'Está fuera del segmento.'); });
+</script>
+</div>
+```
+
+1. ¿Qué valor de $t$ da el punto medio? ¿Y el punto que está a un tercio del camino de $p$ a $q$?
+2. Con $t=2$, ¿dónde queda $x$? Interprete en términos de masas: ¿qué significa una «masa negativa»?
+
+::: {.desplegable titulo="Respuestas"}
+1. $t=\frac12$ y $t=\frac13$.
+2. Del otro lado de $q$, a la misma distancia que hay de $p$ a $q$: $x=-p+2q$, es decir, $q$ es el punto medio de $p$ y $x$. Con una masa negativa en $p$, el «centro de masa» se sale del segmento hacia el lado de la masa positiva.
+:::
+
+## El teorema de las medianas
+
+Las coordenadas baricéntricas permiten demostrar en unas líneas un teorema clásico que en la geometría griega requiere un argumento ingenioso. Una **mediana** de un triángulo es el segmento que une un vértice con el punto medio del lado opuesto.
+
+::: {#thm-medianas}
+## Teorema de las medianas
+Las tres medianas de un triángulo con vértices $a$, $b$, $c$ se cortan en el punto
+$$g=\tfrac13(a+b+c),$$
+llamado **baricentro** o **centroide**. Además, $g$ divide a cada mediana en la razón $2:1$ a partir del vértice.
+:::
+
+::: {.desplegable titulo="Demostración"}
+La mediana desde $a$ va de $a$ al punto medio $m_a=\frac12(b+c)$. El punto de esa mediana con parámetro $t=\frac23$ es
+$$\tfrac13a+\tfrac23m_a=\tfrac13a+\tfrac23\cdot\tfrac12(b+c)=\tfrac13(a+b+c)=g.$$
+La expresión es simétrica en $a$, $b$ y $c$, así que el mismo cálculo muestra que $g$ está en las medianas desde $b$ y desde $c$, también con parámetro $\frac23$. Por lo tanto las tres medianas pasan por $g$, que está a dos tercios del camino de cada vértice al punto medio opuesto.
+:::
+
+La demostración no usa ni ángulos ni distancias: sólo la estructura de espacio vectorial. Por eso vale igual en $\mathbb R^3$ o en $\mathbb R^n$. Físicamente, $g$ es el centro de masa de tres masas iguales colocadas en los vértices.
+
+## Explore 2. Las medianas se cortan
+
+Arrastre los vértices. Las tres medianas siempre pasan por $g$, y la lectura compara las dos partes en que $g$ divide a cada una.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4,5" data-descripcion="Triángulo con sus tres medianas y el baricentro">
+<script type="text/plain" class="guion">
+var a = punto(-4, -2, 'a'), b = punto(4, -1.5, 'b'), c = punto(0.5, 4, 'c');
+poligono([a, b, c]);
+function medio(u, v, n) { return fijo([function () { return (u.X() + v.X()) / 2; }, function () { return (u.Y() + v.Y()) / 2; }], n, { size: 2 }); }
+var ma = medio(b, c, ''), mb = medio(a, c, ''), mc = medio(a, b, '');
+[[a, ma], [b, mb], [c, mc]].forEach(function (s) { segmento(s[0], s[1], { strokeColor: colores.linea2 }); });
+var g = fijo([function () { return (a.X() + b.X() + c.X()) / 3; }, function () { return (a.Y() + b.Y() + c.Y()) / 3; }], 'g', { fillColor: colores.punto, strokeColor: colores.punto, size: 4 });
+function d(u, v) { return Math.hypot(u.X() - v.X(), u.Y() - v.Y()); }
+lectura(function () { return 'g = ' + par(g) + '.  Cocientes (vértice a g) / (g al punto medio): ' + num(d(a, g) / d(g, ma)) + ', ' + num(d(b, g) / d(g, mb)) + ', ' + num(d(c, g) / d(g, mc)) + '.'; });
+</script>
+</div>
+```
+
+## Planos en el espacio
+
+La misma idea describe planos en $\mathbb R^3$. Si $a$, $b$, $c$ son tres puntos que no están en una recta, el **plano** que pasa por ellos es el conjunto de sus combinaciones baricéntricas:
+$$\Pi=\{\alpha a+\beta b+\gamma c\mid\alpha+\beta+\gamma=1\}.$$
+Despejando $\alpha=1-\beta-\gamma$, se obtiene la forma paramétrica $\Pi=\{a+s\,u+t\,v\}$ con $u=b-a$ y $v=c-a$: un punto de partida y **dos** direcciones independientes. El triángulo con vértices $a$, $b$, $c$ es el subconjunto con $\alpha,\beta,\gamma\geq0$, y su baricentro, el punto con $\alpha=\beta=\gamma=\frac13$.
+
+## Ejercicios
+
+1.  Dé dos parametrizaciones distintas de la recta que pasa por $(2,-1)$ y $(-1,5)$, y encuentre el punto en que corta al eje $x$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\{(2,-1)+t(-3,6)\}$ y $\{(-1,5)+s(1,-2)\}$. En el eje $x$ la segunda coordenada es cero: con la primera, $-1+6t=0$, $t=\frac16$, y el punto es $(2-\frac12,0)=(\frac32,0)$.
+    :::
+
+2.  Encuentre los puntos que dividen al segmento de $p=(-2,1)$ a $q=(4,7)$ en tres partes iguales.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $t=\frac13$: $\frac23p+\frac13q=(0,3)$. Con $t=\frac23$: $\frac13p+\frac23q=(2,5)$.
+    :::
+
+3.  Demuestre que los puntos medios de los lados de cualquier cuadrilátero (aunque no sea convexo) son los vértices de un paralelogramo.
+
+    ::: {.desplegable titulo="Solución"}
+    Si los vértices son $a,b,c,d$ en orden, los puntos medios son $\frac{a+b}2$, $\frac{b+c}2$, $\frac{c+d}2$, $\frac{d+a}2$. El primer lado del nuevo cuadrilátero es $\frac{b+c}2-\frac{a+b}2=\frac{c-a}2$, y el lado opuesto, $\frac{c+d}2-\frac{d+a}2=\frac{c-a}2$: iguales. Lo mismo para el otro par. Es el teorema de Varignon.
+    :::
+
+4.  Demuestre que las diagonales de un paralelogramo se bisecan.
+
+    ::: {.desplegable titulo="Solución"}
+    Coloque un vértice en el origen, de modo que los vértices sean $0$, $u$, $u+v$, $v$: las diagonales van de $0$ a $u+v$ y de $u$ a $v$. Sus puntos medios son $\frac{u+v}2$ y $\frac{u+v}2$: coinciden, así que se cortan en su punto medio común.
+    :::
+
+5.  Sean $a$, $b$, $c$ los vértices de un triángulo y $g$ su baricentro. Demuestre que $(a-g)+(b-g)+(c-g)=0$ e interprete el resultado.
+
+    ::: {.desplegable titulo="Solución"}
+    $(a-g)+(b-g)+(c-g)=a+b+c-3g=a+b+c-(a+b+c)=0$. Las tres flechas que van del baricentro a los vértices suman cero: es la condición de equilibrio de tres masas iguales, y caracteriza a $g$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Una recta es el conjunto $\{p+td\}$: un punto de partida y una dirección. Por dos puntos pasa una única recta, y sus puntos se escriben como combinaciones $sp+tq$ con $s+t=1$, las coordenadas baricéntricas. Con ellas, el teorema de las medianas se demuestra en una línea.
+:::
+
+::: {.pasos}
+[Anterior: 1.1. Puntos y parejas de números: el espacio vectorial R²](1-1-el-plano-cartesiano.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.3. Paralelas, intersección de rectas y sistemas de ecuaciones](1-3-paralelas-e-interseccion.qmd){.siguiente}
+:::

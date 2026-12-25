@@ -1,0 +1,151 @@
+---
+title: "2.3. La parábola y las propiedades focales"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 2: cónicas I"
+description: "La parábola como el lugar de los puntos que equidistan de un foco y una directriz, su ecuación canónica, la construcción de la tangente con la mediatriz, y las propiedades de reflexión de la parábola, la elipse y la hipérbola, con antenas y telescopios."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+La tercera cónica no se define con dos focos sino con un foco y una recta. Su propiedad más famosa, que refleja hacia el foco todos los rayos que llegan paralelos a su eje, es la razón por la que las antenas satelitales y los faros de los automóviles tienen forma de parábola. La elipse y la hipérbola tienen propiedades análogas, que se demuestran todas con la misma idea.
+
+## La parábola
+
+::: {#def-parabola}
+## Parábola
+Sean $p$ un punto (el **foco**) y $\ell$ una recta que no pasa por él (la **directriz**). La **parábola** con foco $p$ y directriz $\ell$ es
+$$\{x\in\mathbb R^2\mid d(x,p)=d(x,\ell)\}.$$
+:::
+
+### Ejemplo resuelto: la ecuación canónica
+
+Se colocan los ejes de modo que el foco sea $p=(0,c)$ y la directriz la recta $y=-c$, con $c>0$.
+
+**Paso 1. Distancias.** $d(x,p)=\sqrt{x^2+(y-c)^2}$ y $d(x,\ell)=|y+c|$.
+
+**Paso 2. Igualar y elevar al cuadrado.** Como ambas son positivas, la igualdad equivale a la de sus cuadrados: $x^2+(y-c)^2=(y+c)^2$.
+
+**Paso 3. Simplificar.** $x^2+y^2-2cy+c^2=y^2+2cy+c^2$, es decir,
+$$x^2=4cy,\qquad\text{o bien}\qquad y=\frac1{4c}x^2.$$
+
+Esta vez no hay soluciones ajenas: elevar al cuadrado dos números positivos es reversible. El **vértice** es el origen, el punto medio entre el foco y la directriz, y el **eje** es el eje $y$. El número $c$, la distancia del vértice al foco, se llama **distancia focal**. Por ejemplo, la parábola $y=x^2$ tiene $4c=1$: foco en $\left(0,\frac14\right)$ y directriz $y=-\frac14$.
+
+Todas las parábolas tienen la misma forma: $y=\frac1{4c}x^2$ se obtiene de $y=x^2$ cambiando la escala de ambos ejes por el factor $4c$, porque $\frac y{4c}=\left(\frac x{4c}\right)^2$. En cambio, las elipses y las hipérbolas tienen formas distintas según la razón de sus semiejes.
+
+## La tangente es una mediatriz
+
+Sea $x$ un punto de la parábola y sea $x'$ el pie de la perpendicular de $x$ a la directriz. Por definición, $d(x,p)=d(x,x')$: el triángulo $p,x,x'$ es isósceles.
+
+::: {#thm-tangente-parabola}
+## Tangente a la parábola
+La recta tangente a la parábola en $x$ es la mediatriz del segmento entre el foco $p$ y el punto $x'$ de la directriz. En consecuencia, la tangente es la bisectriz del ángulo que forman el radio focal $xp$ y la paralela al eje por $x$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Sea $m$ la mediatriz de $\overline{px'}$. Pasa por $x$, porque $x$ equidista de $p$ y $x'$. Sea $z$ otro punto de $m$, con $z\neq x$. Entonces $d(z,p)=d(z,x')$. Pero $x'$ no es el punto de la directriz más cercano a $z$, porque la perpendicular desde $z$ a la directriz tiene su pie en otro punto (la perpendicular por $x'$ pasa por $x$, no por $z$), de modo que $d(z,\ell)<d(z,x')=d(z,p)$. Así, $z$ no está en la parábola, y más aún, está del lado «exterior», donde $d(\cdot,p)>d(\cdot,\ell)$. La recta $m$ toca a la parábola sólo en $x$ y la deja entera de un lado: es la tangente. En un triángulo isósceles, la mediatriz de la base es la bisectriz del ángulo del vértice, que aquí es el ángulo entre $xp$ y $xx'$.
+:::
+
+## Propiedades focales
+
+Un rayo de luz se refleja en un espejo con el ángulo de reflexión igual al de incidencia, medidos respecto a la tangente (o a la normal). El teorema anterior dice que, en una parábola, el rayo que llega paralelo al eje y el radio focal forman ángulos iguales con la tangente.
+
+::: {#thm-focal-parabola}
+## Propiedad focal de la parábola
+Todo rayo que llega paralelo al eje de una parábola se refleja pasando por el foco. Recíprocamente, los rayos que salen del foco se reflejan paralelos al eje.
+:::
+
+Por eso una antena parabólica concentra en el receptor, colocado en el foco, las señales que llegan de un satélite lejano, cuyos rayos son prácticamente paralelos; y un faro, con el foco en el foco, emite un haz paralelo.
+
+Las otras cónicas tienen propiedades análogas, con la misma demostración: la tangente es una bisectriz.
+
+::: {#thm-focal-elipse-hiperbola}
+## Propiedades focales de la elipse y la hipérbola
+En una elipse, la tangente en un punto $x$ es la bisectriz **exterior** del ángulo entre los radios focales $xp$ y $xq$: un rayo que sale de un foco se refleja pasando por el otro. En una hipérbola, la tangente es la bisectriz **interior**: un rayo dirigido hacia un foco se refleja hacia el otro.
+:::
+
+::: {.desplegable titulo="Idea de la demostración para la elipse"}
+Sea $r$ la recta bisectriz exterior en $x$ y sea $p'$ el reflejo de $p$ en $r$. Entonces $d(z,p)=d(z,p')$ para todo $z\in r$, y los puntos $p'$, $x$, $q$ están alineados (porque los ángulos son iguales), así que $d(x,p)+d(x,q)=d(p',q)=2a$. Para cualquier otro $z\in r$, por la desigualdad del triángulo, $d(z,p)+d(z,q)=d(z,p')+d(z,q)>d(p',q)=2a$: $z$ está fuera de la elipse. La recta toca la elipse sólo en $x$: es la tangente. Es el mismo argumento con que se resuelve el **problema del bombero**: para ir de $p$ a la orilla de un río y luego a $q$ por el camino más corto, hay que llegar a la orilla en el punto donde los ángulos con ella son iguales.
+:::
+
+## Explore 1. Rayos que se reflejan
+
+El deslizador mueve el punto donde un rayo incide en el espejo. Elija la cónica con el segundo deslizador: 1 para la parábola (rayos paralelos al eje), 2 para la elipse (rayos desde un foco) y 3 para la hipérbola (rayos dirigidos hacia el foco exterior).
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4,4.5" data-ejes="no" data-descripcion="Reflexión de rayos en una parábola, una elipse y una hipérbola">
+<script type="text/plain" class="guion">
+var tipo = deslizador('tipo', 'Cónica (1 parábola, 2 elipse, 3 hipérbola)', 1, 1, 3, 1);
+var s = deslizador('s', 'Punto de incidencia', -1, 0.4, 1, 0.01);
+var n = 9;
+function conica() { return Math.round(tipo.Value()); }
+// parábola y = x^2/(4c), c=1 ; elipse a=4,b=3,c=sqrt7 ; hipérbola a=2,b=1.5,c=2.5 (rama derecha)
+function P(t) { var k = conica(); if (k === 1) { var x = 4 * t; return [x, x * x / 4 - 2]; } if (k === 2) { var th = Math.PI * t; return [4 * Math.cos(th), 3 * Math.sin(th)]; } var u = 1.6 * t; return [2 * Math.cosh(u), 1.5 * Math.sinh(u)]; }
+function T(t) { var h = 1e-5, a = P(t - h), c = P(t + h), dx = c[0] - a[0], dy = c[1] - a[1], m = Math.hypot(dx, dy); return [dx / m, dy / m]; }
+function foco() { var k = conica(); return k === 1 ? [0, -1] : k === 2 ? [Math.sqrt(7), 0] : [2.5, 0]; }
+function otro() { var k = conica(); return k === 2 ? [-Math.sqrt(7), 0] : k === 3 ? [-2.5, 0] : null; }
+curva(function (t) { return P(t)[0]; }, function (t) { return P(t)[1]; }, -1, 1, { strokeWidth: 3 });
+b.create('curve', [function (t) { return conica() === 3 ? -P(t)[0] : NaN; }, function (t) { return P(t)[1]; }, -1, 1], { strokeColor: colores.linea, strokeWidth: 3, highlight: false });
+fijo([function () { return foco()[0]; }, function () { return foco()[1]; }], 'foco', { fillColor: colores.punto, strokeColor: colores.punto });
+fijo([function () { var o = otro(); return o ? o[0] : NaN; }, function () { var o = otro(); return o ? o[1] : NaN; }], 'otro foco', { fillColor: colores.punto, strokeColor: colores.punto });
+function rayo(t) {
+  var k = conica(), x = P(t), tg = T(t), d;
+  if (k === 1) d = [0, -1];
+  else if (k === 2) { var f = otro(); d = [x[0] - f[0], x[1] - f[1]]; }
+  else { var f2 = foco(); d = [f2[0] - x[0], f2[1] - x[1]]; }
+  var m = Math.hypot(d[0], d[1]); d = [d[0] / m, d[1] / m];
+  var dot = d[0] * tg[0] + d[1] * tg[1], r = [2 * dot * tg[0] - d[0], 2 * dot * tg[1] - d[1]];
+  var ini = k === 1 ? [x[0], 4.5] : (k === 2 ? otro() : [x[0] - 6 * d[0], x[1] - 6 * d[1]]);
+  return { ini: ini, x: x, fin: [x[0] + 9 * r[0], x[1] + 9 * r[1]] };
+}
+for (var i = 0; i < n; i++) (function (j) {
+  var tt = function () { return -0.9 + 1.8 * j / (n - 1); };
+  b.create('segment', [[function () { return rayo(tt()).ini[0]; }, function () { return rayo(tt()).ini[1]; }], [function () { return rayo(tt()).x[0]; }, function () { return rayo(tt()).x[1]; }]], { strokeColor: colores.tenue, strokeWidth: 1, highlight: false });
+  b.create('segment', [[function () { return rayo(tt()).x[0]; }, function () { return rayo(tt()).x[1]; }], [function () { return rayo(tt()).fin[0]; }, function () { return rayo(tt()).fin[1]; }]], { strokeColor: colores.tenue, strokeWidth: 1, highlight: false, dash: 2 });
+})(i);
+b.create('segment', [[function () { return rayo(s.Value()).ini[0]; }, function () { return rayo(s.Value()).ini[1]; }], [function () { return rayo(s.Value()).x[0]; }, function () { return rayo(s.Value()).x[1]; }]], { strokeColor: colores.linea2, strokeWidth: 2.5, highlight: false });
+b.create('segment', [[function () { return rayo(s.Value()).x[0]; }, function () { return rayo(s.Value()).x[1]; }], [function () { return rayo(s.Value()).fin[0]; }, function () { return rayo(s.Value()).fin[1]; }]], { strokeColor: colores.linea2, strokeWidth: 2.5, highlight: false });
+b.create('line', [[function () { return P(s.Value())[0]; }, function () { return P(s.Value())[1]; }], [function () { return P(s.Value())[0] + T(s.Value())[0]; }, function () { return P(s.Value())[1] + T(s.Value())[1]; }]], { strokeColor: colores.punto, strokeWidth: 1.2, dash: 1, highlight: false });
+lectura(function () { var k = conica(); return k === 1 ? 'Parábola: los rayos que bajan paralelos al eje se reflejan en el espejo y todos pasan por el foco. La recta punteada verde es la tangente en el punto de incidencia.' : k === 2 ? 'Elipse: los rayos que salen de un foco se reflejan y todos pasan por el otro foco.' : 'Hipérbola: los rayos que llegan desde la derecha dirigidos hacia el foco de la derecha se reflejan en la rama derecha y se alejan como si salieran del otro foco.'; });
+</script>
+</div>
+```
+
+## Telescopios
+
+Un telescopio reflector de Newton usa un espejo parabólico: la luz de una estrella lejana llega en rayos paralelos y se concentra en el foco. El problema es que el foco queda frente al espejo, donde estorbaría el observador. Los diseños de Cassegrain y Gregory resuelven el problema con un segundo espejo. En el de Cassegrain, el espejo secundario es una rama de **hipérbola** con uno de sus focos en el foco de la parábola: los rayos que se dirigían a ese foco se reflejan hacia el otro foco de la hipérbola, que queda detrás de un orificio en el centro del espejo principal. En el de Gregory, el secundario es una **elipse**, colocada después del foco de la parábola. Las tres propiedades focales trabajan juntas en un solo instrumento; así están construidos casi todos los grandes telescopios actuales.
+
+## Ejercicios
+
+1.  Encuentre el foco y la directriz de $y^2=12x$, y de $y=2x^2-8x+5$.
+
+    ::: {.desplegable titulo="Solución"}
+    $y^2=12x$ es $y^2=4cx$ con $c=3$, abierta hacia la derecha: foco $(3,0)$, directriz $x=-3$. Para la segunda, completando el cuadrado, $y=2(x-2)^2-3$, es decir, $(x-2)^2=\frac12(y+3)$; $4c=\frac12$, $c=\frac18$. Vértice $(2,-3)$, foco $\left(2,-3+\frac18\right)$, directriz $y=-3-\frac18$.
+    :::
+
+2.  Encuentre la ecuación de la parábola con foco $(1,1)$ y directriz $x+y=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    $(x-1)^2+(y-1)^2=\frac{(x+y)^2}2$. Multiplicando por 2 y simplificando: $x^2-2xy+y^2-4x-4y+4=0$. Aparece un término $xy$ porque el eje (la recta $y=x$) no es paralelo a los ejes coordenados; la unidad 4 enseña a eliminarlo.
+    :::
+
+3.  Una antena parabólica mide 60 cm de diámetro y 6 cm de profundidad. ¿A qué distancia del vértice debe colocarse el receptor?
+
+    ::: {.desplegable titulo="Solución"}
+    Con el vértice en el origen, el borde pasa por $(30,6)$: $30^2=4c\cdot6$, de donde $c=\frac{900}{24}=37.5$ cm.
+    :::
+
+4.  Demuestre que la tangente a $y=\frac{x^2}{4c}$ en el punto $\left(x_0,\frac{x_0^2}{4c}\right)$ corta al eje $y$ en $\left(0,-\frac{x_0^2}{4c}\right)$ y verifique que es la mediatriz de $p=(0,c)$ y $x'=(x_0,-c)$.
+
+    ::: {.desplegable titulo="Solución"}
+    La pendiente es $\frac{x_0}{2c}$, así que la tangente es $y=\frac{x_0}{2c}x-\frac{x_0^2}{4c}$, que corta al eje en $-\frac{x_0^2}{4c}$. El punto medio de $p$ y $x'$ es $\left(\frac{x_0}2,0\right)$, que está en la tangente; y $x'-p=(x_0,-2c)$ es perpendicular a la dirección $(2c,x_0)$ de la tangente.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La parábola es el conjunto de puntos que equidistan de un foco y una directriz: $x^2=4cy$. En las tres cónicas, la tangente es una bisectriz (de los radios focales, o del radio focal y la paralela al eje), y eso da sus propiedades de reflexión: las antenas, los faros y los telescopios las usan.
+:::
+
+::: {.pasos}
+[Anterior: 2.2. La elipse y la hipérbola](2-2-elipse-e-hiperbola.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 2.4. Excentricidad, círculos de Apolonio y esferas de Dandelin](2-4-excentricidad-y-dandelin.qmd){.siguiente}
+:::

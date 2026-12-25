@@ -1,0 +1,181 @@
+---
+title: "2.4. Excentricidad, círculos de Apolonio y esferas de Dandelin"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 2: cónicas I"
+description: "Una definición común para las tres cónicas con foco, directriz y excentricidad; puntos armónicos y círculos de Apolonio; y las esferas de Dandelin, que muestran que las secciones de un cono son precisamente las cónicas."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+Las tres cónicas se definieron de tres maneras distintas: con una suma de distancias, con una diferencia y con un foco y una recta. Esta entrada muestra que hay una sola definición que las abarca a todas, con un número que mide cuánto se aparta una cónica del círculo: la **excentricidad**. Después se demuestra el hecho que les da nombre: son las curvas que se obtienen al cortar un cono con un plano.
+
+## Excentricidad y directrices
+
+En la sección 2.2 se obtuvo, para la elipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ con focos $(\pm c,0)$, que la distancia de un punto al foco $p=(c,0)$ es
+$$d(x,p)=a-\frac cax=\frac ca\left(\frac{a^2}c-x\right).$$
+El paréntesis es la distancia de $x$ a la recta vertical $x=\frac{a^2}c$. Con $e=\frac ca$:
+$$d(x,p)=e\cdot d(x,\ell),\qquad\ell:\ x=\frac{a^2}c.$$
+**La razón entre la distancia al foco y la distancia a una recta es constante.** La recta $\ell$ es la **directriz** correspondiente al foco $p$; hay otra, $x=-\frac{a^2}c$, para el otro foco. Para la hipérbola, la misma cuenta da lo mismo con $e=\frac ca>1$. Y la parábola cumple la relación con $e=1$, por definición.
+
+::: {#thm-excentricidad}
+## Definición focal común
+Sean $p$ un punto, $\ell$ una recta que no pasa por $p$ y $e>0$. El conjunto
+$$\{x\in\mathbb R^2\mid d(x,p)=e\cdot d(x,\ell)\}$$
+es una elipse si $e<1$, una parábola si $e=1$ y una hipérbola si $e>1$. El número $e$ es la **excentricidad**.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Coloque $p$ en el origen y $\ell$ en la recta $x=k$, con $k>0$. La condición, elevada al cuadrado, es $x^2+y^2=e^2(x-k)^2$, es decir,
+$$(1-e^2)x^2+2e^2k\,x+y^2=e^2k^2.$$
+Si $e=1$, el término en $x^2$ desaparece y queda $y^2=k^2-2kx$: una parábola. Si $e\neq1$, se completa el cuadrado en $x$:
+$$(1-e^2)\left(x+\frac{e^2k}{1-e^2}\right)^2+y^2=\frac{e^2k^2}{1-e^2}.$$
+Si $e<1$, los coeficientes de los dos cuadrados y el lado derecho son positivos: una elipse. Si $e>1$, el primer coeficiente y el lado derecho son negativos y el de $y^2$ positivo: al dividir entre el lado derecho queda una diferencia de cuadrados igual a 1, una hipérbola.
+:::
+
+La excentricidad mide la forma: el círculo tiene $e=0$ (los focos coinciden y la directriz se va al infinito); las elipses alargadas tienen $e$ cerca de 1; las hipérbolas muy abiertas tienen $e$ grande. La órbita de la Tierra alrededor del Sol, una elipse con el Sol en un foco, tiene $e\approx0.017$: es casi un círculo. La del cometa Halley tiene $e\approx0.967$.
+
+## Explore 1. Una familia con foco y directriz fijos
+
+El foco está en el origen y la directriz es la recta $x=2$. El deslizador cambia la excentricidad.
+
+::: {.grafica implicita="x^2+y^2-E^2*(x-2)^2" controles="E: 0.05, 0.6, 2.5, 0.01" etiquetas="E: Excentricidad, e" puntos="0,0" x="-8,8" y="-6,6" ejes="x, y"}
+:::
+
+1. ¿Qué pasa con la elipse cuando $e\to0$? ¿Y cuando $e\to1$?
+2. Con $e>1$, ¿de qué lado de la directriz queda cada rama?
+
+::: {.desplegable titulo="Respuestas"}
+1. Cuando $e\to0$ se encoge alrededor del foco: es un círculo cada vez más pequeño (la directriz, en proporción, se aleja). Cuando $e\to1$ se alarga hacia la izquierda y se convierte en parábola.
+2. Una rama queda del lado del foco (rodeándolo) y la otra del otro lado de la directriz.
+:::
+
+## Círculos de Apolonio y puntos armónicos
+
+Hay otra familia de curvas definida por una razón de distancias, ahora a dos puntos: el conjunto de puntos cuya distancia a $p$ es $h$ veces su distancia a $q$,
+$$\{x\mid d(x,p)=h\,d(x,q)\},\qquad h>0.$$
+Si $h=1$ es la mediatriz. Si $h\neq1$, al elevar al cuadrado y desarrollar, los términos $x\cdot x$ quedan con coeficiente $1-h^2\neq0$ en ambos lados, y la ecuación es la de un **círculo**: el **círculo de Apolonio** de $p$ y $q$ con razón $h$.
+
+### Ejemplo resuelto: un círculo de Apolonio
+
+**Problema.** Describa el conjunto de puntos cuya distancia a $p=(0,0)$ es el doble de su distancia a $q=(3,0)$.
+
+**Paso 1. Ecuación.** $x^2+y^2=4\left((x-3)^2+y^2\right)$.
+
+**Paso 2. Simplificar.** $3x^2-24x+3y^2+36=0$, es decir, $x^2-8x+y^2+12=0$.
+
+**Paso 3. Completar el cuadrado.** $(x-4)^2+y^2=4$: el círculo de centro $(4,0)$ y radio 2.
+
+**Paso 4. Los cortes con la recta $pq$.** Son $(2,0)$ y $(6,0)$. El primero divide al segmento $\overline{pq}$ internamente en la razón $2:1$, y el segundo lo divide externamente en la misma razón ($d(6,0)$ a $p$ es 6, a $q$ es 3). Dos puntos así se llaman **conjugados armónicos** respecto a $p$ y $q$, y el círculo de Apolonio es el círculo que tiene como diámetro el segmento entre ellos.
+
+Los círculos de Apolonio de $p$ y $q$, al variar $h$, llenan el plano (salvo la mediatriz) y no se cortan entre sí. Y cortan en ángulo recto a todos los círculos que pasan por $p$ y $q$: forman, con ellos, una red de círculos ortogonales que reaparecerá en la geometría hiperbólica.
+
+## Las esferas de Dandelin
+
+Los griegos estudiaron las cónicas como secciones de un cono. Apolonio de Perga, hacia el año 200 a. C., escribió ocho libros sobre ellas y les dio sus nombres. Pero la relación entre las secciones del cono y las definiciones con focos se demostró de manera transparente hasta 1822, cuando Germinal Pierre Dandelin encontró un argumento de una belleza poco común.
+
+Considere un cono circular y un plano que lo corta en una curva cerrada. Hay dos esferas tangentes al cono a lo largo de un círculo y tangentes también al plano: una por encima del plano y otra por debajo. Sean $F_1$ y $F_2$ los puntos donde tocan al plano.
+
+::: {#thm-dandelin}
+## Dandelin
+Los puntos $F_1$ y $F_2$ son los focos de la curva de intersección, que es una elipse.
+:::
+
+::: {.desplegable titulo="Demostración"}
+El argumento usa un solo hecho: **todas las rectas tangentes a una esfera trazadas desde un punto exterior tienen la misma longitud** (igual que para el círculo, sección 2.1).
+
+Sea $x$ un punto de la curva. La recta del cono que pasa por $x$ (una generatriz) toca a la esfera superior en un punto $A$ de su círculo de contacto y a la inferior en un punto $B$ del suyo. El segmento $xF_1$ es tangente a la esfera superior (está en el plano, que es tangente a ella en $F_1$), y $xA$ también; por el hecho anterior, $d(x,F_1)=d(x,A)$. Del mismo modo, $d(x,F_2)=d(x,B)$. Entonces
+$$d(x,F_1)+d(x,F_2)=d(x,A)+d(x,B)=d(A,B).$$
+Pero $d(A,B)$ es la distancia, medida sobre una generatriz, entre los dos círculos de contacto, que son paralelos: es la misma para todas las generatrices. La suma de distancias a $F_1$ y $F_2$ es constante, y la curva es una elipse con esos focos.
+:::
+
+Con un argumento parecido, la directriz correspondiente a $F_1$ resulta ser la recta en que se cortan el plano de la sección y el plano del círculo de contacto, y la excentricidad es $e=\frac{\operatorname{sen}\beta}{\operatorname{sen}\gamma}$, donde $\beta$ es el ángulo del plano de corte con la horizontal y $\gamma$ el de las generatrices. Si el plano es menos inclinado que las generatrices ($\beta<\gamma$), la sección es una elipse; si tiene su misma inclinación, una parábola (sólo cabe una esfera); si es más inclinado, corta las dos hojas del cono y es una hipérbola.
+
+## Explore 2. Dandelin en un corte
+
+La figura es un corte vertical del cono por su eje: las dos generatrices, el plano de corte (visto de canto, como una recta) y las dos esferas (vistas como círculos inscritos). Los puntos donde los círculos tocan la recta son los focos; el segmento entre los cortes con las generatrices es el eje mayor de la elipse.
+
+```{=html}
+<div class="widget escena" data-x="-5,5" data-y="-4.5,3.8" data-ejes="no" data-descripcion="Corte de un cono con un plano y las dos esferas de Dandelin vistas como círculos">
+<script type="text/plain" class="guion">
+var gam = deslizador('g', 'Inclinación de las generatrices, γ (grados)', 45, 65, 80, 0.5);
+var bet = deslizador('be', 'Inclinación del plano de corte, β (grados)', 0, 25, 75, 0.5);
+var alt = deslizador('h', 'Altura del corte', -3, -1, 1.5, 0.05);
+var V = [0, 3];
+function datos() {
+  var g = gam.Value() * Math.PI / 180, be = bet.Value() * Math.PI / 180, M = [0, alt.Value()];
+  var d1 = [Math.cos(g), -Math.sin(g)], d2 = [-Math.cos(g), -Math.sin(g)], dl = [Math.cos(be), Math.sin(be)];
+  function corte(d) { var det = d[0] * (-dl[1]) - (-dl[0]) * d[1]; if (Math.abs(det) < 1e-9) return null; var w = [M[0] - V[0], M[1] - V[1]]; var t = (w[0] * (-dl[1]) - (-dl[0]) * w[1]) / det; return { t: t, p: [V[0] + t * d[0], V[1] + t * d[1]] }; }
+  var c1 = corte(d1), c2 = corte(d2);
+  var ok = c1 && c2 && c1.t > 0 && c2.t > 0;
+  var res = { ok: ok, g: g, be: be, dl: dl };
+  if (!ok) return res;
+  var P1 = c1.p, P2 = c2.p, A = Math.hypot(P1[0] - P2[0], P1[1] - P2[1]), B = Math.hypot(V[0] - P2[0], V[1] - P2[1]), C = Math.hypot(V[0] - P1[0], V[1] - P1[1]);
+  var s = (A + B + C) / 2, area = Math.abs((P1[0] - V[0]) * (P2[1] - V[1]) - (P1[1] - V[1]) * (P2[0] - V[0])) / 2;
+  var I = [(A * V[0] + B * P1[0] + C * P2[0]) / (A + B + C), (A * V[1] + B * P1[1] + C * P2[1]) / (A + B + C)], r = area / s;
+  var J = [(-A * V[0] + B * P1[0] + C * P2[0]) / (-A + B + C), (-A * V[1] + B * P1[1] + C * P2[1]) / (-A + B + C)], ra = area / (s - A);
+  var u = [(P2[0] - P1[0]) / A, (P2[1] - P1[1]) / A];
+  var f1 = s - B, f2 = s - C;   // distancias desde P1 a los puntos de tangencia del incírculo y del excírculo
+  res.P1 = P1; res.P2 = P2; res.I = I; res.r = r; res.J = J; res.ra = ra;
+  res.F1 = [P1[0] + f1 * u[0], P1[1] + f1 * u[1]]; res.F2 = [P1[0] + (A - f1) * u[0], P1[1] + (A - f1) * u[1]];
+  res.eje = A; res.focal = Math.abs(A - 2 * f1);
+  return res;
+}
+var L1 = b.create('line', [V, [function () { return V[0] + Math.cos(gam.Value() * Math.PI / 180); }, function () { return V[1] - Math.sin(gam.Value() * Math.PI / 180); }]], { strokeColor: colores.linea, strokeWidth: 2, highlight: false, fixed: true });
+var L2 = b.create('line', [V, [function () { return V[0] - Math.cos(gam.Value() * Math.PI / 180); }, function () { return V[1] - Math.sin(gam.Value() * Math.PI / 180); }]], { strokeColor: colores.linea, strokeWidth: 2, highlight: false, fixed: true });
+b.create('line', [[0, function () { return alt.Value(); }], [function () { return Math.cos(bet.Value() * Math.PI / 180); }, function () { return alt.Value() + Math.sin(bet.Value() * Math.PI / 180); }]], { strokeColor: colores.linea2, strokeWidth: 2, highlight: false, fixed: true });
+function q(k, i) { return function () { var D = datos(); return D.ok ? D[k][i] : NaN; }; }
+var I = fijo([q('I', 0), q('I', 1)], '', { visible: false }), J = fijo([q('J', 0), q('J', 1)], '', { visible: false });
+circulo(I, function () { var D = datos(); return D.ok ? D.r : 0; }, { strokeColor: colores.punto, strokeWidth: 1.8 });
+circulo(J, function () { var D = datos(); return D.ok ? D.ra : 0; }, { strokeColor: colores.punto, strokeWidth: 1.8 });
+fijo([q('F1', 0), q('F1', 1)], 'F₁', { fillColor: colores.fijo }); fijo([q('F2', 0), q('F2', 1)], 'F₂', { fillColor: colores.fijo });
+b.create('segment', [[q('P1', 0), q('P1', 1)], [q('P2', 0), q('P2', 1)]], { strokeColor: colores.linea2, strokeWidth: 5, strokeOpacity: 0.5, highlight: false });
+lectura(function () { var D = datos(); var et = Math.sin(D.be) / Math.sin(D.g); if (!D.ok) return 'El plano corta una sola generatriz (o las dos hojas): la sección es ' + (Math.abs(bet.Value() - gam.Value()) < 0.3 ? 'una parábola' : 'una hipérbola') + '. sen β / sen γ = ' + num(et, 3) + '.'; return 'Eje mayor 2a = ' + num(D.eje) + ',  distancia entre focos 2c = ' + num(D.focal) + ',  e = c/a = ' + num(D.focal / D.eje, 3) + '.   sen β / sen γ = ' + num(et, 3) + '.'; });
+</script>
+</div>
+```
+
+1. Compare las dos últimas cifras de la lectura al mover los tres deslizadores. ¿De qué depende la excentricidad? ¿De la altura del corte?
+2. Con $\beta=0$ (corte horizontal), ¿qué curva se obtiene? ¿Dónde quedan los focos?
+3. Aumente $\beta$ hasta igualar $\gamma$. ¿Qué le pasa a una de las esferas?
+
+::: {.desplegable titulo="Respuestas"}
+1. Siempre coinciden: $e=\frac{\operatorname{sen}\beta}{\operatorname{sen}\gamma}$. La excentricidad depende sólo de los ángulos, no de la altura del corte: cortes paralelos dan elipses semejantes, de distinto tamaño.
+2. Un círculo: $e=0$ y los dos focos coinciden en el centro (las dos esferas tocan al plano en el mismo punto, sobre el eje).
+3. La esfera de abajo crece sin límite y desaparece cuando $\beta=\gamma$: queda una sola esfera, un foco y una directriz, y la sección es una parábola.
+:::
+
+## Ejercicios
+
+1.  Encuentre la excentricidad y las directrices de $\frac{x^2}{25}+\frac{y^2}{16}=1$.
+
+    ::: {.desplegable titulo="Solución"}
+    $a=5$, $b=4$, $c=3$; $e=\frac35$. Directrices $x=\pm\frac{a^2}c=\pm\frac{25}3$.
+    :::
+
+2.  Encuentre la cónica con foco $(0,0)$, directriz $y=-4$ y excentricidad $\frac12$.
+
+    ::: {.desplegable titulo="Solución"}
+    $x^2+y^2=\frac14(y+4)^2$; multiplicando por 4, $4x^2+3y^2-8y-16=0$; completando el cuadrado, $4x^2+3\left(y-\frac43\right)^2=\frac{64}3$. Es una elipse con centro $\left(0,\frac43\right)$, semieje mayor vertical $\frac83$ y semieje menor $\frac4{\sqrt3}$.
+    :::
+
+3.  Demuestre que en una hipérbola equilátera ($a=b$) la excentricidad es $\sqrt2$ y las asíntotas son perpendiculares.
+
+    ::: {.desplegable titulo="Solución"}
+    $c^2=a^2+b^2=2a^2$, así que $e=\frac ca=\sqrt2$. Las asíntotas $y=\pm x$ tienen direcciones $(1,1)$ y $(1,-1)$, cuyo producto interior es 0.
+    :::
+
+4.  Encuentre el círculo de Apolonio de $p=(-1,0)$ y $q=(1,0)$ con razón $h=3$.
+
+    ::: {.desplegable titulo="Solución"}
+    $(x+1)^2+y^2=9\left((x-1)^2+y^2\right)$ da $8x^2-20x+8y^2+8=0$, es decir, $x^2-\frac52x+y^2+1=0$, o $\left(x-\frac54\right)^2+y^2=\frac9{16}$: centro $\left(\frac54,0\right)$ y radio $\frac34$. Corta el eje en $\frac12$ y en $2$, conjugados armónicos de $\pm1$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Las tres cónicas son el conjunto de puntos cuya distancia a un foco es $e$ veces su distancia a una directriz: elipse si $e<1$, parábola si $e=1$, hipérbola si $e>1$. Una razón constante de distancias a dos puntos da, en cambio, un círculo de Apolonio. Las esferas de Dandelin demuestran que las secciones de un cono son las cónicas, con focos en los puntos de tangencia y excentricidad $\frac{\operatorname{sen}\beta}{\operatorname{sen}\gamma}$.
+:::
+
+::: {.pasos}
+[Anterior: 2.3. La parábola y las propiedades focales](2-3-parabola-y-propiedades-focales.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.1. Transformaciones y grupos](3-1-transformaciones-y-grupos.qmd){.siguiente}
+:::

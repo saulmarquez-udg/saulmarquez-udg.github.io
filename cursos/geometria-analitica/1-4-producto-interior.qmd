@@ -1,0 +1,182 @@
+---
+title: "1.4. Producto interior y el compadre ortogonal"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
+description: "El producto interior de dos vectores y sus propiedades, la perpendicularidad, el compadre ortogonal u⊥ que gira un vector un cuarto de vuelta, y el determinante escrito como un producto interior."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+Hasta ahora se ha usado sólo la estructura de espacio vectorial: sumar vectores y multiplicarlos por escalares. Con eso se habla de rectas, paralelismo, puntos medios y baricentros, pero no de **perpendicularidad, distancias ni ángulos**. Para eso hace falta una operación más, que convierte dos vectores en un número.
+
+## El producto interior
+
+::: {#def-producto-interior}
+## Producto interior
+El **producto interior** (o producto punto) de $u=(u_1,u_2)$ y $v=(v_1,v_2)$ es el número
+$$u\cdot v=u_1v_1+u_2v_2.$$
+En $\mathbb R^n$, $u\cdot v=u_1v_1+u_2v_2+\cdots+u_nv_n$.
+:::
+
+Por ejemplo, $(4,3)\cdot(2,-1)=8-3=5$ y $(1,2)\cdot(-2,1)=-2+2=0$. Es importante no confundir los tipos: el producto interior de dos vectores es un **número**, no un vector, y no tiene sentido «multiplicar» así tres vectores.
+
+::: {#thm-propiedades-interior}
+## Propiedades del producto interior
+Para cualesquiera $u,v,w\in\mathbb R^n$ y $t\in\mathbb R$:
+
+1. $u\cdot v=v\cdot u$ (simetría);
+2. $u\cdot(tv)=t\,(u\cdot v)$ (homogeneidad);
+3. $u\cdot(v+w)=u\cdot v+u\cdot w$ (distributividad);
+4. $u\cdot u\geq0$, y $u\cdot u=0$ sólo si $u=0$ (positividad).
+:::
+
+::: {.desplegable titulo="Demostración"}
+Las tres primeras se comprueban en coordenadas con las propiedades de los números reales; por ejemplo, $u\cdot(v+w)=\sum u_i(v_i+w_i)=\sum u_iv_i+\sum u_iw_i$. Para la cuarta, $u\cdot u=u_1^2+\cdots+u_n^2$ es una suma de cuadrados: es no negativa, y vale cero sólo si cada $u_i=0$.
+:::
+
+## Ecuaciones lineales como productos interiores
+
+El producto interior aparece en cuanto se escribe una ecuación lineal. La ecuación $ax+by=c$ dice exactamente que
+$$(a,b)\cdot(x,y)=c.$$
+Así, el conjunto de soluciones de una ecuación lineal es el conjunto de vectores $x$ cuyo producto interior con un vector fijo $u=(a,b)$ vale $c$. La pregunta natural es: ¿qué forma tiene ese conjunto? Empecemos con $c=0$.
+
+::: {#def-perpendicular}
+## Perpendicularidad
+Dos vectores $u$ y $v$ son **perpendiculares** (u ortogonales), y se escribe $u\perp v$, si $u\cdot v=0$.
+:::
+
+Por ahora es una definición; en la sección 1.6 se verá que coincide con la idea geométrica de formar un ángulo recto, gracias al teorema de Pitágoras.
+
+## El compadre ortogonal
+
+En el plano, hay una manera muy concreta de obtener un vector perpendicular a uno dado.
+
+::: {#def-compadre}
+## El compadre ortogonal
+Si $u=(a,b)$, su **compadre ortogonal** es
+$$u^\perp=(-b,\ a).$$
+:::
+
+Geométricamente, $u^\perp$ es el vector $u$ **girado un cuarto de vuelta en sentido contrario a las manecillas del reloj**: si $u=(1,0)$ apunta al este, $u^\perp=(0,1)$ apunta al norte; si $u=(0,1)$, $u^\perp=(-1,0)$ apunta al oeste. Aplicarlo dos veces es dar media vuelta: $(u^\perp)^\perp=(-a,-b)=-u$.
+
+::: {#lem-compadre}
+## Propiedades del compadre ortogonal
+Para cualesquiera $u,v\in\mathbb R^2$ y $t\in\mathbb R$:
+
+1. $u\cdot u^\perp=0$;
+2. $(u+v)^\perp=u^\perp+v^\perp$ y $(tu)^\perp=t\,u^\perp$;
+3. $u^\perp\cdot v^\perp=u\cdot v$;
+4. $u^\perp\cdot v=-\,u\cdot v^\perp$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Con $u=(a,b)$ y $v=(c,d)$: (1) $(a,b)\cdot(-b,a)=-ab+ba=0$. (2) Se comprueba en coordenadas. (3) $(-b,a)\cdot(-d,c)=bd+ac=u\cdot v$. (4) $u^\perp\cdot v=(-b,a)\cdot(c,d)=-bc+ad$, y $u\cdot v^\perp=(a,b)\cdot(-d,c)=-ad+bc$: uno es el negativo del otro.
+:::
+
+La propiedad 3 dice que girar los dos vectores no cambia su producto interior. Es la primera señal de que el producto interior mide algo «geométrico», que no depende de cómo se coloquen los ejes.
+
+## Explore 1. El compadre ortogonal
+
+Arrastre $u$ y $v$. El vector $u^\perp$ siempre forma un ángulo recto con $u$. La lectura da los productos interiores.
+
+```{=html}
+<div class="widget escena" data-x="-5,5" data-y="-4,4.5" data-descripcion="Un vector, su compadre ortogonal y el producto interior con otro vector">
+<script type="text/plain" class="guion">
+var O = fijo([0, 0], '');
+var u = punto(3, 1, 'u'), v = punto(-1, 2.5, 'v', { fillColor: colores.linea2, strokeColor: colores.linea2 });
+var up = fijo([function () { return -u.Y(); }, function () { return u.X(); }], 'u⊥', { fillColor: colores.fijo });
+vector(O, u, { strokeColor: colores.punto }); vector(O, up, { strokeColor: colores.fijo }); vector(O, v);
+recta(O, up, { strokeColor: colores.tenue, strokeWidth: 1, dash: 2 });
+lectura(function () { var a = u.X(), c = u.Y(); var uv = a * v.X() + c * v.Y(), upv = -c * v.X() + a * v.Y(); return 'u · v = ' + num(uv) + '.   u⊥ · v = det(u, v) = ' + num(upv) + '.   u · u⊥ = 0.'; });
+</script>
+</div>
+```
+
+1. ¿Dónde debe colocar $v$ para que $u\cdot v=0$? ¿Qué forma tiene ese conjunto?
+2. ¿Dónde debe colocar $v$ para que $u^\perp\cdot v=0$?
+3. ¿Qué signo tiene $u^\perp\cdot v$ cuando $v$ está «a la izquierda» de $u$ (girando desde $u$ en sentido contrario a las manecillas)? ¿Y a la derecha?
+
+::: {.desplegable titulo="Respuestas"}
+1. En la recta punteada, la que pasa por el origen en la dirección de $u^\perp$. El conjunto $\{v\mid u\cdot v=0\}$ es una recta por el origen.
+2. En la recta que pasa por el origen en la dirección de $u$: $u^\perp\cdot v=0$ exactamente cuando $v$ es paralelo a $u$.
+3. Positivo a la izquierda y negativo a la derecha. El signo de $u^\perp\cdot v$ dice de qué lado de la recta de $u$ está $v$: es la **orientación** del par $(u,v)$.
+:::
+
+## El determinante como producto interior
+
+El explore sugiere dos hechos que conviene demostrar.
+
+::: {#prp-recta-origen}
+## Soluciones de una ecuación homogénea
+Si $u\neq0$, el conjunto de soluciones de $u\cdot x=0$ en $\mathbb R^2$ es la recta que pasa por el origen con dirección $u^\perp$:
+$$\{x\mid u\cdot x=0\}=\{t\,u^\perp\mid t\in\mathbb R\}.$$
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $x=tu^\perp$, entonces $u\cdot x=t\,(u\cdot u^\perp)=0$. Recíprocamente, sea $u=(a,b)$ y $x=(x_1,x_2)$ con $ax_1+bx_2=0$. Si $a\neq0$, $x_1=-\frac b ax_2$, y $x=\frac{x_2}a(-b,a)=\frac{x_2}au^\perp$. Si $a=0$, entonces $b\neq0$, $x_2=0$, y $x=(x_1,0)=-\frac{x_1}b(-b,0)=-\frac{x_1}bu^\perp$.
+:::
+
+La segunda observación es que la combinación $u^\perp\cdot v$ es justamente el determinante de la sección 1.3: con $u=(a,c)$ y $v=(b,d)$ como columnas,
+$$u^\perp\cdot v=(-c,a)\cdot(b,d)=ad-bc=\det\begin{pmatrix}a&b\\c&d\end{pmatrix}.$$
+
+::: {#def-det}
+## Determinante de dos vectores
+$\det(u,v)=u^\perp\cdot v$.
+:::
+
+::: {#cor-paralelos}
+## Criterio de paralelismo
+Dos vectores no nulos $u,v\in\mathbb R^2$ son paralelos si y sólo si $\det(u,v)=0$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+$\det(u,v)=u^\perp\cdot v=0$ significa, por la proposición aplicada a $u^\perp$ (cuyo compadre es $-u$), que $v$ está en la recta $\{t(-u)\}=\{tu\}$, es decir, que $v$ es múltiplo de $u$.
+:::
+
+Así, el determinante que decidía si un sistema tiene solución única es, geométricamente, el producto interior de una columna girada con la otra. En la sección 1.7 se verá que su valor absoluto es el área del paralelogramo generado por $u$ y $v$.
+
+### Ejemplo resuelto: un vector perpendicular con una condición
+
+**Problema.** Encuentre los vectores perpendiculares a $u=(3,-4)$ que tienen primera coordenada 8, y decida de qué lado de $u$ está $v=(1,2)$.
+
+**Paso 1. Perpendiculares.** Son los múltiplos de $u^\perp=(4,3)$: $t(4,3)$.
+
+**Paso 2. Condición.** $4t=8$ da $t=2$: el vector es $(8,6)$.
+
+**Paso 3. Lado.** $\det(u,v)=u^\perp\cdot v=(4,3)\cdot(1,2)=10>0$: $v$ está a la izquierda de $u$, girando en sentido contrario a las manecillas.
+
+## Ejercicios
+
+1.  Calcule $u\cdot v$, $u^\perp$, $v^\perp$ y $\det(u,v)$ para $u=(2,5)$ y $v=(-3,1)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $u\cdot v=-6+5=-1$; $u^\perp=(-5,2)$; $v^\perp=(-1,-3)$; $\det(u,v)=(-5,2)\cdot(-3,1)=17$, que coincide con $2(1)-5(-3)$.
+    :::
+
+2.  Demuestre que $\det(u,v)=-\det(v,u)$ y que $\det(u,u)=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por la propiedad 4 del lema, $\det(u,v)=u^\perp\cdot v=-u\cdot v^\perp=-v^\perp\cdot u=-\det(v,u)$. Con $v=u$: $\det(u,u)=-\det(u,u)$, así que vale cero.
+    :::
+
+3.  Demuestre que $(u+v)\cdot(u-v)=u\cdot u-v\cdot v$. Deduzca que las diagonales de un rombo son perpendiculares.
+
+    ::: {.desplegable titulo="Solución"}
+    Por distributividad y simetría, $(u+v)\cdot(u-v)=u\cdot u-u\cdot v+v\cdot u-v\cdot v=u\cdot u-v\cdot v$. En un paralelogramo con lados $u$ y $v$, las diagonales son $u+v$ y $u-v$. En un rombo los lados miden lo mismo, $u\cdot u=v\cdot v$ (sección 1.6), así que el producto de las diagonales es cero.
+    :::
+
+4.  Describa el conjunto $\{x\in\mathbb R^3\mid(1,2,-1)\cdot x=0\}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Es $\{(x,y,z)\mid x+2y-z=0\}$, es decir, $z=x+2y$. Tiene dos parámetros libres: es el plano por el origen generado por $(1,0,1)$ y $(0,1,2)$, perpendicular a $(1,2,-1)$. En $\mathbb R^3$ una ecuación lineal define un plano, no una recta.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+El producto interior $u\cdot v=u_1v_1+u_2v_2$ convierte dos vectores en un número, y permite hablar de perpendicularidad. El compadre ortogonal $u^\perp=(-b,a)$ gira un vector un cuarto de vuelta. Con él, el determinante es $\det(u,v)=u^\perp\cdot v$: se anula cuando los vectores son paralelos, y su signo dice de qué lado está uno respecto del otro.
+:::
+
+::: {.pasos}
+[Anterior: 1.3. Paralelas, intersección de rectas y sistemas de ecuaciones](1-3-paralelas-e-interseccion.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.5. La ecuación normal de la recta y los teoremas de concurrencia](1-5-ecuacion-normal.qmd){.siguiente}
+:::

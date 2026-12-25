@@ -4,10 +4,44 @@ subtitle: "Licenciatura en Matemáticas, CUCEI, Universidad de Guadalajara"
 toc: false
 ---
 
-## Programa
+## Bienvenida
 
-*En preparación.*
+La geometría analítica nació en 1637, cuando Descartes propuso identificar los puntos del plano con parejas de números. Este curso toma esa idea en serio: en lugar de aceptar los postulados de Euclides, **define** el plano como el conjunto de parejas de números reales y **demuestra** los postulados como teoremas, con las herramientas del álgebra lineal. Después estudia las cónicas, primero con sus definiciones métricas y luego con el lenguaje de las transformaciones, siguiendo la idea de Felix Klein: una geometría es el estudio de lo que no cambia bajo un grupo de transformaciones.
 
-## Notas
+El curso tiene cuatro unidades. La primera construye el plano euclidiano: vectores, rectas, producto interior, distancias y ángulos. La segunda presenta las cónicas por sus focos y directrices, con sus propiedades de reflexión. La tercera estudia las transformaciones del plano (isometrías, funciones lineales, matrices, transformaciones afines) y sus grupos. La cuarta usa todo lo anterior para clasificar las curvas de segundo grado.
 
-- [Una familia de cónicas](conicas.qmd)
+## Notas del curso
+
+Cada entrada desarrolla un tema con definiciones, teoremas, demostraciones, ejemplos resueltos paso a paso y construcciones interactivas: en la mayoría puede arrastrar los puntos con el ratón o con el dedo y ver cómo cambia la figura. Las demostraciones largas y las soluciones de los ejercicios se abren con un clic, para que usted las intente primero.
+
+### Unidad 1. El plano euclidiano
+
+- [1.1. Puntos y parejas de números: el espacio vectorial R²](1-1-el-plano-cartesiano.qmd)
+- [1.2. Rectas, segmentos y coordenadas baricéntricas](1-2-rectas.qmd)
+- [1.3. Paralelas, intersección de rectas y sistemas de ecuaciones](1-3-paralelas-e-interseccion.qmd)
+- [1.4. Producto interior y el compadre ortogonal](1-4-producto-interior.qmd)
+- [1.5. La ecuación normal de la recta y los teoremas de concurrencia](1-5-ecuacion-normal.qmd)
+- [1.6. Norma, ángulos y coordenadas polares](1-6-norma-y-angulos.qmd)
+- [1.7. Distancia, áreas, mediatrices y bisectrices](1-7-distancia.qmd)
+
+### Unidad 2. Cónicas I: presentación
+
+- [2.1. Círculos, tangentes y polares](2-1-circulos.qmd)
+- [2.2. La elipse y la hipérbola](2-2-elipse-e-hiperbola.qmd)
+- [2.3. La parábola y las propiedades focales](2-3-parabola-y-propiedades-focales.qmd)
+- [2.4. Excentricidad, círculos de Apolonio y esferas de Dandelin](2-4-excentricidad-y-dandelin.qmd)
+
+### Unidad 3. Transformaciones
+
+- [3.1. Transformaciones y grupos](3-1-transformaciones-y-grupos.qmd)
+- [3.2. Isometrías y transformaciones ortogonales](3-2-isometrias.qmd)
+- [3.3. Funciones lineales y matrices](3-3-funciones-lineales-y-matrices.qmd)
+- [3.4. El grupo general lineal y el determinante](3-4-gl2-y-determinante.qmd)
+- [3.5. Transformaciones afines y el teorema de 3 en 3](3-5-transformaciones-afines.qmd)
+- [3.6. Clasificación de isometrías, semejanzas y simetría plana](3-6-isometrias-semejanzas-y-simetria.qmd)
+
+### Unidad 4. Cónicas II: clasificación
+
+- [4.1. ¿Qué es clasificar? Triángulos y cónicas canónicas](4-1-que-es-clasificar.qmd)
+- [4.2. Reducción de polinomios cuadráticos: el centro y los ejes](4-2-centro-y-ejes.qmd)
+- [4.3. Clasificación de las curvas cuadráticas](4-3-clasificacion-de-conicas.qmd)

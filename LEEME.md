@@ -75,6 +75,24 @@ Como nombre de un control usa una letra distinta de `x`, `y`, `e`.
 
 Si algo está mal escrito, la página muestra un aviso en rojo en lugar de la gráfica.
 
+## Construcciones con puntos que se arrastran
+
+Para figuras geométricas interactivas (curso de geometría), use un bloque HTML con la clase `escena`. El guion es JavaScript y dispone de las ayudas `punto`, `fijo`, `deslizador`, `recta`, `segmento`, `vector`, `poligono`, `circulo`, `curva`, `implicita`, `texto`, `lectura`, `par` y `num`; el tablero se llama `b`, así que no use `b` como nombre de variable.
+
+````
+```{=html}
+<div class="widget escena" data-x="-5,5" data-y="-4,4">
+<script type="text/plain" class="guion">
+var p = punto(-2, -1, 'p'), q = punto(3, 1, 'q');
+recta(p, q);
+lectura(function () { return 'p = ' + par(p) + ', q = ' + par(q); });
+</script>
+</div>
+```
+````
+
+El motor está en `recursos/escenas.js`.
+
 ## Cuestionarios
 
 La opción correcta lleva `[x]` y la explicación va en `[...]{.retro}`:

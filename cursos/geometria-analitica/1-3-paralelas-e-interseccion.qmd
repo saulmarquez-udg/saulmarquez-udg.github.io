@@ -1,0 +1,159 @@
+---
+title: "1.3. Paralelas, intersección de rectas y sistemas de ecuaciones"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
+description: "Rectas paralelas y la mitad del quinto postulado de Euclides, la intersección de dos rectas como un sistema de dos ecuaciones lineales, y el determinante como criterio para que la solución sea única."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+El quinto postulado de Euclides fue durante dos mil años el más discutido de la geometría. En la forma que se le da casi siempre, debida a Playfair, dice que **por un punto exterior a una recta pasa una y sólo una paralela a ella**. Muchos intentaron deducirlo de los otros cuatro, sin éxito; en el siglo XIX se descubrió que no se puede, porque existen geometrías, como la hiperbólica, en las que es falso. En la geometría analítica del plano, en cambio, es un teorema. En esta entrada se demuestra la mitad (la existencia) y se prepara el terreno para la otra mitad (la unicidad), que requiere resolver sistemas de ecuaciones.
+
+## Rectas paralelas
+
+Hay dos maneras naturales de definir el paralelismo: como rectas que no se cortan, o como rectas que tienen la misma dirección. La segunda es más cómoda porque se verifica con una cuenta.
+
+::: {#def-paralelas}
+## Rectas paralelas
+Dos vectores no nulos $u$ y $v$ son **paralelos** si uno es múltiplo del otro: $v=tu$ para algún $t\neq0$. Dos rectas son **paralelas** si sus direcciones lo son.
+:::
+
+Con esta definición, una recta es paralela a sí misma. Que las dos definiciones coinciden (salvo ese detalle) es parte de lo que se demostrará: dos rectas distintas tienen direcciones paralelas si y sólo si no se cortan.
+
+::: {#thm-medio-quinto}
+## Medio quinto
+Sea $\ell=\{p+td\}$ una recta y $q$ un punto que no está en ella. La recta $\ell'=\{q+sd\}$ pasa por $q$, es paralela a $\ell$ y no la corta.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Que $\ell'$ pasa por $q$ (con $s=0$) y es paralela a $\ell$ (tiene la misma dirección) es inmediato. Suponga que se cortan: existen $t$ y $s$ con $p+td=q+sd$. Entonces $q=p+(t-s)d$, y $q$ estaría en $\ell$, contra la hipótesis. Así que $\ell\cap\ell'=\emptyset$.
+:::
+
+Falta la unicidad: que cualquier otra recta que pase por $q$ sí corta a $\ell$. Para eso hay que saber cuándo se cortan dos rectas.
+
+## La intersección de dos rectas
+
+Las rectas $\ell_1=\{p+tu\}$ y $\ell_2=\{q+sv\}$ se cortan en los puntos que pertenecen a ambas, es decir, cuando existen $t$ y $s$ con
+$$p+tu=q+sv,\qquad\text{o bien}\qquad t\,u-s\,v=q-p.$$
+Es una igualdad de vectores; escrita en coordenadas, son **dos ecuaciones lineales con dos incógnitas**.
+
+### Ejemplo resuelto: dos rectas que se cortan
+
+**Problema.** Encuentre la intersección de $\ell_1=\{(0,1)+t(1,2)\}$ y $\ell_2=\{(3,4)+s(2,1)\}$.
+
+**Paso 1. Igualar.** $(t,\ 1+2t)=(3+2s,\ 4+s)$.
+
+**Paso 2. Sistema.** $t-2s=3$ y $2t-s=3$.
+
+**Paso 3. Resolver.** De la primera, $t=3+2s$; en la segunda, $6+4s-s=3$, así que $s=-1$ y $t=1$.
+
+**Paso 4. Punto.** Con $t=1$ en $\ell_1$: $(1,3)$. Comprobación con $s=-1$ en $\ell_2$: $(3-2,4-1)=(1,3)$.
+
+Observe que los parámetros $t$ y $s$ son, en general, distintos: los dos móviles pasan por el punto de intersección en tiempos distintos. Un error común es usar la misma letra para los dos parámetros, lo que obliga a que los móviles coincidan en el mismo instante: un problema distinto.
+
+## Sistemas de dos ecuaciones con dos incógnitas
+
+Conviene resolver de una vez el caso general,
+$$\begin{aligned}a\,s+b\,t&=e,\\ c\,s+d\,t&=f.\end{aligned}$$
+
+**Paso 1. Eliminar $t$.** Multiplicando la primera por $d$ y la segunda por $b$ y restando: $(ad-bc)\,s=ed-bf$.
+
+**Paso 2. Eliminar $s$.** Multiplicando la primera por $c$ y la segunda por $a$ y restando: $(ad-bc)\,t=af-ec$.
+
+**Paso 3. Despejar.** Si $ad-bc\neq0$,
+$$s=\frac{ed-bf}{ad-bc},\qquad t=\frac{af-ec}{ad-bc}.$$
+
+El número $ad-bc$ decide todo. Se llama **determinante** del sistema y se escribe
+$$\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc.$$
+
+::: {#thm-sistemas}
+## Sistemas de 2 × 2
+El sistema $as+bt=e$, $cs+dt=f$ tiene solución única si y sólo si $ad-bc\neq0$. Si $ad-bc=0$, o no tiene solución o tiene una infinidad.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $ad-bc\neq0$, los pasos anteriores muestran que cualquier solución tiene que ser la dada por las fórmulas, y sustituyendo se comprueba que lo es. Si $ad-bc=0$, los vectores $(a,c)$ y $(b,d)$, las columnas del sistema, son paralelos o alguno es cero. Escrito en forma vectorial, el sistema es $s\,(a,c)+t\,(b,d)=(e,f)$, y el lado izquierdo recorre, al variar $s$ y $t$, a lo sumo una recta por el origen. Si $(e,f)$ no está en ella no hay solución; si está, hay una infinidad (se puede mover $s$ y compensar con $t$, o al revés).
+:::
+
+## Explore 1. ¿Dónde se cortan?
+
+Arrastre los puntos $p$, $q$ y las puntas de las direcciones. La lectura da el determinante del sistema y, si no es cero, los parámetros y el punto de intersección.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4,5" data-descripcion="Dos rectas en forma paramétrica y su punto de intersección">
+<script type="text/plain" class="guion">
+var p = punto(-4, -2, 'p'), pu = punto(-2, -1, 'p + u', { fillColor: colores.linea2, strokeColor: colores.linea2 });
+var q = punto(3, -3, 'q'), qv = punto(2, -1, 'q + v', { fillColor: colores.linea2, strokeColor: colores.linea2 });
+recta(p, pu); recta(q, qv, { strokeColor: '#8a6d3b' });
+vector(p, pu); vector(q, qv);
+function datos() {
+  var u = [pu.X() - p.X(), pu.Y() - p.Y()], v = [qv.X() - q.X(), qv.Y() - q.Y()], w = [q.X() - p.X(), q.Y() - p.Y()];
+  var D = u[0] * (-v[1]) - (-v[0]) * u[1];
+  if (Math.abs(D) < 1e-9) return { D: 0 };
+  var t = (w[0] * (-v[1]) - (-v[0]) * w[1]) / D, s = (u[0] * w[1] - w[0] * u[1]) / D;
+  return { D: D, t: t, s: s, x: p.X() + t * u[0], y: p.Y() + t * u[1] };
+}
+var I = fijo([function () { var r = datos(); return r.D ? r.x : NaN; }, function () { var r = datos(); return r.D ? r.y : NaN; }], 'intersección', { fillColor: colores.fijo, size: 4 });
+lectura(function () { var r = datos(); return r.D ? 'Determinante del sistema t u − s v = q − p: ' + num(r.D) + '.  t = ' + num(r.t) + ',  s = ' + num(r.s) + '.  Punto: (' + num(r.x) + ', ' + num(r.y) + ').' : 'El determinante es cero: las rectas son paralelas (o la misma recta).'; });
+</script>
+</div>
+```
+
+1. Haga que las dos direcciones sean paralelas. ¿Qué indica la lectura? ¿Cuándo son la misma recta?
+2. Con direcciones casi paralelas, ¿qué pasa con el punto de intersección y con el determinante?
+
+::: {.desplegable titulo="Respuestas"}
+1. El determinante se anula y no hay punto único: si $q$ está en la recta de $p$, son la misma recta (una infinidad de soluciones); si no, son paralelas disjuntas (ninguna solución).
+2. El determinante se acerca a cero y el punto de intersección se va muy lejos: en las fórmulas, el determinante aparece en el denominador. Un error pequeño en los datos produce un error enorme en el punto: el sistema está «mal condicionado».
+:::
+
+## La unicidad de la paralela
+
+Con el teorema anterior se completa el quinto postulado.
+
+::: {#thm-quinto}
+## Quinto postulado
+Por un punto $q$ fuera de una recta $\ell=\{p+td\}$ pasa exactamente una recta que no corta a $\ell$: la paralela $\{q+sd\}$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+La existencia es el teorema del medio quinto. Sea ahora $\{q+sv\}$ otra recta por $q$, con $v$ no paralelo a $d$. El sistema $td-sv=q-p$ tiene determinante $\det(d,-v)\neq0$ porque las columnas $d$ y $-v$ no son paralelas, así que tiene solución (única): la recta corta a $\ell$. Por lo tanto, la única recta por $q$ que no corta a $\ell$ es la de dirección paralela a $d$.
+:::
+
+La palabra «paralelas» queda así justificada en sus dos sentidos: dos rectas distintas tienen direcciones paralelas si y sólo si no se cortan.
+
+## Ejercicios
+
+1.  Encuentre, si existe, la intersección de $\{(1,1)+t(2,-1)\}$ y $\{(0,4)+s(-4,2)\}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Las direcciones son paralelas: $(-4,2)=-2(2,-1)$. ¿Está $(0,4)$ en la primera? $1+2t=0$ da $t=-\frac12$, y entonces $1-t=\frac32\neq4$. No: son paralelas y no se cortan.
+    :::
+
+2.  Resuelva el sistema $3s-2t=4$, $5s+t=11$ con las fórmulas del determinante.
+
+    ::: {.desplegable titulo="Solución"}
+    $ad-bc=3(1)-(-2)(5)=13$. $s=\frac{4(1)-(-2)(11)}{13}=\frac{26}{13}=2$ y $t=\frac{3(11)-4(5)}{13}=1$.
+    :::
+
+3.  ¿Para qué valores de $k$ las rectas $\{(0,0)+t(1,k)\}$ y $\{(2,0)+s(k,4)\}$ no se cortan?
+
+    ::: {.desplegable titulo="Solución"}
+    Son paralelas si $\det\begin{pmatrix}1&k\\k&4\end{pmatrix}=4-k^2=0$, es decir, $k=\pm2$. En ambos casos $(2,0)$ no está en la primera recta (que pasa por el origen con dirección $(1,\pm2)$), así que no se cortan.
+    :::
+
+4.  Demuestre que si $u$ y $v$ no son paralelos, todo vector $w$ del plano se escribe de manera única como $w=su+tv$.
+
+    ::: {.desplegable titulo="Solución"}
+    En coordenadas, $su+tv=w$ es un sistema de dos ecuaciones cuyas columnas son $u$ y $v$. Su determinante, $u_1v_2-u_2v_1$, es distinto de cero precisamente porque $u$ y $v$ no son paralelos. Por el teorema, la solución $(s,t)$ existe y es única. Se dice que $u$ y $v$ forman una **base** de $\mathbb R^2$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Intersecar dos rectas es resolver un sistema de dos ecuaciones lineales. El determinante $ad-bc$ decide: si no es cero, hay un único punto de corte; si es cero, las rectas son paralelas o coinciden. Así, el quinto postulado de Euclides, que en la geometría griega es un axioma, aquí es un teorema.
+:::
+
+::: {.pasos}
+[Anterior: 1.2. Rectas, segmentos y coordenadas baricéntricas](1-2-rectas.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.4. Producto interior y el compadre ortogonal](1-4-producto-interior.qmd){.siguiente}
+:::

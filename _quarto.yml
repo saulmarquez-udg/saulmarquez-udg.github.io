@@ -60,6 +60,7 @@ format:
       - recursos/jsxgraphcore.js
       - recursos/jsxgraph.css
       - recursos/graficas.js
+      - recursos/escenas.js
       - recursos/cuestionario.js
       - recursos/banner.jpg
       - recursos/logo-nudo.png

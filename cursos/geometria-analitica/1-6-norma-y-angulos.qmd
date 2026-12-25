@@ -1,0 +1,182 @@
+---
+title: "1.6. Norma, ángulos y coordenadas polares"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
+description: "La norma de un vector, el teorema de Pitágoras en forma vectorial, la desigualdad de Cauchy-Schwarz y la del triángulo, el círculo unitario, las coordenadas polares, el ángulo entre vectores y las bases ortonormales."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+El producto interior permite medir. De él salen la longitud de un vector, la distancia entre dos puntos y el ángulo entre dos direcciones. Lo notable es el orden lógico: en la geometría griega, las longitudes y los ángulos son nociones primitivas y el teorema de Pitágoras es un resultado profundo; aquí, la longitud **se define** de modo que Pitágoras se cumpla, y el ángulo se define a partir del producto interior.
+
+## La norma
+
+::: {#def-norma}
+## Norma
+La **norma** (o magnitud, o longitud) de un vector $v$ es
+$$|v|=\sqrt{v\cdot v}=\sqrt{v_1^2+v_2^2}.$$
+Un vector con $|v|=1$ se llama **unitario**.
+:::
+
+La raíz está bien definida porque $v\cdot v\geq0$. Para $v=(3,4)$, $|v|=\sqrt{9+16}=5$. Si $v\neq0$, el vector $\frac v{|v|}$ es unitario y apunta en la misma dirección que $v$: se dice que se **normaliza** $v$.
+
+::: {#thm-pitagoras}
+## Teorema de Pitágoras, forma vectorial
+Dos vectores $u$ y $v$ son perpendiculares si y sólo si
+$$|u|^2+|v|^2=|u-v|^2.$$
+:::
+
+::: {.desplegable titulo="Demostración"}
+Por la distributividad y la simetría del producto interior,
+$$|u-v|^2=(u-v)\cdot(u-v)=u\cdot u-2\,u\cdot v+v\cdot v=|u|^2+|v|^2-2\,u\cdot v.$$
+Así, $|u-v|^2=|u|^2+|v|^2$ si y sólo si $u\cdot v=0$.
+:::
+
+El triángulo con vértices $0$, $u$ y $v$ tiene lados de longitudes $|u|$, $|v|$ y $|u-v|$. El teorema dice que cumple la relación de Pitágoras exactamente cuando $u\perp v$: la definición algebraica de perpendicularidad de la sección 1.4 coincide con la idea geométrica de ángulo recto. La identidad de la demostración, $|u-v|^2=|u|^2+|v|^2-2\,u\cdot v$, es la ley de los cosenos disfrazada, como se verá abajo.
+
+::: {#thm-norma}
+## Propiedades de la norma
+Para cualesquiera $u,v\in\mathbb R^n$ y $t\in\mathbb R$:
+
+1. $|v|\geq0$, y $|v|=0$ sólo si $v=0$;
+2. $|tv|=|t|\,|v|$;
+3. $|u\cdot v|\leq|u|\,|v|$ (desigualdad de **Cauchy-Schwarz**);
+4. $|u+v|\leq|u|+|v|$ (desigualdad del **triángulo**).
+:::
+
+::: {.desplegable titulo="Demostración de 3 y 4"}
+**Cauchy-Schwarz.** Si $u=0$ es trivial. Si no, considere el polinomio en $t$
+$$q(t)=|tu+v|^2=t^2|u|^2+2t\,(u\cdot v)+|v|^2.$$
+Es una suma de cuadrados, así que $q(t)\geq0$ para todo $t$: la parábola no corta el eje por debajo, y su discriminante es menor o igual que cero: $4(u\cdot v)^2-4|u|^2|v|^2\leq0$. Eso es $(u\cdot v)^2\leq|u|^2|v|^2$, y sacando raíz, la desigualdad. La igualdad ocurre si $q$ tiene una raíz, es decir, si $tu+v=0$ para algún $t$: si los vectores son paralelos.
+
+**Triángulo.** Por Cauchy-Schwarz,
+$$|u+v|^2=|u|^2+2\,u\cdot v+|v|^2\leq|u|^2+2|u||v|+|v|^2=(|u|+|v|)^2.$$
+:::
+
+La desigualdad del triángulo dice que un lado de un triángulo nunca es más largo que la suma de los otros dos: el camino recto es el más corto.
+
+## El círculo unitario y las coordenadas polares
+
+El conjunto de vectores unitarios del plano es el **círculo unitario**
+$$\mathbb S^1=\{x\in\mathbb R^2\mid|x|=1\}.$$
+Sus puntos se parametrizan con funciones trigonométricas: para cada número real $\theta$,
+$$u(\theta)=(\cos\theta,\ \operatorname{sen}\theta)$$
+es un punto de $\mathbb S^1$, porque $\cos^2\theta+\operatorname{sen}^2\theta=1$, y todo punto del círculo es de esa forma. El número $\theta$ es el ángulo, medido en **radianes**, que forma $u(\theta)$ con el eje $x$: la longitud del arco del círculo unitario que va de $(1,0)$ a $u(\theta)$ en sentido contrario a las manecillas. Una vuelta completa mide $2\pi$, y $\theta$ y $\theta+2\pi$ dan el mismo punto.
+
+Cualquier vector $x\neq0$ se escribe como su norma por un vector unitario:
+$$x=\rho\,u(\theta)=(\rho\cos\theta,\ \rho\operatorname{sen}\theta),\qquad\rho=|x|.$$
+La pareja $(\rho,\theta)$ son las **coordenadas polares** de $x$. Por ejemplo, $(1,\sqrt3)$ tiene $\rho=2$ y $\theta=\frac\pi3$. Observe que el compadre ortogonal suma un cuarto de vuelta: $u(\theta)^\perp=(-\operatorname{sen}\theta,\cos\theta)=u\!\left(\theta+\frac\pi2\right)$.
+
+## Ángulo entre vectores
+
+Si $u=u(\alpha)$ y $v=u(\beta)$ son unitarios, por la fórmula del coseno de una diferencia,
+$$u\cdot v=\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta=\cos(\beta-\alpha).$$
+El producto interior de dos vectores unitarios es el coseno del ángulo que forman. Para vectores cualesquiera, se normalizan primero:
+
+::: {#thm-angulo}
+## Fórmula geométrica del producto interior
+Si $u$ y $v$ son vectores no nulos que forman un ángulo $\alpha$, entonces
+$$u\cdot v=|u|\,|v|\cos\alpha.$$
+:::
+
+En $\mathbb R^n$, donde no hay coordenadas polares, la fórmula se toma como **definición** del ángulo: $\alpha=\arccos\frac{u\cdot v}{|u||v|}$, que tiene sentido gracias a Cauchy-Schwarz, porque el cociente está entre $-1$ y $1$. El signo del producto interior dice si el ángulo es agudo ($u\cdot v>0$), recto ($u\cdot v=0$) u obtuso ($u\cdot v<0$).
+
+Con la fórmula, la identidad de la demostración de Pitágoras se convierte en la **ley de los cosenos**: en el triángulo de lados $|u|$, $|v|$ y $|u-v|$, con ángulo $\alpha$ entre los dos primeros,
+$$|u-v|^2=|u|^2+|v|^2-2|u||v|\cos\alpha.$$
+
+### Ejemplo resuelto: el ángulo de un triángulo
+
+**Problema.** Encuentre el ángulo en el vértice $a$ del triángulo con vértices $a=(1,1)$, $b=(5,2)$ y $c=(2,5)$.
+
+**Paso 1. Vectores desde $a$.** $u=b-a=(4,1)$ y $v=c-a=(1,4)$.
+
+**Paso 2. Producto interior y normas.** $u\cdot v=4+4=8$; $|u|=|v|=\sqrt{17}$.
+
+**Paso 3. Ángulo.** $\cos\alpha=\frac8{17}$, de donde $\alpha=\arccos\frac8{17}\approx1.081$ rad $\approx61.9°$.
+
+## Explore 1. El producto interior y el ángulo
+
+Arrastre $u$ y $v$. La lectura da el producto interior, las normas y el ángulo entre ellos; el segmento claro es la «sombra» (proyección) de $v$ sobre la recta de $u$.
+
+```{=html}
+<div class="widget escena" data-x="-5,5" data-y="-3.5,4.5" data-descripcion="Dos vectores, el ángulo entre ellos y la proyección de uno sobre el otro">
+<script type="text/plain" class="guion">
+var O = fijo([0, 0], '');
+var u = punto(3.5, 0.5, 'u'), v = punto(1.5, 2.5, 'v', { fillColor: colores.linea2, strokeColor: colores.linea2 });
+vector(O, u, { strokeColor: colores.punto }); vector(O, v);
+recta(O, u, { strokeColor: colores.tenue, strokeWidth: 1, dash: 2 });
+function proy() { var k = (u.X() * v.X() + u.Y() * v.Y()) / (u.X() * u.X() + u.Y() * u.Y()); return [k * u.X(), k * u.Y()]; }
+var P = fijo([function () { return proy()[0]; }, function () { return proy()[1]; }], '', { size: 2 });
+segmento(O, P, { strokeColor: colores.linea2, strokeWidth: 5, strokeOpacity: 0.45 });
+segmento(v, P, { dash: 2, strokeColor: colores.tenue });
+b.create('angle', [u, O, v], { radius: 0.8, fillColor: colores.linea2, fillOpacity: 0.25, strokeColor: colores.linea2, name: 'α', label: { fontSize: 15 } });
+lectura(function () { var uv = u.X() * v.X() + u.Y() * v.Y(), nu = Math.hypot(u.X(), u.Y()), nv = Math.hypot(v.X(), v.Y()); var a = Math.acos(Math.max(-1, Math.min(1, uv / (nu * nv)))); return 'u · v = ' + num(uv) + ',  |u| = ' + num(nu) + ',  |v| = ' + num(nv) + ',  α = ' + num(a, 3) + ' rad = ' + num(a * 180 / Math.PI, 1) + '°.  Longitud con signo de la sombra de v: (u · v)/|u| = ' + num(uv / nu) + '.'; });
+</script>
+</div>
+```
+
+1. ¿Qué signo tiene el producto interior cuando el ángulo es obtuso? ¿Hacia dónde apunta entonces la sombra?
+2. Con $|u|$ fijo, ¿cómo puede maximizar $u\cdot v$ si $|v|$ también está fijo?
+
+::: {.desplegable titulo="Respuestas"}
+1. Negativo, y la sombra queda del lado opuesto a $u$.
+2. Poniendo $v$ en la misma dirección que $u$: entonces $\cos\alpha=1$ y $u\cdot v=|u||v|$, el máximo que permite Cauchy-Schwarz.
+:::
+
+## Bases ortonormales
+
+Dos vectores $u$ y $v$ forman una **base ortonormal** de $\mathbb R^2$ si son unitarios y perpendiculares. El ejemplo básico es $e_1=(1,0)$, $e_2=(0,1)$; otro es $u(\theta)$, $u(\theta)^\perp$ para cualquier $\theta$. Las bases ortonormales son los «sistemas de ejes» posibles, y tienen una propiedad notable: las coordenadas de un vector respecto a ellas se calculan con productos interiores.
+
+::: {#thm-base-ortonormal}
+## Coordenadas en una base ortonormal
+Si $u$, $v$ es una base ortonormal, todo $x\in\mathbb R^2$ se escribe como
+$$x=(x\cdot u)\,u+(x\cdot v)\,v.$$
+:::
+
+::: {.desplegable titulo="Demostración"}
+Como $u$ y $v$ no son paralelos, $x=su+tv$ para únicos $s$, $t$ (sección 1.3). Multiplicando por $u$: $x\cdot u=s\,(u\cdot u)+t\,(v\cdot u)=s$, porque $u\cdot u=1$ y $v\cdot u=0$. Del mismo modo, $x\cdot v=t$.
+:::
+
+El número $x\cdot u$ es la **proyección** (la sombra) de $x$ sobre el eje de $u$. El teorema dice que un vector es la suma de sus sombras sobre dos ejes perpendiculares. Con él se demuestra la fórmula geométrica del producto interior para vectores cualesquiera, colocando un eje en la dirección de $u$.
+
+## Ejercicios
+
+1.  Normalice $v=(5,-12)$ y escriba sus coordenadas polares.
+
+    ::: {.desplegable titulo="Solución"}
+    $|v|=13$, así que $\frac v{|v|}=\left(\frac5{13},-\frac{12}{13}\right)$. En polares, $\rho=13$ y $\theta=-\arctan\frac{12}5\approx-1.176$ rad (o $2\pi-1.176\approx5.107$).
+    :::
+
+2.  Demuestre la **ley del paralelogramo**: $|u+v|^2+|u-v|^2=2|u|^2+2|v|^2$. Interprétela.
+
+    ::: {.desplegable titulo="Solución"}
+    Desarrollando, $|u\pm v|^2=|u|^2\pm2u\cdot v+|v|^2$; al sumar, los términos cruzados se cancelan. En un paralelogramo, la suma de los cuadrados de las diagonales es igual a la suma de los cuadrados de los cuatro lados.
+    :::
+
+3.  Escriba $x=(3,1)$ en la base ortonormal $u=\frac1{\sqrt2}(1,1)$, $v=\frac1{\sqrt2}(-1,1)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $x\cdot u=\frac4{\sqrt2}=2\sqrt2$ y $x\cdot v=\frac{-2}{\sqrt2}=-\sqrt2$. Así, $x=2\sqrt2\,u-\sqrt2\,v$. Comprobación: $2(1,1)-(-1,1)=(3,1)$.
+    :::
+
+4.  Demuestre que los ángulos interiores de un triángulo suman $\pi$.
+
+    ::: {.desplegable titulo="Solución"}
+    Recorra el triángulo $a\to b\to c\to a$ en sentido contrario a las manecillas, siguiendo la dirección (el ángulo polar) de los lados $b-a$, $c-b$, $a-c$. En cada vértice la dirección gira por el ángulo exterior, $\pi$ menos el interior; tras dar la vuelta completa la dirección ha girado $2\pi$. Así, $(\pi-A)+(\pi-B)+(\pi-C)=2\pi$, de donde $A+B+C=\pi$.
+    :::
+
+5.  ¿Cuándo se cumple la igualdad en la desigualdad del triángulo?
+
+    ::: {.desplegable titulo="Solución"}
+    Cuando $u\cdot v=|u||v|$, es decir, cuando $u$ y $v$ son paralelos y apuntan en el mismo sentido (o alguno es cero): los tres puntos $0$, $u$, $u+v$ están alineados en ese orden.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+La norma $|v|=\sqrt{v\cdot v}$ se define para que valga Pitágoras. De la positividad del producto interior salen las desigualdades de Cauchy-Schwarz y del triángulo. El producto interior es $|u||v|\cos\alpha$: mide el ángulo, y en una base ortonormal da las coordenadas de un vector como sombras sobre los ejes.
+:::
+
+::: {.pasos}
+[Anterior: 1.5. La ecuación normal de la recta y los teoremas de concurrencia](1-5-ecuacion-normal.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.7. Distancia, áreas, mediatrices y bisectrices](1-7-distancia.qmd){.siguiente}
+:::

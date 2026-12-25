@@ -1,0 +1,141 @@
+---
+title: "4.3. Clasificación de las curvas cuadráticas"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 4: cónicas II"
+description: "La clasificación isométrica de las cónicas en nueve familias según el determinante y los valores propios, la clasificación afín en nueve formas canónicas, la clasificación por semejanzas, un algoritmo completo y lo que falta demostrar."
+date: 2026-12-24
+categories: [Geometría analítica]
+aliases:
+  - conicas.html
+---
+
+Con la traslación al centro y la rotación a los ejes de la sección 4.2 ya se puede escribir cualquier polinomio cuadrático en una forma sin términos lineales ni mixtos, o casi. Falta organizar los casos. El resultado es la clasificación completa: primero bajo isometrías (que conserva tamaños y formas), luego bajo afines (que sólo distingue tipos).
+
+## Clasificación isométrica
+
+Sea $P(x)=x\cdot Ax+k\cdot x+f$ con $A$ simétrica. Hay dos casos, según el determinante de $A$.
+
+### Caso $\det A\neq0$: cónicas con centro
+
+Se traslada al centro y se rota a los ejes: el polinomio queda $\lambda_1x^2+\lambda_2y^2+\gamma$, con $\lambda_1\lambda_2=\det A$ y $\gamma=P(c)$.
+
+- **Si $\det A>0$**, los valores propios tienen el mismo signo; multiplicando por $-1$ si hace falta, ambos son positivos.
+  - $\gamma<0$: una **elipse**, $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ con $a^2=\frac{-\gamma}{\lambda_1}$, $b^2=\frac{-\gamma}{\lambda_2}$.
+  - $\gamma=0$: **un punto**, el centro.
+  - $\gamma>0$: el **vacío** (elipse imaginaria).
+- **Si $\det A<0$**, los valores propios tienen signos opuestos.
+  - $\gamma\neq0$: una **hipérbola**.
+  - $\gamma=0$: **dos rectas que se cortan** en el centro (las asíntotas de las hipérbolas cercanas).
+
+### Caso $\det A=0$: cónicas sin centro único
+
+Un valor propio es cero. Rotando, la parte cuadrática es $\lambda x^2$ con $\lambda\neq0$, y el polinomio es $\lambda x^2+d'x+e'y+f'$. Completando el cuadrado en $x$ (una traslación horizontal), queda, tras dividir entre $\lambda$, de la forma $x^2+\alpha y+\beta$.
+
+- $\alpha\neq0$: una traslación vertical elimina $\beta$ y queda $x^2+\alpha y$: una **parábola**.
+- $\alpha=0$: queda $x^2+\beta$: **dos rectas paralelas** si $\beta<0$, una **recta doble** si $\beta=0$, el **vacío** si $\beta>0$.
+
+::: {#thm-clasificacion-isometrica}
+## Clasificación isométrica
+Todo polinomio cuadrático es isométricamente equivalente (salvo un factor constante) a uno de los siguientes, con $a\geq b>0$ en el primero y $a,b>0$ en los demás:
+$$\frac{x^2}{a^2}+\frac{y^2}{b^2}-1,\quad\frac{x^2}{a^2}-\frac{y^2}{b^2}-1,\quad x^2-ay,\quad\frac{x^2}{a^2}+\frac{y^2}{b^2}+1,\quad\frac{x^2}{a^2}-\frac{y^2}{b^2},$$
+$$\frac{x^2}{a^2}+\frac{y^2}{b^2},\quad x^2-a^2,\quad x^2+a^2,\quad x^2.$$
+:::
+
+Bajo isometrías, las elipses tienen dos parámetros (sus semiejes), igual que las hipérbolas; las parábolas, uno (su parámetro focal).
+
+## Clasificación afín y por semejanzas
+
+Una transformación afín puede, además, cambiar las escalas de los ejes: $(x,y)\mapsto(ax,by)$. Con ella, cada coeficiente distinto de cero se convierte en $\pm1$, y la lista se reduce a las **nueve formas canónicas** de la sección 4.1. Esto demuestra el teorema de clasificación afín: **toda elipse es afínmente un círculo, toda hipérbola es $x^2-y^2=1$ y toda parábola es $y=x^2$**.
+
+Bajo semejanzas, sólo se puede cambiar la escala de los dos ejes por el mismo factor. Las elipses conservan un parámetro, la razón $\frac ba$ (equivalentemente, la excentricidad $e=\sqrt{1-b^2/a^2}$); las hipérbolas también; las parábolas son todas semejantes, como se vio en la sección 2.3.
+
+| Tipo | Bajo isometrías | Bajo semejanzas | Bajo afines |
+|:--|:--:|:--:|:--:|
+| elipse | 2 parámetros ($a$, $b$) | 1 parámetro ($e$) | una sola |
+| hipérbola | 2 parámetros | 1 parámetro ($e$) | una sola |
+| parábola | 1 parámetro | una sola | una sola |
+
+## El algoritmo completo
+
+### Ejemplo resuelto: clasificar una cónica
+
+**Problema.** Clasifique $P=x^2-4xy+4y^2-6x+2y+1$.
+
+**Paso 1. Matriz y determinante.** $A=\begin{pmatrix}1&-2\\-2&4\end{pmatrix}$, $\det A=4-4=0$: no hay centro único. Es parábola o degenerada.
+
+**Paso 2. Ejes.** Los valores propios son $0$ y $5$ (traza 5, determinante 0). Para $\lambda=5$: $(A-5I)u=\begin{pmatrix}-4&-2\\-2&-1\end{pmatrix}u=0$ da $u_1=\frac1{\sqrt5}(1,-2)$; para $\lambda=0$, $u_2=\frac1{\sqrt5}(2,1)$.
+
+**Paso 3. Cambio de coordenadas.** Con $x=Bx'$, $B$ de columnas $u_1$, $u_2$: la parte cuadrática es $5x'^2$. La parte lineal: $k\cdot Bx'=B^{\mathsf T}k\cdot x'$, con $k=(-6,2)$, $B^{\mathsf T}k=\frac1{\sqrt5}(-6-4,\ -12+2)=\frac1{\sqrt5}(-10,-10)=(-2\sqrt5,-2\sqrt5)$. Así,
+$$P=5x'^2-2\sqrt5\,x'-2\sqrt5\,y'+1.$$
+
+**Paso 4. Completar el cuadrado.** $5\left(x'-\frac1{\sqrt5}\right)^2-1-2\sqrt5\,y'+1=5\left(x'-\frac1{\sqrt5}\right)^2-2\sqrt5\,y'$.
+
+**Paso 5. Leer.** Con $X=x'-\frac1{\sqrt5}$ e $Y=y'$: $X^2=\frac{2}{\sqrt5}Y$. Es una **parábola** con $4c=\frac2{\sqrt5}$, es decir, parámetro focal $c=\frac1{2\sqrt5}$, y eje en la dirección $(2,1)$, la del valor propio cero.
+
+**Atajo.** La parte cuadrática es $(x-2y)^2$, un cuadrado perfecto: eso ya indicaba $\det A=0$.
+
+### Un criterio rápido
+
+Para saber sólo el **tipo** (sin semiejes ni ejes) basta el signo de $\det A=ac-\frac{b^2}4$, o, lo que es lo mismo, el del **discriminante** $b^2-4ac$:
+
+- $b^2-4ac<0$: tipo elipse (elipse, punto o vacío);
+- $b^2-4ac=0$: tipo parábola (parábola, rectas paralelas, recta doble o vacío);
+- $b^2-4ac>0$: tipo hipérbola (hipérbola o dos rectas que se cortan).
+
+Para separar los casos degenerados hace falta además el valor en el centro, o el determinante de la matriz de $3\times3$ del polinomio completo, que se estudia en el curso siguiente.
+
+## Explore 1. Una familia de cónicas
+
+La ecuación $x^2+B\,xy+y^2=4$ tiene discriminante $B^2-4$, así que el tipo de curva depende sólo de $B$.
+
+::: {.grafica implicita="x^2 + B*x*y + y^2 - 4" controles="B: -4, 1, 4, 0.05" etiquetas="B: Coeficiente del término mixto, B" x="-6,6" y="-6,6" ejes="x, y"}
+:::
+
+1. ¿Para qué valores de $B$ es una elipse? ¿Cuándo un círculo? ¿Qué pasa en $B=\pm2$?
+2. ¿Cuáles son los ejes de todas estas cónicas, sin importar $B$? Use los vectores propios de $A=\begin{pmatrix}1&B/2\\B/2&1\end{pmatrix}$.
+3. Para $B=1$, encuentre los semiejes.
+
+::: {.desplegable titulo="Respuestas"}
+1. Elipse si $|B|<2$, círculo si $B=0$. En $B=\pm2$ la ecuación es $(x\pm y)^2=4$: dos rectas paralelas $x\pm y=\pm2$. Si $|B|>2$, hipérbola.
+2. Los vectores propios son siempre $(1,1)$ y $(1,-1)$, con valores propios $1+\frac B2$ y $1-\frac B2$: los ejes son las diagonales $y=\pm x$.
+3. Valores propios $\frac32$ (dirección $(1,1)$) y $\frac12$ (dirección $(1,-1)$). En coordenadas rotadas, $\frac32X^2+\frac12Y^2=4$, con semiejes $\sqrt{8/3}\approx1.63$ sobre $y=x$ y $\sqrt8\approx2.83$ sobre $y=-x$.
+:::
+
+## Lo que no se demostró
+
+Falta un detalle para que la clasificación afín sea completa: que las nueve formas canónicas son **distintas**, es decir, que no hay una afín que mande, por ejemplo, una elipse en una hipérbola. Para las curvas no vacías se puede argumentar con propiedades que las afines conservan: la elipse es acotada y la parábola y la hipérbola no; el complemento de una hipérbola tiene tres pedazos, el de una elipse o una parábola, dos; un punto, una recta, dos rectas paralelas y dos que se cortan se distinguen por su número de puntos y de componentes. Para los dos polinomios vacíos, (iv) y (viii), la curva no ayuda: hace falta trabajar con números complejos, donde $x^2+y^2+1=0$ sí tiene soluciones y forma una curva, distinta de las dos «rectas» $x=\pm i$. Esa es la puerta a la geometría proyectiva y algebraica.
+
+## Ejercicios
+
+1.  Determine el tipo de cada cónica: (a) $3x^2+2xy+3y^2=8$; (b) $x^2+6xy+y^2=4$; (c) $4x^2+4xy+y^2+x=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    (a) $b^2-4ac=4-36<0$: elipse (con valores propios 2 y 4 y lado derecho positivo). (b) $36-4>0$: hipérbola. (c) $16-16=0$ y hay término lineal que no se elimina: parábola.
+    :::
+
+2.  Clasifique $5x^2-6xy+5y^2-32=0$ y encuentre sus semiejes y ejes.
+
+    ::: {.desplegable titulo="Solución"}
+    $A=\begin{pmatrix}5&-3\\-3&5\end{pmatrix}$, valores propios $2$ (dirección $(1,1)$) y $8$ (dirección $(1,-1)$). Ya está centrada: $2X^2+8Y^2=32$, es decir, $\frac{X^2}{16}+\frac{Y^2}4=1$. Elipse con semiejes 4 (sobre $y=x$) y 2 (sobre $y=-x$).
+    :::
+
+3.  ¿Qué conjunto es $x^2-y^2+2x+4y-3=0$?
+
+    ::: {.desplegable titulo="Solución"}
+    Completando cuadrados: $(x+1)^2-(y-2)^2-1+4-3=0$, es decir, $(x+1)^2=(y-2)^2$: dos rectas que se cortan en $(-1,2)$, $y-2=\pm(x+1)$.
+    :::
+
+4.  Encuentre una transformación afín que mande el círculo unitario en la elipse $8x^2+12xy+17y^2-16x-12y-12=0$ de la sección 4.2.
+
+    ::: {.desplegable titulo="Solución"}
+    La elipse tiene centro $(1,0)$, semieje 2 en la dirección $u_1=\frac1{\sqrt5}(2,-1)$ y semieje 1 en la dirección $u_2=\frac1{\sqrt5}(1,2)$. La afín $g(x)=2x_1u_1+x_2u_2+(1,0)$, es decir, $g(x)=\frac1{\sqrt5}\begin{pmatrix}4&1\\-2&2\end{pmatrix}x+\begin{pmatrix}1\\0\end{pmatrix}$, estira el círculo por 2 en una dirección, lo rota a los ejes y lo traslada al centro.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Trasladando al centro y rotando a los ejes, todo polinomio cuadrático se reduce a una de nueve formas, y el signo de $b^2-4ac$ decide el tipo: elipse, parábola o hipérbola. Bajo isometrías quedan los semiejes como parámetros; bajo semejanzas, la excentricidad; bajo afines, nada: todas las elipses son un círculo, todas las hipérbolas una sola y todas las parábolas una sola.
+:::
+
+::: {.pasos}
+[Anterior: 4.2. Reducción de polinomios cuadráticos: el centro y los ejes](4-2-centro-y-ejes.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+:::

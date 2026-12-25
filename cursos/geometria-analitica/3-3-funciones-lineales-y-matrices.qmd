@@ -1,0 +1,147 @@
+---
+title: "3.3. Funciones lineales y matrices"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
+description: "Las funciones que respetan la suma y el producto por escalares, cómo quedan determinadas por las imágenes de la base canónica, la matriz de una función lineal, el producto de matrices como composición y las familias distinguidas: homotecias, rotaciones, reflexiones y matrices ortogonales."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+Las rotaciones alrededor del origen y las reflexiones en rectas por el origen tienen una propiedad algebraica que las hace muy manejables: respetan las operaciones de espacio vectorial. Las funciones con esa propiedad se llaman lineales, y se describen con una tabla de cuatro números, una **matriz**. Con matrices, componer transformaciones se reduce a multiplicar.
+
+## Funciones lineales
+
+::: {#def-lineal}
+## Función lineal
+Una función $f:\mathbb R^2\to\mathbb R^2$ es **lineal** si para todos $x$, $y$ y todo escalar $t$:
+$$f(x+y)=f(x)+f(y),\qquad f(tx)=t\,f(x).$$
+:::
+
+Una función lineal manda el origen en el origen ($f(0)=f(0\cdot0)=0\cdot f(0)=0$), manda rectas en rectas o puntos ($f(p+td)=f(p)+t\,f(d)$) y conserva el paralelismo y los puntos medios. Las traslaciones (con $b\neq0$) **no** son lineales, porque mueven el origen.
+
+::: {#thm-lineal}
+## Las funciones lineales del plano
+Una función $f:\mathbb R^2\to\mathbb R^2$ es lineal si y sólo si existen vectores $u$, $v$ tales que
+$$f(x,y)=x\,u+y\,v\quad\text{para todo }(x,y).$$
+En ese caso, $u=f(e_1)$ y $v=f(e_2)$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $f$ es lineal, como $(x,y)=xe_1+ye_2$, se tiene $f(x,y)=x\,f(e_1)+y\,f(e_2)$. Recíprocamente, si $f(x,y)=xu+yv$, por las propiedades de espacio vectorial, $f((x,y)+(x',y'))=(x+x')u+(y+y')v=f(x,y)+f(x',y')$, y del mismo modo con los escalares.
+:::
+
+**Una función lineal queda determinada por las imágenes de $e_1$ y $e_2$.** Si dos lineales coinciden en $e_1$ y $e_2$, son iguales. Es el principio de **extensión lineal**: para definir una función lineal basta decir a dónde van los vectores de una base, y se «extiende» al resto por linealidad. El mismo argumento vale en $\mathbb R^n$ con la base canónica $e_1,\dots,e_n$.
+
+## La matriz de una función lineal
+
+A partir de aquí conviene escribir los vectores en **columna**: $x=\begin{pmatrix}x\\y\end{pmatrix}$. La **matriz** de una función lineal $f$ es la tabla cuyas columnas son las imágenes de la base canónica:
+$$A=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad f(e_1)=\begin{pmatrix}a\\c\end{pmatrix},\quad f(e_2)=\begin{pmatrix}b\\d\end{pmatrix}.$$
+Por el teorema, $f(x)=x\begin{pmatrix}a\\c\end{pmatrix}+y\begin{pmatrix}b\\d\end{pmatrix}$, y esta combinación se escribe como **producto de una matriz por un vector**:
+$$Ax=\begin{pmatrix}a&b\\c&d\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}ax+by\\cx+dy\end{pmatrix}.$$
+Cada entrada del resultado es el producto interior de un renglón de la matriz con el vector. Así, funciones lineales y matrices son lo mismo: a cada función lineal le corresponde una única matriz, y viceversa.
+
+### Ejemplo resuelto: encontrar la matriz
+
+**Problema.** Encuentre la matriz de la rotación de $90°$ y la de la reflexión en la recta $y=x$, y calcule la imagen de $(3,1)$ bajo cada una.
+
+**Paso 1. Rotación.** $e_1\mapsto e_2$ y $e_2\mapsto-e_1$, así que $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. Imagen: $R\begin{pmatrix}3\\1\end{pmatrix}=\begin{pmatrix}-1\\3\end{pmatrix}$, el compadre ortogonal.
+
+**Paso 2. Reflexión.** $e_1\mapsto e_2$ y $e_2\mapsto e_1$: $E=\begin{pmatrix}0&1\\1&0\end{pmatrix}$, y $E\begin{pmatrix}3\\1\end{pmatrix}=\begin{pmatrix}1\\3\end{pmatrix}$.
+
+## El producto de matrices es la composición
+
+Si $f$ tiene matriz $A$ y $g$ tiene matriz $B$, la composición $g\circ f$ también es lineal. Su matriz, que se llama **producto** $BA$, tiene por columnas las imágenes $g(f(e_1))=B(Ae_1)$ y $g(f(e_2))=B(Ae_2)$: **la columna $j$ de $BA$ es $B$ por la columna $j$ de $A$**. Con entradas,
+$$\begin{pmatrix}p&q\\r&s\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}=\begin{pmatrix}pa+qc&pb+qd\\ra+sc&rb+sd\end{pmatrix}:$$
+la entrada del renglón $i$ y la columna $j$ es el producto interior del renglón $i$ de la primera matriz con la columna $j$ de la segunda.
+
+Las propiedades de la composición pasan a las matrices: el producto es **asociativo**, $(CB)A=C(BA)$, pero **no conmutativo**. Con las matrices del ejemplo, $RE=\begin{pmatrix}-1&0\\0&1\end{pmatrix}$ (reflexión en el eje $y$) y $ER=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$ (reflexión en el eje $x$). También hay **divisores de cero**: $\begin{pmatrix}0&1\\0&0\end{pmatrix}^2=\begin{pmatrix}0&0\\0&0\end{pmatrix}$ aunque la matriz no sea cero.
+
+## Familias distinguidas
+
+- **La identidad** $I=\begin{pmatrix}1&0\\0&1\end{pmatrix}$: $IA=AI=A$.
+- **Las homotecias** $kI$: multiplican todo vector por $k$. Conmutan con todas las matrices.
+- **Las rotaciones** $R_\theta=\begin{pmatrix}\cos\theta&-\operatorname{sen}\theta\\\operatorname{sen}\theta&\cos\theta\end{pmatrix}$: sus columnas son $u(\theta)$ y $u(\theta)^\perp$.
+- **Las reflexiones** $E_\theta=\begin{pmatrix}\cos\theta&\operatorname{sen}\theta\\\operatorname{sen}\theta&-\cos\theta\end{pmatrix}$: en la recta por el origen de ángulo $\frac\theta2$.
+
+El producto de matrices contiene la trigonometría. Como rotar $\alpha$ y luego $\beta$ es rotar $\alpha+\beta$, se tiene $R_\beta R_\alpha=R_{\alpha+\beta}$; al multiplicar las matrices e igualar la primera columna aparecen las fórmulas
+$$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\operatorname{sen}\alpha\operatorname{sen}\beta,\qquad\operatorname{sen}(\alpha+\beta)=\operatorname{sen}\alpha\cos\beta+\cos\alpha\operatorname{sen}\beta.$$
+Del mismo modo, $E_\alpha E_\beta=R_{\alpha-\beta}$: dos reflexiones dan una rotación.
+
+::: {#thm-matriz-ortogonal}
+## Matrices ortogonales
+Una función lineal con matriz $A$ es ortogonal si y sólo si $A^{\mathsf T}A=I$, donde $A^{\mathsf T}$ es la **transpuesta** (los renglones de $A$ como columnas). Equivalentemente, sus columnas forman una base ortonormal.
+:::
+
+::: {.desplegable titulo="Demostración"}
+La entrada $(i,j)$ de $A^{\mathsf T}A$ es el producto interior de la columna $i$ de $A$ con la columna $j$, es decir, $Ae_i\cdot Ae_j$. Así, $A^{\mathsf T}A=I$ dice que las columnas son unitarias y perpendiculares entre sí. Si $A$ es ortogonal, $Ae_i\cdot Ae_j=e_i\cdot e_j$, que es 1 si $i=j$ y 0 si no. Recíprocamente, si las columnas son ortonormales, por bilinealidad $Ax\cdot Ay=\sum x_iy_j\,Ae_i\cdot Ae_j=\sum x_iy_i=x\cdot y$.
+:::
+
+## Explore 1. Una matriz transforma una cuadrícula
+
+Los deslizadores fijan las entradas de $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. Se muestra la imagen de una cuadrícula y de la «casita» del cuadrado unitario; las flechas son las columnas, $Ae_1$ y $Ae_2$.
+
+```{=html}
+<div class="widget escena" data-x="-4.5,4.5" data-y="-3.5,3.5" data-descripcion="Imagen de una cuadrícula bajo una transformación lineal">
+<script type="text/plain" class="guion">
+var a = deslizador('a', 'a', -2, 1, 2, 0.05), bb = deslizador('bb', 'b', -2, 0.5, 2, 0.05), c = deslizador('c', 'c', -2, 0, 2, 0.05), d = deslizador('d', 'd', -2, 1, 2, 0.05);
+function A(x, y) { return [a.Value() * x + bb.Value() * y, c.Value() * x + d.Value() * y]; }
+for (var k = -3; k <= 3; k++) (function (k) {
+  curva(function (t) { return A(t, k)[0]; }, function (t) { return A(t, k)[1]; }, -3, 3, { strokeColor: colores.tenue, strokeWidth: 1 });
+  curva(function (t) { return A(k, t)[0]; }, function (t) { return A(k, t)[1]; }, -3, 3, { strokeColor: colores.tenue, strokeWidth: 1 });
+})(k);
+var casa = [[0, 0], [1, 0], [1, 1], [0.5, 1.5], [0, 1]];
+var pts = casa.map(function (q) { return fijo([function () { return A(q[0], q[1])[0]; }, function () { return A(q[0], q[1])[1]; }], '', { visible: false }); });
+poligono(pts, { fillColor: colores.linea2, fillOpacity: 0.35 });
+var O = fijo([0, 0], '', { visible: false });
+vector(O, fijo([function () { return a.Value(); }, function () { return c.Value(); }], 'Ae₁', { size: 2 }), { strokeColor: colores.punto, strokeWidth: 3 });
+vector(O, fijo([function () { return bb.Value(); }, function () { return d.Value(); }], 'Ae₂', { size: 2 }), { strokeColor: colores.fijo, strokeWidth: 3 });
+lectura(function () { var det = a.Value() * d.Value() - bb.Value() * c.Value(); return 'A = [[' + num(a.Value()) + ', ' + num(bb.Value()) + '], [' + num(c.Value()) + ', ' + num(d.Value()) + ']].  ad − bc = ' + num(det) + '.  ' + (Math.abs(det) < 1e-9 ? 'La cuadrícula se aplasta en una recta.' : (det > 0 ? 'La casita conserva su orientación.' : 'La casita aparece reflejada.')); });
+</script>
+</div>
+```
+
+1. Elija $a=d=\cos\theta$, $c=-b=\operatorname{sen}\theta$ con $\theta=30°$ (aproximadamente $0.87$ y $0.5$). ¿Qué hace la transformación?
+2. Haga que las dos columnas sean paralelas. ¿Qué le pasa a la cuadrícula? ¿Cuánto vale $ad-bc$?
+3. ¿Qué matrices reflejan la casita? Compare con el signo de $ad-bc$.
+
+::: {.desplegable titulo="Respuestas"}
+1. Es la rotación de $30°$: la cuadrícula gira sin deformarse.
+2. Se aplasta sobre una recta, y $ad-bc=0$: la función no es inyectiva. Es el tema de la sección 3.4.
+3. Las de determinante negativo: el signo de $ad-bc$ dice si se conserva o se invierte la orientación, como el determinante de dos vectores en la sección 1.4.
+:::
+
+## Ejercicios
+
+1.  Encuentre la matriz de la función lineal que manda $e_1$ en $(2,1)$ y $e_2$ en $(-1,3)$, y la imagen de $(4,-2)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $A=\begin{pmatrix}2&-1\\1&3\end{pmatrix}$ y $A\begin{pmatrix}4\\-2\end{pmatrix}=\begin{pmatrix}10\\-2\end{pmatrix}$.
+    :::
+
+2.  Calcule $AB$ y $BA$ con $A=\begin{pmatrix}1&2\\0&1\end{pmatrix}$ y $B=\begin{pmatrix}1&0\\3&1\end{pmatrix}$.
+
+    ::: {.desplegable titulo="Solución"}
+    $AB=\begin{pmatrix}7&2\\3&1\end{pmatrix}$ y $BA=\begin{pmatrix}1&2\\3&7\end{pmatrix}$. Son distintas. ($A$ y $B$ son **cizallamientos**: deslizan el plano paralelamente a un eje.)
+    :::
+
+3.  Demuestre que $E_\alpha E_\beta=R_{\alpha-\beta}$.
+
+    ::: {.desplegable titulo="Solución"}
+    La primera columna del producto es $E_\alpha\begin{pmatrix}\cos\beta\\\operatorname{sen}\beta\end{pmatrix}=\begin{pmatrix}\cos\alpha\cos\beta+\operatorname{sen}\alpha\operatorname{sen}\beta\\\operatorname{sen}\alpha\cos\beta-\cos\alpha\operatorname{sen}\beta\end{pmatrix}=\begin{pmatrix}\cos(\alpha-\beta)\\\operatorname{sen}(\alpha-\beta)\end{pmatrix}$, y la segunda, por un cálculo análogo, $\begin{pmatrix}-\operatorname{sen}(\alpha-\beta)\\\cos(\alpha-\beta)\end{pmatrix}$.
+    :::
+
+4.  Encuentre la matriz de la reflexión en la recta $y=2x$.
+
+    ::: {.desplegable titulo="Solución"}
+    La recta forma un ángulo $\varphi$ con $\cos\varphi=\frac1{\sqrt5}$, $\operatorname{sen}\varphi=\frac2{\sqrt5}$; la matriz es $E_{2\varphi}$ con $\cos2\varphi=\cos^2\varphi-\operatorname{sen}^2\varphi=-\frac35$ y $\operatorname{sen}2\varphi=\frac45$: $\begin{pmatrix}-3/5&4/5\\4/5&3/5\end{pmatrix}$. Comprobación: $(1,2)$ queda fijo.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Una función lineal respeta la suma y el producto por escalares, y queda determinada por las imágenes de $e_1$ y $e_2$, que son las columnas de su matriz. Multiplicar matrices es componer funciones: el producto es asociativo pero no conmutativo. Las rotaciones, reflexiones y homotecias tienen matrices sencillas, y las ortogonales son las que cumplen $A^{\mathsf T}A=I$.
+:::
+
+::: {.pasos}
+[Anterior: 3.2. Isometrías y transformaciones ortogonales](3-2-isometrias.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 3.4. El grupo general lineal y el determinante](3-4-gl2-y-determinante.qmd){.siguiente}
+:::

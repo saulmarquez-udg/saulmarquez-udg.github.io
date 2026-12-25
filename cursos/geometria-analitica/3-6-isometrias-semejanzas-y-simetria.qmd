@@ -1,0 +1,214 @@
+---
+title: "3.6. Clasificación de isometrías, semejanzas y simetría plana"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
+description: "Toda isometría del plano es una traslación, una rotación, una reflexión o un paso; homotecias y semejanzas; el teorema de Leonardo sobre los grupos finitos de simetría; y los fractales construidos con transformaciones afines contractantes."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+En la sección 3.2 se vio que toda isometría es $f(x)=Ax+b$ con $A$ ortogonal: una rotación o una reflexión por el origen, seguida de una traslación. Esta entrada responde a una pregunta natural: **¿qué hace geométricamente una composición así?** La respuesta es una lista de sólo cuatro tipos. Después se amplía el grupo con las semejanzas y se estudian dos aplicaciones: los grupos de simetría de las figuras y los fractales.
+
+## Isometrías que conservan la orientación
+
+Si $A=R_\theta$ es una rotación con $\theta\neq0$, ¿tiene $f(x)=R_\theta x+b$ un punto fijo? Debe cumplir $R_\theta x+b=x$, es decir,
+$$(I-R_\theta)\,x=b.$$
+El determinante de $I-R_\theta=\begin{pmatrix}1-\cos\theta&\operatorname{sen}\theta\\-\operatorname{sen}\theta&1-\cos\theta\end{pmatrix}$ es $(1-\cos\theta)^2+\operatorname{sen}^2\theta=2(1-\cos\theta)$, que no es cero si $\theta\neq0$. El sistema tiene una única solución $c$, y entonces
+$$f(x)-c=R_\theta x+b-(R_\theta c+b)=R_\theta(x-c):$$
+**$f$ es la rotación de ángulo $\theta$ alrededor de $c$**. Si $\theta=0$, $f$ es una traslación.
+
+::: {#thm-directas}
+## Isometrías directas
+Toda isometría que conserva la orientación es una traslación o una rotación alrededor de algún punto.
+:::
+
+Por ejemplo, rotar $90°$ alrededor del origen y luego trasladar por $(4,0)$ no es «una rotación y una traslación»: es una sola rotación de $90°$ alrededor del punto $c$ que resuelve $(I-R)c=(4,0)$, que es $c=(2,2)$.
+
+## Isometrías que invierten la orientación
+
+Si $A=E_\theta$ es una reflexión, $\det(I-E_\theta)=(1-\cos\theta)(1+\cos\theta)-\operatorname{sen}^2\theta=0$: el sistema de puntos fijos puede no tener solución. Escriba $b=b_\parallel+b_\perp$, con $b_\parallel$ paralelo al eje de la reflexión y $b_\perp$ perpendicular. La parte perpendicular sólo desplaza el eje (refleja en la recta paralela a distancia $\frac{|b_\perp|}2$), y la parte paralela desliza a lo largo de él.
+
+::: {#thm-inversas}
+## Isometrías inversas
+Toda isometría que invierte la orientación es una **reflexión** en una recta o un **paso**: una reflexión en una recta seguida de una traslación no nula paralela a esa recta.
+:::
+
+El paso (o reflexión con deslizamiento) es el movimiento que lleva una huella de un pie a la siguiente huella del otro pie al caminar sobre la arena. No tiene puntos fijos, pero deja invariante una recta, su eje. Componiendo, por ejemplo, la reflexión en el eje $x$ con la traslación por $(3,0)$ se obtiene el paso $(x,y)\mapsto(x+3,-y)$.
+
+**Resumen.** Las isometrías del plano son de cuatro tipos:
+
+| | Conservan la orientación | Invierten la orientación |
+|:--|:--|:--|
+| Con puntos fijos | rotaciones (un punto fijo) | reflexiones (una recta fija) |
+| Sin puntos fijos | traslaciones | pasos |
+
+## Explore 1. Identificar una isometría
+
+Los deslizadores fijan $f(x)=Ax+b$, con $A$ una rotación o una reflexión de ángulo $\theta$. La figura clara se transforma en la oscura. La lectura identifica el tipo de isometría, su centro o su eje.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4.5,4.5" data-descripcion="Una figura, su imagen bajo una isometría, y el centro o eje de la isometría">
+<script type="text/plain" class="guion">
+var th = deslizador('th', 'Ángulo θ (grados)', -180, 90, 180, 1);
+var tipo = deslizador('r', 'Tipo de A (0 rotación, 1 reflexión)', 0, 0, 1, 1);
+var b1 = deslizador('b1', 'Traslación b₁', -4, 3, 4, 0.1), b2 = deslizador('b2', 'Traslación b₂', -4, 0, 4, 0.1);
+function M() { var t = th.Value() * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); return Math.round(tipo.Value()) === 0 ? [c, -s, s, c] : [c, s, s, -c]; }
+function f(x, y) { var A = M(); return [A[0] * x + A[1] * y + b1.Value(), A[2] * x + A[3] * y + b2.Value()]; }
+var forma = [[0.5, 0.5], [2, 0.5], [2, 1], [1, 1], [1, 2.2], [0.5, 2.2]];
+poligono(forma, { fillOpacity: 0.08 });
+poligono(forma.map(function (q) { return fijo([function () { return f(q[0], q[1])[0]; }, function () { return f(q[0], q[1])[1]; }], '', { visible: false }); }), { fillColor: colores.punto, fillOpacity: 0.3 });
+function analiza() {
+  var A = M(), bx = b1.Value(), by = b2.Value(), t = th.Value() * Math.PI / 180;
+  if (Math.round(tipo.Value()) === 0) {
+    if (Math.abs(th.Value()) < 0.5 || Math.abs(Math.abs(th.Value()) - 360) < 0.5) return { k: 'tras' };
+    var a = 1 - A[0], bq = -A[1], c = -A[2], d = 1 - A[3], D = a * d - bq * c;
+    return { k: 'rot', cx: (bx * d - bq * by) / D, cy: (a * by - c * bx) / D };
+  }
+  var u = [Math.cos(t / 2), Math.sin(t / 2)], n = [-u[1], u[0]], bp = bx * u[0] + by * u[1], bn = bx * n[0] + by * n[1];
+  return { k: Math.abs(bp) < 1e-6 ? 'ref' : 'paso', u: u, p: [bn / 2 * n[0], bn / 2 * n[1]], d: bp };
+}
+fijo([function () { var r = analiza(); return r.k === 'rot' ? r.cx : NaN; }, function () { var r = analiza(); return r.k === 'rot' ? r.cy : NaN; }], 'centro', { fillColor: colores.linea2, strokeColor: colores.linea2, size: 4 });
+b.create('line', [[function () { var r = analiza(); return r.p ? r.p[0] : NaN; }, function () { var r = analiza(); return r.p ? r.p[1] : NaN; }], [function () { var r = analiza(); return r.p ? r.p[0] + r.u[0] : NaN; }, function () { var r = analiza(); return r.p ? r.p[1] + r.u[1] : NaN; }]], { strokeColor: colores.linea2, strokeWidth: 2, dash: 2, highlight: false });
+lectura(function () { var r = analiza(); if (r.k === 'tras') return 'Es una traslación por (' + num(b1.Value()) + ', ' + num(b2.Value()) + ').'; if (r.k === 'rot') return 'Es una rotación de ' + num(th.Value(), 0) + '° alrededor del centro (' + num(r.cx) + ', ' + num(r.cy) + ').'; return r.k === 'ref' ? 'Es una reflexión en la recta punteada.' : 'Es un paso: reflexión en la recta punteada seguida de un deslizamiento de longitud ' + num(Math.abs(r.d)) + ' a lo largo de ella.'; });
+</script>
+</div>
+```
+
+1. Con $\theta=90°$ (rotación) y $b=(3,0)$, compruebe que la figura oscura se obtiene girando la clara alrededor del centro marcado.
+2. Con el tipo «reflexión» y $\theta=0$ (reflexión en el eje $x$), ¿qué valores de $b$ dan una reflexión y cuáles un paso?
+
+::: {.desplegable titulo="Respuestas"}
+1. El centro es $\left(\frac32,\frac32\right)$, la solución de $(I-R_{90°})c=(3,0)$.
+2. Si $b=(0,b_2)$, es la reflexión en la recta $y=\frac{b_2}2$. Si $b_1\neq0$, es un paso a lo largo de esa misma recta, con deslizamiento $|b_1|$.
+:::
+
+## Homotecias y semejanzas
+
+Una **homotecia** de centro $c$ y razón $k\neq0$ es $h(x)=c+k(x-c)$: estira (o encoge) todas las distancias desde $c$ por el factor $|k|$. Si $k<0$, además refleja a través de $c$. Las homotecias mandan cada figura en otra de la misma forma y distinto tamaño, como una fotocopia ampliada.
+
+::: {#def-semejanza}
+## Semejanza
+Una transformación $f$ es una **semejanza** de razón $k>0$ si $d(f(x),f(y))=k\,d(x,y)$ para todos $x$, $y$.
+:::
+
+Las semejanzas forman un grupo que contiene a las isometrías ($k=1$) y a las homotecias.
+
+::: {#thm-semejanzas}
+## Forma de las semejanzas
+Toda semejanza es de la forma $f(x)=kAx+b$, con $k>0$ y $A$ ortogonal: una isometría compuesta con una homotecia.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Si $f$ es semejanza de razón $k$, la función $g=\frac1kf$ conserva distancias: es una isometría, $g(x)=Ax+b'$, y $f(x)=kAx+kb'$.
+:::
+
+Las semejanzas conservan los ángulos y las razones de distancias: son el grupo de la «geometría de las formas», en la que dos triángulos son equivalentes si y sólo si tienen los mismos ángulos.
+
+## El teorema de Leonardo
+
+Leonardo da Vinci, al estudiar cómo se podían añadir capillas a una iglesia de planta central sin romper su simetría, observó que las únicas simetrías posibles de un edificio con planta finita son las de los polígonos regulares (con reflexiones o sin ellas). En lenguaje moderno:
+
+::: {#thm-leonardo}
+## Teorema de Leonardo
+Todo grupo finito de isometrías del plano es cíclico ($C_n$, sólo rotaciones alrededor de un punto) o diédrico ($D_n$, $n$ rotaciones y $n$ reflexiones con ejes por ese punto).
+:::
+
+::: {.desplegable titulo="Esquema de la demostración"}
+1. **Hay un punto fijo común.** Tome cualquier punto $x$ y el promedio $c$ de sus imágenes bajo los elementos del grupo $G$. Como cada $g\in G$ es afín y permuta esas imágenes, $g(c)=c$. Se coloca el origen en $c$; entonces todo $G$ es ortogonal.
+2. **No hay traslaciones ni pasos**, porque no tienen puntos fijos (y un grupo finito no puede contener una traslación no trivial: sus potencias serían infinitas).
+3. **Las rotaciones de $G$ forman un grupo cíclico.** Si $\rho_\theta$ es la de menor ángulo positivo, cualquier otra rotación $\rho_\alpha$ de $G$ tiene $\alpha$ múltiplo de $\theta$ (si no, $\rho_\alpha\circ\rho_\theta^{-m}$ tendría un ángulo positivo menor). Así son $C_n$, con $\theta=\frac{2\pi}n$.
+4. **Si hay una reflexión $\sigma$**, las demás reflexiones son $\sigma\circ\rho$ con $\rho$ en $C_n$, así que hay exactamente $n$, y el grupo es $D_n$.
+:::
+
+Un rehilete tiene grupo $C_n$; una estrella de mar, $D_5$; un copo de nieve, $D_6$. Para figuras infinitas, como los mosaicos que cubren el plano, hay grupos con traslaciones; se sabe que hay exactamente 17 tipos de **grupos cristalográficos** planos, todos presentes en los mosaicos de la Alhambra.
+
+## Fractales: autosemejanza afín
+
+Las transformaciones afines también construyen figuras de una complejidad sorprendente. Tome tres homotecias de razón $\frac12$ con centros en los vértices de un triángulo, $h_1$, $h_2$, $h_3$, y aplíquelas a cualquier figura $Z_0$: se obtienen tres copias a la mitad de tamaño, $Z_1=h_1(Z_0)\cup h_2(Z_0)\cup h_3(Z_0)$. Repitiendo, $Z_2$ tiene nueve copias, $Z_3$ veintisiete, y en el límite se obtiene el **triángulo de Sierpinski**, una figura que contiene tres copias exactas de sí misma a la mitad de tamaño. Lo notable es que **el límite no depende de la figura inicial**: como las tres transformaciones son contracciones, cualquier conjunto acotado se encoge hacia la misma figura, igual que una contracción de la recta lleva cualquier punto a su único punto fijo.
+
+Con otras transformaciones afines contractantes se obtienen figuras muy distintas. El **helecho de Barnsley** usa cuatro, una de ellas de determinante negativo (que produce las hojas del otro lado). El método más rápido para dibujarlas es el **juego del caos**: se parte de un punto y se le aplica, una y otra vez, una de las transformaciones elegida al azar; los puntos visitados llenan el fractal.
+
+## Explore 2. El juego del caos
+
+Elija la figura y el número de puntos. Cada punto se obtiene del anterior aplicando, al azar, una de las transformaciones afines de la figura.
+
+```{=html}
+<div class="widget caos">
+  <canvas id="ca-lienzo" width="760" height="420" role="img" aria-label="Fractal dibujado con el juego del caos"></canvas>
+  <div class="controles">
+    <label>Figura
+      <select id="ca-f" aria-label="Figura"><option value="s">Triángulo de Sierpinski</option><option value="h">Helecho de Barnsley</option><option value="c">Alfombra de Sierpinski</option></select>
+    </label>
+    <label class="larga"><span id="ca-et">Puntos: 20000</span><input id="ca-n" type="range" min="100" max="100000" step="100" value="20000" aria-label="Número de puntos"></label>
+  </div>
+  <p class="lectura" id="ca-lectura" aria-live="polite"></p>
+</div>
+<style>.caos canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('ca-lienzo'),cx=c.getContext('2d'),sf=document.getElementById('ca-f'),rn=document.getElementById('ca-n'),et=document.getElementById('ca-et'),le=document.getElementById('ca-lectura');
+  var W=c.width,H=c.height;
+  var F={
+    s:{m:[[0.5,0,0,0.5,0,0],[0.5,0,0,0.5,0.5,0],[0.5,0,0,0.5,0.25,0.433]],p:[1/3,1/3,1/3],box:[0,1,0,0.87],txt:'Tres homotecias de razón 1/2 con centros en los vértices de un triángulo equilátero.'},
+    h:{m:[[0,0,0,0.16,0,0],[0.85,0.04,-0.04,0.85,0,1.6],[0.2,-0.26,0.23,0.22,0,1.6],[-0.15,0.28,0.26,0.24,0,0.44]],p:[0.01,0.85,0.07,0.07],box:[-2.7,2.7,0,10],txt:'Cuatro afines: el tallo (determinante 0), la copia principal, y las dos hojas inferiores; la última tiene determinante negativo y produce la hoja reflejada.'},
+    c:{m:[],p:[],box:[0,1,0,1],txt:'Ocho homotecias de razón 1/3: el cuadrado se divide en nueve y se quita el del centro.'}
+  };
+  for(var i=0;i<3;i++)for(var j=0;j<3;j++)if(!(i===1&&j===1)){F.c.m.push([1/3,0,0,1/3,i/3,j/3]);F.c.p.push(1/8);}
+  var semilla=12345;function azar(){semilla=(semilla*16807)%2147483647;return semilla/2147483647;}
+  function dibujar(){
+    var f=F[sf.value],n=+rn.value;et.textContent='Puntos: '+n;semilla=12345;
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);
+    var bx=f.box,esc=Math.min((W-20)/(bx[1]-bx[0]),(H-20)/(bx[3]-bx[2])),ox=(W-esc*(bx[1]-bx[0]))/2,oy=(H-esc*(bx[3]-bx[2]))/2;
+    var x=0,y=0;cx.fillStyle=sf.value==='h'?'#2f6b5b':'#5a2a1e';
+    for(var k=0;k<n+20;k++){var r=azar(),s=0,q=0;for(q=0;q<f.p.length;q++){s+=f.p[q];if(r<=s)break;}q=Math.min(q,f.m.length-1);var m=f.m[q],nx=m[0]*x+m[1]*y+m[4],ny=m[2]*x+m[3]*y+m[5];x=nx;y=ny;
+      if(k>20)cx.fillRect(ox+(x-bx[0])*esc,H-oy-(y-bx[2])*esc,1,1);}
+    le.textContent=f.txt;
+  }
+  sf.addEventListener('change',dibujar);rn.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con pocos puntos (unos cientos), ¿se reconoce ya la figura?
+2. En el triángulo de Sierpinski, ¿qué fracción del área del triángulo original queda después de $n$ pasos de la construcción? ¿Qué área tiene la figura límite?
+
+::: {.desplegable titulo="Respuestas"}
+1. Sí, de manera borrosa: los puntos se acercan exponencialmente rápido al fractal, porque cada aplicación divide entre 2 la distancia a él.
+2. Cada paso conserva tres de los cuatro triángulos en que se divide cada uno: queda $\left(\frac34\right)^n$ del área, que tiende a cero. El triángulo de Sierpinski tiene área cero, aunque contiene infinitos puntos y es «más que una curva».
+:::
+
+## Ejercicios
+
+1.  Identifique la isometría $f(x,y)=(-y+2,\ x)$.
+
+    ::: {.desplegable titulo="Solución"}
+    La parte lineal es la rotación de $90°$, así que es una rotación de $90°$ alrededor del punto fijo: $-y+2=x$ y $x=y$ dan $c=(1,1)$.
+    :::
+
+2.  Identifique $f(x,y)=(y+1,\ x+1)$.
+
+    ::: {.desplegable titulo="Solución"}
+    La parte lineal es la reflexión en $y=x$, y $b=(1,1)$ es paralelo a ese eje. No hay puntos fijos ($y+1=x$ y $x+1=y$ son incompatibles): es un paso con eje $y=x$ y deslizamiento $|b|=\sqrt2$.
+    :::
+
+3.  Demuestre que la composición de dos rotaciones de $180°$ alrededor de puntos distintos es una traslación.
+
+    ::: {.desplegable titulo="Solución"}
+    La rotación de $180°$ alrededor de $c$ es $x\mapsto2c-x$. Componiendo, $x\mapsto2d-(2c-x)=x+2(d-c)$: la traslación por el doble del vector de $c$ a $d$.
+    :::
+
+4.  ¿Cuál es el grupo de simetrías de la letra H? ¿Y de la letra N?
+
+    ::: {.desplegable titulo="Solución"}
+    La H tiene un eje vertical, uno horizontal y la rotación de $180°$: $D_2$. La N sólo tiene la rotación de $180°$: $C_2$.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Toda isometría del plano es una traslación, una rotación, una reflexión o un paso; se identifica buscando sus puntos fijos con el sistema $(I-A)x=b$. Las semejanzas añaden un factor de escala. Los grupos finitos de simetría son cíclicos o diédricos (teorema de Leonardo), y las transformaciones afines contractantes, iteradas, construyen fractales que no dependen del punto de partida.
+:::
+
+::: {.pasos}
+[Anterior: 3.5. Transformaciones afines y el teorema de 3 en 3](3-5-transformaciones-afines.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.1. ¿Qué es clasificar? Triángulos y cónicas canónicas](4-1-que-es-clasificar.qmd){.siguiente}
+:::

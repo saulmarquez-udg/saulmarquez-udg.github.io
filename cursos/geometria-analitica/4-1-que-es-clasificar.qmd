@@ -1,0 +1,139 @@
+---
+title: "4.1. ¿Qué es clasificar? Triángulos y cónicas canónicas"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 4: cónicas II"
+description: "Clasificar como describir las clases de equivalencia bajo un grupo de transformaciones, la clasificación de los triángulos según el grupo, los polinomios cuadráticos y sus curvas, las nueve cónicas canónicas y la equivalencia de polinomios."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+La unidad 2 presentó las cónicas una por una, cada una con su definición. Pero una ecuación de segundo grado cualquiera, como $8x^2+12xy+17y^2-16x-12y-12=0$, no dice a primera vista qué curva es. Esta unidad responde con un teorema de clasificación: **toda curva definida por un polinomio de segundo grado es, salvo una transformación afín, una de nueve curvas canónicas**. Antes hay que precisar qué significa «clasificar».
+
+## Clasificar es elegir un grupo
+
+En la sección 3.1 se adelantó la idea de Klein: una geometría queda determinada por un grupo de transformaciones $G$. Dos figuras $F_1$ y $F_2$ son **$G$-equivalentes** si existe $g\in G$ con $g(F_1)=F_2$.
+
+::: {#thm-equivalencia}
+## La equivalencia bajo un grupo
+La $G$-equivalencia es una relación de equivalencia: es reflexiva, simétrica y transitiva.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Reflexiva: $\mathrm{id}(F)=F$ y la identidad está en $G$. Simétrica: si $g(F_1)=F_2$, entonces $g^{-1}(F_2)=F_1$ y $g^{-1}\in G$. Transitiva: si $g(F_1)=F_2$ y $h(F_2)=F_3$, entonces $(h\circ g)(F_1)=F_3$ y $h\circ g\in G$. Las tres propiedades usan, una por una, los tres axiomas de grupo.
+:::
+
+**Clasificar** una familia de figuras bajo $G$ es describir sus clases de equivalencia, de preferencia con un representante sencillo de cada clase (una **forma canónica**) y con una manera de decidir a qué clase pertenece una figura dada. Cuanto más pequeño es el grupo, más fina es la clasificación: hay más clases, porque hay menos transformaciones disponibles para identificar figuras.
+
+### Ejemplo resuelto: la clasificación de los triángulos
+
+**Bajo el grupo afín.** Por el teorema de 3 en 3, dos triángulos cualesquiera son afínmente equivalentes. Hay **una sola clase**.
+
+**Bajo las semejanzas.** Las semejanzas conservan los ángulos, así que triángulos con ángulos distintos no son equivalentes. Recíprocamente, dos triángulos con los mismos ángulos son semejantes (criterio AA de la geometría clásica). Las clases corresponden a las ternas $(\alpha,\beta,\gamma)$ de ángulos positivos con $\alpha+\beta+\gamma=\pi$, sin importar el orden: **una familia de dos parámetros**.
+
+**Bajo las isometrías.** Además de la forma importa el tamaño: las clases corresponden a las ternas de longitudes de los lados que cumplen la desigualdad del triángulo (criterio LLL). **Tres parámetros**.
+
+**Bajo las traslaciones.** Importa también la posición angular: dos triángulos congruentes pero girados no son equivalentes. Cada vez que el grupo se achica, aparecen más parámetros.
+
+## Polinomios cuadráticos y sus curvas
+
+Un **polinomio cuadrático** en dos variables es
+$$P(x,y)=ax^2+bxy+cy^2+dx+ey+f,$$
+con $a$, $b$, $c$ no todos cero. Su **curva** es el conjunto de ceros $\mathcal C(P)=\{(x,y)\mid P(x,y)=0\}$. Los círculos, las elipses, las hipérbolas y las parábolas de la unidad 2 son curvas cuadráticas; también lo son algunos conjuntos que no se parecen a ninguna de ellas.
+
+### Las nueve cónicas canónicas
+
+| | Polinomio | Curva |
+|:--|:--|:--|
+| (i) | $x^2+y^2-1$ | círculo unitario |
+| (ii) | $x^2-y^2-1$ | hipérbola |
+| (iii) | $x^2-y$ | parábola |
+| (iv) | $x^2+y^2+1$ | vacío («círculo imaginario») |
+| (v) | $x^2-y^2$ | dos rectas que se cortan ($y=\pm x$) |
+| (vi) | $x^2+y^2$ | un punto, el origen |
+| (vii) | $x^2-1$ | dos rectas paralelas ($x=\pm1$) |
+| (viii) | $x^2+1$ | vacío («rectas paralelas imaginarias») |
+| (ix) | $x^2$ | una recta «doble» ($x=0$) |
+
+Las seis últimas se llaman **degeneradas**. Las de (v), (vi) y (ix) son lo que se obtiene al cortar un cono con un plano que pasa por el vértice; las rectas paralelas (vii) aparecen al cortar un cilindro, que es un cono con el vértice en el infinito.
+
+## La acción de las afines sobre los polinomios
+
+::: {#lem-imagen}
+## Imagen afín de una curva cuadrática
+Si $g$ es una transformación afín y $\mathcal C=\mathcal C(P)$, entonces $g(\mathcal C)=\mathcal C(P\circ g^{-1})$, y $P\circ g^{-1}$ es otro polinomio cuadrático.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Un punto $y$ está en $g(\mathcal C)$ si y sólo si $g^{-1}(y)\in\mathcal C$, es decir, $P(g^{-1}(y))=0$. Como $g^{-1}(y)=Ay+v$ tiene coordenadas que son polinomios de primer grado en las de $y$, al sustituirlas en $P$ se obtiene un polinomio de grado a lo más 2. Su parte cuadrática no puede anularse: si lo hiciera, al volver a aplicar $g$ se obtendría un polinomio de grado menor que 2 igual a $P$.
+:::
+
+Así, la imagen afín de una elipse es una elipse (una curva cuadrática acotada), la de una parábola es una parábola, y así sucesivamente. Además, multiplicar un polinomio por una constante distinta de cero no cambia sus ceros. Esto motiva la definición:
+
+::: {#def-equivalencia-polinomios}
+## Polinomios equivalentes
+Dos polinomios cuadráticos $P_1$ y $P_2$ son **$G$-equivalentes** si existen $g\in G$ y $k\neq0$ con $k\,P_1=P_2\circ g$.
+:::
+
+El teorema central de la unidad es:
+
+::: {#thm-clasificacion-afin}
+## Clasificación afín de las cónicas
+Todo polinomio cuadrático es afínmente equivalente a exactamente uno de los nueve polinomios canónicos (i)–(ix).
+:::
+
+En particular, **todas las elipses son afínmente equivalentes al círculo**, todas las hipérbolas a $x^2-y^2=1$ y todas las parábolas a $y=x^2$. Como los dos polinomios vacíos (iv) y (viii) tienen la misma curva, hay **ocho clases de curvas cuadráticas**. La demostración, que ocupa las dos entradas siguientes, es un algoritmo: trasladar para encontrar el centro, rotar para encontrar los ejes y cambiar las escalas.
+
+### Ejemplo resuelto: una elipse es un círculo afín
+
+**Problema.** Muestre que la elipse $\frac{x^2}{9}+\frac{y^2}4=1$ es afínmente equivalente al círculo unitario.
+
+**Paso 1. Una afín.** Sea $g(x,y)=(3x,2y)$, que es lineal con matriz $\begin{pmatrix}3&0\\0&2\end{pmatrix}$, de determinante $6\neq0$.
+
+**Paso 2. Componer.** Con $P(x,y)=\frac{x^2}9+\frac{y^2}4-1$, se tiene $(P\circ g)(x,y)=\frac{9x^2}9+\frac{4y^2}4-1=x^2+y^2-1$.
+
+**Paso 3. Leer.** $P\circ g$ es el polinomio canónico (i), así que $g$ manda el círculo unitario en la elipse. Una elipse es un círculo visto «con una escala distinta en cada eje».
+
+## Explore 1. Las nueve cónicas como una familia
+
+El polinomio $\alpha x^2+\beta y^2+\gamma$ cambia con los deslizadores. Con el primer control en 1 se usa en su lugar $x^2+\delta y+\gamma$. Con $\alpha$, $\beta$, $\gamma$ y $\delta$ iguales a $-1$, $0$ o $1$ aparecen todas las formas canónicas.
+
+::: {.grafica implicita="(1-s)*(A*x^2+B*y^2+C)+s*(x^2+D*y+C)" controles="s: 0, 0, 1, 1; A: -1, 1, 1, 1; B: -1, 1, 1, 1; C: -1, -1, 1, 1; D: -1, 0, 1, 1" etiquetas="s: Forma con término lineal (0 no, 1 sí), s; A: α; B: β; C: γ; D: δ" x="-3,3" y="-3,3" ejes="x, y"}
+:::
+
+1. Encuentre valores que den cada una de las curvas (i), (ii), (v), (vii) y (iii).
+2. ¿Qué combinaciones dan el conjunto vacío? ¿Y un solo punto? (En esos casos la gráfica no muestra nada, o casi nada.)
+
+::: {.desplegable titulo="Respuestas"}
+1. (i) $\alpha=\beta=1$, $\gamma=-1$; (ii) $\alpha=1$, $\beta=-1$, $\gamma=-1$; (v) $\alpha=1$, $\beta=-1$, $\gamma=0$; (vii) $\alpha=1$, $\beta=0$, $\gamma=-1$; (iii) la segunda forma con $\delta=-1$, $\gamma=0$.
+2. Vacío: $\alpha=\beta=\gamma=1$ (iv), o $\alpha=1$, $\beta=0$, $\gamma=1$ (viii). Un punto: $\alpha=\beta=1$, $\gamma=0$ (vi). Con $\alpha=1$, $\beta=\gamma=0$ se obtiene la recta doble (ix).
+:::
+
+## Ejercicios
+
+1.  ¿Cuántas clases de triángulos hay bajo el grupo de las isometrías que conservan la orientación, comparadas con las del grupo de todas las isometrías?
+
+    ::: {.desplegable titulo="Solución"}
+    Un triángulo escaleno y su reflejo son congruentes pero no se pueden llevar uno al otro con una rotación y una traslación: la orientación de los vértices en orden creciente de lados es distinta. Así, cada clase de triángulos escalenos bajo todas las isometrías se parte en dos. Las de triángulos isósceles no se parten, porque son simétricos.
+    :::
+
+2.  Encuentre una transformación afín que mande la hipérbola $xy=1$ en la canónica $x^2-y^2=1$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $g(x,y)=(x+y,\ x-y)$, $P(x,y)=xy-1$ da $(P\circ g)(x,y)=(x+y)(x-y)-1=x^2-y^2-1$. Así, $g$ manda la canónica en $xy=1$, y $g^{-1}$ hace lo contrario.
+    :::
+
+3.  Demuestre que dos parábolas cualesquiera son semejantes (no sólo afínmente equivalentes).
+
+    ::: {.desplegable titulo="Solución"}
+    Con una isometría, toda parábola se lleva a la forma $y=\frac1{4c}x^2$ (vértice en el origen y eje vertical). La homotecia $h(x,y)=(4cx,4cy)$ manda $y=x^2$ en $\frac y{4c}=\frac{x^2}{16c^2}$, es decir, $y=\frac{x^2}{4c}$. Las elipses, en cambio, no son todas semejantes: la razón $\frac ba$ de los semiejes (o la excentricidad) se conserva bajo semejanzas.
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Clasificar es describir las clases de equivalencia bajo un grupo; cuanto menor es el grupo, más clases hay. Bajo las afines todos los triángulos son iguales; bajo las semejanzas los distinguen los ángulos. Toda curva cuadrática es afínmente equivalente a una de nueve formas canónicas: el círculo, la hipérbola, la parábola y seis degeneradas.
+:::
+
+::: {.pasos}
+[Anterior: 3.6. Clasificación de isometrías, semejanzas y simetría plana](3-6-isometrias-semejanzas-y-simetria.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 4.2. Reducción de polinomios cuadráticos: el centro y los ejes](4-2-centro-y-ejes.qmd){.siguiente}
+:::

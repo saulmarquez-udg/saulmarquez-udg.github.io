@@ -1,0 +1,157 @@
+---
+title: "1.5. La ecuación normal de la recta y los teoremas de concurrencia"
+subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
+description: "Toda recta del plano es el conjunto de soluciones de una ecuación n · x = c. El paso de la forma paramétrica a la normal y viceversa, la intersección de rectas, los haces de rectas y la concurrencia de las alturas de un triángulo."
+date: 2026-12-24
+categories: [Geometría analítica]
+---
+
+Hay dos maneras de describir una curva: decir cómo se recorre (una **parametrización**) o decir qué condición cumplen sus puntos (una **ecuación**). Para una recta, la primera es $\{p+td\}$. La segunda es la ecuación lineal $ax+by=c$ que se conoce desde el bachillerato. En esta entrada se demuestra que las dos describen los mismos conjuntos, y se aprovecha para demostrar que las alturas de un triángulo concurren.
+
+## De la forma paramétrica a la normal
+
+::: {#thm-ecuacion-normal}
+## Ecuación normal de la recta
+Sea $\ell=\{p+td\mid t\in\mathbb R\}$ con $d\neq0$. Entonces
+$$\ell=\{x\in\mathbb R^2\mid d^\perp\cdot x=d^\perp\cdot p\}.$$
+Recíprocamente, si $n\neq0$, el conjunto $\{x\mid n\cdot x=c\}$ es una recta con dirección $n^\perp$.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Un punto $x$ satisface $d^\perp\cdot x=d^\perp\cdot p$ si y sólo si $d^\perp\cdot(x-p)=0$. Por la proposición de la sección 1.4 (aplicada a $u=d^\perp$, cuyo compadre es $-d$), eso ocurre si y sólo si $x-p=t\,d$ para algún $t$, es decir, si $x\in\ell$.
+
+Para el recíproco, basta encontrar un punto $p$ con $n\cdot p=c$; por ejemplo, $p=\frac c{n\cdot n}n$, porque $n\cdot p=\frac c{n\cdot n}(n\cdot n)=c$. Entonces $n\cdot x=c$ equivale a $n\cdot(x-p)=0$, y por el mismo argumento, a $x\in\{p+tn^\perp\}$.
+:::
+
+El vector $n=d^\perp$ es perpendicular a la dirección de la recta: se llama **vector normal**, de ahí el nombre de la ecuación. La ecuación $n\cdot x=c$ se lee así: **la recta es el conjunto de puntos cuya «sombra» sobre la dirección $n$ es siempre la misma**.
+
+### Ejemplo resuelto: de una forma a la otra
+
+**Problema.** (a) Encuentre la ecuación normal de la recta que pasa por $p=(2,-1)$ y $q=(5,1)$. (b) Parametrice la recta $2x-3y=6$.
+
+**(a) Paso 1. Dirección y normal.** $d=q-p=(3,2)$, y $n=d^\perp=(-2,3)$.
+
+**Paso 2. Constante.** $c=n\cdot p=(-2)(2)+3(-1)=-7$.
+
+**Paso 3. Ecuación.** $-2x+3y=-7$, o bien, multiplicando por $-1$, $2x-3y=7$. **Comprobación:** $q$ cumple $10-3=7$.
+
+**(b) Paso 1. Normal y dirección.** $n=(2,-3)$, así que $d=n^\perp=(3,2)$.
+
+**Paso 2. Un punto.** Con $y=0$, $x=3$: $p=(3,0)$.
+
+**Paso 3. Parametrización.** $\{(3,0)+t(3,2)\}$. **Comprobación:** $2(3+3t)-3(2t)=6$ para todo $t$.
+
+La ecuación de una recta no es única: multiplicarla por cualquier número distinto de cero da otra ecuación con las mismas soluciones. En la sección 1.7 se elegirá una normalización especial, con $|n|=1$.
+
+### La ecuación funcional
+
+Si la recta no es vertical, su ecuación puede despejarse como $y=mx+b$. Es la gráfica de una función: $m$ es la **pendiente** y $b$ la **ordenada al origen**. En forma normal es $-mx+y=b$, con vector normal $(-m,1)$ y dirección $(1,m)$: avanzar una unidad a la derecha sube $m$ unidades. Las rectas verticales, $x=c$, no tienen ecuación funcional; la forma normal las incluye a todas sin excepción, y por eso se prefiere.
+
+## Intersección de rectas en forma normal
+
+Dos rectas $n_1\cdot x=c_1$ y $n_2\cdot x=c_2$ se cortan en las soluciones del sistema formado por las dos ecuaciones. Por el teorema de la sección 1.3:
+
+::: {#thm-interseccion-normal}
+## Intersección de dos rectas
+Las rectas $n_1\cdot x=c_1$ y $n_2\cdot x=c_2$ se cortan en un único punto si y sólo si $\det(n_1,n_2)\neq0$. Si $\det(n_1,n_2)=0$, son paralelas: o no se cortan o son la misma recta.
+:::
+
+### Haces de rectas
+
+Si $\ell_1:n_1\cdot x=c_1$ y $\ell_2:n_2\cdot x=c_2$ se cortan en un punto $x_0$, la ecuación
+$$\alpha\,(n_1\cdot x-c_1)+\beta\,(n_2\cdot x-c_2)=0$$
+es, para cada pareja $(\alpha,\beta)\neq(0,0)$, una recta que pasa por $x_0$: en $x_0$ los dos paréntesis valen cero. Y todas las rectas por $x_0$ son de esa forma. El conjunto se llama **haz de rectas** por $x_0$, y permite encontrar una recta del haz con una condición adicional sin calcular el punto de intersección.
+
+**Ejemplo.** La recta que pasa por la intersección de $x+y=3$ y $2x-y=0$ y por el punto $(4,4)$: se busca $\alpha(x+y-3)+\beta(2x-y)=0$ con $(4,4)$; queda $5\alpha+4\beta=0$, por ejemplo $\alpha=4$, $\beta=-5$, y la recta es $4x+4y-12-10x+5y=0$, es decir, $-6x+9y=12$, o $2x-3y=-4$. (El punto de intersección es $(1,2)$, que la cumple.)
+
+## Los teoremas de concurrencia
+
+En la geometría de Euclides hay cuatro teoremas clásicos sobre puntos notables del triángulo: las medianas, las alturas, las mediatrices y las bisectrices concurren. El de las medianas se demostró en la sección 1.2 con coordenadas baricéntricas. El de las alturas sale de la ecuación normal de forma particularmente elegante.
+
+Una **altura** de un triángulo es la recta que pasa por un vértice y es perpendicular al lado opuesto. La altura desde $a$ es perpendicular a $c-b$, así que su vector normal es $c-b$ y su ecuación es
+$$(c-b)\cdot x=(c-b)\cdot a.$$
+
+::: {#thm-alturas}
+## Las alturas concurren
+Las tres alturas de un triángulo se cortan en un punto, el **ortocentro**.
+:::
+
+::: {.desplegable titulo="Demostración"}
+Las ecuaciones de las tres alturas, desde $a$, $b$ y $c$, son
+$$(c-b)\cdot x=(c-b)\cdot a,\qquad(a-c)\cdot x=(a-c)\cdot b,\qquad(b-a)\cdot x=(b-a)\cdot c.$$
+Al sumar las dos primeras se obtiene $(a-b)\cdot x=c\cdot a-b\cdot a+a\cdot b-c\cdot b=(a-b)\cdot c$, que es la tercera multiplicada por $-1$. Así, todo punto que cumple las dos primeras ecuaciones cumple también la tercera. Como los lados $c-b$ y $a-c$ no son paralelos, las dos primeras alturas se cortan en un punto (teorema anterior), y ese punto está en la tercera.
+:::
+
+La demostración no necesita encontrar el ortocentro: basta observar que la tercera ecuación es combinación de las otras dos, es decir, que la tercera altura pertenece al haz determinado por las dos primeras.
+
+## Explore 1. Las alturas concurren
+
+Arrastre los vértices. Las tres alturas pasan siempre por el ortocentro $h$, que puede quedar fuera del triángulo.
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4,5.5" data-descripcion="Triángulo con sus tres alturas y el ortocentro">
+<script type="text/plain" class="guion">
+var va = punto(-4, -2, 'a'), vb = punto(4, -2, 'b'), vc = punto(1, 3.5, 'c');
+poligono([va, vb, vc]);
+function altura(v, p, q) { return b.create('perpendicular', [b.create('line', [p, q], { visible: false }), v], { strokeColor: colores.linea2, strokeWidth: 1.6, highlight: false, point: { visible: false } }); }
+altura(va, vb, vc); altura(vb, vc, va); altura(vc, va, vb);
+function orto() {
+  var A = [va.X(), va.Y()], B = [vb.X(), vb.Y()], C = [vc.X(), vc.Y()];
+  var n1 = [C[0] - B[0], C[1] - B[1]], n2 = [A[0] - C[0], A[1] - C[1]];
+  var c1 = n1[0] * A[0] + n1[1] * A[1], c2 = n2[0] * B[0] + n2[1] * B[1], D = n1[0] * n2[1] - n1[1] * n2[0];
+  return [(c1 * n2[1] - n1[1] * c2) / D, (n1[0] * c2 - c1 * n2[0]) / D];
+}
+var h = fijo([function () { return orto()[0]; }, function () { return orto()[1]; }], 'h', { fillColor: colores.punto, strokeColor: colores.punto, size: 4 });
+lectura(function () { return 'Ortocentro h = ' + par(h) + '.'; });
+</script>
+</div>
+```
+
+1. ¿Cuándo queda el ortocentro fuera del triángulo? ¿Cuándo coincide con un vértice?
+2. Coloque los vértices de modo que el triángulo sea equilátero. ¿Dónde queda $h$ respecto del baricentro?
+
+::: {.desplegable titulo="Respuestas"}
+1. Fuera, cuando el triángulo tiene un ángulo obtuso. Coincide con el vértice del ángulo recto si el triángulo es rectángulo: los dos catetos son alturas.
+2. Coincide con el baricentro: en un triángulo equilátero las alturas son también medianas.
+:::
+
+## Planos en el espacio
+
+En $\mathbb R^3$, la ecuación $n\cdot x=c$ con $n\neq0$ no define una recta sino un **plano**: el conjunto de puntos cuya sombra sobre $n$ es constante. El plano por el origen $n\cdot x=0$ es un subespacio de dimensión 2, y los demás son sus trasladados. En cambio, una recta en el espacio no tiene una ecuación normal: necesita dos ecuaciones (la intersección de dos planos) o una parametrización.
+
+## Ejercicios
+
+1.  Encuentre la ecuación normal de la recta que pasa por $(1,4)$ y es paralela a $\{(0,0)+t(2,5)\}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Con $d=(2,5)$, $n=d^\perp=(-5,2)$ y $c=n\cdot(1,4)=-5+8=3$: $-5x+2y=3$.
+    :::
+
+2.  Encuentre la ecuación de la recta que pasa por $(3,-2)$ y es perpendicular a $4x+y=1$.
+
+    ::: {.desplegable titulo="Solución"}
+    La recta pedida tiene dirección $(4,1)$ (la normal de la dada), así que su normal es $(4,1)^\perp=(-1,4)$, y $c=(-1,4)\cdot(3,-2)=-11$: $-x+4y=-11$, o $x-4y=11$.
+    :::
+
+3.  Encuentre el ortocentro del triángulo con vértices $a=(0,0)$, $b=(6,0)$ y $c=(2,4)$.
+
+    ::: {.desplegable titulo="Solución"}
+    Altura desde $a$: $(c-b)\cdot x=(c-b)\cdot a$, es decir, $-4x+4y=0$. Altura desde $c$: $(b-a)\cdot x=(b-a)\cdot c$, es decir, $6x=12$. Así $x=2$, $y=2$: $h=(2,2)$. Comprobación con la altura desde $b$: $(a-c)\cdot x=(a-c)\cdot b$ da $-2x-4y=-12$, y $(2,2)$ la cumple.
+    :::
+
+4.  ¿Qué condición deben cumplir $a$, $b$, $c$ para que las rectas $x+y=a$, $2x-y=b$ y $x-2y=c$ pasen por un mismo punto?
+
+    ::: {.desplegable titulo="Solución"}
+    Las dos primeras se cortan en $x=\frac{a+b}3$, $y=\frac{2a-b}3$. Sustituyendo en la tercera: $\frac{a+b}3-\frac{4a-2b}3=c$, es decir, $b-a=c$. (Observe que la tercera ecuación es la segunda menos la primera: $x-2y=(2x-y)-(x+y)$.)
+    :::
+
+::: {.callout-important icon=false}
+## Idea clave
+Toda recta del plano es el conjunto de soluciones de una ecuación $n\cdot x=c$, con $n$ perpendicular a la dirección: la dirección y la normal son compadres ortogonales. Las ecuaciones de las rectas que pasan por un punto forman un haz, y la concurrencia de las alturas se reduce a observar que la ecuación de la tercera altura es la suma de las otras dos.
+:::
+
+::: {.pasos}
+[Anterior: 1.4. Producto interior y el compadre ortogonal](1-4-producto-interior.qmd){.anterior}
+[Índice del curso](index.qmd){.indice}
+[Siguiente: 1.6. Norma, ángulos y coordenadas polares](1-6-norma-y-angulos.qmd){.siguiente}
+:::
