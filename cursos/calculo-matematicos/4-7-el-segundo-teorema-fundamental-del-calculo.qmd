@@ -33,6 +33,36 @@ Escribimos $F(x)\Big|_a^b=F(b)-F(a)$. Observe que la demostración no usa el Pri
 **Ejemplo 10.** *Un error frecuente.* El cálculo $$\int_{-1}^1\frac{dx}{x^2}=-\frac1x\Big|_{-1}^1=-1-1=-2$$ es incorrecto, y el resultado es absurdo: el integrando es positivo, así que la integral, si existiera, sería positiva. El problema es que no se cumplen las hipótesis del Teorema [8](#r-teo-tfc2): la función $\frac{1}{x^2}$ no está definida en $0$ y no es acotada en $[-1,1]$, así que no es integrable en el sentido de Riemann; y $-\frac1x$ no es continua en $[-1,1]$. En la Semana 14 veremos que esta integral, como integral impropia, diverge.
 :::
 
+## Ejercicios
+
+1.  Calcule $\displaystyle\int_1^4\left(\sqrt x+\frac1{x^2}\right)dx$.
+
+    ::: {.desplegable titulo="Solución"}
+    Una antiderivada es $\frac23x^{3/2}-\frac1x$. Entonces
+    $$\int_1^4\left(\sqrt x+\frac1{x^2}\right)dx=\left(\frac{16}3-\frac14\right)-\left(\frac23-1\right)=\frac{14}3+\frac34=\frac{65}{12}.
+    :::
+
+2.  Calcule $\displaystyle\int_0^2|x-1|\,dx$ de dos maneras: dividiendo el intervalo, y con la antiderivada $F(x)=\frac12(x-1)|x-1|$.
+
+    ::: {.desplegable titulo="Solución"}
+    Dividiendo: $\int_0^1(1-x)\,dx+\int_1^2(x-1)\,dx=\frac12+\frac12=1$. La función $F$ es derivable en todo $\mathbb R$ con $F'(x)=|x-1|$ (compruébelo por separado para $x>1$, $x<1$ y en $x=1$ con la definición), así que $\int_0^2|x-1|\,dx=F(2)-F(0)=\frac12+\frac12=1$.
+    :::
+
+3.  *Encuentre el error.* Como $\frac{d}{dx}\arctan\frac1x=-\frac1{1+x^2}$,
+$$\int_{-1}^1\frac{-dx}{1+x^2}=\arctan\frac1x\Big|_{-1}^1=\frac\pi4-\left(-\frac\pi4\right)=\frac\pi2.$$
+Pero el integrando es negativo. ¿Qué falla?
+
+    ::: {.desplegable titulo="Solución"}
+    La función $\arctan\frac1x$ no está definida en $0$ y no se puede extender de forma continua: tiende a $\frac\pi2$ por la derecha y a $-\frac\pi2$ por la izquierda. No cumple las hipótesis del Teorema 8 en $[-1,1]$. Una antiderivada válida en todo el intervalo es $-\arctan x$, que da el valor correcto, $-\frac\pi2$. La diferencia entre las dos antiderivadas es constante en cada lado de $0$, pero con constantes distintas (compare con $\arctan x+\arctan\frac1x$ en la Semana 9).
+    :::
+
+4.  Interprete como sumas de Riemann y calcule
+$$\lim_{n\to\infty}\frac1n\sum_{k=1}^n\left(\frac kn\right)^2\qquad\text{y}\qquad\lim_{n\to\infty}\sum_{k=1}^n\frac1{n+k}.$$
+
+    ::: {.desplegable titulo="Solución"}
+    La primera es una suma de Riemann de $x^2$ en $[0,1]$ con la partición homogénea, así que tiende a $\int_0^1x^2\,dx=\frac13$. Para la segunda, $\frac1{n+k}=\frac1n\cdot\frac1{1+\frac kn}$, que es una suma de Riemann de $\frac1{1+x}$ en $[0,1]$; su límite es $\int_0^1\frac{dx}{1+x}=\ln2$.
+    :::
+
 ::: {.pasos}
 [Anterior: 4.6. El Primer Teorema Fundamental del Cálculo](4-6-el-primer-teorema-fundamental-del-calculo.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}

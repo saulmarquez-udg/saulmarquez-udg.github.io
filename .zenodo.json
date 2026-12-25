@@ -1,0 +1,17 @@
+{
+  "title": "Matemático Anónimo: notas de cursos de matemáticas",
+  "description": "Notas de los cursos Teoría del Cálculo I, Cálculo para Químico Farmacéutico Biólogo e Introducción Analítica a las Geometrías I, impartidos en el Centro Universitario de Ciencias Exactas e Ingenierías de la Universidad de Guadalajara, con gráficas interactivas, ejemplos y ejercicios resueltos, además de entradas de divulgación. Versión en línea: https://saulmarquez-udg.github.io",
+  "upload_type": "lesson",
+  "language": "spa",
+  "creators": [
+    {
+      "name": "Márquez Sosa, Saúl René",
+      "affiliation": "Universidad de Guadalajara",
+      "orcid": "0009-0002-3866-7620"
+    }
+  ],
+  "keywords": ["cálculo", "geometría analítica", "cálculo para ciencias de la salud", "material didáctico", "gráficas interactivas", "divulgación matemática"],
+  "related_identifiers": [
+    {"identifier": "https://saulmarquez-udg.github.io", "relation": "isSupplementTo", "scheme": "url"}
+  ]
+}

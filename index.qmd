@@ -36,6 +36,9 @@ Este sitio reúne notas de mis cursos de matemáticas: teoría, ejemplos, demost
 
 ## Actividad reciente
 
+25 de diciembre de 2026
+:   Seis [entradas del blog](blog.qmd#category=QFB) para estudiantes de QFB, una [galería de gráficas interactivas](galeria.qmd), lineamientos sobre [la inteligencia artificial en mis cursos](ia-en-los-cursos.qmd) y una página de [erratas](erratas.qmd).
+
 20 de diciembre de 2026
 :   Nuevas entradas en el [Blog](blog.qmd) y soluciones de los ejercicios de [Teoría del Cálculo I](cursos/calculo-matematicos/index.qmd).
 

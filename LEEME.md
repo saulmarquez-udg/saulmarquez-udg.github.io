@@ -130,3 +130,22 @@ Letras: Crimson Text y Source Sans 3 (licencia OFL, en `recursos/fuentes/`).
 
 
 Las gráficas usan JSXGraph (licencia MIT, incluida en `recursos/`).
+
+## Comentarios, estadísticas y DOI
+
+Las tres cosas se activan desde `_quarto.yml`, sin tocar `recursos/`.
+
+**Comentarios (giscus).** Al final de cada entrada hay una sección de preguntas. Mientras `giscus-categoria-id` esté vacío, la sección ofrece el correo y el formulario de erratas. Para activar los comentarios:
+
+1. En el repositorio: *Settings → General → Features*, marque *Discussions*.
+2. Instale la aplicación giscus en el repositorio: <https://github.com/apps/giscus>.
+3. Entre a <https://giscus.app/es>, escriba el repositorio, elija la categoría *Announcements* y copie el valor de `data-category-id` (empieza con `DIC_`).
+4. Péguelo en `giscus-categoria-id` en `_quarto.yml`.
+
+Las preguntas aparecen en la pestaña *Discussions* del repositorio; ahí se moderan (ocultar, borrar o bloquear).
+
+**Estadísticas de visitas (GoatCounter).** Cree una cuenta gratuita en <https://www.goatcounter.com> con un código, por ejemplo `matematico-anonimo`, y escríbalo en `goatcounter` en `_quarto.yml`. No usa cookies ni guarda datos personales. Las estadísticas se consultan en `https://<código>.goatcounter.com`.
+
+**DOI (Zenodo).** Entre a <https://zenodo.org> con su cuenta de GitHub, vaya a *GitHub* en el menú de su cuenta y active este repositorio. Después, en GitHub, cree un *release* (*Releases → Draft a new release*, etiqueta `v2026.12`). Zenodo archiva esa versión y le asigna un DOI; cada release posterior recibe uno nuevo, con un DOI general que siempre apunta a la última. Los datos del registro están en `.zenodo.json`.
+
+**Erratas.** Los reportes llegan como *Issues* con la etiqueta `errata`. Al corregir uno, agregue un renglón en la tabla de `erratas.qmd`.

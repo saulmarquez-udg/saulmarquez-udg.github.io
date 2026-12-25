@@ -20,11 +20,9 @@ Para cada $x>0$ fijo, en cuanto $\frac2n<x$ se tiene $f_n(x)=0$; y $f_n(0)=0$ si
 $$\lim_{n\to\infty}\int_0^1f_n=1\neq0=\int_0^1\lim_{n\to\infty}f_n.$$
 La masa no desaparece: se concentra en un pico cada vez más alto y angosto.
 
-::: {.desplegable titulo="¿Y si la convergencia es uniforme?"}
-Si $f_n\to f$ uniformemente en $[a,b]$, es decir, si $\sup_{x}|f_n(x)-f(x)|\to0$, entonces sí se puede intercambiar:
+**¿Y si la convergencia es uniforme?** Si $f_n\to f$ uniformemente en $[a,b]$, es decir, si $\sup_{x}|f_n(x)-f(x)|\to0$, entonces sí se puede intercambiar:
 $$\left|\int_a^bf_n-\int_a^bf\right|\leq(b-a)\sup_x|f_n(x)-f(x)|\to0.$$
 En el ejemplo, $\sup_x|f_n(x)|=n$, así que la convergencia está muy lejos de ser uniforme.
-:::
 
 ## Los teoremas de convergencia
 
@@ -52,17 +50,3 @@ Cuando el espacio sí tiene un orden compatible con la norma, como en un **retí
 - C. Avalos-Ramos y S. R. Márquez-Sosa, *Convergence theorems in the space of Bochner integrable functions valued in a Banach space*. Boletín de la Sociedad Matemática Mexicana 32 (2026), artículo 101. [doi:10.1007/s40590-026-00926-w](https://doi.org/10.1007/s40590-026-00926-w).
 
 Las referencias completas, junto con las tesis donde se desarrollaron estas ideas, están en [Actividad académica](../actividad.qmd).
-
-## Para practicar
-
-1. Sea $g_n=n\,\chi_{(0,1/n)}$ en $[0,1]$. Calcule $\lim g_n(x)$ y $\lim\int_0^1g_n$.
-
-   ::: {.desplegable titulo="Solución"}
-   Para cada $x$, $g_n(x)=0$ en cuanto $\frac1n\leq x$ (y $g_n(0)=0$), así que el límite es $0$. Pero $\int_0^1g_n=n\cdot\frac1n=1$ para todo $n$. Es el mismo fenómeno, con rectángulos en lugar de triángulos.
-   :::
-
-2. Sea $h_n(x)=x^n$ en $[0,1]$. Use el teorema de la convergencia dominada para calcular $\lim\int_0^1h_n$, y compruebe el resultado directamente.
-
-   ::: {.desplegable titulo="Solución"}
-   $h_n(x)\to0$ si $0\leq x<1$ y $h_n(1)=1$: el límite es $0$ salvo en un punto. Además $|h_n|\leq1$, que es integrable en $[0,1]$. Por el teorema, $\int_0^1h_n\to0$. Directamente, $\int_0^1x^n\,dx=\frac1{n+1}\to0$. Observe que la convergencia no es uniforme, porque $\sup_{[0,1)}x^n=1$; aun así el intercambio es válido.
-   :::

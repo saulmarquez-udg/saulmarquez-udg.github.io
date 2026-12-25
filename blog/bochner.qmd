@@ -62,15 +62,11 @@ La curva es $f(t)=(1+t)\,(\cos4t,\ \operatorname{sen}4t)$ para $t\in[0,1]$, una 
 </script>
 ```
 
-1. Aumente $n$. ¿Qué le pasa al camino de flechas? ¿A qué se parece cuando $n$ es grande?
-2. Compare la norma de la integral con la integral de la norma. ¿Cuál es mayor? ¿Cuándo son iguales?
-3. Aumente la velocidad de giro $\omega$ hasta unos 6.3 y hasta 12. ¿Qué le pasa a la integral, aunque $\|f(t)\|$ no cambie?
+Al aumentar $n$, el camino de flechas se convierte en una curva suave: es la trayectoria de una partícula cuya velocidad en el instante $t$ es $f(t)$, y la flecha gruesa es su desplazamiento total. Las sumas de flechas convergen a la integral, igual que las sumas de Riemann.
 
-::: {.desplegable titulo="Comentarios"}
-1. Se convierte en una curva suave: es la trayectoria de una partícula con velocidad $f(t)$, y la flecha gruesa es su desplazamiento total. La suma de flechas converge a la integral, como las sumas de Riemann.
-2. Siempre $\left\|\int f\right\|\leq\int\|f\|$: el desplazamiento es menor que la distancia recorrida. Son iguales sólo si todas las flechas apuntan en la misma dirección ($\omega=0$). Es la desigualdad del triángulo, que la integral de Bochner hereda de las sumas.
-3. La integral se encoge: las flechas apuntan en direcciones que se compensan. Con $\omega\approx2\pi$ la curva da casi una vuelta y la integral queda pequeña. En dimensión infinita esta cancelación es la regla: una función puede tener valores de norma 1 y, sin embargo, integral muy pequeña.
-:::
+La lectura compara dos números. La norma de la integral es el desplazamiento; la integral de la norma es la distancia recorrida. El primero nunca supera al segundo, $\left\|\int f\right\|\leq\int\|f\|$, y sólo coinciden cuando todas las flechas apuntan en la misma dirección, con $\omega=0$. Es la desigualdad del triángulo, que la integral de Bochner hereda de las sumas.
+
+Vale la pena llevar la velocidad de giro $\omega$ hasta cerca de $6.3$. La norma de $f(t)$ no cambia, pero la integral se encoge, porque las flechas apuntan en direcciones que se compensan: con $\omega\approx2\pi$ la curva da casi una vuelta completa. En dimensión infinita esta cancelación es la regla, no la excepción: una función puede tomar sólo valores de norma $1$ y tener, sin embargo, una integral muy pequeña.
 
 ## El teorema de Bochner
 

@@ -55,6 +55,30 @@ La moraleja es que no basta con que una figura "se parezca" a otra para que sus 
 **Figura 2.** La paradoja de la escalera, con $n=8$: la escalera tiene longitud $2$ para todo $n$, aunque se acerca a la diagonal, de longitud $\sqrt2$.
 :::
 
+## Ejercicios
+
+1.  Para la región bajo $y=x^2$ en $[0,1]$, divida en $n$ subintervalos iguales y demuestre que las aproximaciones por defecto y por exceso son
+$$s_n=\frac{(n-1)(2n-1)}{6n^2},\qquad S_n=\frac{(n+1)(2n+1)}{6n^2}.$$
+Compruebe los valores de la Figura 1 y calcule $S_n-s_n$.
+
+    ::: {.desplegable titulo="Solución"}
+    En $\left[\frac{i-1}n,\frac in\right]$ el mínimo de $x^2$ es $\frac{(i-1)^2}{n^2}$ y el máximo es $\frac{i^2}{n^2}$. Con $\sum_{i=1}^ni^2=\frac{n(n+1)(2n+1)}6$,
+    $$S_n=\frac1{n^3}\sum_{i=1}^ni^2=\frac{(n+1)(2n+1)}{6n^2},\qquad s_n=\frac1{n^3}\sum_{i=0}^{n-1}i^2=\frac{(n-1)(2n-1)}{6n^2}.$$
+    Con $n=5$: $S_5=\frac{6\cdot11}{150}=0.44$ y $s_5=\frac{4\cdot9}{150}=0.24$. La diferencia es $S_n-s_n=\frac{n^2}{n^3}=\frac1n$: el último rectángulo de la aproximación por exceso, de altura $1$ y base $\frac1n$. Ambas tienden a $\frac13$.
+    :::
+
+2.  Haga lo mismo con la región bajo $y=x$ en $[0,1]$, y compruebe que el límite es el área del triángulo.
+
+    ::: {.desplegable titulo="Solución"}
+    $S_n=\frac1{n^2}\sum_{i=1}^ni=\frac{n+1}{2n}$ y $s_n=\frac1{n^2}\sum_{i=0}^{n-1}i=\frac{n-1}{2n}$. Las dos tienden a $\frac12$, el área del triángulo de base y altura $1$.
+    :::
+
+3.  ¿Por qué las aproximaciones funcionan para el área bajo una curva y fallan en la paradoja de la escalera para la longitud?
+
+    ::: {.desplegable titulo="Solución"}
+    La escalera se acerca a la diagonal en el sentido de que cada punto de una queda muy cerca de la otra, y eso basta para el área: la región entre la escalera y la diagonal está formada por $n$ triángulos de área $\frac1{2n^2}$, con área total $\frac1{2n}\to0$. La longitud, en cambio, depende de la **dirección** de la curva, no sólo de su posición, y los tramos de la escalera son siempre horizontales o verticales, mientras que la diagonal tiene pendiente $1$. Para que las longitudes converjan hace falta que también converjan las pendientes; ésta es una primera aparición de la derivada en el cálculo de longitudes.
+    :::
+
 ::: {.pasos}
 [Anterior: 3.19. Guía de repaso para el segundo examen parcial](3-19-guia-de-repaso-para-el-segundo-examen-parcial.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}

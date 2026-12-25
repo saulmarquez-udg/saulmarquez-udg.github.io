@@ -21,6 +21,8 @@ website:
         href: docencia.qmd
       - text: "Blog"
         href: blog.qmd
+      - text: "Galería"
+        href: galeria.qmd
       - text: "Actividad académica"
         href: actividad.qmd
       - text: "Acerca de"
@@ -41,12 +43,25 @@ website:
     - [¿Cada cuánto debe tomar el paciente su medicamento?](/cursos/calculo-qfb/problema-1-teofilina.qmd)
   page-footer:
     left: "Matemático Anónimo. Notas de Saúl René Márquez Sosa, Universidad de Guadalajara"
+    right:
+      - text: "La IA en mis cursos"
+        href: ia-en-los-cursos.qmd
+      - text: "Erratas"
+        href: erratas.qmd
     border: false
 
 lang: es
 
 filters:
   - recursos/desplegable.lua
+  - recursos/preguntas.lua
+
+# Estadísticas de visitas: escriba aquí el código de su cuenta de GoatCounter (por ejemplo, "matematico-anonimo").
+goatcounter: ""
+
+# Comentarios con giscus: el identificador de la categoría de GitHub Discussions (empieza con "DIC_").
+giscus-categoria: "Announcements"
+giscus-categoria-id: ""
 
 format:
   html:

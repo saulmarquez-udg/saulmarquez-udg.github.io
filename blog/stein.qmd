@@ -24,11 +24,9 @@ Si $p\geq3$, el error cuadrático esperado de $\hat\theta^{\,\mathrm{JS}}$ es es
 
 El «para todo» es lo asombroso: no es que el estimador funcione mejor para algunos valores de las medias y peor para otros, sino que es mejor sin excepción. En el lenguaje de la teoría de decisiones, el estimador obvio es **inadmisible**. Con $p=1$ o $p=2$, en cambio, el estimador obvio es el mejor posible. La frontera en $p=3$ está ligada a la dimensión en la que el movimiento browniano deja de regresar a su punto de partida.
 
-::: {.desplegable titulo="De dónde sale la ganancia"}
-La clave es el lema de Stein: si $y\sim N(\theta,1)$ y $g$ es derivable, entonces $E[(y-\theta)g(y)]=E[g'(y)]$. Al aplicarlo al error de un estimador de la forma $y+g(y)$ se obtiene una fórmula para el error esperado que **no depende de $\theta$**:
+**De dónde sale la ganancia.** La clave es el lema de Stein: si $y\sim N(\theta,1)$ y $g$ es derivable, entonces $E[(y-\theta)g(y)]=E[g'(y)]$. Al aplicarlo al error de un estimador de la forma $y+g(y)$ se obtiene una fórmula para el error esperado que **no depende de $\theta$**:
 $$E\|\hat\theta-\theta\|^2=p+E\left[\|g(y)\|^2+2\sum_i\frac{\partial g_i}{\partial y_i}\right].$$
 Con $g(y)=-\frac{p-2}{\|y\|^2}y$, la expresión entre corchetes resulta ser $-\frac{(p-2)^2}{\|y\|^2}$, que es negativa. Así, el error esperado es $p-(p-2)^2E\left[\frac1{\|y\|^2}\right]<p$.
-:::
 
 ## Comprobarlo con un simulador
 
@@ -67,15 +65,9 @@ El simulador elige al azar $p$ medias verdaderas, genera una observación de cad
 </script>
 ```
 
-1. Con $p=10$ y dispersión 1, ¿cuánto reduce el error el estimador de James y Stein?
-2. Aumente la dispersión de las medias verdaderas hasta 10. ¿Sigue ganando? ¿Por cuánto?
-3. Con dispersión 0 (todas las medias verdaderas son cero), ¿qué pasa al aumentar $p$?
+Con $p=10$ y dispersión $1$, el error total baja de cerca de $10$ a cerca de $6$, una reducción de alrededor de $40\,\%$. Si se aumenta la dispersión de las medias verdaderas hasta $10$, el estimador de James y Stein sigue ganando, aunque por muy poco: con medias tan distintas entre sí el factor de encogimiento es casi $1$ y los dos estimadores casi coinciden. En experimentos individuales puede perder; en promedio, nunca, como afirma el teorema.
 
-::: {.desplegable titulo="Comentarios"}
-1. Alrededor de un 40 %: el error pasa de cerca de 10 a cerca de 6.
-2. Sigue ganando, aunque por muy poco: con medias muy dispersas el factor de encogimiento es casi 1 y los dos estimadores casi coinciden. Nunca pierde en promedio, como afirma el teorema, aunque en experimentos individuales a veces sí.
-3. La ganancia es enorme: el error del estimador de James y Stein se queda cerca de 2, mientras que el del obvio crece como $p$. Cuando las medias verdaderas se parecen entre sí, encoger es muy rentable.
-:::
+El caso opuesto es el más llamativo. Con dispersión $0$, todas las medias verdaderas valen cero, y al aumentar $p$ el error del estimador obvio crece como $p$ mientras que el de James y Stein se queda cerca de $2$. Cuando las medias se parecen entre sí, encoger es muy rentable.
 
 ## La paradoja desaparece con un modelo jerárquico
 
@@ -128,15 +120,11 @@ Entre ambos está el **agrupamiento parcial**, y los datos de todas las escuelas
 </script>
 ```
 
-1. Con $\tau=40$, ¿se parecen las estimaciones a las originales? ¿Y con $\tau=0$?
-2. Con $\tau=10$, compare las escuelas A y G, con efectos medidos parecidos (28 y 18). ¿Por qué A se encoge más, si su efecto medido es mayor?
-3. ¿Qué valor de $\tau$ le parece razonable? ¿Cómo lo decidiría con los datos?
+Con $\tau=40$ las estimaciones casi no se mueven: el modelo supone que las escuelas pueden ser muy distintas y estima cada una por separado. Con $\tau=0$ todas colapsan en la media ponderada, $7.7$. Los valores intermedios reparten el peso entre lo que dice cada escuela y lo que dicen todas juntas.
 
-::: {.desplegable titulo="Comentarios"}
-1. Con $\tau=40$ casi no se mueven: cada escuela se estima por separado. Con $\tau=0$ todas colapsan en la media ponderada, 7.7.
-2. Porque su error estándar es mayor (15 contra 10): su medición es menos confiable y el modelo le hace menos caso. Con $\tau=10$, A baja de 28 a 14.2 y G de 18 a 13.1.
-3. Los datos casi no informan sobre $\tau$: los errores estándar son tan grandes que las diferencias entre escuelas podrían deberse sólo al azar (de hecho, la verosimilitud marginal es máxima en $\tau=0$). Fijar $\tau$ en su estimación puntual exagera la certeza; el enfoque bayesiano completo le da a $\tau$ una distribución a priori y promedia sobre su incertidumbre. Ése es el tipo de decisión de modelado que hace interesante el trabajo con modelos jerárquicos.
-:::
+Con $\tau=10$ ocurre algo instructivo. Las escuelas A y G tienen efectos medidos de $28$ y $18$, pero A baja hasta $14.2$ y G sólo hasta $13.1$. A se encoge más porque su error estándar es mayor ($15$ contra $10$): su medición es menos confiable y el modelo le hace menos caso.
+
+Queda la pregunta de qué valor de $\tau$ usar, y aquí los datos ayudan poco. Los errores estándar son tan grandes que las diferencias entre escuelas podrían deberse sólo al azar; de hecho, la verosimilitud marginal es máxima en $\tau=0$. Fijar $\tau$ en esa estimación exageraría la certeza. El enfoque bayesiano completo le asigna a $\tau$ una distribución a priori y promedia sobre su incertidumbre. Ése es el tipo de decisión de modelado que hace interesante el trabajo con modelos jerárquicos.
 
 ## Lo que me enseña
 

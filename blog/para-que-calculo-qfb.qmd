@@ -1,0 +1,46 @@
+---
+title: "¿Para qué estudia cálculo un químico farmacéutico biólogo?"
+description: "La pregunta aparece cada agosto, a veces en voz alta. Esta es mi respuesta para quienes empiezan la carrera: dónde aparece el cálculo en su profesión y, sobre todo, qué manera de pensar se lleva uno de este curso."
+date: 2026-08-02
+categories: [QFB, Docencia]
+---
+
+Cada agosto, en la primera semana de clases, alguien me hace la pregunta. A veces la hace en voz alta y con toda franqueza; otras veces sólo se adivina en las caras: ¿para qué necesita cálculo alguien que va a trabajar en un laboratorio clínico, en una farmacia de hospital o en la industria farmacéutica? Me parece una pregunta legítima, y esta entrada es mi respuesta para quienes empiezan.
+
+## El cálculo ya está en su carrera
+
+La respuesta corta es que el cálculo está en muchos de los números que usted va a usar, aunque casi nunca aparezca con ese nombre.
+
+**Cuando se decide cada cuánto tomar un medicamento.** La concentración de un fármaco en la sangre baja, en el caso más sencillo, de forma exponencial: la rapidez con que se elimina es proporcional a lo que queda. Ésa es una ecuación diferencial, y la vida media que se lee en un prospecto es una de sus consecuencias. Con ella se calcula el intervalo de dosificación que mantiene al paciente dentro de la ventana terapéutica, como en el [problema de la teofilina](../cursos/calculo-qfb/problema-1-teofilina.qmd) del curso.
+
+**Cuando se aprueba un medicamento genérico.** Para declarar que un genérico es bioequivalente al de referencia se compara el área bajo la curva de concentración contra tiempo, el famoso AUC, y la concentración máxima. Las agencias regulatorias piden, en términos generales, que el intervalo de confianza de $90\,\%$ para el cociente de las medias geométricas quede entre $80\,\%$ y $125\,\%$. Ahí hay una integral y hay estadística, como se ve en el [problema de bioequivalencia](../cursos/calculo-qfb/problema-4-bioequivalencia.qmd).
+
+**Cuando se mide una concentración en el espectrofotómetro.** La ley de Beer y Lambert dice que la absorbancia es proporcional a la concentración. Detrás de esa proporcionalidad hay un decaimiento exponencial de la luz al atravesar la muestra, y detrás del número que da el aparato hay una curva de calibración, es decir, un ajuste por mínimos cuadrados.
+
+**Cuando se estudia una enzima.** La ecuación de Michaelis y Menten describe cómo la velocidad de una reacción enzimática depende de la concentración del sustrato. Se obtiene de un sistema de ecuaciones diferenciales con una aproximación cuidadosa, y sus dos parámetros se estiman con datos experimentales. El curso le dedica una [nota completa](../cursos/calculo-qfb/u5-michaelis.qmd).
+
+La lista podría seguir con el pH y los logaritmos, el crecimiento bacteriano, la cinética de degradación que fija la fecha de caducidad de un medicamento, o la difusión de un fármaco a través de una membrana.
+
+## Lo que de verdad se lleva del curso
+
+Dicho lo anterior, quiero ser honesto. Es probable que en su vida profesional no tenga que calcular una derivada a mano muy seguido. Las fórmulas ya están en las tablas, en los programas y en las calculadoras. Si el curso sólo enseñara a derivar, la pregunta de agosto tendría una respuesta incómoda.
+
+Lo que el curso enseña, o debería enseñar, es otra cosa: **a pensar en términos de cambio y de acumulación**. Son las dos ideas centrales del cálculo, y son exactamente las que hacen falta para entender un proceso biológico o químico.
+
+- La derivada responde a la pregunta *¿qué tan rápido está cambiando esto ahora?* Es la diferencia entre saber que la fiebre de un paciente es de $39\,^\circ\mathrm{C}$ y saber que está subiendo un grado por hora.
+- La integral responde a *¿cuánto se acumuló en total?* Es la diferencia entre conocer la concentración de un fármaco en un instante y conocer la exposición total del organismo a lo largo de un día.
+- Las ecuaciones diferenciales unen las dos: describen cómo el estado de un sistema determina su propio cambio. Casi todos los modelos de farmacocinética, de cinética química y de crecimiento de poblaciones son de este tipo.
+
+Quien entiende estas ideas puede leer una gráfica y decir algo con sentido sobre ella: dónde crece más rápido, cuándo alcanza su máximo, qué pasará si se duplica la dosis. Quien no las entiende depende por completo de que alguien más haya hecho la cuenta, y no tiene manera de saber si la cuenta está bien.
+
+## Modelar es una habilidad profesional
+
+Hay una tercera razón, que me parece la más importante. Un modelo matemático es una forma de pensar con precisión sobre algo complicado. Obliga a decir qué se supone, qué se ignora y qué se espera. Cuando el modelo y los datos no coinciden, el desacuerdo enseña algo: tal vez el fármaco no se elimina de forma exponencial a dosis altas, tal vez la muestra se contaminó, tal vez el aparato necesita calibrarse.
+
+En el laboratorio clínico, en la industria y en la investigación, esa actitud vale mucho. Un químico farmacéutico biólogo que puede proponer un modelo sencillo, ajustarlo a sus datos y reconocer cuándo falla tiene una ventaja enorme sobre quien sólo sabe seguir un procedimiento.
+
+## Lo que le pido
+
+Por eso, en este curso le pido algo que a veces sorprende: que no se conforme con obtener el resultado. Que se pregunte qué significa, si tiene las unidades correctas y si su tamaño es razonable. Las notas del curso traen gráficas que se pueden mover precisamente para eso, para que usted vea cómo cambia una curva cuando cambia un parámetro y desarrolle una intuición que ninguna tabla le va a dar.
+
+El cálculo no es un trámite antes de las materias de la carrera. Es el idioma en que están escritas muchas de ellas. Vale la pena aprenderlo bien.

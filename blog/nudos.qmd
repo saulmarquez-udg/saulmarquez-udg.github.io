@@ -64,28 +64,6 @@ Como uno es tricoloreable y el otro no, **el trébol no se puede desanudar**.
 
 El argumento también muestra lo que un invariante **no** puede hacer: si dos nudos no son tricoloreables, no sabemos si son iguales. Para distinguir más nudos se usan invariantes más finos, como el número de coloraciones con $p$ colores, el polinomio de Alexander o el de Jones.
 
-## Para practicar
-
-::: {.cuestionario}
-1. Un diagrama tiene un rizo: un solo cruce, en el que un arco pasa por debajo de sí mismo. ¿Es tricoloreable?
-
-   - [ ] Sí, porque tiene un cruce [En ese cruce llegan dos extremos del mismo arco y el arco de arriba, que también es el mismo; sólo hay un arco.]{.retro}
-   - [x] No, porque tiene un solo arco [Con un arco sólo se puede usar un color. Además, un rizo se elimina con el primer movimiento: es el nudo trivial.]{.retro}
-   - [ ] Depende de los colores que se elijan [La condición de usar al menos dos colores no se puede cumplir con un solo arco.]{.retro}
-
-2. Dos nudos tienen diagramas tricoloreables. ¿Qué se puede concluir?
-
-   - [ ] Que son equivalentes [Un invariante igual no prueba que los nudos sean iguales.]{.retro}
-   - [ ] Que son distintos [Para concluir que son distintos, el invariante debería ser diferente.]{.retro}
-   - [x] Nada, con este invariante [La tricoloreabilidad sólo distingue un nudo tricoloreable de uno que no lo es.]{.retro}
-
-3. ¿Qué garantiza el teorema de Reidemeister?
-
-   - [ ] Que todo nudo se desanuda con a lo más tres movimientos [No acota el número de movimientos.]{.retro}
-   - [x] Que dos diagramas del mismo nudo se conectan con una sucesión finita de movimientos [Por eso basta revisar los tres movimientos para saber si algo es un invariante.]{.retro}
-   - [ ] Que un diagrama con menos cruces es más simple [Hay diagramas del nudo trivial que primero necesitan más cruces.]{.retro}
-:::
-
 ## Para leer más
 
 - C. Adams, *The Knot Book*. American Mathematical Society.

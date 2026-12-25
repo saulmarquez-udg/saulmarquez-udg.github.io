@@ -1,0 +1,108 @@
+---
+title: "La curva de calibración"
+description: "Detrás de casi toda medición de concentración hay una recta ajustada por mínimos cuadrados. De dónde sale, qué dice el coeficiente de determinación y qué no, y cuánta incertidumbre tiene la concentración que se lee en ella."
+date: 2026-11-29
+categories: [QFB, Estadística]
+---
+
+En el laboratorio de química analítica, casi ninguna concentración se mide directamente. Lo que el espectrofotómetro, el cromatógrafo o el electrodo miden es una señal: una absorbancia, el área de un pico, un potencial. Para convertir esa señal en concentración se prepara una serie de **estándares** de concentración conocida, se mide su señal y se ajusta una recta. Después se mide la muestra problema y se lee su concentración en la recta.
+
+Es un procedimiento tan común que se hace casi sin pensar. Esta entrada explica la matemática que hay detrás y, sobre todo, cuánta confianza merece el número que se obtiene.
+
+## La recta de mínimos cuadrados
+
+Sean $(x_1,y_1),\dots,(x_n,y_n)$ los estándares: $x_i$ es la concentración y $y_i$ la señal. Se busca la recta $y=a+bx$ que mejor se ajusta a los puntos. «Mejor» se define, desde Legendre y Gauss, como la que hace más pequeña la suma de los cuadrados de las distancias verticales:
+$$S(a,b)=\sum_{i=1}^n\big(y_i-a-bx_i\big)^2.$$
+
+Es un problema de optimización del curso de cálculo, en dos variables. En el mínimo, las derivadas parciales respecto de $a$ y de $b$ se anulan, y de esas dos ecuaciones sale
+$$b=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\qquad a=\bar y-b\,\bar x,$$
+donde $\bar x$ y $\bar y$ son los promedios. La pendiente $b$ es la **sensibilidad** del método: cuánto cambia la señal por cada unidad de concentración. La recta siempre pasa por el punto promedio $(\bar x,\bar y)$.
+
+Con la recta, la concentración de una muestra cuya señal es $y_0$ se obtiene despejando:
+$$x_0=\frac{y_0-a}{b}.$$
+
+## Explore: una calibración
+
+Los seis puntos son estándares de $0$ a $10$ mg/L con su absorbancia. Puede **arrastrar** cualquier punto hacia arriba o hacia abajo para simular un error de medición, y mover el control para cambiar la absorbancia de la muestra problema. La banda sombreada es la región de confianza de $95\,\%$ para la recta, y el segmento sobre el eje horizontal es el intervalo de confianza para la concentración de la muestra.
+
+```{=html}
+<div class="widget calibra">
+  <canvas id="cb-lienzo" width="760" height="420" role="img" aria-label="Curva de calibración con seis estándares que se pueden arrastrar"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="cb-et">Absorbancia de la muestra, y₀ = 0.520</span><input id="cb-y" type="range" min="0.05" max="1.0" step="0.005" value="0.52" aria-label="Absorbancia de la muestra"></label>
+    <div class="botones"><button type="button" id="cb-rein">Restablecer los estándares</button></div>
+  </div>
+  <p class="lectura" id="cb-lectura" aria-live="polite"></p>
+</div>
+<style>.calibra canvas{width:100%;height:auto;display:block;touch-action:none;cursor:grab}.calibra .botones,.calibra .controles label{grid-column:1/-1}.calibra button{font:inherit;padding:.35rem .9rem;border:1px solid #5a2a1e;background:#fffdf9;color:#5a2a1e;border-radius:3px;cursor:pointer}.calibra button:hover,.calibra button:focus-visible{background:#5a2a1e;color:#fff}</style>
+<script>
+(function(){
+  var c=document.getElementById('cb-lienzo'),cx=c.getContext('2d'),ry=document.getElementById('cb-y'),et=document.getElementById('cb-et'),le=document.getElementById('cb-lectura');
+  var W=c.width,H=c.height,izq=60,der=20,arr=16,aba=44,XM=11,YM=1.15;
+  var X0=[0,2,4,6,8,10],Y0=[0.008,0.203,0.391,0.598,0.779,0.992],ys=Y0.slice(),arr0=-1,m=3,T=2.776;
+  function X(x){return izq+(x+0.5)/(XM+0.5)*(W-izq-der);} function Y(y){return arr+(1-(y+0.05)/(YM+0.05))*(H-arr-aba);}
+  function invY(py){return (1-(py-arr)/(H-arr-aba))*(YM+0.05)-0.05;}
+  function ajuste(){var n=X0.length,mx=0,my=0,i;for(i=0;i<n;i++){mx+=X0[i];my+=ys[i];}mx/=n;my/=n;
+    var sxx=0,sxy=0,syy=0;for(i=0;i<n;i++){sxx+=(X0[i]-mx)*(X0[i]-mx);sxy+=(X0[i]-mx)*(ys[i]-my);syy+=(ys[i]-my)*(ys[i]-my);}
+    var b=sxy/sxx,a=my-b*mx,sr=0;for(i=0;i<n;i++){var r=ys[i]-a-b*X0[i];sr+=r*r;}
+    return {n:n,mx:mx,my:my,sxx:sxx,a:a,b:b,s:Math.sqrt(sr/(n-2)),r2:1-sr/syy};}
+  function dibujar(){
+    var f=ajuste(),y0=+ry.value;et.textContent='Absorbancia de la muestra, y₀ = '+y0.toFixed(3);
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);cx.font='12px sans-serif';
+    var g;for(g=0;g<=10;g+=2){cx.strokeStyle='#eee6d8';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(g),arr);cx.lineTo(X(g),H-aba);cx.stroke();cx.fillStyle='#666';cx.fillText(g,X(g)-4,H-aba+16);}
+    for(g=0;g<=1.0001;g+=0.2){cx.strokeStyle='#eee6d8';cx.beginPath();cx.moveTo(izq,Y(g));cx.lineTo(W-der,Y(g));cx.stroke();cx.fillStyle='#666';cx.fillText(g.toFixed(1),izq-30,Y(g)+4);}
+    cx.fillText('concentración (mg/L)',W/2-50,H-8);cx.save();cx.translate(14,H/2+30);cx.rotate(-Math.PI/2);cx.fillText('absorbancia',0,0);cx.restore();
+    function banda(x){return T*f.s*Math.sqrt(1/f.n+(x-f.mx)*(x-f.mx)/f.sxx);}
+    cx.fillStyle='rgba(47,107,91,0.15)';cx.beginPath();var x,k;
+    for(k=0;k<=100;k++){x=-0.5+(XM+0.5)*k/100;var yy=f.a+f.b*x+banda(x);k?cx.lineTo(X(x),Y(yy)):cx.moveTo(X(x),Y(yy));}
+    for(k=100;k>=0;k--){x=-0.5+(XM+0.5)*k/100;cx.lineTo(X(x),Y(f.a+f.b*x-banda(x)));}cx.closePath();cx.fill();
+    cx.strokeStyle='#2f6b5b';cx.lineWidth=2;cx.beginPath();cx.moveTo(X(-0.5),Y(f.a-0.5*f.b));cx.lineTo(X(XM),Y(f.a+XM*f.b));cx.stroke();
+    var x0=(y0-f.a)/f.b,sx0=f.s/Math.abs(f.b)*Math.sqrt(1/m+1/f.n+(y0-f.my)*(y0-f.my)/(f.b*f.b*f.sxx));
+    cx.strokeStyle='#c0801a';cx.lineWidth=1.5;cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(izq,Y(y0));cx.lineTo(X(x0),Y(y0));cx.lineTo(X(x0),H-aba);cx.stroke();cx.setLineDash([]);
+    cx.lineWidth=4;cx.beginPath();cx.moveTo(X(x0-T*sx0),H-aba-3);cx.lineTo(X(x0+T*sx0),H-aba-3);cx.stroke();
+    for(k=0;k<f.n;k++){cx.fillStyle=k===arr0?'#c0801a':'#5a2a1e';cx.beginPath();cx.arc(X(X0[k]),Y(ys[k]),7,0,6.3);cx.fill();}
+    var lod=3.3*f.s/f.b;
+    le.textContent='Recta: y = '+f.a.toFixed(4)+' + '+f.b.toFixed(4)+' x.  R² = '+f.r2.toFixed(4)+'.  Desviación de los residuos s = '+f.s.toFixed(4)+'.  Concentración de la muestra (promedio de 3 lecturas): '+x0.toFixed(2)+' ± '+(T*sx0).toFixed(2)+' mg/L con 95 % de confianza.  Límite de detección, 3.3 s / b ≈ '+lod.toFixed(2)+' mg/L.';
+  }
+  function pos(ev){var r=c.getBoundingClientRect();return {x:(ev.clientX-r.left)*W/r.width,y:(ev.clientY-r.top)*H/r.height};}
+  c.addEventListener('pointerdown',function(ev){var p=pos(ev),best=-1,d=900;for(var k=0;k<X0.length;k++){var dx=p.x-X(X0[k]),dy=p.y-Y(ys[k]),q=dx*dx+dy*dy;if(q<d){d=q;best=k;}}
+    if(best>=0){arr0=best;c.setPointerCapture(ev.pointerId);ev.preventDefault();dibujar();}});
+  c.addEventListener('pointermove',function(ev){if(arr0<0)return;var p=pos(ev);ys[arr0]=Math.max(-0.04,Math.min(YM,invY(p.y)));dibujar();});
+  function soltar(){if(arr0>=0){arr0=-1;dibujar();}}
+  c.addEventListener('pointerup',soltar);c.addEventListener('pointercancel',soltar);
+  document.getElementById('cb-rein').addEventListener('click',function(){ys=Y0.slice();dibujar();});
+  ry.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+Con los datos originales, la recta se ajusta muy bien y la muestra queda en unos $5.3$ mg/L, con un intervalo de confianza estrecho. Pruebe a arrastrar el estándar de $10$ mg/L hacia abajo, como si la respuesta del aparato se saturara a concentraciones altas. La recta se inclina, la banda se ensancha y la concentración estimada cambia; sin embargo, el coeficiente $R^2$ sigue siendo alto durante bastante tiempo.
+
+También vale la pena mover la absorbancia de la muestra hacia los extremos. El intervalo de confianza es más angosto cerca del centro de los estándares y se ensancha hacia los bordes: la recta se conoce mejor donde hay más información, alrededor de $(\bar x,\bar y)$. Por eso conviene que las muestras caigan en la parte media del intervalo de calibración, y por eso no se debe extrapolar más allá del último estándar.
+
+## Lo que $R^2$ no dice
+
+El **coeficiente de determinación** $R^2$ mide qué fracción de la variación de la señal explica la recta. Es el número que más se reporta y, a mi juicio, el que más se malinterpreta. Un $R^2$ de $0.995$ suena excelente, pero no garantiza que la relación sea lineal: una curva ligeramente cóncava, como la de un detector que empieza a saturarse, puede tener un $R^2$ altísimo y producir errores sistemáticos en los extremos. En el simulador se puede comprobar: con el último estándar algo bajo, $R^2$ apenas cambia mientras que la estimación de la muestra sí.
+
+La manera de detectarlo es mirar los **residuos**, las diferencias $y_i-a-bx_i$. Si la relación es lineal, los residuos deben verse como ruido sin patrón; si forman una curva, positivos en el centro y negativos en los extremos o al revés, la recta no es el modelo adecuado. Por eso las guías de validación de métodos analíticos, como la guía Q2 del Consejo Internacional de Armonización (ICH), piden evaluar la linealidad con algo más que el coeficiente de correlación.
+
+## La incertidumbre de la concentración
+
+El número que se reporta al médico o al cliente no es la recta: es $x_0$. Su incertidumbre combina tres fuentes, que aparecen en la fórmula de su error estándar:
+$$s_{x_0}=\frac{s}{|b|}\sqrt{\frac1m+\frac1n+\frac{(y_0-\bar y)^2}{b^2\sum(x_i-\bar x)^2}}.$$
+
+- El término $\frac1m$ viene del ruido en la medición de la muestra, promediada sobre $m$ lecturas. Repetir la lectura lo reduce.
+- El término $\frac1n$ viene de la incertidumbre en la altura de la recta. Más estándares lo reducen.
+- El último término crece cuando $y_0$ se aleja del centro de los estándares: es el ensanchamiento de la banda que se ve en la gráfica.
+
+El factor $\frac s{|b|}$ dice algo muy razonable: la incertidumbre es grande cuando la señal es ruidosa ($s$ grande) o cuando el método es poco sensible ($b$ pequeña). Con la misma idea se define el **límite de detección**, que la guía ICH estima como $3.3\,s/b$: la concentración más pequeña cuya señal se distingue del ruido con una confianza razonable.
+
+## Cálculo, estadística y química
+
+La curva de calibración es un buen ejemplo de cómo se cruzan las materias de la carrera. La recta sale de un problema de optimización resuelto con derivadas; su incertidumbre, de la estadística; y su sentido, de la química: la ley de Beer y Lambert, que predice que la absorbancia es proporcional a la concentración, al menos mientras la concentración sea baja. Cuando las tres cosas se entienden juntas, la calibración deja de ser una receta y se convierte en una herramienta que uno sabe cuándo usar y cuándo cuestionar.
+
+## Para leer más
+
+- J. N. Miller y J. C. Miller, *Estadística y quimiometría para química analítica*, 4.ª ed., Prentice Hall, 2002. El capítulo sobre calibración desarrolla todas las fórmulas de esta entrada.
+- International Council for Harmonisation, *Q2(R2): Validation of Analytical Procedures*, 2023.
+- F. J. Anscombe, «Graphs in statistical analysis», *The American Statistician* 27 (1973), 17–21. Cuatro conjuntos de datos con la misma recta y el mismo $R^2$, y gráficas completamente distintas.

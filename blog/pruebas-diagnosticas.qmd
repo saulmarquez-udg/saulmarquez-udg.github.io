@@ -1,0 +1,98 @@
+---
+title: "Un resultado positivo no significa estar enfermo"
+description: "Sensibilidad, especificidad y prevalencia: por qué una prueba muy buena puede dar más falsos positivos que verdaderos cuando la enfermedad es rara. El teorema de Bayes, con mil personas que se pueden contar."
+date: 2026-09-20
+categories: [QFB, Estadística]
+---
+
+Suponga que trabaja en un laboratorio clínico y procesa una prueba de tamizaje para una enfermedad que afecta a una de cada cien personas. La prueba es muy buena: detecta al $99\,\%$ de los enfermos y sólo da positivo en el $5\,\%$ de los sanos. Un paciente recibe un resultado positivo y le pregunta: ¿qué probabilidad hay de que de verdad esté enfermo?
+
+Muchas personas, incluidos muchos profesionales de la salud, responden algo cercano al $95\,\%$. La respuesta correcta es alrededor del $17\,\%$. Esta entrada explica por qué, y por qué ese número le importa a quien interpreta resultados de laboratorio.
+
+## Tres números que describen una prueba
+
+Una prueba diagnóstica se describe con dos números que dependen sólo de la prueba:
+
+- la **sensibilidad**, la probabilidad de que dé positivo en una persona enferma;
+- la **especificidad**, la probabilidad de que dé negativo en una persona sana.
+
+Pero lo que el paciente quiere saber es otra cosa: el **valor predictivo positivo**, la probabilidad de estar enfermo *dado* que la prueba dio positivo. Ese número no depende sólo de la prueba, sino también de la **prevalencia**, la proporción de personas enfermas en la población que se está examinando.
+
+## Contar en lugar de calcular
+
+La manera más clara de verlo es con personas concretas. Piense en $1000$ personas. Con una prevalencia de $1\,\%$, hay $10$ enfermas y $990$ sanas.
+
+- De las $10$ enfermas, la prueba detecta a casi todas: unas $10$ dan positivo.
+- De las $990$ sanas, el $5\,\%$ da positivo por error: unas $50$ personas.
+
+En total hay unos $60$ resultados positivos, y sólo $10$ de ellos corresponden a personas enfermas. La probabilidad de estar enfermo con un resultado positivo es $\frac{10}{60}\approx17\,\%$. La prueba es buena; lo que pasa es que hay muchísimas más personas sanas que enfermas, y un porcentaje pequeño de un número grande es más que casi todo un número pequeño.
+
+## Explore: mil personas
+
+Cada cuadro representa a una persona. Mueva los controles y observe cómo cambian los cuatro grupos y el valor predictivo positivo.
+
+```{=html}
+<div class="widget bayes">
+  <div class="controles">
+    <label class="larga"><span id="by-et-p">Prevalencia = 1 %</span><input id="by-p" type="range" min="0" max="100" step="1" value="37" aria-label="Prevalencia"></label>
+    <label class="larga"><span id="by-et-s">Sensibilidad = 99 %</span><input id="by-s" type="range" min="50" max="100" step="0.5" value="99" aria-label="Sensibilidad"></label>
+    <label class="larga"><span id="by-et-e">Especificidad = 95 %</span><input id="by-e" type="range" min="50" max="100" step="0.5" value="95" aria-label="Especificidad"></label>
+  </div>
+  <canvas id="by-lienzo" width="760" height="400" role="img" aria-label="Mil personas clasificadas según su estado y el resultado de la prueba"></canvas>
+  <p class="lectura" id="by-lectura" aria-live="polite"></p>
+</div>
+<style>.bayes canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var rp=document.getElementById('by-p'),rs=document.getElementById('by-s'),re=document.getElementById('by-e');
+  var ep=document.getElementById('by-et-p'),es=document.getElementById('by-et-s'),ee=document.getElementById('by-et-e');
+  var c=document.getElementById('by-lienzo'),cx=c.getContext('2d'),le=document.getElementById('by-lectura'),W=c.width,H=c.height;
+  var COL={vp:'#8c2d19',fn:'#e7b9a8',fp:'#c0801a',vn:'#e9e4da'};
+  function prev(){return 0.001*Math.pow(500,(+rp.value)/100);}
+  function pct(v){return (v*100<1?(v*100).toFixed(2):(v*100<10?(v*100).toFixed(1):(v*100).toFixed(0)))+' %';}
+  function dibujar(){
+    var p=prev(),s=(+rs.value)/100,e=(+re.value)/100;
+    ep.textContent='Prevalencia = '+pct(p);es.textContent='Sensibilidad = '+pct(s);ee.textContent='Especificidad = '+pct(e);
+    var enf=Math.round(1000*p),vp=Math.round(enf*s),fn=enf-vp,san=1000-enf,fp=Math.round(san*(1-e)),vn=san-fp;
+    var tipos=[];var k;for(k=0;k<vp;k++)tipos.push('vp');for(k=0;k<fn;k++)tipos.push('fn');for(k=0;k<fp;k++)tipos.push('fp');for(k=0;k<vn;k++)tipos.push('vn');
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);
+    var cols=50,lado=14,gap=1,x0=5,y0=8;
+    for(k=0;k<1000;k++){var i=k%cols,j=Math.floor(k/cols);cx.fillStyle=COL[tipos[k]];cx.fillRect(x0+i*(lado+gap),y0+j*(lado+gap),lado,lado);}
+    var ley=[['vp','Enfermos con resultado positivo',vp],['fn','Enfermos con resultado negativo',fn],['fp','Sanos con resultado positivo',fp],['vn','Sanos con resultado negativo',vn]];
+    cx.font='13px sans-serif';
+    ley.forEach(function(q,m){var xx=x0+(m%2)*380,yy=y0+20*(lado+gap)+18+Math.floor(m/2)*22;cx.fillStyle=COL[q[0]];cx.fillRect(xx,yy-11,14,14);cx.fillStyle='#333';cx.fillText(q[1]+': '+q[2],xx+20,yy+1);});
+    var vpp=p*s/(p*s+(1-p)*(1-e)),vpn=(1-p)*e/((1-p)*e+p*(1-s));
+    le.textContent='Resultados positivos: '+(vp+fp)+', de los cuales '+vp+' corresponden a personas enfermas. Valor predictivo positivo = '+pct(vpp)+': ésa es la probabilidad de estar enfermo con un resultado positivo. Valor predictivo negativo = '+pct(vpn)+'.';
+  }
+  [rp,rs,re].forEach(function(r){r.addEventListener('input',dibujar);});dibujar();
+})();
+</script>
+```
+
+Con los valores iniciales, los cuadros naranjas, los falsos positivos, son cinco veces más que los rojos oscuros. Si la prevalencia sube al $20\,\%$, por ejemplo porque la prueba se aplica sólo a pacientes con síntomas, el valor predictivo positivo pasa de $17\,\%$ a más de $80\,\%$, con la misma prueba. Y si la prevalencia baja al $0.1\,\%$, como en un tamizaje de toda la población para una enfermedad rara, casi todos los positivos son falsos.
+
+Mover la especificidad tiene un efecto mucho mayor que mover la sensibilidad cuando la enfermedad es rara: los falsos positivos salen del grupo grande, el de las personas sanas, y cada punto de especificidad se multiplica por ese grupo.
+
+## El teorema de Bayes
+
+El conteo anterior es el teorema de Bayes, escrito con personas en lugar de probabilidades. Si $E$ es el evento «la persona está enferma» y $+$ es «la prueba dio positivo», entonces
+$$P(E\mid +)=\frac{P(+\mid E)\,P(E)}{P(+\mid E)\,P(E)+P(+\mid \text{sano})\,P(\text{sano})}=\frac{s\,p}{s\,p+(1-e)(1-p)},$$
+donde $s$ es la sensibilidad, $e$ la especificidad y $p$ la prevalencia. Con $s=0.99$, $e=0.95$ y $p=0.01$:
+$$P(E\mid +)=\frac{0.0099}{0.0099+0.0495}\approx0.167.$$
+
+La fórmula muestra algo que el conteo sugiere: la prevalencia $p$ multiplica al numerador, y cuando $p$ es pequeño, el término $(1-e)(1-p)$ del denominador domina aunque $1-e$ sea pequeño.
+
+## Lo que significa en el laboratorio
+
+Esta cuenta tiene consecuencias prácticas que un químico farmacéutico biólogo encuentra todos los días.
+
+**Un tamizaje casi nunca es la última palabra.** Por eso las pruebas de tamizaje, que buscan no dejar escapar a ningún enfermo, se confirman con una segunda prueba más específica. La primera prueba aumenta la prevalencia del grupo que llega a la segunda: de $1\,\%$ en la población general a cerca de $17\,\%$ entre los positivos. Con esa prevalencia, la segunda prueba sí puede dar un resultado concluyente. Puede comprobarlo en el simulador: ponga la prevalencia cerca de $17\,\%$ y vea el nuevo valor predictivo.
+
+**El mismo resultado vale distinto según quién llega.** Una prueba positiva en un paciente con síntomas y antecedentes significa mucho más que la misma prueba en una persona sin síntomas que se hizo un chequeo de rutina. La diferencia no está en el reactivo, sino en la prevalencia del grupo.
+
+**La sensibilidad y la especificidad que reporta un fabricante no bastan para interpretar un resultado.** Hace falta saber, al menos de manera aproximada, a qué población pertenece el paciente.
+
+## Para leer más
+
+- G. Gigerenzer, *Calculated Risks: How to Know When Numbers Deceive You*, Simon & Schuster, 2002. Sobre cómo comunicar estas probabilidades con frecuencias naturales, como las mil personas de esta entrada.
+- D. G. Altman y J. M. Bland, «Diagnostic tests 2: predictive values», *BMJ* 309 (1994), 102.

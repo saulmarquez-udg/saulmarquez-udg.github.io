@@ -1,0 +1,27 @@
+---
+title: "Erratas y correcciones"
+subtitle: "Cómo reportar un error y qué se ha corregido"
+description: "Cómo reportar un error en las notas del sitio y el registro de las correcciones."
+---
+
+Las notas de este sitio se revisan con cuidado, pero un material de este tamaño siempre tiene errores: una fórmula con un signo cambiado, una solución que no corresponde al enunciado, una gráfica con un parámetro mal puesto. Le agradezco mucho que me los haga saber. Cada corrección mejora el material para el siguiente lector, y para los estudiantes de los siguientes semestres.
+
+## Cómo reportar un error
+
+Hay tres maneras, de la más rápida a la más formal.
+
+1. **Al final de cada nota**, en la sección de preguntas y comentarios, hay un enlace para reportar una errata de esa misma página.
+2. **Por correo**, a <saul.marquez@academicos.udg.mx>. Indique la nota, la frase o fórmula con el error y, si la tiene, la corrección.
+3. **En GitHub**, si tiene una cuenta, con el [formulario de erratas](https://github.com/saulmarquez-udg/saulmarquez-udg.github.io/issues/new?template=errata.yml). Los reportes quedan a la vista, lo que evita que dos personas reporten el mismo error.
+
+Si es usted mi estudiante y encuentra un error que afecte una tarea o un examen, dígamelo también en clase.
+
+## Correcciones registradas
+
+Aquí se anotan las correcciones de contenido: errores matemáticos, soluciones equivocadas y datos incorrectos. No se registran los cambios de redacción ni las ampliaciones.
+
+| Fecha | Nota | Corrección |
+|:--|:--|:--|
+| | | Aún no hay erratas registradas. |
+
+El historial completo de cambios del sitio, incluidas las ampliaciones, está en el [repositorio en GitHub](https://github.com/saulmarquez-udg/saulmarquez-udg.github.io/commits/main).

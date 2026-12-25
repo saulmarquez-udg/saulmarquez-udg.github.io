@@ -1,0 +1,58 @@
+---
+title: "Un cero de más"
+description: "Unidades, órdenes de magnitud y el hábito de preguntarse si un número es razonable. En una farmacia o en un laboratorio clínico, un error de un factor de diez no es un detalle de redacción."
+date: 2026-10-11
+categories: [QFB, Divulgación]
+---
+
+En clase de cálculo descuento puntos cuando una respuesta no tiene unidades, y cada semestre alguien protesta: «pero el número está bien». Esta entrada explica por qué insisto, y por qué creo que en una carrera como Químico Farmacéutico Biólogo esa insistencia es más que una manía de profesor.
+
+## Dos historias conocidas
+
+En septiembre de 1999, la sonda *Mars Climate Orbiter* de la NASA se perdió al llegar a Marte. La investigación encontró que un programa de tierra entregaba el impulso de los propulsores en libras-fuerza por segundo, y otro lo leía como si estuviera en newtons por segundo. La diferencia es un factor de $4.45$. La sonda entró demasiado baja en la atmósfera.
+
+En 1983, un Boeing 767 de Air Canada se quedó sin combustible a mitad de un vuelo, porque al cargarlo se había confundido la densidad en libras por litro con la densidad en kilogramos por litro. El avión llevaba menos de la mitad del combustible que la tripulación creía. Los pilotos lograron planear hasta una antigua base aérea en Gimli, Manitoba, y nadie murió.
+
+Las dos historias se cuentan con frecuencia porque tienen algo en común: nadie hizo mal una cuenta. Las operaciones eran correctas; lo que estaba mal era lo que significaban los números.
+
+## En la farmacia, el error típico es un factor de diez
+
+En medicina el error de unidades más frecuente no es entre sistemas de medida, sino de un orden de magnitud: confundir miligramos con microgramos, mover el punto decimal, agregar o perder un cero. Para muchos medicamentos, diez veces la dosis no es una dosis alta: es una intoxicación.
+
+Las instituciones dedicadas a la seguridad en el uso de medicamentos, como el Institute for Safe Medication Practices de los Estados Unidos, recomiendan reglas de escritura que parecen menores y que nacieron de errores reales:
+
+- **nunca escribir un cero después del punto decimal**: «$5.0$ mg» puede leerse como «$50$ mg» si el punto no se ve;
+- **siempre escribir el cero antes del punto**: «$.5$ mg» puede leerse como «$5$ mg», mientras que «$0.5$ mg» no se confunde;
+- **evitar la abreviatura µg**, que escrita a mano se confunde con mg, y escribir «mcg» o la palabra completa.
+
+Son reglas de notación, del mismo tipo que las que se discuten en una clase de matemáticas. La diferencia es que aquí un error de notación llega al paciente.
+
+## Las unidades son parte del número
+
+En física y en química se dice a veces que las unidades «acompañan» al número. Me parece más preciso decir que son parte de él. «$250$» no es una dosis; «$250$ mg» sí lo es, y «$250$ mg cada $8$ horas» es otra cosa que «$250$ mg al día».
+
+Las unidades además sirven para comprobar una cuenta. Si se calcula una concentración y el resultado sale en miligramos por hora, algo se hizo mal, aunque el número parezca razonable. Este **análisis dimensional** es la verificación más barata que existe: no requiere repetir la cuenta, sólo mirar lo que se obtuvo.
+
+En el curso lo usamos todo el tiempo. Si la concentración de un fármaco es $C(t)$, en mg/L, y el tiempo se mide en horas, la derivada $C'(t)$ tiene unidades de mg/L por hora: dice qué tan rápido cambia la concentración. La integral $\int_0^{24}C(t)\,dt$ tiene unidades de mg·h/L: no es una concentración, sino una exposición acumulada, el AUC. Quien tiene presentes las unidades no confunde estas tres cantidades, aunque las tres salgan de la misma curva.
+
+## El hábito de estimar
+
+La otra protección es más sencilla y, creo, más valiosa: preguntarse **si el número tiene un tamaño razonable** antes de usarlo. Un adulto tiene unos cinco litros de sangre. Una tableta común contiene de unos cuantos miligramos a un gramo de principio activo. Una concentración plasmática de un fármaco suele medirse en miligramos o microgramos por litro, no en gramos. Con esos tres datos se puede detectar, en segundos, un resultado que está mil veces fuera de lugar.
+
+Los físicos llaman a esto **problemas de Fermi**, por Enrico Fermi, que era famoso por estimar con sorprendente precisión cantidades que parecían imposibles de calcular, con pocos datos y mucho sentido común. Estimar no sustituye al cálculo; lo vigila. Quien estima primero y calcula después tiene dos respuestas que deben coincidir, y cuando no coinciden sabe que tiene que revisar.
+
+## Lo que le pido en el curso
+
+Por eso, en las tareas y en los exámenes le voy a pedir tres cosas que a veces parecen formalidades:
+
+1. que escriba las unidades en cada resultado, y también en los pasos intermedios cuando ayuden a seguir la cuenta;
+2. que antes de dar por buena una respuesta se pregunte si su tamaño tiene sentido;
+3. que cuando use una calculadora o un programa, sepa de antemano más o menos qué número espera.
+
+Ninguna de las tres es difícil. Las tres son hábitos, y los hábitos se forman con la repetición. Me gustaría que, cuando dentro de unos años revise una receta o un reporte de laboratorio, esa pregunta, «¿tiene sentido este número?», le salga sola.
+
+## Para leer más
+
+- Mars Climate Orbiter Mishap Investigation Board, *Phase I Report*, NASA, noviembre de 1999.
+- Institute for Safe Medication Practices, *List of Error-Prone Abbreviations, Symbols, and Dose Designations*.
+- L. Weinstein y J. A. Adam, *Guesstimation: Solving the World's Problems on the Back of a Cocktail Napkin*, Princeton University Press, 2008. Una colección de problemas de estimación.

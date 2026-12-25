@@ -35,11 +35,9 @@ Con $\beta_1=10$ y $\beta_2=6$ (valores hipotéticos), mueva $\beta_{12}$ y obse
 
 En el punto medio $t=\frac12$, la respuesta es $\frac{\beta_1+\beta_2}2+\frac{\beta_{12}}4$. Por eso el diseño de la figura, con los tres vértices y los tres puntos medios, tiene exactamente los seis puntos necesarios para estimar los seis coeficientes; el centroide sirve para comprobar si el modelo es adecuado.
 
-::: {.desplegable titulo="Un cálculo: de las mediciones a la interacción"}
-Si la mezcla mitad y mitad de los componentes $1$ y $2$ da $y=9.5$, con $\beta_1=10$ y $\beta_2=6$, entonces
+**Un cálculo.** Si la mezcla mitad y mitad de los componentes $1$ y $2$ da $y=9.5$, con $\beta_1=10$ y $\beta_2=6$, entonces
 $$\beta_{12}=4\left(9.5-\frac{10+6}2\right)=6>0:$$
 la mezcla rinde $1.5$ unidades más que el promedio de los componentes puros, una sinergia.
-:::
 
 ## Cuando la respuesta se mide en el tiempo
 

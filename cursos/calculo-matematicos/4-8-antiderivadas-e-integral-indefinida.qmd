@@ -30,6 +30,40 @@ Por el Teorema [A](4-6-el-primer-teorema-fundamental-del-calculo.qmd#r-teo-A)(3
         \end{cases}$$ cumple $F'(x)=\frac1x$ para todo $x\neq0$, y no es de la forma $\ln|x|+C$. La fórmula $\int\frac{dx}{x}=\ln|x|+C$ debe entenderse en cada intervalo por separado (compare con $\arctan x+\arctan\frac1x$ en la Semana 9).
 :::
 
+
+## Explore: la familia de antiderivadas
+
+Los segmentos cortos marcan, en cada punto $(x,y)$ del plano, la pendiente $x^2-1$. Una antiderivada de $f(x)=x^2-1$ es una curva que sigue esos segmentos en todas partes. Mueva $C$: todas las curvas $\frac{x^3}3-x+C$ son traslaciones verticales de una sola, y por cada punto del plano pasa exactamente una. Fijar un valor $F(x_0)=y_0$ equivale a escoger la curva.
+
+::: {.grafica f="x^3/3-x+C" campo="x^2-1" controles="C: -3, 0, 3, 0.05" etiquetas="C: Constante, C" x="-3,3" y="-4,4" ejes="x, y"}
+:::
+
+## Ejercicios
+
+1.  Encuentre la función $F$ en $(0,\infty)$ con $F'(x)=3x^2-\frac2x$ y $F(1)=0$.
+
+    ::: {.desplegable titulo="Solución"}
+    Las antiderivadas en $(0,\infty)$ son $x^3-2\ln x+C$. La condición $F(1)=1+C=0$ da $C=-1$: $F(x)=x^3-2\ln x-1$.
+    :::
+
+2.  Calcule $\displaystyle\int\frac{(x^2+1)^2}{x^2}\,dx$ e indique en qué intervalos vale el resultado.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac{(x^2+1)^2}{x^2}=x^2+2+\frac1{x^2}$, así que la integral es $\frac{x^3}3+2x-\frac1x+C$, en cada uno de los intervalos $(-\infty,0)$ y $(0,\infty)$ por separado.
+    :::
+
+3.  Compruebe, derivando, que $\displaystyle\int\ln x\,dx=x\ln x-x+C$ en $(0,\infty)$.
+
+    ::: {.desplegable titulo="Solución"}
+    $\frac d{dx}(x\ln x-x)=\ln x+x\cdot\frac1x-1=\ln x$. En la Semana 14 se obtiene esta fórmula con la integración por partes.
+    :::
+
+4.  Encuentre todas las antiderivadas de $f(x)=|x|$ en $\mathbb R$.
+
+    ::: {.desplegable titulo="Solución"}
+    Sea $F(x)=\frac12x|x|$. Para $x>0$, $F(x)=\frac{x^2}2$ y $F'(x)=x$; para $x<0$, $F(x)=-\frac{x^2}2$ y $F'(x)=-x$; en $0$, $\frac{F(h)-F(0)}h=\frac{|h|}2\to0$. Así $F'=|x|$ en todo $\mathbb R$ y, como $\mathbb R$ es un intervalo, las antiderivadas son $\frac12x|x|+C$.
+    :::
+
 ::: {.pasos}
 [Anterior: 4.7. El Segundo Teorema Fundamental del Cálculo](4-7-el-segundo-teorema-fundamental-del-calculo.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}

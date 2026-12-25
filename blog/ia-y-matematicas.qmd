@@ -30,10 +30,10 @@ Hay una manera precisa de decir lo que puede salir mal: **sin una formación só
 Un ejemplo pequeño, del tipo de argumento que suena perfecto. Se quiere calcular
 $$\lim_{n\to\infty}\int_0^1 n^2x\,e^{-nx}\,dx.$$
 
-::: {.desplegable titulo="Un argumento convincente"}
 Para cada $x\in(0,1]$ fijo, la exponencial domina a la potencia y $n^2xe^{-nx}\to0$; en $x=0$ la función vale $0$ siempre. Así que el integrando tiende a cero en todo el intervalo y, por lo tanto,
 $$\lim_{n\to\infty}\int_0^1n^2xe^{-nx}\,dx=\int_0^1 0\,dx=0.$$
-:::
+
+Antes de seguir, le propongo buscar el error. El argumento parece impecable, pero la conclusión es falsa.
 
 ::: {.desplegable titulo="Lo que en realidad pasa"}
 Con la sustitución $u=nx$,
@@ -49,7 +49,7 @@ Mi respuesta a la pregunta de los estudiantes es, entonces, que **sí vale la pe
 
 Para mis estudiantes, eso se traduce en algunas sugerencias concretas:
 
-1. **Primero intente usted.** La solución de un ejercicio sirve poco si no se pasó antes por el esfuerzo de buscarla. Por eso en estas notas las soluciones están ocultas.
+1. **Primero intente usted.** La solución de un ejercicio sirve poco si no se pasó antes por el esfuerzo de buscarla. Por eso, en las notas de mis cursos, las soluciones están ocultas.
 2. **Pida explicaciones, no respuestas.** Pregunte por qué, pida otro ejemplo, pida que le muestren dónde se usa cada hipótesis.
 3. **Verifique siempre.** Derive el resultado de una integral, sustituya la solución en la ecuación, pruebe un caso particular, haga una gráfica. Las gráficas interactivas de este sitio están pensadas justamente para eso.
 4. **Busque el contraejemplo.** Si una afirmación es demasiado general, intente romperla. Es la mejor manera de entender sus límites.

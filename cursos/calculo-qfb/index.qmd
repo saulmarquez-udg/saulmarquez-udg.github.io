@@ -1,4 +1,5 @@
 ---
+preguntas: false
 title: "Cálculo para QFB"
 subtitle: "Cálculo diferencial e integral, CUCEI, Universidad de Guadalajara"
 aliases:

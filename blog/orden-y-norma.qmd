@@ -90,25 +90,3 @@ Es decreciente y, en cada coordenada, termina siendo $0$: su ínfimo es la suces
 Aunque las dos convergencias no coinciden, no son independientes. Un resultado clásico dice que, en un retículo de Banach, **toda sucesión que converge en norma tiene una subsucesión que converge en el orden** al mismo límite. En la máquina de escribir basta quedarse con los primeros bloques de cada barrido, $\chi_{[0,2^{-j}]}$: esa subsucesión tiende a $0$ en todo punto $x>0$ y está dominada por la función constante $1$.
 
 La pregunta natural es en qué espacios las dos convergencias son, de hecho, la misma. En $\mathbb R^n$ lo son. En los ejemplos anteriores, no. Los espacios con esa propiedad se llaman **espacios OS**, y caracterizarlos en términos de cómo se relacionan la norma y el orden fue el tema de mi tesis de maestría y de un artículo de exposición en las *Memorias* de la Sociedad Matemática Mexicana. El siguiente paso fue estudiar estas convergencias en los espacios de funciones Bochner integrables, cuyos valores viven a su vez en un espacio de Banach; las referencias están en [Actividad académica](../actividad.qmd).
-
-## Para practicar
-
-1. En $C[0,1]$, calcule $f\vee g$ y $f\wedge g$ para $f(x)=x$ y $g(x)=1-x$.
-
-   ::: {.desplegable titulo="Solución"}
-   Las rectas se cortan en $x=\frac12$. Entonces $f\vee g$ vale $1-x$ en $\left[0,\frac12\right]$ y $x$ en $\left[\frac12,1\right]$, es decir, $f\vee g=\frac12+\left|x-\frac12\right|$. Del mismo modo, $f\wedge g=\frac12-\left|x-\frac12\right|$. Observe que $f\vee g+f\wedge g=f+g$, una identidad que vale en todo retículo.
-   :::
-
-2. Demuestre que en todo retículo vectorial $f=f^+-f^-$ y $|f|=f^++f^-$, donde $f^+=f\vee0$ y $f^-=(-f)\vee0$.
-
-   ::: {.desplegable titulo="Solución"}
-   Con la identidad $f\vee g+f\wedge g=f+g$ del ejercicio anterior, tomando $g=0$, se obtiene $f^++f\wedge0=f$. Como $f\wedge0=-\big((-f)\vee0\big)=-f^-$, resulta $f=f^+-f^-$.
-
-   Para el valor absoluto, sumar $-f$ preserva el orden y, por lo tanto, los supremos: $f\vee(-f)=\big(2f\vee0\big)-f$. Además $2f\vee0=2(f\vee0)=2f^+$, porque multiplicar por un número positivo también preserva el orden. Así, $|f|=2f^+-f=2f^+-(f^+-f^-)=f^++f^-$.
-   :::
-
-3. En la máquina de escribir, ¿en qué punto $x_0$ se anota el primer $1$ del barrido $j=3$? ¿Cuántos términos tiene ese barrido?
-
-   ::: {.desplegable titulo="Solución"}
-   El barrido $j=3$ corresponde a $n=8,\dots,15$: ocho bloques de anchura $\frac18$. El punto $x_0$ cae en el bloque $k=\lfloor8x_0\rfloor$ (y en dos bloques si $8x_0$ es entero), es decir, en el término $n=8+\lfloor8x_0\rfloor$.
-   :::

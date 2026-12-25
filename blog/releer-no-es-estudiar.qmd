@@ -1,0 +1,54 @@
+---
+title: "Releer no es estudiar"
+description: "Lo que la investigación sobre el aprendizaje dice de las técnicas de estudio más comunes, y cómo aplicarlo a un curso de cálculo. Una entrada para mis estudiantes, escrita al empezar el semestre."
+date: 2026-08-23
+categories: [QFB, Docencia]
+---
+
+Antes de cada examen veo la misma escena: estudiantes con las notas del curso subrayadas en tres colores, leyéndolas por cuarta vez. Lo hacen con disciplina y con buena intención, y muchas veces el resultado los decepciona. «Lo había estudiado mucho», me dicen después, y les creo. El problema no es cuánto estudiaron, sino cómo.
+
+Esta entrada reúne lo que la investigación en psicología del aprendizaje ha encontrado sobre las técnicas de estudio, y cómo se traduce a un curso como el de cálculo. No hay trucos: hay algunas ideas sencillas, bien comprobadas, que contradicen la intuición.
+
+## La ilusión de la fluidez
+
+Releer se siente bien. La segunda y la tercera vez, el texto se lee con facilidad, las fórmulas parecen conocidas y uno tiene la impresión de dominar el tema. Esa impresión es engañosa. Reconocer algo cuando se tiene enfrente es mucho más fácil que producirlo sin ayuda, y un examen pide lo segundo.
+
+Los psicólogos llaman a este fenómeno la **ilusión de la fluidez**: confundimos la facilidad con la que procesamos un material con lo bien que lo hemos aprendido. En una revisión muy citada de 2013, John Dunlosky y sus colegas evaluaron diez técnicas de estudio comunes según la evidencia disponible. Releer y subrayar quedaron entre las de **baja utilidad**: no hacen daño, pero rinden poco para el tiempo que consumen.
+
+## Lo que sí funciona
+
+En la misma revisión, dos técnicas obtuvieron la calificación más alta.
+
+**Ponerse a prueba.** Intentar recordar o resolver algo sin mirar la solución es, en sí mismo, una forma muy eficaz de aprender. No es sólo una manera de medir lo que uno sabe: el esfuerzo de recuperar la información la fija mejor que volver a leerla. En un experimento clásico de Henry Roediger y Jeffrey Karpicke, de 2006, los estudiantes que leyeron un texto una vez y luego trataron de recordarlo lo retuvieron mejor una semana después que quienes lo leyeron varias veces, aunque estos últimos se sentían más seguros.
+
+**Espaciar el estudio.** Repartir las horas de estudio en varios días produce un aprendizaje más duradero que concentrarlas en una sola sesión larga, aun con el mismo tiempo total. Estudiar la noche anterior al examen puede servir para el examen, pero lo aprendido se olvida pronto, y en cálculo cada tema se apoya en los anteriores.
+
+Una tercera técnica tiene buena evidencia en matemáticas en particular: **intercalar** tipos de problemas. Si se practican veinte derivadas con la regla de la cadena seguidas, el estudiante sabe de antemano qué regla usar y nunca practica la decisión más difícil, que es reconocer qué herramienta pide cada problema. Mezclar problemas de distintos temas es más incómodo y, en la práctica, parece dar peores resultados mientras se estudia; sin embargo, en los exámenes posteriores da mejores.
+
+## Por qué cuesta trabajo
+
+Las tres técnicas tienen algo en común: se sienten más difíciles que releer. Uno se equivoca más, avanza más despacio y tiene la sensación de no saber. El investigador Robert Bjork llamó a esto **dificultades deseables**: un esfuerzo que, lejos de ser una señal de que el estudio va mal, es precisamente lo que produce el aprendizaje.
+
+Ésta es, creo, la idea más útil de toda la entrada. Si al estudiar todo se siente fácil, probablemente está repasando lo que ya sabe. Si cuesta trabajo, si se equivoca y tiene que volver a intentarlo, probablemente está aprendiendo.
+
+## Cómo aplicarlo a este curso
+
+Las notas del curso están organizadas pensando en estas ideas, y le sugiero usarlas así.
+
+1. **Las soluciones están ocultas a propósito.** Intente cada ejercicio antes de abrir la solución. Si no sale, escriba hasta dónde llegó y qué le falta. Abrir la solución después de un intento serio enseña mucho más que leerla desde el principio.
+2. **Explique sin mirar.** Al terminar una nota, cierre la página y escriba en una hoja las ideas principales, con un ejemplo. Después compare. Lo que no pudo escribir es lo que hay que repasar.
+3. **Estudie un poco cada semana.** Treinta minutos tres veces por semana rinden más que tres horas el domingo. Antes de empezar un tema nuevo, resuelva uno o dos ejercicios de los temas anteriores.
+4. **Mezcle los problemas al repasar.** Para preparar un examen, tome ejercicios de varias notas, revuélvalos y resuélvalos sin saber de qué sección viene cada uno.
+5. **Use las gráficas para predecir.** Antes de mover un control, prediga qué va a pasar con la curva. Después compruebe. Una predicción fallida es una oportunidad de aprender algo.
+
+Sobre las herramientas de inteligencia artificial vale lo mismo: pueden ser muy útiles para revisar un intento propio, pedir otra explicación o generar problemas parecidos, pero si las usa para obtener la respuesta antes de intentarlo, se queda con la ilusión de la fluidez y sin el aprendizaje. En la página sobre [la inteligencia artificial en mis cursos](../ia-en-los-cursos.qmd) explico con más detalle cómo me gustaría que la usara.
+
+## Una última observación
+
+Nada de esto es exclusivo de las matemáticas. Lo que aprenda sobre cómo estudiar le va a servir en bioquímica, en farmacología y en cualquier materia de la carrera, y también después, cuando tenga que actualizarse en un campo que cambia todo el tiempo. Aprender a aprender es quizá lo más duradero que se lleva uno de la universidad.
+
+## Para leer más
+
+- J. Dunlosky, K. A. Rawson, E. J. Marsh, M. J. Nathan y D. T. Willingham, «Improving students' learning with effective learning techniques», *Psychological Science in the Public Interest* 14 (2013), 4–58.
+- H. L. Roediger y J. D. Karpicke, «Test-enhanced learning: taking memory tests improves long-term retention», *Psychological Science* 17 (2006), 249–255.
+- P. C. Brown, H. L. Roediger y M. A. McDaniel, *Make It Stick: The Science of Successful Learning*, Harvard University Press, 2014. Una introducción accesible a todas estas ideas.

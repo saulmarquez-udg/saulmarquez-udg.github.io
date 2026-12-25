@@ -1,4 +1,5 @@
 ---
+preguntas: false
 title: "Introducción Analítica a las Geometrías I"
 subtitle: "Licenciatura en Matemáticas, CUCEI, Universidad de Guadalajara"
 toc: false

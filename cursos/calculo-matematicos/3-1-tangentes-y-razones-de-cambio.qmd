@@ -38,6 +38,37 @@ Si $s(t)$ es la posición, en el instante $t$, de un objeto que se mueve sobre u
 
 En la siguiente entrada ese límite recibe un nombre, la derivada, y lo calculamos para las funciones más sencillas directamente con la definición.
 
+## Ejercicios
+
+1.  Calcule la pendiente de la recta tangente a $y=x^3$ en $x_0=2$ como límite de las pendientes de las secantes, y escriba la ecuación de la tangente.
+
+    ::: {.desplegable titulo="Solución"}
+    Para $x\neq2$,
+    $$\frac{x^3-8}{x-2}=x^2+2x+4\xrightarrow[x\to2]{}12.$$
+    La tangente pasa por $(2,8)$ con pendiente $12$: $y=8+12(x-2)=12x-16$.
+    :::
+
+2.  Una piedra se deja caer y, a los $t$ segundos, ha recorrido $s(t)=4.9t^2$ metros. Calcule la velocidad promedio entre $t=2$ y $t=2+h$, y la velocidad instantánea en $t=2$.
+
+    ::: {.desplegable titulo="Solución"}
+    $$\frac{s(2+h)-s(2)}h=\frac{4.9(4+4h+h^2)-19.6}h=19.6+4.9h.$$
+    Cuando $h\to0$, la velocidad promedio tiende a $19.6$ m/s, que es la velocidad instantánea en $t=2$.
+    :::
+
+3.  Muestre que la gráfica de $f(x)=|x|$ no tiene recta tangente en el origen.
+
+    ::: {.desplegable titulo="Solución"}
+    La pendiente de la secante por $(0,0)$ y $(x,|x|)$ es $\frac{|x|}x$, que vale $1$ si $x>0$ y $-1$ si $x<0$. Las secantes por la derecha son siempre la recta $y=x$ y las secantes por la izquierda son siempre $y=-x$: no hay una posición límite común, así que no hay recta tangente.
+    :::
+
+4.  Demuestre que la recta tangente a la hipérbola $y=\frac1x$ en el punto de abscisa $a>0$ forma con los ejes un triángulo de área $2$, cualquiera que sea $a$.
+
+    ::: {.desplegable titulo="Solución"}
+    La pendiente de la secante es
+    $$\frac{\frac1x-\frac1a}{x-a}=\frac{a-x}{ax(x-a)}=-\frac1{ax}\xrightarrow[x\to a]{}-\frac1{a^2}.$$
+    La tangente es $y=\frac1a-\frac{x-a}{a^2}=\frac2a-\frac x{a^2}$, que corta a los ejes en $(2a,0)$ y $\left(0,\frac2a\right)$. El área del triángulo es $\frac12\cdot2a\cdot\frac2a=2$.
+    :::
+
 ::: {.pasos}
 [Anterior: 2.12. Guía de repaso para el primer examen parcial](2-12-guia-de-repaso-para-el-primer-examen-parcial.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}

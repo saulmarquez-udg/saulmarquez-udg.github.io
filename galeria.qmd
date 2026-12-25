@@ -1,0 +1,168 @@
+---
+title: "Galería de gráficas interactivas"
+subtitle: "Todas las exploraciones del sitio, en un solo lugar"
+description: "Las gráficas y construcciones interactivas de los cursos y del blog: seis para probar aquí mismo y el índice completo, nota por nota."
+toc: true
+---
+
+Las notas de este sitio tienen más de doscientas gráficas y construcciones que se pueden mover. Cada una está pensada para mostrar algo que una figura estática no puede: cómo cambia una curva cuando cambia un parámetro, qué pasa en el límite, qué se conserva al transformar una figura. Esta página reúne seis para probar aquí mismo y, después, el índice completo, nota por nota.
+
+## Seis para empezar
+
+### De la secante a la tangente
+
+Al acortar la distancia $h$, la recta secante gira hasta coincidir con la tangente. Es la definición de derivada, puesta en movimiento. Viene de [«3.1. Rectas tangentes y razones de cambio»](cursos/calculo-matematicos/3-1-tangentes-y-razones-de-cambio.qmd).
+
+::: {.grafica f="0.5*x^2" secante="1, h" animar="h: 2, 0.01, 7" controles="h: 0.01, 1.8, 2, 0.01" etiquetas="h: Distancia h = x − x₀" x="-1,3.6" y="-1,5" ejes="x, y"}
+:::
+
+### Dosis repetidas de un medicamento
+
+Cada dosis se suma a lo que queda de las anteriores. Cambie la dosis y el intervalo para mantener la concentración dentro de la ventana terapéutica. Viene de [«1.1. ¿Cada cuánto debe tomar el paciente su medicamento?»](cursos/calculo-qfb/problema-1-teofilina.qmd).
+
+::: {.grafica f="25*(exp(-0.1*x)-exp(-1.2*x))" dosis="P, D, T" controles="P: 0, 1, 2, 0.05; D: 0, 1, 2, 0.05; T: 4, 8, 24, 1" etiquetas="P: Primera dosis, P; D: Dosis siguientes, D; T: Intervalo en horas, T" x="-9,74" y="-3,40" franja="10,20" desde="0" hasta="72" unidades="h, mg/L" ejes="t (h), C (mg/L)"}
+:::
+
+### Sumas inferiores y superiores
+
+Los rectángulos por defecto y por exceso encierran al área bajo la curva, y la diferencia entre ellos desaparece al refinar la partición. Viene de [«4.2. Sumas superiores e inferiores»](cursos/calculo-matematicos/4-2-sumas-superiores-e-inferiores.qmd).
+
+::: {.grafica f="x^2" riemann="n, 0, 2, lower+upper" controles="n: 1, 4, 60, 1" etiquetas="n: Número de subintervalos, n" x="-0.3,2.3" y="-0.4,4.5" ejes="x, y"}
+:::
+
+### El campo de una ecuación diferencial
+
+Cada segmento marca la pendiente que exige la ecuación logística en ese punto. Las soluciones son las curvas que siguen el campo. Viene de [«5.2. Ecuaciones diferenciales: conceptos básicos»](cursos/calculo-qfb/u5-conceptos.qmd).
+
+::: {.grafica f="10/(1+(10-N)/N*exp(-0.5*x))" campo="0.5*y*(1-y/10)" controles="N: 0.2, 1, 16, 0.1" etiquetas="N: Población inicial, N₀" x="-0.5,20" y="-1,17" desde="0" ejes="t (h), N (miles)"}
+:::
+
+### El método del jardinero
+
+La elipse es el lugar de los puntos cuya suma de distancias a dos focos es constante. Arrastre los focos y el punto. Viene de [«2.2. La elipse y la hipérbola»](cursos/geometria-analitica/2-2-elipse-e-hiperbola.qmd).
+
+```{=html}
+<div class="widget escena" data-x="-6,6" data-y="-4,4" data-descripcion="Elipse trazada con dos focos y una cuerda de longitud fija">
+<script type="text/plain" class="guion">
+var F1 = punto(2.5, 0, 'p', { fillColor: colores.fijo, strokeColor: colores.fijo }), F2 = punto(-2.5, 0, 'q', { fillColor: colores.fijo, strokeColor: colores.fijo });
+var A = deslizador('a', 'Semieje mayor, a', 1, 4, 5.5, 0.05);
+function c() { return Math.hypot(F1.X() - F2.X(), F1.Y() - F2.Y()) / 2; }
+function cen() { return [(F1.X() + F2.X()) / 2, (F1.Y() + F2.Y()) / 2]; }
+function ang() { return Math.atan2(F1.Y() - F2.Y(), F1.X() - F2.X()); }
+function bb() { var a = A.Value(); return a > c() ? Math.sqrt(a * a - c() * c()) : 0; }
+function pt(s) { var a = A.Value(), k = cen(), t = ang(); var X0 = a * Math.cos(s), Y0 = bb() * Math.sin(s); return [k[0] + X0 * Math.cos(t) - Y0 * Math.sin(t), k[1] + X0 * Math.sin(t) + Y0 * Math.cos(t)]; }
+var E = curva(function (s) { return pt(s)[0]; }, function (s) { return pt(s)[1]; }, 0, 2 * Math.PI);
+var Sx = b.create('glider', [pt(1)[0], pt(1)[1], E], { name: 'x', size: 4, fillColor: colores.linea2, strokeColor: colores.linea2, label: { offset: [8, 8], fontSize: 15 } });
+segmento(Sx, F1, { strokeColor: colores.linea2, strokeWidth: 1.5 }); segmento(Sx, F2, { strokeColor: colores.linea2, strokeWidth: 1.5 });
+lectura(function () { var d1 = Math.hypot(Sx.X() - F1.X(), Sx.Y() - F1.Y()), d2 = Math.hypot(Sx.X() - F2.X(), Sx.Y() - F2.Y()); return A.Value() <= c() ? 'La cuerda es demasiado corta: 2a debe ser mayor que la distancia entre los focos, ' + num(2 * c()) + '.' : 'd(x, p) = ' + num(d1) + ',  d(x, q) = ' + num(d2) + ',  suma = ' + num(d1 + d2) + ' = 2a.  Semiejes: a = ' + num(A.Value()) + ', b = ' + num(bb()) + ';  c = ' + num(c()) + '.'; });
+</script>
+</div>
+```
+
+### Las nueve cónicas como una familia
+
+Un solo parámetro recorre las cónicas canónicas, con sus casos degenerados. Viene de [«4.1. ¿Qué es clasificar? Triángulos y cónicas canónicas»](cursos/geometria-analitica/4-1-que-es-clasificar.qmd).
+
+::: {.grafica implicita="(1-s)*(A*x^2+B*y^2+C)+s*(x^2+D*y+C)" controles="s: 0, 0, 1, 1; A: -1, 1, 1, 1; B: -1, 1, 1, 1; C: -1, -1, 1, 1; D: -1, 0, 1, 1" etiquetas="s: Forma con término lineal (0 no, 1 sí), s; A: α; B: β; C: γ; D: δ" x="-3,3" y="-3,3" ejes="x, y"}
+:::
+
+## Índice completo
+
+Cada nota aparece con los nombres de sus exploraciones.
+
+### Teoría del Cálculo I
+
+- [2.4. Álgebra de límites y teorema del sándwich](cursos/calculo-matematicos/2-4-algebra-de-limites-y-teorema-del-sandwich.qmd): El teorema del sándwich.
+- [3.1. Rectas tangentes y razones de cambio](cursos/calculo-matematicos/3-1-tangentes-y-razones-de-cambio.qmd): La figura.
+- [3.3. Derivadas laterales](cursos/calculo-matematicos/3-3-derivadas-laterales.qmd): El empalme.
+- [3.12. Los teoremas de Rolle y del valor medio](cursos/calculo-matematicos/3-12-los-teoremas-de-rolle-y-del-valor-medio.qmd): El teorema.
+- [3.16. Convexidad](cursos/calculo-matematicos/3-16-convexidad.qmd): La tangente y la convexidad.
+- [4.2. Sumas superiores e inferiores](cursos/calculo-matematicos/4-2-sumas-superiores-e-inferiores.qmd): Sumas inferiores y superiores.
+- [4.6. El Primer Teorema Fundamental del Cálculo](cursos/calculo-matematicos/4-6-el-primer-teorema-fundamental-del-calculo.qmd): La función integral.
+- [4.8. Antiderivadas e integral indefinida](cursos/calculo-matematicos/4-8-antiderivadas-e-integral-indefinida.qmd): La familia de antiderivadas.
+- [4.9. Derivadas de integrales con límites variables](cursos/calculo-matematicos/4-9-derivadas-de-integrales-con-limites-variables.qmd): El ejemplo.
+
+### Cálculo para QFB
+
+- [1.1. ¿Cada cuánto debe tomar el paciente su medicamento?](cursos/calculo-qfb/problema-1-teofilina.qmd): Una sola dosis; Dosis repetidas.
+- [1.2. El concepto de función](cursos/calculo-qfb/u1-funcion.qmd): La tabla y la fórmula; Ejemplo resuelto: de la descripción verbal a la fórmula; De la secante a la tangente; Las secantes de la prueba de disolución.
+- [1.3. Dominio y rango](cursos/calculo-qfb/u1-dominio.qmd): El signo de un producto; Ejemplo resuelto: una desigualdad racional; La ventana terapéutica; Ejemplo resuelto: varias restricciones; Ejemplo resuelto: el rango de una función racional; Saturación de una enzima; Aplicación: ¿cuántas tabletas hay que inspeccionar?.
+- [1.4. Propiedades de las gráficas](cursos/calculo-qfb/u1-propiedades.qmd): Simetría de un polinomio; La regla 68–95–99.7; El máximo de la curva; Aplicación: tolerancia del contenido de una tableta; Ejemplo resuelto: una infusión por etapas; Aplicación: la curva de calentamiento del agua.
+- [1.5. Transformaciones de funciones](cursos/calculo-qfb/transformaciones.qmd): Las cuatro transformaciones a la vez; Forma de vértice; Transformaciones con unidades: la dosis retrasada; Aplicación: el enfriamiento de una muestra; Una normal cualquiera.
+- [1.6. Operaciones, composición e inversas](cursos/calculo-qfb/u1-composicion.qmd): La composición completa; El reflejo en la recta y = x; Aplicación: ¿cuándo alcanza el cultivo cierta densidad?; Ejemplo resuelto.
+- [1.7. Funciones algebraicas](cursos/calculo-qfb/u1-algebraicas.qmd): Ajuste una recta a dos datos; Ejemplo resuelto: la ley de Charles y el cero absoluto; La media como vértice; Un polinomio a partir de sus raíces; Ejemplo resuelto: asíntotas de una función racional; Saturación; El exponente de una potencia.
+- [1.8. Exponenciales y logaritmos](cursos/calculo-qfb/u1-exponenciales.qmd): La familia exponencial; El crecimiento por pasos se acerca a $e^t$; Ajuste con dos muestras; Transmitancia y absorbancia; La recta en escala logarítmica.
+- [1.9. Funciones trigonométricas e hiperbólicas](cursos/calculo-qfb/u1-trigonometricas.qmd): Los cuatro parámetros de una sinusoide; El arcoseno como reflejo; Aplicación: el refractómetro y el ángulo crítico; Las tres funciones hiperbólicas; La fracción ionizada.
+- [1.10. Modelos matemáticos: logístico, Gompertz, Hill y linealización](cursos/calculo-qfb/u1-modelos.qmd): Logística contra Gompertz; ¿Qué modelo describe estos datos?; La curva dosis–respuesta; Lineweaver–Burk con datos.
+- [2.1. ¿A dónde llega la concentración, y con qué rapidez sube?](cursos/calculo-qfb/problema-2-lidocaina.qmd): El estado estacionario; La rapidez en un instante.
+- [2.2. Interpretación geométrica del límite, definición intuitiva y límites laterales](cursos/calculo-qfb/nota-1-limites.qmd): La velocidad promedio se acerca a la inicial; El hueco no importa; ¿Coinciden los dos lados?; Límites que no existen.
+- [2.3. Leyes de los límites y formas indeterminadas](cursos/calculo-qfb/u2-leyes.qmd): Aplicación: el gas ideal como límite; Un emparedado; El patrón sen(ku)/u; Aplicación: dispersión de rayos X a ángulo pequeño; Las secantes giran hasta la tangente; Aplicación: la pendiente inicial de la curva de Michaelis–Menten.
+- [2.4. Límites infinitos, límites al infinito y asíntotas](cursos/calculo-qfb/u2-infinito.qmd): Ejemplo resuelto: ¿asíntota o hueco?; Aplicación: ¿cuánto tarda en completarse una reacción?; Aplicación: el potencial de Lennard–Jones; Los tres casos; Funciones con radicales; El estado estacionario; Aplicación: ¿por qué se repiten las mediciones?; ¿Quién gana a largo plazo?; El número e como límite.
+- [2.5. Continuidad y el teorema del valor intermedio](cursos/calculo-qfb/u2-continuidad.qmd): Pegar dos tramos; Bisección a mano; La bisección, paso a paso; La curva de titulación.
+- [2.6. La definición formal de límite y las sucesiones](cursos/calculo-qfb/u2-dosis.qmd): El desafío épsilon–delta; Hacia el estado estacionario; Los lavados en escala logarítmica.
+- [3.1. La derivada como rapidez de cambio](cursos/calculo-qfb/leccion-derivada.qmd): La reacción en movimiento; De la secante a la tangente; Ejemplo: velocidad de formación de un producto.
+- [3.2. La derivada como función](cursos/calculo-qfb/u3-derivada-funcion.qmd): La raíz y su derivada; Aplicación: leer una derivada con sus unidades; Una esquina; La curva y su derivada.
+- [3.3. Reglas de derivación](cursos/calculo-qfb/u3-reglas.qmd): La pendiente de un polinomio; El rectángulo que crece; Los ceros de la derivada; Sensibilidad decreciente.
+- [3.4. Regla de la cadena, derivación implícita y razones relacionadas](cursos/calculo-qfb/u3-cadena.qmd): La cadena en acción; Aplicación: el crecimiento del volumen de una célula; Aplicación: la velocidad enzimática durante el consumo del sustrato; Ejemplo resuelto: la tangente al folio de Descartes; Ejemplo resuelto: un embudo que drena; Aplicación: la compresión de un gas en una jeringa.
+- [3.5. Derivadas de funciones trascendentes](cursos/calculo-qfb/u3-trascendentes.qmd): La pendiente del seno es el coseno; Aplicación: la rapidez de cambio de la temperatura corporal; La función que es su propia derivada; El amortiguador; Ejemplo resuelto; La sigmoide y su campana.
+- [3.6. La regla de L'Hôpital](cursos/calculo-qfb/u3-lhopital.qmd): El cociente de las pendientes; La forma 1^∞ no vale 1; Aplicación: una infusión sin eliminación; Acercar k_a a k.
+- [3.7. Extremos, valor medio y criterio de la primera derivada](cursos/calculo-qfb/u3-extremos.qmd): Busque la tangente horizontal; Ejemplo resuelto: el máximo en un extremo del intervalo; La tangente paralela a la secante; El signo de la derivada; Reacciones consecutivas.
+- [3.8. Concavidad, criterio de la segunda derivada y trazado de curvas](cursos/calculo-qfb/nota-concavidad.qmd): La tangente que recorre la curva; El signo de la segunda derivada; Inflexión de una logística; Las inflexiones de la campana.
+- [3.9. Problemas de optimización](cursos/calculo-qfb/u3-optimizacion.qmd): El área del vial; Aplicación: el frasco más barato; Aplicación: la absorbancia con menor error relativo; Ejemplo resuelto: la caja de mayor volumen; Aplicación: ¿dónde construir el centro de distribución?; Ejemplo resuelto: la productividad máxima de un quimiostato.
+- [3.10. Aproximaciones: linealización, errores, Newton y Taylor](cursos/calculo-qfb/u3-aproximaciones.qmd): ¿Hasta dónde sirve la tangente?; Aplicación: el error del pH en la concentración de iones hidrógeno; Newton paso a paso; Polinomios de Taylor de e^(−x).
+- [4.1. ¿Es bioequivalente el genérico?](cursos/calculo-qfb/problema-4-bioequivalencia.qmd): Rectángulos bajo la curva; Comparar las dos exposiciones.
+- [4.2. Antiderivadas y problemas de valor inicial](cursos/calculo-qfb/u4-antiderivadas.qmd): La familia de antiderivadas; La antiderivada es un área.
+- [4.3. Sumas de Riemann y la integral definida](cursos/calculo-qfb/u4-riemann.qmd): Más rectángulos, mejor estimación; ¿Importa dónde se toma la altura?; Entradas y salidas.
+- [4.4. El teorema fundamental del cálculo](cursos/calculo-qfb/nota-teorema-fundamental.qmd): La franja que se añade; El área acumulada y su pendiente; Una antiderivada que no tiene fórmula; Aplicación: el cambio de entalpía al calentar un gas.
+- [4.5. Integración por sustitución](cursos/calculo-qfb/u4-sustitucion.qmd): La sustitución transforma el área; El implante.
+- [4.6. Integración por partes](cursos/calculo-qfb/u4-partes.qmd): La fórmula es una cuenta de áreas; La curva de excreción; El área bajo $t\,e^{-kt}$.
+- [4.7. Área entre curvas y valor promedio](cursos/calculo-qfb/u4-area.qmd): El tiempo y el área sobre la CMI; Dos formulaciones con la misma dosis; El rectángulo de igual área.
+- [4.8. Integración numérica: el AUC a partir de datos](cursos/calculo-qfb/u4-trapecio.qmd): Trapecios contra la curva real; Calculadora de AUC.
+- [4.9. Integrales impropias: el AUC hasta el infinito](cursos/calculo-qfb/u4-impropias.qmd): ¿Converge el área?; Las dos tabletas; Ejemplo resuelto: la tableta de referencia; La densidad exponencial.
+- [5.1. Una arritmia a las dos de la madrugada](cursos/calculo-qfb/problema-5-arritmia.qmd): Las soluciones siguen al campo de pendientes; ¿Conviene un bolo?.
+- [5.2. Ecuaciones diferenciales: conceptos básicos](cursos/calculo-qfb/u5-conceptos.qmd): Una familia de soluciones; El campo de la ecuación logística; Trace sus propias soluciones.
+- [5.3. Ecuaciones separables](cursos/calculo-qfb/u5-separables.qmd): Una solución que explota; ¿De qué orden es la reacción?; Primer orden frente a segundo orden.
+- [5.4. Farmacocinética de primer orden](cursos/calculo-qfb/farmaco.qmd): Crecimiento en escala lineal y logarítmica; Volumen y aclaramiento; Ajustar la recta a mano.
+- [5.5. Modelos de la forma y' = k(M − y)](cursos/calculo-qfb/u5-aplicaciones.qmd): Una infusión que se suspende; Todas las soluciones van al equilibrio; El tamaño de partícula.
+- [5.6. Métodos numéricos: Euler y Euler mejorado](cursos/calculo-qfb/u5-euler.qmd): El tamaño del paso y la inestabilidad; Simulador de un cultivo logístico.
+- [5.7. Ecuaciones lineales: absorción oral, dosis múltiples y mezclas](cursos/calculo-qfb/u5-lineales.qmd): Dos compartimentos; El régimen de dosis.
+- [5.8. Eliminación saturable y ecuaciones autónomas](cursos/calculo-qfb/u5-michaelis.qmd): Línea de fase y bifurcación; Del orden cero al primer orden; Dosis y concentración estacionaria.
+
+### Introducción Analítica a las Geometrías I
+
+- [1.1. Puntos y parejas de números: el espacio vectorial R²](cursos/geometria-analitica/1-1-el-plano-cartesiano.qmd): La regla del paralelogramo.
+- [1.2. Rectas, segmentos y coordenadas baricéntricas](cursos/geometria-analitica/1-2-rectas.qmd): Coordenadas baricéntricas; Las medianas se cortan.
+- [1.3. Paralelas, intersección de rectas y sistemas de ecuaciones](cursos/geometria-analitica/1-3-paralelas-e-interseccion.qmd): ¿Dónde se cortan?.
+- [1.4. Producto interior y el compadre ortogonal](cursos/geometria-analitica/1-4-producto-interior.qmd): El compadre ortogonal.
+- [1.5. La ecuación normal de la recta y los teoremas de concurrencia](cursos/geometria-analitica/1-5-ecuacion-normal.qmd): Las alturas concurren.
+- [1.6. Norma, ángulos y coordenadas polares](cursos/geometria-analitica/1-6-norma-y-angulos.qmd): El producto interior y el ángulo.
+- [1.7. Distancia, áreas, mediatrices y bisectrices](cursos/geometria-analitica/1-7-distancia.qmd): Los cuatro puntos notables.
+- [2.1. Círculos, tangentes y polares](cursos/geometria-analitica/2-1-circulos.qmd): Polo y polar.
+- [2.2. La elipse y la hipérbola](cursos/geometria-analitica/2-2-elipse-e-hiperbola.qmd): El método del jardinero; La familia de cónicas con los mismos focos.
+- [2.3. La parábola y las propiedades focales](cursos/geometria-analitica/2-3-parabola-y-propiedades-focales.qmd): Rayos que se reflejan.
+- [2.4. Excentricidad, círculos de Apolonio y esferas de Dandelin](cursos/geometria-analitica/2-4-excentricidad-y-dandelin.qmd): Una familia con foco y directriz fijos; Dandelin en un corte.
+- [3.1. Transformaciones y grupos](cursos/geometria-analitica/3-1-transformaciones-y-grupos.qmd): Componer simetrías del cuadrado.
+- [3.2. Isometrías y transformaciones ortogonales](cursos/geometria-analitica/3-2-isometrias.qmd): La imagen de un triángulo.
+- [3.3. Funciones lineales y matrices](cursos/geometria-analitica/3-3-funciones-lineales-y-matrices.qmd): Una matriz transforma una cuadrícula.
+- [3.4. El grupo general lineal y el determinante](cursos/geometria-analitica/3-4-gl2-y-determinante.qmd): El determinante como factor de área.
+- [3.5. Transformaciones afines y el teorema de 3 en 3](cursos/geometria-analitica/3-5-transformaciones-afines.qmd): Tres en tres.
+- [3.6. Clasificación de isometrías, semejanzas y simetría plana](cursos/geometria-analitica/3-6-isometrias-semejanzas-y-simetria.qmd): Identificar una isometría; El juego del caos.
+- [4.1. ¿Qué es clasificar? Triángulos y cónicas canónicas](cursos/geometria-analitica/4-1-que-es-clasificar.qmd): Las nueve cónicas como una familia.
+- [4.2. Reducción de polinomios cuadráticos: el centro y los ejes](cursos/geometria-analitica/4-2-centro-y-ejes.qmd): Centro y ejes de una cónica.
+- [4.3. Clasificación de las curvas cuadráticas](cursos/geometria-analitica/4-3-clasificacion-de-conicas.qmd): Una familia de cónicas.
+
+### Blog
+
+- [La elipse que se vuelve círculo](blog/elipse.qmd).
+- [¿Se puede meter el límite dentro de la integral?](blog/limite-integral.qmd).
+- [Dos maneras de converger: el orden y la norma](blog/orden-y-norma.qmd).
+- [Continua en todas partes, derivable en ninguna](blog/weierstrass.qmd).
+- [La calculadora no acabó con la aritmética](blog/calculadoras.qmd).
+- [Sumar por columnas o por renglones: de Riemann a Lebesgue](blog/riemann-lebesgue.qmd).
+- [Un resultado positivo no significa estar enfermo](blog/pruebas-diagnosticas.qmd).
+- [Integrar flechas: la integral de Bochner](blog/bochner.qmd).
+- [Por qué una tableta se disuelve cada vez más despacio](blog/tabletas.qmd).
+- [Encoger hacia el promedio: la paradoja de Stein y los modelos jerárquicos](blog/stein.qmd).
+- [La curva de calibración](blog/calibracion.qmd).
+- [Recetas en un triángulo](blog/mezclas.qmd).
+- [Lagrange al revés: los teoremas de Sylow contando órbitas](blog/sylow.qmd).

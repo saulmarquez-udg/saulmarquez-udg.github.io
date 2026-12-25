@@ -182,3 +182,9 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 @media (max-width: 600px) {
   main mjx-container:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
 }
+
+/* Preguntas y comentarios al final de cada entrada */
+.preguntas { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid $regla; }
+.preguntas h2 { font-size: 1.3rem; margin-top: 0; border-bottom: 0; }
+.preguntas p { font-size: .98rem; }
+.preguntas .giscus { margin-top: 1rem; }

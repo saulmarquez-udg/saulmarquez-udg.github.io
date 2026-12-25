@@ -43,6 +43,45 @@ En este caso podemos comprobarlo: $g(x)=\frac{x^3}{3}-2x^2+3x$ (Figura [2](#r-f
 **Figura 2.** Los ceros de $f$ son los extremos locales de $g$, y el mínimo de $f$ es el punto de inflexión de $g$.
 :::
 
+### Explore el ejemplo
+
+Mueva $b$ y observe cómo se acumula el área con signo bajo $f(x)=(x-1)(x-3)$: la curva que se va trazando es $g$. Mientras $f$ es positiva, $g$ sube; al pasar $b=1$ empieza a bajar, y en $b=3$ vuelve a $0$, porque las dos áreas se cancelan.
+
+::: {.grafica f="(x-1)*(x-3)" integral="0, b" acumulada="si" controles="b: 0, 2, 4, 0.02" etiquetas="b: Extremo superior, b" x="-0.4,4.4" y="-1.6,3.4" ejes="x, y"}
+:::
+
+
+## Ejercicios
+
+1.  Sea $F(x)=\displaystyle\int_{\operatorname{sen}x}^{\cos x}\sqrt{1-t^2}\,dt$ para $x\in\left[0,\frac\pi2\right]$. Calcule $F'$ y deduzca una fórmula sencilla para $F$.
+
+    ::: {.desplegable titulo="Solución"}
+    Por la Proposición 13,
+    $$F'(x)=\sqrt{1-\cos^2x}\,(-\operatorname{sen}x)-\sqrt{1-\operatorname{sen}^2x}\,\cos x=-\operatorname{sen}^2x-\cos^2x=-1,$$
+    porque en $\left[0,\frac\pi2\right]$ el seno y el coseno son no negativos. Entonces $F(x)=F(0)-x$, y $F(0)=\int_0^1\sqrt{1-t^2}\,dt=\frac\pi4$, el área de un cuarto de círculo. Así $F(x)=\frac\pi4-x$.
+    :::
+
+2.  Encuentre los extremos locales de $G(x)=\displaystyle\int_0^x(t^2-4)e^{-t^2}\,dt$.
+
+    ::: {.desplegable titulo="Solución"}
+    $G'(x)=(x^2-4)e^{-x^2}$, que se anula en $\pm2$ y es negativa sólo en $(-2,2)$. $G$ pasa de crecer a decrecer en $-2$ (máximo local) y de decrecer a crecer en $2$ (mínimo local).
+    :::
+
+3.  Encuentre una función continua $f$ y una constante $a>0$ tales que
+$$6+\int_a^x\frac{f(t)}{t^2}\,dt=2\sqrt x\qquad\text{para todo }x>0.$$
+
+    ::: {.desplegable titulo="Solución"}
+    Derivando, $\frac{f(x)}{x^2}=\frac1{\sqrt x}$, así que $f(x)=x^{3/2}$. Con $x=a$ la integral se anula: $6=2\sqrt a$, es decir, $a=9$.
+    :::
+
+4.  Calcule $\displaystyle\lim_{x\to\infty}\frac{\left(\int_0^xe^{t^2}dt\right)^2}{\int_0^xe^{2t^2}dt}$.
+
+    ::: {.desplegable titulo="Solución"}
+    Numerador y denominador tienden a $\infty$. Por la regla de L'Hôpital y la Proposición 13, el cociente de derivadas es
+    $$\frac{2e^{x^2}\int_0^xe^{t^2}dt}{e^{2x^2}}=\frac{2\int_0^xe^{t^2}dt}{e^{x^2}},$$
+    otra vez de la forma $\frac\infty\infty$. Una segunda aplicación da $\frac{2e^{x^2}}{2xe^{x^2}}=\frac1x\to0$. El límite es $0$.
+    :::
+
 ::: {.pasos}
 [Anterior: 4.8. Antiderivadas e integral indefinida](4-8-antiderivadas-e-integral-indefinida.qmd){.anterior}
 [Índice del curso](index.qmd){.indice}

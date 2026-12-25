@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Si usa estas notas, por favor cítelas así."
+title: "Matemático Anónimo: notas de cursos de matemáticas"
+type: dataset
+authors:
+  - family-names: "Márquez Sosa"
+    given-names: "Saúl René"
+    affiliation: "Universidad de Guadalajara"
+    orcid: "https://orcid.org/0009-0002-3866-7620"
+url: "https://saulmarquez-udg.github.io"
+repository-code: "https://github.com/saulmarquez-udg/saulmarquez-udg.github.io"
+date-released: "2026-12-25"
+keywords:
+  - cálculo
+  - geometría analítica
+  - material didáctico

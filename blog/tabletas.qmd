@@ -1,0 +1,97 @@
+---
+title: "Por qué una tableta se disuelve cada vez más despacio"
+description: "Una ecuación diferencial sencilla explica la ley de la raíz cúbica de Hixson y Crowell, y por qué moler un principio activo en partículas finas acelera su disolución. Cálculo aplicado a la tecnología farmacéutica."
+date: 2026-11-08
+categories: [QFB, Divulgación]
+---
+
+Antes de que un fármaco tomado por vía oral pueda absorberse, tiene que disolverse. Para muchos principios activos poco solubles, ése es el paso lento de todo el proceso: el que decide cuánto fármaco llega a la sangre y cuándo. Por eso las pruebas de disolución son de las más importantes en el control de calidad de un medicamento sólido.
+
+Esta entrada usa las herramientas del curso de cálculo, una derivada y una ecuación diferencial sencilla, para explicar dos hechos de la tecnología farmacéutica: que una partícula se disuelve cada vez más despacio, y que moler el polvo más fino lo disuelve más rápido.
+
+## La rapidez depende de la superficie
+
+En 1897, Arthur Noyes y Willis Whitney propusieron que la rapidez con que se disuelve un sólido es proporcional a su **área expuesta** y a la diferencia entre la concentración de saturación $C_s$ y la concentración $C$ que ya hay en el medio:
+$$\frac{dM}{dt}=-\frac{DA}{h}\,(C_s-C).$$
+Aquí $M$ es la masa que queda sin disolver, $A$ el área de la superficie, $D$ el coeficiente de difusión y $h$ el espesor de la capa de líquido que rodea al sólido. Cuando el volumen del medio es grande y la concentración se mantiene muy por debajo de la saturación (las llamadas **condiciones sumidero**), el paréntesis es casi constante, y la ley se reduce a
+$$\frac{dM}{dt}=-k\,A,$$
+con $k$ constante. La masa disminuye más rápido cuanto mayor es la superficie.
+
+## La partícula que se encoge
+
+Ahora viene el cálculo. Si la partícula es una esfera de radio $r$ y densidad $\rho$,
+$$M=\frac43\pi\rho\,r^3,\qquad A=4\pi r^2.$$
+Las dos cantidades cambian con el tiempo, porque el radio disminuye. Por la regla de la cadena,
+$$\frac{dM}{dt}=4\pi\rho\,r^2\,\frac{dr}{dt}.$$
+Igualando con la ley anterior, $4\pi\rho\,r^2\,\dfrac{dr}{dt}=-k\cdot4\pi r^2$, y el factor $4\pi r^2$ se cancela:
+$$\frac{dr}{dt}=-\frac k\rho.$$
+
+El radio disminuye a velocidad **constante**. Si al principio vale $r_0$, entonces $r(t)=r_0-\frac k\rho\,t$, y la partícula desaparece en el tiempo $T=\frac{\rho\,r_0}k$. La masa que queda es
+$$\frac{M(t)}{M_0}=\left(\frac{r(t)}{r_0}\right)^3=\left(1-\frac tT\right)^3,$$
+y, equivalentemente,
+$$M_0^{1/3}-M(t)^{1/3}=\kappa\,t,\qquad\kappa=\frac{M_0^{1/3}}T.$$
+Ésta es la **ley de la raíz cúbica** que Abraham Hixson y John Crowell publicaron en 1931: la raíz cúbica de la masa no disuelta disminuye en línea recta. Es la forma en que se suelen graficar los datos de disolución para comprobar si se ajustan al modelo.
+
+La razón de que la disolución se haga cada vez más lenta es ahora clara. Al principio la partícula es grande y su superficie también; conforme se disuelve, el área disminuye y con ella la rapidez. La mitad de la masa se disuelve en apenas el $21\,\%$ del tiempo total, porque $\left(1-\frac tT\right)^3=\frac12$ da $t=\left(1-2^{-1/3}\right)T\approx0.21\,T$.
+
+## Muchas partículas pequeñas
+
+Suponga ahora que la misma masa se divide en $n$ esferas iguales. Cada una tiene un volumen $n$ veces menor y, por lo tanto, un radio $n^{1/3}$ veces menor: $r_0\,n^{-1/3}$. Su tiempo de disolución, que es proporcional al radio, también es $n^{1/3}$ veces menor. Al mismo tiempo, la superficie total crece: $n$ esferas de área $4\pi r_0^2n^{-2/3}$ suman $n^{1/3}$ veces el área original.
+
+Con mil partículas, el polvo se disuelve diez veces más rápido; con un millón, cien veces. Ésta es la idea detrás de la **micronización**, la molienda de un principio activo en partículas de unos cuantos micrómetros, que se usa para mejorar la disolución de fármacos poco solubles.
+
+## Explore: moler el polvo
+
+La curva gris es la fracción disuelta de una sola partícula, que tarda $60$ minutos en disolverse por completo. La curva verde es la misma masa dividida en $n$ partículas iguales. Mueva el control.
+
+```{=html}
+<div class="widget tableta">
+  <div class="controles">
+    <label class="larga"><span id="tb-et">Número de partículas, n = 1</span><input id="tb-k" type="range" min="0" max="60" step="1" value="0" aria-label="Número de partículas en escala logarítmica"></label>
+    <label><input type="checkbox" id="tb-raiz"> Graficar la raíz cúbica de la masa no disuelta</label>
+  </div>
+  <canvas id="tb-lienzo" width="760" height="320" role="img" aria-label="Fracción disuelta contra tiempo para una partícula y para n partículas"></canvas>
+  <p class="lectura" id="tb-lectura" aria-live="polite"></p>
+</div>
+<style>.tableta canvas{width:100%;height:auto;display:block}.tableta label{display:block}</style>
+<script>
+(function(){
+  var rk=document.getElementById('tb-k'),rc=document.getElementById('tb-raiz'),et=document.getElementById('tb-et');
+  var c=document.getElementById('tb-lienzo'),cx=c.getContext('2d'),le=document.getElementById('tb-lectura'),W=c.width,H=c.height;
+  var T1=60,izq=56,der=20,arr=16,aba=40;
+  function X(t){return izq+t/T1*(W-izq-der);} function Y(v){return arr+(1-v)*(H-arr-aba);}
+  function quedaF(t,T){return t>=T?0:Math.pow(1-t/T,3);}
+  function curva(T,color,ancho,raiz){cx.strokeStyle=color;cx.lineWidth=ancho;cx.beginPath();
+    for(var i=0;i<=600;i++){var t=T1*i/600,q=quedaF(t,T),v=raiz?Math.cbrt(q):1-q;i?cx.lineTo(X(t),Y(v)):cx.moveTo(X(t),Y(v));}cx.stroke();}
+  function dibujar(){
+    var n=Math.round(Math.pow(10,(+rk.value)/10)),T=T1/Math.cbrt(n),raiz=rc.checked;
+    et.textContent='Número de partículas, n = '+n.toLocaleString('es-MX');
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);cx.font='12px sans-serif';
+    for(var g=0;g<=4;g++){var v=g/4;cx.strokeStyle='#eee6d8';cx.lineWidth=1;cx.beginPath();cx.moveTo(izq,Y(v));cx.lineTo(W-der,Y(v));cx.stroke();cx.fillStyle='#666';cx.fillText(raiz?v.toFixed(2):(100*v)+' %',8,Y(v)+4);}
+    for(var t=0;t<=60;t+=10){cx.fillStyle='#666';cx.fillText(t,X(t)-6,H-22);}
+    cx.fillText('tiempo (min)',W/2-30,H-6);
+    curva(T1,'#9a9a9a',2,raiz);curva(T,'#2f6b5b',3,raiz);
+    cx.fillStyle='#333';cx.font='13px sans-serif';cx.fillText(raiz?'raíz cúbica de la fracción no disuelta':'fracción disuelta',izq+8,arr+14);
+    var t50=T*(1-Math.cbrt(0.5)),t90=T*(1-Math.cbrt(0.1));
+    le.textContent='Con '+n.toLocaleString('es-MX')+(n===1?' partícula':' partículas')+', la superficie inicial es '+Math.cbrt(n).toFixed(2)+' veces la de una sola. Se disuelve el 50 % en '+t50.toFixed(1)+' min, el 90 % en '+t90.toFixed(1)+' min y todo en '+T.toFixed(1)+' min.'+(raiz?' En esta escala cada curva es una recta: es la ley de Hixson y Crowell.':'');
+  }
+  rk.addEventListener('input',dibujar);rc.addEventListener('change',dibujar);dibujar();
+})();
+</script>
+```
+
+La casilla cambia la escala vertical a la raíz cúbica de la fracción que queda por disolver. En esa escala las curvas se vuelven rectas que llegan a cero en el tiempo $T$: así se reconoce en el laboratorio un proceso que sigue la ley de la raíz cúbica.
+
+## Lo que el modelo no dice
+
+Como todo modelo, éste descansa en supuestos que conviene tener presentes. Supone partículas esféricas e iguales, aunque un polvo real tiene una distribución de tamaños y formas irregulares; supone condiciones sumidero, que no siempre se cumplen; y supone que la constante $k$ no cambia, aunque el espesor de la capa de difusión depende del tamaño de la partícula y de la agitación. Por eso existen otros modelos de disolución, como el de Higuchi para matrices de liberación prolongada, en el que la cantidad liberada crece como $\sqrt t$.
+
+Moler más fino tampoco es siempre mejor: las partículas muy pequeñas tienden a aglomerarse, se mojan con dificultad y pueden ser más inestables. Pero la idea central, que la rapidez depende de la superficie y que la superficie se puede manipular, es una de las herramientas más útiles del diseño de formas farmacéuticas, y se explica con una derivada y la regla de la cadena.
+
+En el curso, la [nota sobre la regla de la cadena](../cursos/calculo-qfb/u3-cadena.qmd) trabaja con razones de cambio relacionadas como ésta, y la unidad de [ecuaciones diferenciales](../cursos/calculo-qfb/u5-conceptos.qmd) da el marco general.
+
+## Para leer más
+
+- A. A. Noyes y W. R. Whitney, «The rate of solution of solid substances in their own solutions», *Journal of the American Chemical Society* 19 (1897), 930–934.
+- A. W. Hixson y J. H. Crowell, «Dependence of reaction velocity upon surface and agitation», *Industrial & Engineering Chemistry* 23 (1931), 923–931.
+- P. Costa y J. M. Sousa Lobo, «Modeling and comparison of dissolution profiles», *European Journal of Pharmaceutical Sciences* 13 (2001), 123–133.

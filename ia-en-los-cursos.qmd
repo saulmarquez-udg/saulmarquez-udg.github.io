@@ -1,0 +1,43 @@
+---
+title: "La inteligencia artificial en mis cursos"
+subtitle: "Qué uso espero, cuál no, y por qué"
+description: "Lineamientos para usar herramientas de inteligencia artificial en los cursos de Saúl René Márquez Sosa: para qué sirven, cuándo estorban y cómo declarar su uso."
+---
+
+Las herramientas de inteligencia artificial que resuelven ejercicios, explican conceptos y redactan demostraciones están al alcance de todos mis estudiantes. Fingir que no existen no tiene sentido, y prohibirlas por completo tampoco. Esta página explica cómo me gustaría que las usara en mis cursos y por qué.
+
+La idea de fondo está en dos entradas del blog: [la inteligencia artificial como multiplicador](blog/ia-y-matematicas.qmd), que sólo es útil si el otro factor, su formación, es grande; y [la evaluación de lo que se entiende](blog/evaluar-lo-que-se-entiende.qmd), que explica por qué un resultado correcto ya no basta como evidencia de aprendizaje.
+
+## El principio
+
+**Use la herramienta para entender más, no para pensar menos.** Una pregunta sencilla ayuda a decidir en cada caso: después de usarla, ¿puedo hacer yo solo lo que hizo la herramienta, y explicar por qué es correcto? Si la respuesta es sí, la usó bien. Si es no, la herramienta hizo el trabajo que le tocaba a usted, y lo que se lleva es una respuesta sin aprendizaje.
+
+## Usos que recomiendo
+
+- **Pedir otra explicación** de un concepto que no quedó claro en clase o en las notas: con otras palabras, con otro ejemplo, desde otro punto de vista.
+- **Revisar un intento propio.** Resuelva primero el ejercicio y después pida que se revise su solución, paso por paso. Es mucho más útil que pedir la solución desde el principio.
+- **Generar problemas de práctica** parecidos a los del curso, para ponerse a prueba antes de un examen.
+- **Comprobar una cuenta larga** o una gráfica, como haría con una calculadora o un programa de álgebra.
+- **Encontrar el error** en un argumento, propio o ajeno. Es un excelente ejercicio pedirle a la herramienta una solución y buscar en ella los errores, que los hay con más frecuencia de lo que parece.
+
+## Usos que no ayudan
+
+- **Copiar la solución de una tarea** sin haberla intentado. Además de no aprender, se pierde la práctica que prepara para el examen.
+- **Pedir que redacte una demostración** que usted no podría reconstruir. En el curso de Teoría del Cálculo, escribir la demostración es justamente lo que se está aprendiendo.
+- **Confiar sin verificar.** Las herramientas se equivocan, a veces con mucha seguridad: inventan teoremas, cambian hipótesis o hacen mal una cuenta. Usted es responsable de todo lo que entrega.
+
+## En las tareas
+
+En las tareas puede usar estas herramientas en los términos anteriores, con una condición: **declararlo**. Al final de la tarea agregue una o dos líneas que digan qué herramienta usó y para qué; por ejemplo, «Usé un asistente de IA para revisar el ejercicio 3; me señaló un error de signo en el segundo paso, que corregí». Declarar el uso no baja la calificación. Lo que sí la baja es entregar un trabajo que usted no puede explicar.
+
+En cualquier momento puedo pedirle que explique en voz alta una parte de su tarea. Si la entendió, eso tomará un par de minutos.
+
+## En los exámenes
+
+Los exámenes se resuelven sin estas herramientas, salvo que en un examen particular se indique otra cosa. El examen mide lo que usted puede hacer por su cuenta, que es lo que va a necesitar en los cursos siguientes y en su vida profesional.
+
+## Lo que me preocupa, y lo que me entusiasma
+
+No le pido que desconfíe de la tecnología. Me entusiasma lo que estas herramientas permiten: explorar más ideas, comprobar más casos, tener una explicación a la mano a cualquier hora. Pero me preocupa que se use para saltarse precisamente la parte que forma: el esfuerzo de intentar, equivocarse y corregir. La entrada [Releer no es estudiar](blog/releer-no-es-estudiar.qmd) explica por qué esa parte, la que se siente difícil, es la que produce el aprendizaje.
+
+Si tiene dudas sobre si un uso concreto es adecuado, pregúnteme antes. Prefiero mil veces esa conversación a descubrir después que la herramienta hizo el trabajo.

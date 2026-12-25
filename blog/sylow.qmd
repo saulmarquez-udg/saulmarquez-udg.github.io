@@ -11,7 +11,9 @@ El **teorema de Lagrange** dice que, en un grupo finito $G$, el orden de todo su
 
 La pregunta natural es la inversa: si $d$ divide a $|G|$, ¿existe un subgrupo con $d$ elementos? En general, **no**. El grupo alternante $A_4$, formado por las permutaciones pares de cuatro objetos, tiene $12$ elementos y ningún subgrupo de orden $6$.
 
-::: {.desplegable titulo="¿Por qué A4 no tiene subgrupos de orden 6?"}
+Antes de seguir, le propongo intentar demostrarlo. Una pista: un subgrupo de índice $2$ siempre es normal.
+
+::: {.desplegable titulo="Una demostración"}
 Un subgrupo $H$ de orden $6$ tendría índice $2$ y sería normal. En el grupo cociente $A_4/H$, que tiene dos elementos, todo elemento al cuadrado es la identidad, así que $g^2\in H$ para todo $g\in A_4$. Ahora bien, $A_4$ tiene ocho $3$-ciclos, y cada $3$-ciclo $\sigma$ cumple $\sigma=\sigma^4=(\sigma^2)^2$, así que los ocho estarían en $H$. Pero ocho elementos no caben en un grupo de seis.
 :::
 
@@ -46,15 +48,13 @@ Escribamos $|G|=p^m r$ con $p$ primo y $p\nmid r$. Un **$p$-subgrupo de Sylow** 
 **Teorema (Sylow I).** Si $p^k$ divide a $|G|$, entonces $G$ tiene un subgrupo de orden $p^k$. En particular, $G$ tiene $p$-subgrupos de Sylow.
 :::
 
-::: {.desplegable titulo="Idea de la demostración"}
-Por inducción sobre $|G|$, con la ecuación de clases de la conjugación. Hay dos casos.
+**Idea de la demostración.** Por inducción sobre $|G|$, con la ecuación de clases de la conjugación. Hay dos casos.
 
 Si $p$ no divide a $|Z(G)|$, como $p$ divide a $|G|$, algún índice $[G:C_G(a)]$ de un elemento no central no es divisible por $p$. Entonces toda la potencia $p^k$ divide a $|C_G(a)|$, que es menor que $|G|$, y la hipótesis de inducción da el subgrupo dentro de $C_G(a)$.
 
 Si $p$ divide a $|Z(G)|$, el teorema de Cauchy para grupos abelianos da un elemento central $c$ de orden $p$. El subgrupo $\langle c\rangle$ es normal, el cociente $G/\langle c\rangle$ tiene orden $|G|/p$ y, por inducción, un subgrupo de orden $p^{k-1}$; su preimagen en $G$ tiene orden $p^k$.
 
 El caso $k=1$ de este argumento es el **teorema de Cauchy**: si $p$ divide a $|G|$, hay un elemento de orden $p$.
-:::
 
 ## Un solo teorema para la conjugación y el conteo
 
@@ -86,14 +86,12 @@ Los otros dos teoremas de Sylow son ahora casos particulares.
 
 Como $n_p(G)=[G:N_G(Q)]$, un $p$-subgrupo de Sylow es normal si y sólo si es el único: $n_p(G)=1$. La misma congruencia, aplicada a un $p$-subgrupo $H$ arbitrario, da algo que no suele aparecer en los textos: **el número de $p$-subgrupos de Sylow que contienen a un $p$-subgrupo dado también es $\equiv1\pmod p$**.
 
-::: {.desplegable titulo="Un ejemplo en S4"}
-En $S_4$, con $p=2$, hay tres $2$-subgrupos de Sylow, grupos diédricos de orden $8$, y los tres contienen al subgrupo $V=\{e,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}$.
+**Un ejemplo en $S_4$.** En $S_4$, con $p=2$, hay tres $2$-subgrupos de Sylow, grupos diédricos de orden $8$, y los tres contienen al subgrupo $V=\{e,(1\,2)(3\,4),(1\,3)(2\,4),(1\,4)(2\,3)\}$.
 
 - El subgrupo $H=\langle(1\,2)\rangle$ está en uno solo de ellos. Al hacerlo actuar sobre las tres clases de ese Sylow, la ecuación de clases es $3=1+2$.
 - El subgrupo $H=\langle(1\,2)(3\,4)\rangle$ está en los tres, y la ecuación es $3=1+1+1$.
 
 En ambos casos el número de Sylow que contienen a $H$ es impar, como predice la congruencia.
-:::
 
 ## Un criterio de normalidad
 
@@ -103,11 +101,9 @@ La acción de $H$ sobre sus propias clases laterales da también un criterio de 
 **Proposición.** Sea $H\le G$ con índice $n=[G:H]$. Si todo primo que divide a $|H|$ es mayor o igual que $n$, entonces $H$ es normal en $G$.
 :::
 
-::: {.desplegable titulo="Demostración"}
-Hagamos actuar a $H$ sobre $G/H$:
+**Demostración.** Hagamos actuar a $H$ sobre $G/H$:
 $$n=\sum_{i=1}^{t}[H:H\cap a_iHa_i^{-1}].$$
 La clase $H$ es un punto fijo y aporta $1$, así que cada una de las demás órbitas tiene a lo más $n-1$ elementos. Por otro lado, el tamaño de una órbita, $[H:H\cap aHa^{-1}]$, divide a $|H|$. Si fuera mayor que $1$, tendría un divisor primo $q$ que divide a $|H|$ y cumple $q\leq n-1$, contra la hipótesis. Por lo tanto, todas las órbitas tienen un elemento: $H\subseteq aHa^{-1}$ para todo $a$ y, como ambos tienen el mismo orden, $H=aHa^{-1}$.
-:::
 
 El caso clásico: **un subgrupo cuyo índice es el menor primo que divide a $|G|$ es normal**, porque todos los primos que dividen a $|H|$ dividen a $|G|$ y son, por lo tanto, al menos ese índice. Pero el índice no tiene que ser primo: en un grupo de orden $20$, todo subgrupo de orden $5$ es normal, porque su índice es $4\leq5$. Y la cota no se puede debilitar a $n-1$: en $S_3$, el subgrupo $\langle(1\,2)\rangle$ tiene orden $2$ e índice $3$, y no es normal.
 
@@ -158,34 +154,6 @@ Escriba un orden y vea qué valores de $n_p$ permiten las condiciones $n_p\mid r
 ```
 
 Pruebe con $15$, $20$, $12$ y $60$. En $60$ las condiciones dejan varias posibilidades para cada primo, y de hecho el grupo alternante $A_5$, de orden $60$, tiene $n_5=6$, $n_3=10$ y $n_2=5$, y es simple: no tiene subgrupos normales propios.
-
-## Para practicar
-
-::: {.cuestionario}
-1. ¿Cuántos $5$-subgrupos de Sylow tiene un grupo de orden $20$?
-
-   - [x] Exactamente uno [$n_5$ divide a $4$ y es $\equiv1\pmod5$; sólo $n_5=1$ cumple ambas condiciones. También lo da el criterio de normalidad, porque el índice es $4\leq5$.]{.retro}
-   - [ ] Uno o cuatro [Cuatro divide a $4$, pero $4\not\equiv1\pmod5$.]{.retro}
-   - [ ] No se puede saber sin conocer el grupo [Las condiciones de Sylow bastan en este caso.]{.retro}
-
-2. En un grupo de orden $12$, ¿qué valores puede tomar $n_3$?
-
-   - [ ] Sólo $1$ [En $A_4$ hay cuatro subgrupos de orden $3$.]{.retro}
-   - [x] $1$ o $4$ [$n_3$ divide a $4$ y es $\equiv1\pmod3$: de los divisores $1,2,4$ quedan $1$ y $4$.]{.retro}
-   - [ ] $1$, $2$ o $4$ [$2\not\equiv1\pmod3$.]{.retro}
-
-3. ¿Es cíclico todo grupo de orden $35$?
-
-   - [x] Sí [$35=5\cdot7$ y $5\nmid6$; el argumento para grupos de orden $pq$ se aplica sin cambios.]{.retro}
-   - [ ] No, porque $35$ no es primo [Hay órdenes compuestos, como $15$ y $35$, para los que todo grupo es cíclico.]{.retro}
-   - [ ] Sólo si es abeliano [Las condiciones de Sylow obligan a que sea abeliano y cíclico.]{.retro}
-
-4. ¿Puede ser simple un grupo de orden $18=2\cdot3^2$?
-
-   - [ ] Sí, si $n_3=4$ [$4$ no divide a $2$.]{.retro}
-   - [x] No [Es de la forma $p^2q$; de hecho, $n_3$ divide a $2$ y es $\equiv1\pmod3$, así que $n_3=1$.]{.retro}
-   - [ ] Depende del grupo [Las condiciones de Sylow bastan.]{.retro}
-:::
 
 ## Referencias
 

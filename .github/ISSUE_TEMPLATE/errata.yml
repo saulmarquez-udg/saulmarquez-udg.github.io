@@ -1,0 +1,19 @@
+name: Errata
+description: Reportar un error en una nota del sitio
+title: "Errata: "
+labels: ["errata"]
+body:
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: Dirección o título de la nota donde está el error.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: ¿Qué está mal?
+      description: Copie la frase o la fórmula y explique el problema. Si sabe cómo corregirlo, inclúyalo.
+    validations:
+      required: true

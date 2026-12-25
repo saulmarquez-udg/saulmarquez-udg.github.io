@@ -35,6 +35,14 @@ Geométricamente, en algún punto intermedio la recta tangente es paralela a la 
 **Figura 2.** Teorema del valor medio: las tangentes en $c_1$ y en $c_2$ (en gris) son paralelas a la secante que une $(a,f(a))$ con $(b,f(b))$. En este ejemplo hay dos puntos que cumplen la conclusión.
 :::
 
+### Explore el teorema
+
+La recta gris es la secante que une los extremos de la gráfica de $f(x)=x^3-3x$ en $[-2,\,2.2]$; su pendiente es $\frac{f(2.2)-f(-2)}{4.2}=1.44$. Mueva $t$ hasta que la pendiente de la tangente sea también $1.44$. Hay dos posiciones, $c=\pm\sqrt{1.48}\approx\pm1.22$, y en ambas la tangente es paralela a la secante.
+
+::: {.grafica f="x^3-3*x" g="-2+1.44*(x+2)" tangente="t" controles="t: -2, -0.3, 2.2, 0.01" etiquetas="t: Punto de tangencia, t" x="-2.4,2.6" y="-3.5,5" ejes="x, y"}
+:::
+
+
 ## Ejercicios
 
 1.  Verifique las hipótesis del Teorema del valor medio y encuentre todos los $c$ que cumplen la conclusión:  (a) $x^2$ en $[1,3]$,  (b) $x^3$ en $[-1,2]$,  (c) $\frac1x$ en $[1,4]$,  (d) $\sqrt x$ en $[0,4]$.

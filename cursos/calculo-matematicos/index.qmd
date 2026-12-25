@@ -1,4 +1,5 @@
 ---
+preguntas: false
 title: "Teoría del Cálculo I"
 subtitle: "Licenciatura en Matemáticas, CUCEI, Universidad de Guadalajara"
 aliases:

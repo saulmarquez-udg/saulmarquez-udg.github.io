@@ -11,9 +11,23 @@ Aquí están organizadas las páginas de los cursos que imparto en el CUCEI de l
 :   Números reales, límites, continuidad, derivada e integral de Riemann, con demostraciones y contraejemplos.
 
 [Introducción Analítica a las Geometrías I](cursos/geometria-analitica/index.qmd)
-:   En preparación. Hay una primera nota sobre cónicas.
+:   Vectores en el plano, rectas, producto interior, cónicas, transformaciones y la clasificación de las curvas cuadráticas, en 20 entradas con construcciones que se pueden arrastrar.
 
 ## Licenciatura en Química Farmacéutico Biológica
 
 [Cálculo para QFB](cursos/calculo-qfb/index.qmd)
 :   Cálculo diferencial e integral a partir de problemas de farmacia, química y biología. El curso completo, en 43 entradas cortas con gráficas interactivas, ejemplos y ejercicios resueltos.
+
+## Para mis estudiantes
+
+[Galería de gráficas interactivas](galeria.qmd)
+:   Todas las exploraciones de los cursos en un solo lugar, para repasar o para encontrar una gráfica que vio en clase.
+
+[La inteligencia artificial en mis cursos](ia-en-los-cursos.qmd)
+:   Qué usos de estas herramientas recomiendo, cuáles no, y cómo declarar su uso en las tareas.
+
+[Erratas y correcciones](erratas.qmd)
+:   Cómo reportar un error en las notas, y el registro de lo que se ha corregido.
+
+[Entradas del blog para QFB](blog.qmd#category=QFB)
+:   Aplicaciones del cálculo y la estadística a la carrera, y algunas reflexiones sobre cómo estudiar.
