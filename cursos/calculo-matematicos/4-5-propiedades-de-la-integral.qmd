@@ -1,7 +1,7 @@
 ---
 title: "4.5. Propiedades de la integral"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-04-27
 categories: [Teoría del Cálculo I]
 semana: 12
 description: "Contenido: Linealidad; Aditividad respecto al intervalo; Monotonía y desigualdades."

@@ -2,7 +2,7 @@
 title: "4.7. Área entre curvas y valor promedio"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "El área entre dos curvas, la exposición por encima de la concentración mínima inhibitoria, la comparación de formulaciones y el valor promedio de una función, con la concentración promedio en estado estacionario."
-date: 2026-12-24
+date: 2026-11-05
 categories: [Cálculo para QFB]
 ---
 

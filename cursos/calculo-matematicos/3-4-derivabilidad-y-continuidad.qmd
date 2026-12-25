@@ -2,7 +2,7 @@
 title: "3.4. Derivabilidad y continuidad"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 3
-date: 2026-12-20
+date: 2026-03-14
 categories: [Teoría del Cálculo I]
 description: "¿Qué relación hay entre ser continua y ser derivable en un punto? Una implicación siempre vale; la otra falla, y conviene conocer de cuántas maneras."
 ---

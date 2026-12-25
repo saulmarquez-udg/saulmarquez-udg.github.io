@@ -2,7 +2,7 @@
 title: "La elipse que se vuelve círculo"
 description: "Qué mide la excentricidad, vista con una gráfica."
 orden: 9
-date: 2026-12-19
+date: 2026-02-15
 categories: [Geometría]
 ---
 

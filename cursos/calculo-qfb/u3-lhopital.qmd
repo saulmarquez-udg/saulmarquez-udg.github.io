@@ -2,7 +2,7 @@
 title: "3.6. La regla de L'Hôpital"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Cómo resolver formas indeterminadas con derivadas: 0/0, infinito sobre infinito, productos y potencias; la jerarquía de crecimientos y el número e, y los casos límite de los modelos de infusión y de Bateman."
-date: 2026-12-24
+date: 2026-10-04
 categories: [Cálculo para QFB]
 ---
 

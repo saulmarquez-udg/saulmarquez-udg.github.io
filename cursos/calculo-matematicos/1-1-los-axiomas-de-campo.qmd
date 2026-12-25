@@ -1,7 +1,7 @@
 ---
 title: "1.1. Los axiomas de campo"
 subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
-date: 2026-12-20
+date: 2026-01-19
 categories: [Teoría del Cálculo I]
 semana: 1
 description: "Todo lo que haremos en este curso (límites, continuidad, derivadas e integrales) descansa en las propiedades de los números reales."

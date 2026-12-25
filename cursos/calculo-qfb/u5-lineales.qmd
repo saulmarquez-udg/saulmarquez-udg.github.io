@@ -2,7 +2,7 @@
 title: "5.7. Ecuaciones lineales: absorción oral, dosis múltiples y mezclas"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "El método del factor integrante, respuesta transitoria y estacionaria, el modelo de Bateman para una dosis oral, los regímenes de dosis múltiples con el factor de acumulación, los problemas de mezclas y el calentamiento de un baño."
-date: 2026-12-24
+date: 2026-12-01
 categories: [Cálculo para QFB]
 ---
 

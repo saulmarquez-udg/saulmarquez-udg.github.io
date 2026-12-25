@@ -1,7 +1,7 @@
 ---
 title: "4.13. Integrales impropias"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-05-15
 categories: [Teoría del Cálculo I]
 semana: 14
 description: "La integral de Riemann está definida para funciones acotadas en intervalos cerrados y acotados."

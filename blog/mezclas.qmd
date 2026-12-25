@@ -1,7 +1,7 @@
 ---
 title: "Recetas en un triángulo"
 description: "Cuando lo que importa son las proporciones de una mezcla y no las cantidades, los experimentos viven en un triángulo. Una introducción a los diseños de mezclas y a los polinomios de Scheffé."
-date: 2026-12-20
+date: 2026-12-06
 categories: [Estadística, Investigación]
 ---
 

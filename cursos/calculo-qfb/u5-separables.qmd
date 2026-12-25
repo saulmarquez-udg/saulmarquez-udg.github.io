@@ -2,7 +2,7 @@
 title: "5.3. Ecuaciones separables"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "Separación de variables paso a paso, soluciones explícitas e implícitas, existencia y unicidad, leyes de velocidad integradas de orden cero, uno y dos, cómo identificar el orden de una reacción con datos, vida útil de un medicamento y la ecuación logística."
-date: 2026-12-24
+date: 2026-11-19
 categories: [Cálculo para QFB]
 ---
 

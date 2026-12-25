@@ -3,7 +3,7 @@ title: "1.1. ¿Cada cuánto debe tomar el paciente su medicamento?"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "Una función y dos gráficas para encontrar el régimen de dosis de un fármaco."
 orden: 7
-date: 2026-12-20
+date: 2026-08-03
 categories: [Cálculo para QFB]
 ---
 

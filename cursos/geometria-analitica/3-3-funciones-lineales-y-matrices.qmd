@@ -2,7 +2,7 @@
 title: "3.3. Funciones lineales y matrices"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
 description: "Las funciones que respetan la suma y el producto por escalares, cómo quedan determinadas por las imágenes de la base canónica, la matriz de una función lineal, el producto de matrices como composición y las familias distinguidas: homotecias, rotaciones, reflexiones y matrices ortogonales."
-date: 2026-12-24
+date: 2026-10-31
 categories: [Geometría analítica]
 ---
 

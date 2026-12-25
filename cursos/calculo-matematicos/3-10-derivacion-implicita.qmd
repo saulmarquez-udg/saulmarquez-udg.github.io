@@ -1,7 +1,7 @@
 ---
 title: "3.10. Derivación implícita"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
-date: 2026-12-20
+date: 2026-03-27
 categories: [Teoría del Cálculo I]
 semana: 8
 description: "Muchas curvas se describen con una ecuación en $x$ y $y$, como la circunferencia $x^2+y^2=25$, y no como la gráfica de una función."

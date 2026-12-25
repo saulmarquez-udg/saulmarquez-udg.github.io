@@ -1,7 +1,7 @@
 ---
 title: "1.9. Funciones elementales"
 subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
-date: 2026-12-20
+date: 2026-02-06
 categories: [Teoría del Cálculo I]
 semana: 2
 description: "En esta sección reunimos las funciones que usaremos a lo largo del curso."

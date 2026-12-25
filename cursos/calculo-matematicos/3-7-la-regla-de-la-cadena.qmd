@@ -1,7 +1,7 @@
 ---
 title: "3.7. La regla de la cadena"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
-date: 2026-12-20
+date: 2026-03-20
 categories: [Teoría del Cálculo I]
 semana: 8
 description: "En la Semana 7 aprendimos a derivar sumas, productos y cocientes."

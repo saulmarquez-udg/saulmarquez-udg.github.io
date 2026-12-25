@@ -1,7 +1,7 @@
 ---
 title: "3.12. Los teoremas de Rolle y del valor medio"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
-date: 2026-12-20
+date: 2026-04-01
 categories: [Teoría del Cálculo I]
 semana: 9
 description: "Geométricamente, en algún punto intermedio la recta tangente es paralela a la secante que une los extremos de la gráfica (Figura 2)."

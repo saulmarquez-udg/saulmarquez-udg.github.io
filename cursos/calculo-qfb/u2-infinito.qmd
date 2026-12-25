@@ -2,7 +2,7 @@
 title: "2.4. Límites infinitos, límites al infinito y asíntotas"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
 description: "Asíntotas verticales y huecos, el tiempo para completar una reacción, el potencial de Lennard–Jones, asíntotas horizontales de funciones racionales y con radicales, el estado estacionario de una infusión, el error estándar, la comparación de crecimientos y el número e."
-date: 2026-12-24
+date: 2026-09-10
 categories: [Cálculo para QFB]
 ---
 

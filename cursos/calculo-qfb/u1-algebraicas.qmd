@@ -2,7 +2,7 @@
 title: "1.7. Funciones algebraicas"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "Rectas y liberación de orden cero, la ley de Charles, parábolas y óptimos, la media como mínimo de una suma de cuadrados, polinomios, funciones racionales y saturación, y funciones potencia en radioprotección y escalamiento de dosis."
-date: 2026-12-24
+date: 2026-08-21
 categories: [Cálculo para QFB]
 ---
 

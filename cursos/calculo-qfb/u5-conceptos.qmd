@@ -2,7 +2,7 @@
 title: "5.2. Ecuaciones diferenciales: conceptos básicos"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "Qué es una ecuación diferencial, cómo se clasifica (orden, lineal, separable, autónoma), qué significa resolverla, cómo se verifica una solución y cómo se plantea un modelo con el balance de entradas y salidas."
-date: 2026-12-24
+date: 2026-11-16
 categories: [Cálculo para QFB]
 ---
 
@@ -195,6 +195,86 @@ $\frac{dN}{dt}=0.5N\left(1-\frac N{10}\right)$, en miles de células. Mueva la c
 1. $N=0$ y $N=10$, donde la derivada se anula. $N=10$ es estable (las soluciones se acercan) y $N=0$ es inestable: cualquier inóculo positivo, por pequeño que sea, se aleja de cero.
 2. La población decrece hacia 10: el campo apunta hacia abajo por encima del equilibrio.
 3. En $N=5$, la mitad de la capacidad de carga, donde $0.5N(1-N/10)$ es máximo. Ahí la curva tiene su punto de inflexión.
+:::
+
+## Explore 3. Trace sus propias soluciones
+
+Elija una ecuación y haga clic (o toque) en cualquier punto del campo de pendientes: el simulador traza, hacia adelante y hacia atrás en el tiempo, la solución que pasa por ese punto. Puede trazar tantas como quiera; las rectas horizontales punteadas son las soluciones de equilibrio.
+
+```{=html}
+<div class="widget campo-libre">
+  <canvas id="cl-lienzo" width="760" height="420" role="img" aria-label="Campo de pendientes en el que se trazan soluciones con un clic" style="cursor:crosshair;touch-action:manipulation"></canvas>
+  <div class="controles">
+    <label class="larga">Ecuación
+      <select id="cl-ec" aria-label="Ecuación diferencial">
+        <option value="0">Eliminación: y′ = −0.5 y</option>
+        <option value="1">Infusión: y′ = 0.4 (3 − y)</option>
+        <option value="2">Logística: y′ = 0.5 y (1 − y/10)</option>
+        <option value="3">Tres equilibrios: y′ = 0.3 y (y − 2)(4 − y)</option>
+        <option value="4">No autónoma: y′ = t − y</option>
+      </select>
+    </label>
+    <div class="botones"><button type="button" id="cl-borrar">Borrar soluciones</button></div>
+  </div>
+  <p class="lectura" id="cl-lectura" aria-live="polite"></p>
+</div>
+<style>.campo-libre canvas{width:100%;height:auto;display:block}.campo-libre label{display:block}.campo-libre .botones{grid-column:1/-1}.campo-libre button{font:inherit;padding:.35rem .9rem;border:1px solid #5a2a1e;background:#fffdf9;color:#5a2a1e;border-radius:3px;cursor:pointer}.campo-libre button:hover,.campo-libre button:focus-visible{background:#5a2a1e;color:#fff}</style>
+<script>
+(function(){
+  var c=document.getElementById('cl-lienzo'),cx=c.getContext('2d'),se=document.getElementById('cl-ec'),le=document.getElementById('cl-lectura');
+  var W=c.width,H=c.height,izq=40,der=12,arr=12,aba=30;
+  var EC=[
+    {F:function(t,y){return -0.5*y;},v:[0,10,-1,11],eq:[0],txt:'Todas las soluciones decaen hacia el equilibrio y = 0; cada curva es una traslación horizontal de las demás.'},
+    {F:function(t,y){return 0.4*(3-y);},v:[0,12,-0.5,6],eq:[3],txt:'Todas las soluciones se acercan al equilibrio estable y = 3, desde arriba o desde abajo.'},
+    {F:function(t,y){return 0.5*y*(1-y/10);},v:[0,20,-2,15],eq:[0,10],txt:'Equilibrios y = 0 (inestable) y y = 10 (estable). Las soluciones entre ellos tienen forma de S, con su punto de inflexión en y = 5.'},
+    {F:function(t,y){return 0.3*y*(y-2)*(4-y);},v:[0,8,-1,5.5],eq:[0,2,4],txt:'Equilibrios 0 y 4 (estables) y 2 (inestable): el valor inicial decide a cuál de los dos estables se llega.'},
+    {F:function(t,y){return t-y;},v:[-1,6,-3,6],eq:[],txt:'No hay equilibrios: la pendiente depende de t. Todas las soluciones se acercan a la recta y = t − 1, que es ella misma una solución.'}
+  ];
+  var curvas=[];
+  function V(){return EC[+se.value];}
+  function X(t){var v=V().v;return izq+(t-v[0])/(v[1]-v[0])*(W-izq-der);}
+  function Y(y){var v=V().v;return arr+(1-(y-v[2])/(v[3]-v[2]))*(H-arr-aba);}
+  function traza(t0,y0){var e=V(),v=e.v,P=[[t0,y0]],Q=[],h=(v[1]-v[0])/600;
+    [1,-1].forEach(function(s){var t=t0,y=y0,L=s>0?P:Q;for(var i=0;i<1500;i++){var k1=e.F(t,y),k2=e.F(t+s*h/2,y+s*h/2*k1),k3=e.F(t+s*h/2,y+s*h/2*k2),k4=e.F(t+s*h,y+s*h*k3);y+=s*h/6*(k1+2*k2+2*k3+k4);t+=s*h;if(t<v[0]-h||t>v[1]+h||!isFinite(y)||y<v[2]-3*(v[3]-v[2])||y>v[3]+3*(v[3]-v[2]))break;L.push([t,y]);}});
+    return Q.reverse().concat(P);}
+  function dibujar(){
+    var e=V(),v=e.v;cx.clearRect(0,0,W,H);cx.save();cx.beginPath();cx.rect(izq,arr,W-izq-der,H-arr-aba);cx.clip();
+    var nx=26,ny=16;cx.strokeStyle='#b9a98c';cx.lineWidth=1.2;
+    for(var i=0;i<nx;i++)for(var j=0;j<ny;j++){var t=v[0]+(i+0.5)*(v[1]-v[0])/nx,y=v[2]+(j+0.5)*(v[3]-v[2])/ny,m=e.F(t,y);
+      var dx=1,dy=m,sx=(W-izq-der)/(v[1]-v[0]),sy=(H-arr-aba)/(v[3]-v[2]),px=dx*sx,py=dy*sy,n=Math.hypot(px,py),L=9;
+      cx.beginPath();cx.moveTo(X(t)-L*px/n,Y(y)+L*py/n);cx.lineTo(X(t)+L*px/n,Y(y)-L*py/n);cx.stroke();}
+    cx.setLineDash([5,4]);cx.strokeStyle='#5a2a1e';e.eq.forEach(function(q){cx.beginPath();cx.moveTo(X(v[0]),Y(q));cx.lineTo(X(v[1]),Y(q));cx.stroke();});cx.setLineDash([]);
+    var cols=['#2f6b5b','#c0801a','#5b6f8a','#8a3b2e','#6b7f3a'];
+    curvas.forEach(function(cu,k){cx.strokeStyle=cols[k%cols.length];cx.lineWidth=2.5;cx.beginPath();cu.P.forEach(function(p,i){i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1]));});cx.stroke();
+      cx.fillStyle=cols[k%cols.length];cx.beginPath();cx.arc(X(cu.t0),Y(cu.y0),4,0,6.3);cx.fill();});
+    cx.restore();
+    cx.strokeStyle='#8b9296';cx.lineWidth=1;cx.beginPath();cx.moveTo(izq,Y(Math.max(v[2],Math.min(0,v[3]))));cx.lineTo(W-der,Y(Math.max(v[2],Math.min(0,v[3]))));cx.moveTo(X(Math.max(v[0],0)),arr);cx.lineTo(X(Math.max(v[0],0)),H-aba);cx.stroke();
+    cx.fillStyle='#555';cx.font='12px sans-serif';
+    var pt=Math.pow(10,Math.floor(Math.log10((v[1]-v[0])/5)));if((v[1]-v[0])/pt>12)pt*=2;
+    for(var tt=Math.ceil(v[0]/pt)*pt;tt<=v[1];tt+=pt)cx.fillText(+tt.toFixed(2),X(tt)-4,H-aba+16);
+    var py=Math.pow(10,Math.floor(Math.log10((v[3]-v[2])/5)));if((v[3]-v[2])/py>12)py*=2;
+    for(var yy=Math.ceil(v[2]/py)*py;yy<=v[3];yy+=py)cx.fillText(+yy.toFixed(2),4,Y(yy)+4);
+    cx.fillText('t',W-der-10,H-6);
+    le.textContent=(curvas.length?'Soluciones trazadas: '+curvas.length+'. Última condición inicial: y('+curvas[curvas.length-1].t0.toFixed(2)+') = '+curvas[curvas.length-1].y0.toFixed(2)+'. ':'Haga clic en el campo para trazar una solución. ')+e.txt;
+  }
+  c.addEventListener('click',function(ev){var r=c.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width,py=(ev.clientY-r.top)*H/r.height,v=V().v;
+    if(px<izq||px>W-der||py<arr||py>H-aba)return;var t=v[0]+(px-izq)/(W-izq-der)*(v[1]-v[0]),y=v[2]+(1-(py-arr)/(H-arr-aba))*(v[3]-v[2]);
+    curvas.push({t0:t,y0:y,P:traza(t,y)});dibujar();});
+  se.addEventListener('change',function(){curvas=[];dibujar();});
+  document.getElementById('cl-borrar').addEventListener('click',function(){curvas=[];dibujar();});
+  dibujar();
+})();
+</script>
+```
+
+1. Con la ecuación de tres equilibrios, trace soluciones que empiecen justo arriba y justo abajo de $y=2$. ¿A dónde va cada una?
+2. Con la ecuación no autónoma, ¿son las soluciones traslaciones horizontales unas de otras? ¿Por qué en las ecuaciones autónomas sí lo son?
+3. ¿Puede trazar dos soluciones que se crucen? ¿Qué lo impide?
+
+::: {.desplegable titulo="Respuestas"}
+1. La de arriba sube hacia $y=4$ y la de abajo baja hacia $y=0$: una diferencia mínima en la condición inicial lleva a destinos distintos. El equilibrio $y=2$ es inestable y separa las dos «cuencas».
+2. No: en $y'=t-y$ la pendiente cambia con $t$, y trasladar una solución en el tiempo produce una curva con pendientes equivocadas. En una ecuación autónoma la pendiente sólo depende de la altura, así que si $y(t)$ es solución, también lo es $y(t-c)$.
+3. No se puede (salvo por imprecisión del dibujo): por cada punto pasa una sola solución. Es el teorema de existencia y unicidad de la sección 5.3.
 :::
 
 ::: {.desplegable titulo="Nota histórica: el nacimiento de las ecuaciones diferenciales"}

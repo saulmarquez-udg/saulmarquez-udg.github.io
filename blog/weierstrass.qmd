@@ -1,0 +1,96 @@
+---
+title: "Continua en todas partes, derivable en ninguna"
+description: "La función de Weierstrass escandalizó a los matemáticos del siglo XIX: una curva sin saltos que no tiene recta tangente en ningún punto. Aquí se construye, se explora con una lupa y se explica por qué, en cierto sentido, casi todas las funciones continuas son así."
+date: 2026-06-14
+categories: [Análisis, Divulgación]
+---
+
+En un primer curso de cálculo se aprende que derivable implica continua, y se ve el ejemplo de $|x|$, que es continua pero tiene una esquina en el origen. Es fácil quedarse con la impresión de que las esquinas son excepciones: una función continua sería derivable salvo en unos cuantos puntos aislados. Durante buena parte del siglo XIX muchos matemáticos lo creían, y algunos publicaron «demostraciones» de ello. En 1872 Karl Weierstrass presentó ante la Academia de Berlín una función que destruyó esa idea: **continua en todo punto y derivable en ninguno**.
+
+## La construcción
+
+La función de Weierstrass es una suma infinita de cosenos cada vez más rápidos y más pequeños:
+$$W(x)=\sum_{n=0}^{\infty}a^n\cos(b^n\pi x),$$
+con $0<a<1$ y $b$ un entero impar tal que $ab>1$. En esta entrada se usará $a=\frac12$ y $b=3$: cada término tiene la mitad de altura que el anterior, pero oscila tres veces más rápido.
+
+**Es continua.** Cada término es continuo y está acotado por $a^n$, y la serie $\sum a^n$ converge. Por el criterio M de Weierstrass, la serie converge **uniformemente**, y un límite uniforme de funciones continuas es continuo.
+
+**No es derivable.** La intuición está en las pendientes. El término $a^n\cos(b^n\pi x)$ tiene pendientes de tamaño hasta $\pi(ab)^n$, y como $ab>1$, esas pendientes **crecen** con $n$: cada término nuevo es más bajito, pero más empinado que todos los anteriores. Al sumar infinitos términos, en cualquier punto se acumulan oscilaciones cada vez más empinadas, y los cocientes de diferencias $\frac{W(x+h)-W(x)}h$ no se estabilizan cuando $h\to0$. Weierstrass demostró el resultado con una condición más fuerte sobre $ab$; G. H. Hardy probó en 1916 que basta con $ab\geq1$.
+
+::: {.desplegable titulo="Un esquema de la demostración"}
+Fije $x$ y, para cada $m$, elija un punto $x_m$ a distancia del orden de $b^{-m}$ de $x$, colocado de modo que el término $n=m$ cambie lo más posible entre $x$ y $x_m$: como $b$ es impar, $\cos(b^m\pi x)$ y $\cos(b^m\pi x_m)$ tienen signos opuestos y difieren al menos en una cantidad fija. Ese solo término produce un cociente de diferencias de tamaño del orden de $(ab)^m$. Los términos con $n<m$ contribuyen a lo más $\pi\sum_{n<m}(ab)^n$, que es del mismo orden pero con una constante menor si $ab$ es suficientemente grande; y los términos con $n>m$, gracias a la elección de $x_m$ y a que $b$ es impar, valen lo mismo en $x$ y en $x_m$. El resultado es que $\left|\frac{W(x_m)-W(x)}{x_m-x}\right|\geq C(ab)^m\to\infty$, y la derivada no puede existir.
+:::
+
+## Explore con una lupa
+
+La gráfica muestra $W$ alrededor del punto elegido. El deslizador de aumento amplía la ventana horizontal por factores de 3 y la vertical por factores de 2. Una curva derivable, al ampliarla, se ve cada vez más recta; ésta no.
+
+```{=html}
+<div class="widget weierstrass">
+  <canvas id="we-lienzo" width="760" height="380" role="img" aria-label="Gráfica de la función de Weierstrass con aumento variable alrededor de un punto"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="we-et-x">Centro de la lupa, x₀ = 0.300</span><input id="we-x" type="range" min="-1" max="1" step="0.001" value="0.3" aria-label="Centro de la lupa"></label>
+    <label class="larga"><span id="we-et-k">Aumento: 3⁰ = 1</span><input id="we-k" type="range" min="0" max="9" step="1" value="0" aria-label="Aumento"></label>
+    <label class="larga"><span id="we-et-n">Términos de la suma: todos los visibles</span><input id="we-n" type="range" min="1" max="21" step="1" value="21" aria-label="Número de términos"></label>
+  </div>
+  <p class="lectura" id="we-lectura" aria-live="polite"></p>
+</div>
+<style>.weierstrass canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('we-lienzo'),cx=c.getContext('2d'),rx=document.getElementById('we-x'),rk=document.getElementById('we-k'),rn=document.getElementById('we-n');
+  var ex=document.getElementById('we-et-x'),ek=document.getElementById('we-et-k'),en=document.getElementById('we-et-n'),le=document.getElementById('we-lectura');
+  var W=c.width,H=c.height,a=0.5,b=3,sup='⁰¹²³⁴⁵⁶⁷⁸⁹';
+  function Wf(x,N){var s=0,an=1,bn=1;for(var n=0;n<N;n++){s+=an*Math.cos(bn*Math.PI*x);an*=a;bn*=b;}return s;}
+  function dibujar(){
+    var x0=+rx.value,k=+rk.value,nmax=+rn.value;
+    var ancho=2/Math.pow(3,k),alto=2.4*Math.pow(2,-k),Nvis=Math.min(21,Math.ceil(Math.log(4000/ancho)/Math.log(3))+2),N=Math.min(nmax,Nvis);
+    ex.textContent='Centro de la lupa, x₀ = '+x0.toFixed(3);ek.textContent='Aumento: 3'+sup[k]+' = '+Math.pow(3,k);
+    en.textContent='Términos de la suma: '+(nmax>=Nvis?'todos los visibles ('+Nvis+')':nmax);
+    var y0=Wf(x0,N),xa=x0-ancho/2,xb=x0+ancho/2,ya=y0-alto,yb=y0+alto;
+    function X(x){return (x-xa)/(xb-xa)*W;} function Y(y){return (1-(y-ya)/(yb-ya))*H;}
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);
+    cx.strokeStyle='#e4ddd0';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(x0),0);cx.lineTo(X(x0),H);cx.moveTo(0,Y(y0));cx.lineTo(W,Y(y0));cx.stroke();
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=1.4;cx.beginPath();
+    for(var i=0;i<=1600;i++){var x=xa+(xb-xa)*i/1600,y=Wf(x,N);i?cx.lineTo(X(x),Y(y)):cx.moveTo(X(x),Y(y));}cx.stroke();
+    cx.fillStyle='#2f6b5b';cx.beginPath();cx.arc(X(x0),Y(y0),4.5,0,6.3);cx.fill();
+    cx.fillStyle='#555';cx.font='12px sans-serif';cx.fillText('ventana horizontal: '+ancho.toPrecision(3)+'   vertical: '+(2*alto).toPrecision(3),8,16);
+    var hs=[1e-1,1e-2,1e-3,1e-4,1e-5].map(function(h){return ((Wf(x0+h,30)-Wf(x0,30))/h).toFixed(1);});
+    le.textContent='W(x₀) ≈ '+y0.toFixed(5)+'.  Cocientes de diferencias [W(x₀+h) − W(x₀)]/h con h = 10⁻¹, 10⁻², …, 10⁻⁵: '+hs.join(';  ')+'.';
+  }
+  rx.addEventListener('input',dibujar);rk.addEventListener('input',dibujar);rn.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con aumento 1, reduzca el número de términos a 1, 2 y 3. ¿Qué añade cada término?
+2. Con todos los términos, aumente la lupa paso a paso. ¿La curva se endereza? ¿Qué observa al comparar la imagen con aumento 3 y con aumento 9?
+3. Observe los cocientes de diferencias en la lectura. ¿Se estabilizan al reducir $h$?
+
+::: {.desplegable titulo="Comentarios"}
+1. El primer término es un coseno suave; el segundo añade tres ondulaciones más pequeñas sobre cada arco; el tercero, nueve más pequeñas aún. Cada término rompe la suavidad del anterior.
+2. No se endereza nunca: a cualquier aumento aparecen nuevas oscilaciones del mismo tipo. La imagen ampliada por 3 en horizontal y por 2 en vertical se parece a la original, porque $W(x)=\cos(\pi x)+\frac12W(3x)$: la función contiene una copia de sí misma a escala. Es una curva **autosemejante**, un fractal. Su dimensión de caja es $2+\frac{\log a}{\log b}=2-\frac{\log2}{\log3}\approx1.37$: es «más que una línea».
+3. No: saltan de un valor a otro y, en promedio, crecen en tamaño. Con una función derivable se acercarían a un número, la pendiente de la tangente.
+:::
+
+## La reacción
+
+La función fue recibida con incomodidad. Charles Hermite escribió a Thomas Stieltjes, en 1893, que se apartaba con espanto de esa «plaga lamentable» de funciones sin derivada, y Henri Poincaré las llamó monstruos que se inventaban para contradecir a los razonamientos de los predecesores. Pero tenían razón quienes las tomaron en serio. La función de Weierstrass mostró que la intuición geométrica, sin una definición precisa de límite, no basta, y contribuyó a la aritmetización del análisis que caracteriza a las matemáticas desde entonces.
+
+Hay también una ironía histórica. Medio siglo más tarde, el movimiento browniano, el zigzag de una partícula de polen suspendida en agua que Einstein explicó en 1905, resultó ser, con probabilidad uno, una curva continua y derivable en ningún punto. Los monstruos describían la naturaleza mejor que las curvas suaves.
+
+## Casi todas las funciones continuas son así
+
+Hay un resultado todavía más sorprendente. En 1931, Stefan Banach y, de forma independiente, Stefan Mazurkiewicz demostraron que en el espacio $C[0,1]$ de las funciones continuas, con la distancia uniforme $\|f-g\|_\infty=\max|f(x)-g(x)|$, las funciones que no son derivables en ningún punto forman un conjunto **genérico** en el sentido del teorema de categoría de Baire: su complemento es una unión numerable de conjuntos densos en ninguna parte. Dicho de manera informal, si se elige una función continua «al azar», lo esperable es que no tenga derivada en ningún punto. Las funciones derivables, con las que trabajamos todos los días, son la excepción.
+
+::: {.desplegable titulo="La idea del argumento de Baire"}
+Sea $E_n$ el conjunto de funciones $f\in C[0,1]$ para las que existe algún punto $x$ con $\left|\frac{f(x+h)-f(x)}h\right|\leq n$ para todo $h$ pequeño. Toda función derivable en algún punto está en algún $E_n$. Cada $E_n$ es cerrado y no contiene ninguna bola: cerca de cualquier función continua hay una función en forma de dientes de sierra muy finos y empinados, con pendientes mayores que $n$ en todas partes. Por el teorema de Baire, la unión de los $E_n$ no puede llenar el espacio, que es completo; su complemento, las funciones sin derivada en ningún punto, es denso y, de hecho, «grande».
+:::
+
+Ésta es una de esas situaciones en que el análisis funcional ilumina el cálculo: para entender una función conviene mirarla como un punto de un espacio, y preguntarse cómo es el espacio. Es el mismo punto de vista de la entrada sobre la [convergencia en el orden y en la norma](orden-y-norma.qmd), en la que las funciones viven en retículos de Banach.
+
+## Para leer más
+
+- K. Weierstrass, «Über continuirliche Functionen eines reellen Arguments, die für keinen Werth des letzteren einen bestimmten Differentialquotienten besitzen», leída en la Academia de Berlín en 1872.
+- G. H. Hardy, «Weierstrass's non-differentiable function», *Transactions of the American Mathematical Society* 17 (1916), 301–325.
+- J. Thim, *Continuous Nowhere Differentiable Functions*, tesis de maestría, Luleå University of Technology, 2003. Un recorrido histórico muy completo.

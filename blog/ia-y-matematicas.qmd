@@ -1,7 +1,7 @@
 ---
 title: "Un multiplicador no sirve si el otro factor es cero"
 description: "Una reflexión desde el aula sobre la inteligencia artificial y las matemáticas: por qué la veo con entusiasmo, por qué con cautela y por qué creo que entender vale hoy más que nunca."
-date: 2026-12-24
+date: 2026-05-10
 categories: [Divulgación, Docencia]
 ---
 

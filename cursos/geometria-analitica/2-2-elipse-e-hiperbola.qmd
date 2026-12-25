@@ -2,7 +2,7 @@
 title: "2.2. La elipse y la hipérbola"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 2: cónicas I"
 description: "La elipse como el lugar de los puntos cuya suma de distancias a dos focos es constante, la hipérbola como el de los puntos cuya diferencia es constante, la deducción cuidadosa de sus ecuaciones canónicas, sus elementos y las asíntotas."
-date: 2026-12-24
+date: 2026-09-28
 categories: [Geometría analítica]
 ---
 

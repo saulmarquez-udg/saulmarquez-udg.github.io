@@ -2,7 +2,7 @@
 title: "1.4. Producto interior y el compadre ortogonal"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
 description: "El producto interior de dos vectores y sus propiedades, la perpendicularidad, el compadre ortogonal u⊥ que gira un vector un cuarto de vuelta, y el determinante escrito como un producto interior."
-date: 2026-12-24
+date: 2026-08-26
 categories: [Geometría analítica]
 ---
 

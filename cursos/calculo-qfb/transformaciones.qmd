@@ -2,7 +2,7 @@
 title: "1.5. Transformaciones de funciones"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "Desplazamientos, reflexiones y estiramientos; completar el cuadrado; dosis retrasadas, enfriamiento y la estandarización de la curva normal."
-date: 2026-12-24
+date: 2026-08-15
 categories: [Cálculo para QFB]
 ---
 
@@ -85,7 +85,7 @@ La curva gris es $x^2$ y la oscura, $y=a(x-h)^2+k$.
 2. ¿Qué valores de $a$, $h$ y $k$ corresponden a $y=-2x^2+8x-3$?
 
 ::: {.desplegable titulo="Respuestas"}
-1. $3(0+2)^2-5=12-5=7$. ✓
+1. $3(0+2)^2-5=12-5=7$. Coincide.
 2. $-2(x^2-4x)-3=-2\left[(x-2)^2-4\right]-3=-2(x-2)^2+5$: $a=-2$, $h=2$, $k=5$. El vértice $(2,5)$ es un máximo.
 :::
 

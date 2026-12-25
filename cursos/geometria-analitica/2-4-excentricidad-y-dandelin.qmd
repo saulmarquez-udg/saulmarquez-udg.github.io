@@ -2,7 +2,7 @@
 title: "2.4. Excentricidad, círculos de Apolonio y esferas de Dandelin"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 2: cónicas I"
 description: "Una definición común para las tres cónicas con foco, directriz y excentricidad; puntos armónicos y círculos de Apolonio; y las esferas de Dandelin, que muestran que las secciones de un cono son precisamente las cónicas."
-date: 2026-12-24
+date: 2026-10-11
 categories: [Geometría analítica]
 ---
 

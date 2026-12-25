@@ -1,7 +1,7 @@
 ---
 title: "3.18. Problemas de optimización"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
-date: 2026-12-20
+date: 2026-04-14
 categories: [Teoría del Cálculo I]
 semana: 11
 description: "Un problema de optimización pide encontrar el valor más grande o más pequeño que puede tomar una cantidad sujeta a ciertas condiciones: el rectángulo de mayor área con un perímetro dado, la lata de menor superficie con un volumen dado,…"

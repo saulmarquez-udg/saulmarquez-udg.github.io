@@ -2,7 +2,7 @@
 title: "1.5. La ecuación normal de la recta y los teoremas de concurrencia"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
 description: "Toda recta del plano es el conjunto de soluciones de una ecuación n · x = c. El paso de la forma paramétrica a la normal y viceversa, la intersección de rectas, los haces de rectas y la concurrencia de las alturas de un triángulo."
-date: 2026-12-24
+date: 2026-09-02
 categories: [Geometría analítica]
 ---
 

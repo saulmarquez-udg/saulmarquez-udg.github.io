@@ -1,7 +1,7 @@
 ---
 title: "4.11. Métodos de integración"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-05-11
 categories: [Teoría del Cálculo I]
 semana: 13
 description: "En la práctica se usa la notación de Leibniz: se escribe $u=g(x)$, $du=g'(x)\\,dx$, y se sustituye."

@@ -1,7 +1,7 @@
 ---
 title: "4.15. Guía de repaso para el tercer examen parcial"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-05-20
 categories: [Teoría del Cálculo I]
 semana: 15
 description: "El tercer examen cubre las Semanas 12 a 14 y el área entre curvas de esta semana."

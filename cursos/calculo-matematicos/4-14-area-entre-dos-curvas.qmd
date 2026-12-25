@@ -1,7 +1,7 @@
 ---
 title: "4.14. Área entre dos curvas"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-05-18
 categories: [Teoría del Cálculo I]
 semana: 15
 description: "En la Semana 12 definimos el área de la región bajo la gráfica de una función no negativa como su integral."

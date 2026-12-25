@@ -2,7 +2,7 @@
 title: "4.4. El teorema fundamental del cálculo"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "La exposición acumulada, su derivada y por qué el área bajo una curva se calcula con una antiderivada. Evaluación de integrales definidas, la función de área de la curva normal y el teorema del cambio neto."
-date: 2026-12-20
+date: 2026-10-27
 categories: [Cálculo para QFB]
 ---
 

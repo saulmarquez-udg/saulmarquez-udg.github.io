@@ -2,7 +2,7 @@
 title: "1.6. Operaciones, composición e inversas"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "Cómo se combinan las funciones, la composición como cálculo por etapas (dosis pediátricas, altitud y saturación de oxígeno), la descomposición y las funciones inversas."
-date: 2026-12-24
+date: 2026-08-18
 categories: [Cálculo para QFB]
 ---
 
@@ -151,7 +151,7 @@ $$y(x+3)=2x+1\ \Longrightarrow\ yx-2x=1-3y\ \Longrightarrow\ x(y-2)=1-3y\ \Longr
 $$f^{-1}(x)=\frac{1-3x}{x-2},\qquad\frac13\leq x\leq\frac76.$$
 El dominio de la inversa es el rango de $f$.
 
-**Comprobación.** $f(1)=\frac34$ y $f^{-1}\left(\frac34\right)=\frac{1-\frac94}{\frac34-2}=\frac{-\frac54}{-\frac54}=1$. ✓
+**Comprobación.** $f(1)=\frac34$ y $f^{-1}\left(\frac34\right)=\frac{1-\frac94}{\frac34-2}=\frac{-\frac54}{-\frac54}=1$. Coincide.
 
 ## Explore 2. El reflejo en la recta y = x
 

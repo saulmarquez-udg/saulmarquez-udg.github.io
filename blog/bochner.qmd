@@ -1,0 +1,112 @@
+---
+title: "Integrar flechas: la integral de Bochner"
+description: "¿Qué significa integrar una función cuyos valores no son números sino vectores, o funciones? La integral de Bochner extiende la de Lebesgue a funciones con valores en un espacio de Banach. Aquí se cuenta cómo se construye, cuándo existe y qué puede fallar en dimensión infinita."
+date: 2026-10-04
+categories: [Análisis, Investigación]
+---
+
+Integrar una función con valores en el plano no tiene misterio: si $f(t)=(f_1(t),f_2(t))$, se integra coordenada por coordenada. Físicamente, si $f(t)$ es la velocidad de una partícula, $\int_0^1f(t)\,dt$ es su desplazamiento total, una flecha. Pero en el análisis moderno aparecen con naturalidad funciones cuyos valores son elementos de espacios de dimensión infinita. La solución de la ecuación del calor, por ejemplo, se piensa como una función $t\mapsto u(t)$ que a cada instante le asigna una distribución de temperaturas, un elemento de $L^2$; un proceso estocástico puede verse como una variable aleatoria cuyos valores son funciones. Para promediar, acumular o calcular valores esperados de esos objetos hace falta integrarlos, y ahí ya no hay «coordenadas» que integrar una por una.
+
+En 1933, Salomon Bochner propuso la respuesta que hoy es estándar. La idea es copiar, paso por paso, la construcción de la integral de Lebesgue de la [entrada sobre Riemann y Lebesgue](riemann-lebesgue.qmd), cambiando el valor absoluto por la norma.
+
+## La construcción
+
+Sea $X$ un espacio de Banach (un espacio vectorial con una norma en el que las sucesiones de Cauchy convergen) y $f:[0,1]\to X$.
+
+**Funciones simples.** Una función simple toma un número finito de valores $x_1,\dots,x_k\in X$, cada uno en un conjunto medible $E_i$: $s=\sum_ix_i\chi_{E_i}$. Su integral es la que dicta la intuición,
+$$\int s=\sum_{i=1}^k\mu(E_i)\,x_i,$$
+una combinación lineal de vectores, que es un vector de $X$.
+
+**Aproximación.** La función $f$ es **integrable en el sentido de Bochner** si existe una sucesión de funciones simples $s_n$ que se acercan a $f$ casi en todas partes y, además, en promedio:
+$$\int_0^1\|f(t)-s_n(t)\|\,dt\xrightarrow[n\to\infty]{}0.$$
+Entonces las integrales $\int s_n$ forman una sucesión de Cauchy en $X$, porque $\left\|\int s_n-\int s_m\right\|\leq\int\|s_n-s_m\|$, y como $X$ es completo, convergen. Su límite es, por definición, $\int f$.
+
+Observe dónde se usa cada ingrediente: la norma, para medir qué tan lejos está $s_n$ de $f$; la integral de Lebesgue de funciones reales, para promediar esa distancia; y la completitud de $X$, para garantizar que el límite exista. Sin completitud, las aproximaciones podrían converger a un «hueco» del espacio.
+
+## Explore: la integral como suma de flechas
+
+La curva es $f(t)=(1+t)\,(\cos4t,\ \operatorname{sen}4t)$ para $t\in[0,1]$, una función con valores en el plano. Al dividir $[0,1]$ en $n$ partes y tomar el valor de $f$ en cada una, la integral de la función simple es la suma de las flechas $f(t_i)\,\Delta t$, colocadas una tras otra. La flecha gruesa va del origen al resultado.
+
+```{=html}
+<div class="widget bochner">
+  <canvas id="bo-lienzo" width="760" height="380" role="img" aria-label="Suma de flechas que aproxima la integral de una función con valores en el plano"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="bo-et">Número de pedazos, n = 6</span><input id="bo-n" type="range" min="1" max="80" step="1" value="6" aria-label="Número de pedazos"></label>
+    <label class="larga"><span id="bo-et-w">Velocidad de giro, ω = 4.0</span><input id="bo-w" type="range" min="0" max="12" step="0.1" value="4" aria-label="Velocidad de giro"></label>
+  </div>
+  <p class="lectura" id="bo-lectura" aria-live="polite"></p>
+</div>
+<style>.bochner canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('bo-lienzo'),cx=c.getContext('2d'),rn=document.getElementById('bo-n'),rw=document.getElementById('bo-w'),et=document.getElementById('bo-et'),ew=document.getElementById('bo-et-w'),le=document.getElementById('bo-lectura');
+  var W=c.width,H=c.height,esc=95,ox=W*0.36,oy=H*0.55;
+  function X(x){return ox+x*esc;} function Y(y){return oy-y*esc;}
+  function flecha(x0,y0,x1,y1,col,g){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=g;cx.beginPath();cx.moveTo(X(x0),Y(y0));cx.lineTo(X(x1),Y(y1));cx.stroke();
+    var ang=Math.atan2(Y(y1)-Y(y0),X(x1)-X(x0)),L=Math.min(10,Math.hypot(X(x1)-X(x0),Y(y1)-Y(y0))*0.45);cx.beginPath();cx.moveTo(X(x1),Y(y1));cx.lineTo(X(x1)-L*Math.cos(ang-0.4),Y(y1)-L*Math.sin(ang-0.4));cx.lineTo(X(x1)-L*Math.cos(ang+0.4),Y(y1)-L*Math.sin(ang+0.4));cx.closePath();cx.fill();}
+  function dibujar(){
+    var n=+rn.value,w=+rw.value;et.textContent='Número de pedazos, n = '+n;ew.textContent='Velocidad de giro, ω = '+w.toFixed(1);
+    var f=function(t){return [(1+t)*Math.cos(w*t),(1+t)*Math.sin(w*t)];};
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);
+    cx.strokeStyle='#e4ddd0';cx.lineWidth=1;cx.beginPath();cx.moveTo(0,Y(0));cx.lineTo(W,Y(0));cx.moveTo(X(0),0);cx.lineTo(X(0),H);cx.stroke();
+    cx.strokeStyle='#b9a98c';cx.lineWidth=2;cx.beginPath();for(var i=0;i<=200;i++){var p=f(i/200);i?cx.lineTo(X(p[0]),Y(p[1])):cx.moveTo(X(p[0]),Y(p[1]));}cx.stroke();
+    cx.fillStyle='#8a7a5c';cx.font='12px sans-serif';var pf=f(1);cx.fillText('curva de los valores f(t)',X(pf[0])+6,Y(pf[1]));
+    var sx=0,sy=0,largo=0,dt=1/n;
+    for(var k=0;k<n;k++){var p=f((k+0.5)*dt),vx=p[0]*dt,vy=p[1]*dt;flecha(sx,sy,sx+vx,sy+vy,'#2f6b5b',1.8);sx+=vx;sy+=vy;largo+=Math.hypot(vx,vy);}
+    var M=4000,ix=0,iy=0,inorm=0;for(var j=0;j<M;j++){var q=f((j+0.5)/M);ix+=q[0]/M;iy+=q[1]/M;inorm+=Math.hypot(q[0],q[1])/M;}
+    flecha(0,0,sx,sy,'#c0801a',3.2);
+    le.textContent='Integral de la función simple: ('+sx.toFixed(4)+', '+sy.toFixed(4)+').  Integral exacta: ('+ix.toFixed(4)+', '+iy.toFixed(4)+').  Norma de la integral: '+Math.hypot(ix,iy).toFixed(4)+';  integral de la norma: '+inorm.toFixed(4)+' (la longitud del camino de flechas).';
+  }
+  rn.addEventListener('input',dibujar);rw.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Aumente $n$. ¿Qué le pasa al camino de flechas? ¿A qué se parece cuando $n$ es grande?
+2. Compare la norma de la integral con la integral de la norma. ¿Cuál es mayor? ¿Cuándo son iguales?
+3. Aumente la velocidad de giro $\omega$ hasta unos 6.3 y hasta 12. ¿Qué le pasa a la integral, aunque $\|f(t)\|$ no cambie?
+
+::: {.desplegable titulo="Comentarios"}
+1. Se convierte en una curva suave: es la trayectoria de una partícula con velocidad $f(t)$, y la flecha gruesa es su desplazamiento total. La suma de flechas converge a la integral, como las sumas de Riemann.
+2. Siempre $\left\|\int f\right\|\leq\int\|f\|$: el desplazamiento es menor que la distancia recorrida. Son iguales sólo si todas las flechas apuntan en la misma dirección ($\omega=0$). Es la desigualdad del triángulo, que la integral de Bochner hereda de las sumas.
+3. La integral se encoge: las flechas apuntan en direcciones que se compensan. Con $\omega\approx2\pi$ la curva da casi una vuelta y la integral queda pequeña. En dimensión infinita esta cancelación es la regla: una función puede tener valores de norma 1 y, sin embargo, integral muy pequeña.
+:::
+
+## El teorema de Bochner
+
+¿Cuándo existe la integral? La respuesta es una caracterización limpia, que reduce la pregunta a dos condiciones.
+
+::: {.callout-note icon=false}
+## Teorema de Bochner
+Una función $f:[0,1]\to X$ es integrable en el sentido de Bochner si y sólo si
+
+1. es **fuertemente medible**: es límite casi en todas partes de funciones simples; y
+2. su norma es integrable: $\displaystyle\int_0^1\|f(t)\|\,dt<\infty$.
+:::
+
+La segunda condición es la esperada: una función es integrable si su tamaño lo es, como en Lebesgue. La primera es nueva, y en dimensión finita se cumple siempre que las coordenadas sean medibles. En dimensión infinita, en cambio, es una restricción real. Por el teorema de medibilidad de Pettis, ser fuertemente medible equivale a dos cosas: ser medible al componerla con cada funcional lineal continua, y tomar valores, salvo un conjunto de medida cero, en un subespacio **separable** (que tiene un subconjunto numerable denso).
+
+Con la integral se tienen las propiedades que uno quisiera:
+
+- es lineal, y $\left\|\int f\right\|\leq\int\|f\|$;
+- conmuta con los operadores acotados: si $T:X\to Y$ es lineal y continuo, $T\left(\int f\right)=\int Tf$;
+- valen versiones del teorema de convergencia dominada de Lebesgue;
+- con ella se definen los espacios de Bochner $L^p(0,1;X)$, el marco natural para las ecuaciones de evolución y para los procesos estocásticos con valores en espacios de funciones.
+
+## Lo que puede fallar
+
+Un ejemplo muestra por qué la separabilidad importa. Considere la función con valores en $L^\infty[0,1]$
+$$f(t)=\chi_{[0,t]},$$
+que a cada $t$ le asigna la función indicadora del intervalo $[0,t]$. Su norma es $\|f(t)\|_\infty=1$ para $t>0$, perfectamente integrable. Pero si $s<t$, entonces $\|f(t)-f(s)\|_\infty=\|\chi_{(s,t]}\|_\infty=1$: **dos valores distintos de $f$ siempre están a distancia 1**. Los valores forman un conjunto no numerable de puntos separados entre sí, que no cabe en ningún subespacio separable. Ninguna sucesión de funciones simples, que toman un número finito de valores, puede acercarse a $f$ en casi todo punto. La función no es integrable en el sentido de Bochner.
+
+Sin embargo, su «integral» tiene un candidato evidente: al promediar las indicadoras $\chi_{[0,t]}$ sobre $t\in[0,1]$, en cada punto $x$ se obtiene la longitud del conjunto de $t$ con $x\leq t$, es decir, $1-x$. Para tratar casos así se han propuesto nociones más débiles, como la **integral de Pettis**, que sólo exige que la igualdad $\varphi\left(\int f\right)=\int\varphi(f)$ valga para cada funcional lineal continua $\varphi$. La diferencia entre la integral fuerte y las débiles, y las propiedades geométricas del espacio $X$ que las hacen coincidir o no, es un tema de investigación activo, muy ligado a la geometría de los espacios de Banach.
+
+## Por qué me gusta
+
+La integral de Bochner es parte de mi formación en análisis, junto con los retículos de Banach y la [convergencia en el orden](orden-y-norma.qmd). Lo que más me atrae de ella es que muestra con claridad qué hace funcionar a la integral de Lebesgue: no es la recta real, sino tres ingredientes que pueden vivir en otros espacios: una manera de medir conjuntos, una manera de medir tamaños y la completitud. Cuando se cambia el escenario, los teoremas que sobreviven y los que se rompen enseñan cuál de esos ingredientes era el responsable de cada cosa. En la estadística que estudio ahora reaparecen las mismas ideas: el valor esperado de una variable aleatoria con valores en un espacio de funciones es, precisamente, una integral de Bochner.
+
+## Para leer más
+
+- S. Bochner, «Integration von Funktionen, deren Werte die Elemente eines Vektorraumes sind», *Fundamenta Mathematicae* 20 (1933), 262–276.
+- J. Diestel y J. J. Uhl, *Vector Measures*, American Mathematical Society, 1977. El texto clásico.
+- T. Hytönen, J. van Neerven, M. Veraar y L. Weis, *Analysis in Banach Spaces, Vol. I*, Springer, 2016.

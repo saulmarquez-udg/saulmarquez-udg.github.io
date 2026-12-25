@@ -1,7 +1,7 @@
 ---
 title: "1.4. Cotas, supremo e ínfimo"
 subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
-date: 2026-12-20
+date: 2026-01-26
 categories: [Teoría del Cálculo I]
 semana: 1
 description: "Contenido: Cotas, máximo y mínimo; Supremo e ínfimo."

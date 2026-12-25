@@ -2,7 +2,7 @@
 title: "1.6. Norma, ángulos y coordenadas polares"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
 description: "La norma de un vector, el teorema de Pitágoras en forma vectorial, la desigualdad de Cauchy-Schwarz y la del triángulo, el círculo unitario, las coordenadas polares, el ángulo entre vectores y las bases ortonormales."
-date: 2026-12-24
+date: 2026-09-08
 categories: [Geometría analítica]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "3.14. El Teorema de Cauchy y la regla de L’Hôpital"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
-date: 2026-12-20
+date: 2026-04-05
 categories: [Teoría del Cálculo I]
 semana: 9
 description: "Con $g(x)=x$ se recupera el Teorema de Lagrange. Observe que no basta con aplicar el Teorema de Lagrange a $f$ y a $g$ por separado: se obtendrían dos puntos $c_1$ y $c_2$, en general distintos, con…"

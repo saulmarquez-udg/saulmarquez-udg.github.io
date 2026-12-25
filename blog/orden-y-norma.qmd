@@ -1,7 +1,7 @@
 ---
 title: "Dos maneras de converger: el orden y la norma"
 description: "En un retículo de Banach una sucesión puede acercarse a su límite midiendo distancias o comparando tamaños. Las dos ideas no coinciden, y la máquina de escribir lo muestra."
-date: 2026-12-24
+date: 2026-04-12
 categories: [Análisis, Investigación]
 ---
 

@@ -2,7 +2,7 @@
 title: "1.8. Exponenciales y logaritmos"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "La función exponencial y su rasgo característico, el logaritmo como su inversa, la constante de eliminación a partir de dos muestras, la ley de Beer–Lambert y las escalas semilogarítmicas para decidir si una eliminación es de primer orden."
-date: 2026-12-24
+date: 2026-08-23
 categories: [Cálculo para QFB]
 ---
 
@@ -70,6 +70,27 @@ La restricción $x>2$ es necesaria: las leyes sólo valen cuando cada logaritmo 
 
 Se aísla la exponencial dividiendo entre 5: $e^{0.2t}=8$. Se aplica $\ln$ a ambos lados, usando que $\ln e^u=u$: $0.2t=\ln8$. Así, $t=5\ln8\approx10.4$. Si la ecuación describe un cultivo que se multiplica por ocho, $t$ es el tiempo para tres duplicaciones: cada una dura $5\ln2\approx3.47$.
 
+### ¿De dónde sale el número $e$?
+
+El número $e$ aparece al repartir un crecimiento en pasos cada vez más pequeños. Suponga que un cultivo crece un 100 % por hora. Si el crecimiento se contabilizara una sola vez al final de la hora, la población se multiplicaría por $2$. Si se contabiliza dos veces, un 50 % cada media hora, se multiplica por $1.5^2=2.25$; con cuatro pasos de 25 %, por $1.25^4\approx2.44$. En general, con $n$ pasos el factor es $\left(1+\frac1n\right)^n$, y al aumentar $n$ el factor no crece sin límite: se acerca a
+$$e=\lim_{n\to\infty}\left(1+\frac1n\right)^n\approx2.71828.$$
+Las células de un cultivo no se dividen todas al mismo tiempo, sino continuamente, así que el modelo natural es el del límite: crecimiento **continuo**, descrito por $e^{t}$.
+
+## Explore 2. El crecimiento por pasos se acerca a $e^t$
+
+La curva escalonada es el crecimiento contabilizado en $n$ pasos por hora, $\left(1+\frac1n\right)^{\lfloor nt\rfloor}$; la curva suave es $e^t$.
+
+::: {.grafica f="(1+1/n)^floor(n*x)" g="exp(x)" controles="n: 1, 1, 50, 1" etiquetas="n: Pasos por hora, n" x="-0.1,3.2" y="-0.5,22" desde="0" ejes="t (h), factor de crecimiento"}
+:::
+
+1. ¿Qué factor de crecimiento se obtiene en una hora con $n=1$, $n=2$ y $n=12$? ¿Y en tres horas?
+2. ¿Por qué la diferencia con $e^t$ crece con el tiempo, aunque para $n$ grande sea pequeña al cabo de una hora?
+
+::: {.desplegable titulo="Respuestas"}
+1. En una hora: 2, 2.25 y $\left(\frac{13}{12}\right)^{12}\approx2.613$, contra $e\approx2.718$. En tres horas: 8, 11.39 y 17.84, contra $e^3\approx20.09$.
+2. Porque el error relativo se acumula multiplicativamente: si en una hora el factor es un 4 % menor que $e$, en tres horas es aproximadamente un $1-0.96^3\approx11$ % menor que $e^3$.
+:::
+
 ## Crecimiento y decaimiento exponencial
 
 Si una cantidad cambia en una proporción fija por unidad de tiempo, entonces
@@ -105,7 +126,7 @@ $$C_0=12e^{k}=12e^{0.347}\approx17.0\ \text{mg/L}.$$
 
 **Comprobación rápida.** De 12 a 3 la concentración se dividió entre 4: pasaron dos vidas medias en cuatro horas, así que $t_{1/2}=2$ h. Y una hora antes de la primera muestra (media vida media), la concentración era $12\sqrt2\approx17$ mg/L.
 
-## Explore 2. Ajuste con dos muestras
+## Explore 3. Ajuste con dos muestras
 
 Los puntos son las dos mediciones. Ajuste $C_0$ y $k$ para que la curva pase por ambos.
 
@@ -139,7 +160,7 @@ $$A=-\log_{10}\frac I{I_0}=-\log_{10}10^{-\varepsilon bc}=\varepsilon bc.$$
 
 **Interpretación.** La transmitancia decae exponencialmente con la concentración, y su logaritmo, la absorbancia, es lineal en ella. Con $A=0.30$ pasa la mitad de la luz; con $A=1$, sólo una décima parte. Por eso los espectrofotómetros reportan absorbancia y no transmitancia, y por eso las curvas de calibración son rectas.
 
-## Explore 3. Transmitancia y absorbancia
+## Explore 4. Transmitancia y absorbancia
 
 Las dos curvas dependen de la concentración: la oscura es la transmitancia, $T=10^{-\varepsilon bc}$ (en %), y la clara, la absorbancia $A=\varepsilon bc$ multiplicada por 50 para que quepa en la misma escala.
 
@@ -179,7 +200,7 @@ $$\ln C_0\approx2.104+0.297=2.401\ \Longrightarrow\ C_0=e^{2.401}\approx11.0\ \t
 
 **Conclusión.** $C(t)\approx11.0\,e^{-0.30t}$ describe bien los datos. Con más mediciones, la recta se ajusta por mínimos cuadrados.
 
-## Explore 4. La recta en escala logarítmica
+## Explore 5. La recta en escala logarítmica
 
 Los puntos son $(t,\ln C)$ para las tres muestras. Ajuste la recta $\ln C=b-mt$.
 

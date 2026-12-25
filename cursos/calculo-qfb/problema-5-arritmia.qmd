@@ -2,7 +2,7 @@
 title: "5.1. Una arritmia a las dos de la madrugada"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "Lo que entra menos lo que sale: una ecuación diferencial para la lidocaína y la dosis de carga."
-date: 2026-12-20
+date: 2026-11-13
 categories: [Cálculo para QFB]
 ---
 

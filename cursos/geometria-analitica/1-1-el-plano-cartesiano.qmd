@@ -2,7 +2,7 @@
 title: "1.1. Puntos y parejas de números: el espacio vectorial R²"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
 description: "De la geometría griega a la geometría analítica: los puntos del plano como parejas de números, la suma de vectores, el producto por escalares y las propiedades que hacen de R² un espacio vectorial."
-date: 2026-12-24
+date: 2026-08-06
 categories: [Geometría analítica]
 ---
 

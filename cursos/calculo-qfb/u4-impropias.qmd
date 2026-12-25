@@ -2,7 +2,7 @@
 title: "4.9. Integrales impropias: el AUC hasta el infinito"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "Integrales con límites infinitos o integrandos no acotados, el criterio de las potencias, el AUC hasta infinito y la respuesta al problema de bioequivalencia, el área extrapolada, la depuración y las densidades de probabilidad."
-date: 2026-12-24
+date: 2026-11-11
 categories: [Cálculo para QFB]
 ---
 

@@ -2,7 +2,7 @@
 title: "3.2. Definición de derivada"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 1
-date: 2026-12-20
+date: 2026-03-09
 categories: [Teoría del Cálculo I]
 description: "En la entrada anterior, la pendiente de la tangente y la velocidad instantánea resultaron ser el mismo límite."
 ---

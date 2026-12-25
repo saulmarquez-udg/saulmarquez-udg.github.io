@@ -2,7 +2,7 @@
 title: "4.8. Integración numérica: el AUC a partir de datos"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "La regla del trapecio con datos equiespaciados y no equiespaciados, su error, la regla log-trapezoidal, la regla de Simpson y tres aplicaciones: el gasto cardiaco, el área de un pico cromatográfico y el cociente AUC/CMI de la vancomicina. Incluye una calculadora de AUC."
-date: 2026-12-24
+date: 2026-11-08
 categories: [Cálculo para QFB]
 ---
 

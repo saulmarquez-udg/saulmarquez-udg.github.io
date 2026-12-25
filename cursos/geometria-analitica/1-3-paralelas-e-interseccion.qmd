@@ -2,7 +2,7 @@
 title: "1.3. Paralelas, intersección de rectas y sistemas de ecuaciones"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
 description: "Rectas paralelas y la mitad del quinto postulado de Euclides, la intersección de dos rectas como un sistema de dos ecuaciones lineales, y el determinante como criterio para que la solución sea única."
-date: 2026-12-24
+date: 2026-08-19
 categories: [Geometría analítica]
 ---
 

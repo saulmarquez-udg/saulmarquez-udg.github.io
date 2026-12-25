@@ -2,7 +2,7 @@
 title: "3.4. Regla de la cadena, derivación implícita y razones relacionadas"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Cómo derivar composiciones, curvas definidas por ecuaciones y magnitudes ligadas que cambian con el tiempo: el volumen de una célula, la velocidad de una enzima mientras se consume el sustrato, la compresibilidad de un gas, un embudo que drena y una jeringa que se comprime."
-date: 2026-12-24
+date: 2026-09-28
 categories: [Cálculo para QFB]
 ---
 
@@ -123,7 +123,7 @@ $$3x^2+3y^2y'=6y+6xy'.$$
 **Paso 2. Agrupar los términos con $y'$ y despejar.**
 $$3y^2y'-6xy'=6y-3x^2\ \Longrightarrow\ y'\left(y^2-2x\right)=2y-x^2\ \Longrightarrow\ y'=\frac{2y-x^2}{y^2-2x}.$$
 
-**Paso 3. Evaluar en $(3,3)$.** Primero se verifica que el punto está en la curva: $27+27=54=6\cdot9$ ✓. Entonces
+**Paso 3. Evaluar en $(3,3)$.** Primero se verifica que el punto está en la curva: $27+27=54=6\cdot9$. Entonces
 $$y'=\frac{6-9}{9-6}=-1,\qquad y-3=-(x-3)\ \Longrightarrow\ y=-x+6.$$
 
 **Observación.** La derivada implícita depende de $x$ **y** de $y$: para evaluarla hay que conocer el punto de la curva, no sólo la abscisa.

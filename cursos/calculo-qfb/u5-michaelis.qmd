@@ -2,7 +2,7 @@
 title: "5.8. Eliminación saturable y ecuaciones autónomas"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "Ecuaciones autónomas, equilibrios, línea de fase y criterio de la derivada, la extracción continua de un cultivo y la bifurcación, y la eliminación de Michaelis-Menten: el etanol y la dosis de fenitoína."
-date: 2026-12-24
+date: 2026-12-04
 categories: [Cálculo para QFB]
 ---
 

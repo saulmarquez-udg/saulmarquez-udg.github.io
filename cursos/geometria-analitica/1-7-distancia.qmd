@@ -2,7 +2,7 @@
 title: "1.7. Distancia, áreas, mediatrices y bisectrices"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
 description: "La distancia euclidiana y sus propiedades, la distancia de un punto a una recta, el determinante como área dirigida, la mediatriz y el circuncentro, las bisectrices y el incentro."
-date: 2026-12-24
+date: 2026-09-15
 categories: [Geometría analítica]
 ---
 

@@ -1,7 +1,7 @@
 ---
 title: "Sumar por columnas o por renglones: de Riemann a Lebesgue"
 description: "La integral de Riemann corta el eje horizontal; la de Lebesgue corta el vertical. Ese cambio de punto de vista obliga a medir conjuntos complicados y da una integral mucho más flexible."
-date: 2026-12-24
+date: 2026-08-09
 categories: [Análisis]
 ---
 

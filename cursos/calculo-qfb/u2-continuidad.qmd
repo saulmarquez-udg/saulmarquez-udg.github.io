@@ -2,7 +2,7 @@
 title: "2.5. Continuidad y el teorema del valor intermedio"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
 description: "La definición de continuidad, los tipos de discontinuidad, cómo elegir una constante para que una función por tramos sea continua, el teorema del valor intermedio, el método de bisección aplicado a la ecuación de van der Waals y el punto de neutralidad de una titulación."
-date: 2026-12-24
+date: 2026-09-13
 categories: [Cálculo para QFB]
 ---
 
@@ -138,6 +138,63 @@ Siga la tabla del ejemplo y dé dos pasos más. ¿Con cuántos decimales queda l
 Con $m=2.3515$ se obtiene $g\approx-0.03$, así que la raíz está en $[2.3515,2.359]$; con $m=2.355$, $g\approx0.002$, y la raíz está en $[2.3515,2.355]$. Tras siete pasos el intervalo mide $\frac{0.5}{2^7}\approx0.004$ L: la raíz es $V\approx2.35$ L, con dos decimales seguros (el valor exacto es $2.3548$ L).
 :::
 
+## Explore 3. La bisección, paso a paso
+
+El simulador hace la bisección por usted sobre $g(V)$, empezando en el intervalo que usted elija. Cada clic en «Siguiente paso» evalúa $g$ en el punto medio, conserva la mitad donde $g$ cambia de signo y anota el resultado en la tabla.
+
+```{=html}
+<div class="widget biseccion">
+  <canvas id="bi2-lienzo" width="760" height="300" role="img" aria-label="Gráfica de g(V) con el intervalo actual de la bisección"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="bi2-et-a">Extremo izquierdo inicial, a = 2.000</span><input id="bi2-a" type="range" min="1.9" max="2.35" step="0.005" value="2" aria-label="Extremo izquierdo inicial"></label>
+    <label class="larga"><span id="bi2-et-b">Extremo derecho inicial, b = 2.500</span><input id="bi2-b" type="range" min="2.36" max="2.6" step="0.005" value="2.5" aria-label="Extremo derecho inicial"></label>
+    <div class="botones"><button type="button" id="bi2-paso">Siguiente paso</button> <button type="button" id="bi2-reinicio">Reiniciar</button></div>
+  </div>
+  <p class="lectura" id="bi2-lectura" aria-live="polite"></p>
+  <div class="tabla-pasos" id="bi2-tabla"></div>
+</div>
+<style>.biseccion canvas{width:100%;height:auto;display:block}.biseccion .botones{grid-column:1/-1}.biseccion button{font:inherit;padding:.35rem .9rem;border:1px solid #5a2a1e;background:#fffdf9;color:#5a2a1e;border-radius:3px;cursor:pointer}.biseccion button:hover,.biseccion button:focus-visible{background:#5a2a1e;color:#fff}.tabla-pasos table{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:.5rem}.tabla-pasos td,.tabla-pasos th{border-bottom:1px solid #e4ddd0;padding:.2rem .4rem;text-align:center}</style>
+<script>
+(function(){
+  var c=document.getElementById('bi2-lienzo'),cx=c.getContext('2d'),ra=document.getElementById('bi2-a'),rb=document.getElementById('bi2-b');
+  var ea=document.getElementById('bi2-et-a'),eb=document.getElementById('bi2-et-b'),le=document.getElementById('bi2-lectura'),tb=document.getElementById('bi2-tabla');
+  var W=c.width,H=c.height,x0=1.9,x1=2.6,y0=-4,y1=2.6,izq=40,der=16,arr=14,aba=34,raiz=2.354799;
+  function g(V){return (10+3.59/(V*V))*(V-0.0427)-24.618;}
+  function X(v){return izq+(v-x0)/(x1-x0)*(W-izq-der);} function Y(v){return arr+(1-(v-y0)/(y1-y0))*(H-arr-aba);}
+  var a,b,pasos;
+  function reiniciar(){a=+ra.value;b=+rb.value;pasos=[];ea.textContent='Extremo izquierdo inicial, a = '+a.toFixed(3);eb.textContent='Extremo derecho inicial, b = '+b.toFixed(3);dibujar();}
+  function paso(){if(g(a)*g(b)>0)return;var m=(a+b)/2,gm=g(m),ant=[a,b];if(g(a)*gm<=0)b=m;else a=m;pasos.push([ant[0],ant[1],m,gm,a,b]);dibujar();}
+  function dibujar(){
+    cx.clearRect(0,0,W,H);cx.strokeStyle='#e4ddd0';cx.lineWidth=1;cx.fillStyle='#555';cx.font='12px sans-serif';
+    for(var k=-4;k<=2;k+=2){cx.beginPath();cx.moveTo(X(x0),Y(k));cx.lineTo(X(x1),Y(k));cx.stroke();cx.fillText(k,izq-24,Y(k)+4);}
+    for(var t=2;t<=2.6;t+=0.1){cx.fillText(t.toFixed(1),X(t)-8,H-aba+16);} cx.fillText('V (L)',W-der-34,H-6);
+    cx.fillStyle='rgba(47,107,91,0.18)';cx.fillRect(X(a),arr,X(b)-X(a),H-arr-aba);
+    cx.strokeStyle='#8b9296';cx.beginPath();cx.moveTo(X(x0),Y(0));cx.lineTo(X(x1),Y(0));cx.stroke();
+    cx.strokeStyle='#5a2a1e';cx.lineWidth=2.5;cx.beginPath();for(var j=0;j<=300;j++){var v=x0+(x1-x0)*j/300;j?cx.lineTo(X(v),Y(g(v))):cx.moveTo(X(v),Y(g(v)));}cx.stroke();cx.lineWidth=1;
+    [a,b].forEach(function(v){cx.fillStyle=g(v)<0?'#c0801a':'#2f6b5b';cx.beginPath();cx.arc(X(v),Y(g(v)),4.5,0,6.3);cx.fill();});
+    if(g(+ra.value)*g(+rb.value)>0){le.textContent='En el intervalo inicial g no cambia de signo: el teorema del valor intermedio no garantiza una raíz. Elija otros extremos.';tb.innerHTML='';return;}
+    var n=pasos.length;
+    le.textContent='Pasos: '+n+'. Intervalo actual: ['+a.toFixed(5)+', '+b.toFixed(5)+'], de longitud '+(b-a).toExponential(2)+' L. Estimación (punto medio): '+((a+b)/2).toFixed(5)+' L; error real: '+Math.abs((a+b)/2-raiz).toExponential(2)+' L.';
+    var h='<'+'table><thead><tr><th>Paso</th><th>Intervalo</th><th>Punto medio m</th><th>g(m)</th><th>Se conserva</th></tr></thead><tbody>';
+    pasos.slice(-8).forEach(function(p,i){h+='<tr><td>'+(n-Math.min(n,8)+i+1)+'</td><td>['+p[0].toFixed(4)+', '+p[1].toFixed(4)+']</td><td>'+p[2].toFixed(5)+'</td><td>'+p[3].toFixed(4)+'</td><td>['+p[4].toFixed(4)+', '+p[5].toFixed(4)+']</td></tr>';});
+    tb.innerHTML=n?h+'</tbody></'+'table>':'';
+  }
+  ra.addEventListener('input',reiniciar);rb.addEventListener('input',reiniciar);
+  document.getElementById('bi2-paso').addEventListener('click',paso);document.getElementById('bi2-reinicio').addEventListener('click',reiniciar);reiniciar();
+})();
+</script>
+```
+
+1. Con el intervalo $[2,2.5]$, ¿cuántos pasos hacen falta para que el intervalo mida menos de 0.001 L? Compare con la fórmula $\frac{0.5}{2^n}<0.001$.
+2. ¿Cuántos pasos más hacen falta para ganar un decimal adicional de precisión?
+3. Elija un intervalo inicial en el que $g$ no cambie de signo. ¿Qué responde el simulador? ¿Por qué no puede empezar?
+
+::: {.desplegable titulo="Respuestas"}
+1. Nueve pasos: $\frac{0.5}{2^9}\approx0.00098$. Cada paso divide la longitud entre 2, sin importar la forma de la curva.
+2. Entre tres y cuatro, porque $2^{3.32}\approx10$. La bisección es lenta pero segura: nunca falla si el intervalo inicial es correcto. El método de Newton (sección 3.10) duplica los decimales correctos en cada paso, pero puede fallar si se empieza lejos de la raíz.
+3. Si $g$ tiene el mismo signo en los dos extremos, el teorema del valor intermedio no garantiza una raíz en el intervalo, y la bisección no sabe qué mitad conservar.
+:::
+
 ### Aplicación: el punto de neutralidad en una titulación
 
 **Problema.** Al titular 25 mL de HCl 0.1 M con NaOH 0.1 M, el pH pasa de 1.0, sin base añadida, a 12.5, con 50 mL de base. Sin calcular la curva, ¿se puede asegurar que en algún momento el pH fue exactamente 7?
@@ -148,7 +205,7 @@ Con $m=2.3515$ se obtiene $g\approx-0.03$, así que la raíz está en $[2.3515,2
 
 **Interpretación.** En este caso $V^*=25$ mL, el punto de equivalencia, pero el teorema da la existencia sin necesidad de la fórmula. Aunque cerca de la equivalencia el pH cambia muy rápido, **no salta**: por eso un indicador que vira entre pH 6 y 8 cambia de color en algún volumen de la titulación.
 
-## Explore 3. La curva de titulación
+## Explore 4. La curva de titulación
 
 La curva es el pH calculado exactamente (incluida la autoionización del agua) durante la titulación de 25 mL de HCl con NaOH, ambos 0.1 M. Las rectas horizontales $\mathrm{pH}=6$ y $\mathrm{pH}=8$ marcan el intervalo de viraje de un indicador.
 

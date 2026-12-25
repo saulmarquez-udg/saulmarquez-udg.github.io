@@ -2,7 +2,7 @@
 title: "4.3. Sumas de Riemann y la integral definida"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "El área bajo una curva como límite de sumas de rectángulos: la exposición a un fármaco, la definición de integral definida, el área neta, la cantidad acumulada y las propiedades de la integral."
-date: 2026-12-24
+date: 2026-10-24
 categories: [Cálculo para QFB]
 ---
 

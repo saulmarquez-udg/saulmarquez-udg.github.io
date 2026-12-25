@@ -1,0 +1,66 @@
+---
+title: "¿A quién le creemos? Demostraciones, computadoras y asistentes de prueba"
+description: "Del teorema de los cuatro colores a Lean: cómo ha cambiado la idea de que una demostración es correcta cuando intervienen las computadoras, y por qué la combinación de inteligencia artificial y verificación formal me parece tan prometedora como exigente."
+date: 2026-09-06
+categories: [Divulgación, Investigación]
+---
+
+Una demostración matemática es, en el fondo, un argumento que convence a quien lo lee con cuidado. Durante siglos, «quien lo lee» era una persona, o una comunidad de personas que revisaban, discutían y, con el tiempo, aceptaban o rechazaban el argumento. Las computadoras han ido complicando esa imagen, y la inteligencia artificial la complica todavía más. Esta entrada recorre esa historia, porque creo que ayuda a pensar con claridad sobre una pregunta muy actual: si una máquina produce una demostración, ¿cómo sabemos que es correcta?
+
+## Los cuatro colores
+
+En 1976, Kenneth Appel y Wolfgang Haken anunciaron la demostración del teorema de los cuatro colores: todo mapa plano puede colorearse con cuatro colores de modo que dos regiones vecinas tengan colores distintos. El problema llevaba más de un siglo abierto. La demostración reducía el problema a revisar casi dos mil configuraciones, y la revisión la hizo una computadora durante más de mil horas.
+
+La reacción fue incómoda. Ningún matemático podía verificar a mano cada caso. ¿Era eso una demostración? Algunos argumentaron que una prueba debía poder ser revisada por una mente humana; otros respondieron que nadie revisa tampoco cada paso de las demostraciones de cientos de páginas, y que la confianza en un programa bien escrito no es menor que la confianza en un argumento largo. Con los años, otros grupos repitieron el cálculo con programas independientes, y el teorema se aceptó. En 2005, Georges Gonthier lo verificó por completo en el asistente de prueba Coq, de modo que ya no hay que confiar en un programa hecho a la medida, sino en un verificador general y pequeño.
+
+## Kepler, o el límite de la revisión humana
+
+La conjetura de Kepler afirma que la manera más densa de apilar esferas iguales es la que usan los fruteros con las naranjas. Thomas Hales presentó en 1998 una demostración que combinaba cientos de páginas de argumentos con cálculos extensos por computadora. Un equipo de árbitros trabajó durante años y terminó declarando que estaba «99 % seguro» de que la demostración era correcta, pero que no podía certificarla por completo.
+
+Hales respondió con un proyecto que llamó Flyspeck: verificar toda la demostración, cada lema y cada cálculo, en asistentes de prueba formales. Le tomó más de una década y un equipo internacional, y terminó en 2014. Es uno de los ejemplos más claros de una idea que hoy gana terreno: cuando la revisión humana llega a su límite, la verificación formal puede darnos una certeza que antes no estaba disponible.
+
+## Qué es un asistente de prueba
+
+Un asistente de prueba, como Lean, Coq o Isabelle, es un programa en el que se escriben definiciones, enunciados y demostraciones en un lenguaje formal, con reglas lógicas completamente precisas. El corazón del programa es un **núcleo** pequeño que revisa que cada paso de la demostración se siga de los anteriores según esas reglas. Si el núcleo acepta la demostración, el enunciado está demostrado, con la única condición de confiar en ese núcleo, que es lo bastante pequeño como para ser revisado con mucho cuidado.
+
+Un ejemplo sencillo en Lean 4, con la biblioteca Mathlib: la suma de dos números pares es par.
+
+```lean
+theorem suma_de_pares (m n : ℕ) (hm : Even m) (hn : Even n) :
+    Even (m + n) := by
+  obtain ⟨a, rfl⟩ := hm   -- m = a + a
+  obtain ⟨b, rfl⟩ := hn   -- n = b + b
+  exact ⟨a + b, by ring⟩  -- (a + a) + (b + b) = (a + b) + (a + b)
+```
+
+Cada línea es un paso que el núcleo comprueba: de la hipótesis «$m$ es par» se extrae un $a$ con $m=a+a$; lo mismo para $n$; y al final se exhibe el testigo $a+b$ y se pide a la táctica `ring` que verifique la igualdad algebraica. Si alguno de los pasos estuviera mal, Lean lo rechazaría.
+
+La comunidad de Mathlib ha formalizado ya una parte considerable de las matemáticas de licenciatura y de posgrado. En 2020, Peter Scholze propuso como reto verificar un teorema central y muy técnico de su trabajo con Dustin Clausen sobre matemáticas condensadas, del que él mismo no estaba del todo seguro. Un equipo coordinado por Johan Commelin lo logró en Lean en 2022, y en el camino el propio argumento se aclaró y se simplificó.
+
+## La pareja prometedora
+
+Aquí aparece la inteligencia artificial, y creo que la combinación es de las más prometedoras que hay. Los modelos de lenguaje son buenos para **proponer**: sugerir un camino, adivinar un lema intermedio, escribir una demostración plausible. Los asistentes de prueba son buenos para **verificar**: no se dejan convencer por la redacción, sólo por la lógica. Juntos, uno propone y el otro revisa, y la parte más débil de cada uno queda cubierta por el otro. Ya hay sistemas que generan demostraciones formales que el núcleo acepta, para problemas de olimpiada y para lemas de investigación.
+
+## Lo que la máquina no verifica
+
+Pero hay un punto que no conviene olvidar, y que para mí es el más interesante. El verificador comprueba que la demostración demuestra **el enunciado que se escribió**. No comprueba que el enunciado escrito sea el que uno quería. Traducir una afirmación matemática al lenguaje formal es un trabajo delicado, y un error de traducción puede producir un teorema perfectamente verificado que no dice lo que creemos.
+
+Un ejemplo pequeño. En Lean, los números naturales $\mathbb N$ empiezan en 0, y la resta está «truncada»: si $n<m$, entonces $n-m=0$. Considere el enunciado
+$$\forall n\in\mathbb N,\quad (n-1)+1=n.$$
+
+::: {.desplegable titulo="¿Es verdadero?"}
+Con la resta usual de los enteros, sí. Pero con la resta truncada de Lean, para $n=0$ se tiene $0-1=0$ y $(0-1)+1=1\neq0$. El enunciado es **falso** en Lean, y ningún sistema podrá demostrarlo. Lo grave es el caso contrario: un enunciado mal traducido que resulta verdadero en Lean por una razón trivial, y que el sistema demuestra con todo rigor, mientras el autor cree haber demostrado otra cosa. Por eso, en los proyectos de formalización, el paso que más cuidado humano exige es revisar que las definiciones y los enunciados formales digan exactamente lo que se quiere.
+:::
+
+Si una inteligencia artificial escribe tanto el enunciado formal como la demostración, el núcleo garantiza que la demostración es correcta, pero no que el enunciado sea el que importa. La responsabilidad de esa última verificación sigue siendo humana, y exige entender las matemáticas a fondo: saber qué hipótesis son esenciales, qué casos frontera hay que cuidar, qué significa realmente cada definición.
+
+## Lo que creo
+
+La historia de los cuatro colores y de Kepler muestra que la comunidad matemática ha sabido incorporar las computadoras sin renunciar a su exigencia de certeza, e incluso aumentándola. Espero que con la inteligencia artificial ocurra lo mismo, y la verificación formal es una de las mejores razones para pensarlo. Pero también enseña que la confianza nunca se elimina: sólo se traslada. Antes confiábamos en el árbitro; luego en el programa; hoy en el núcleo del verificador y en la traducción de los enunciados. En cada traslado, alguien tiene que entender lo suficiente para saber en qué se está confiando. Ese alguien sigue siendo una persona con formación matemática, y por eso sigo creyendo que formarla es la tarea más importante.
+
+## Para leer más
+
+- K. Appel y W. Haken, «Every planar map is four colorable», *Bulletin of the American Mathematical Society* 82 (1976), 711–712.
+- G. Gonthier, «Formal proof: the four-color theorem», *Notices of the American Mathematical Society* 55 (2008), 1382–1393.
+- T. Hales et al., «A formal proof of the Kepler conjecture», *Forum of Mathematics, Pi* 5 (2017).
+- *Mathematics in Lean*, el libro introductorio de la comunidad de Lean, disponible en línea.

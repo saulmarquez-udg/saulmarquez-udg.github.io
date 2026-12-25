@@ -1,7 +1,7 @@
 ---
 title: "4.12. Sustitución trigonométrica"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-05-13
 categories: [Teoría del Cálculo I]
 semana: 14
 description: "Esta semana completa las técnicas de integración con la sustitución trigonométrica, que permite integrar expresiones con raíces cuadradas de polinomios de grado dos y, en particular, calcular el área del círculo."

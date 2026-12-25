@@ -2,7 +2,7 @@
 title: "3.5. Derivadas de funciones trascendentes"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Derivadas trigonométricas y de sus inversas, de la exponencial y el logaritmo, la derivación logarítmica y las funciones hiperbólicas, con aplicaciones al ritmo circadiano, la sensibilidad de un refractómetro, la ley de velocidad de primer orden, la capacidad amortiguadora y la ionización de un fármaco."
-date: 2026-12-24
+date: 2026-10-01
 categories: [Cálculo para QFB]
 ---
 

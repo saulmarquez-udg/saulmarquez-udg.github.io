@@ -2,7 +2,7 @@
 title: "1.4. Propiedades de las gráficas"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "Intersecciones, simetría, la curva normal, crecimiento y extremos de una curva de concentración, valor absoluto y tolerancias, y funciones por tramos como la curva de calentamiento del agua."
-date: 2026-12-24
+date: 2026-08-12
 categories: [Cálculo para QFB]
 ---
 

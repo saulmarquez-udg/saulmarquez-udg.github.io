@@ -1,7 +1,7 @@
 ---
 title: "4.6. El Primer Teorema Fundamental del Cálculo"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-04-30
 categories: [Teoría del Cálculo I]
 semana: 13
 description: "En la Semana 12 definimos la integral como un número que se obtiene con un proceso de aproximación, y vimos lo laborioso que es calcularla con la definición, incluso para $x^2$."

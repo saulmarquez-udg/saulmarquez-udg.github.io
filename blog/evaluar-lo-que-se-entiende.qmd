@@ -1,0 +1,50 @@
+---
+title: "Evaluar lo que se entiende"
+description: "Si una tarea de cálculo se puede resolver pegando el enunciado en un chat, ¿qué mide esa tarea? Una reflexión sobre qué conviene preguntar en clase, en las tareas y en los exámenes ahora que las respuestas son baratas."
+date: 2026-10-25
+categories: [Docencia, Divulgación]
+---
+
+Durante mucho tiempo, la tarea de cálculo tuvo una lógica sencilla: el profesor propone ejercicios, el estudiante los resuelve, y el resultado correcto es una buena señal de que entendió. Esa señal nunca fue perfecta (siempre existió el compañero que pasaba las respuestas), pero era razonable. Hoy casi cualquier ejercicio de un curso de licenciatura se puede resolver en segundos con una herramienta de inteligencia artificial, con procedimiento incluido y bien redactado. La respuesta correcta dejó de ser una buena señal. Esta entrada es una reflexión, todavía en construcción, sobre qué podemos preguntar en su lugar.
+
+## El problema no es hacer trampa
+
+Sería fácil plantear el asunto como un problema de vigilancia: cómo detectar quién usó la herramienta. Creo que es el planteamiento equivocado, por dos razones. La primera es práctica: los detectores no son confiables, y una acusación injusta hace más daño que cualquier tarea copiada. La segunda es de fondo: si una actividad se puede completar sin entender nada, el problema está en la actividad, no sólo en el estudiante. Una tarea que mide la capacidad de producir un texto correcto mide algo que hoy cualquiera puede producir.
+
+La pregunta útil es otra: **¿qué evidencia de comprensión es difícil de obtener sin comprender?**
+
+## Encontrar el error
+
+Una actividad que me parece especialmente valiosa es pedir que se encuentre el error en un argumento que parece correcto. Detectar un error exige entender cada paso, y es justamente la habilidad que más hace falta cuando se trabaja con herramientas que producen argumentos plausibles. Un ejemplo:
+
+> Calcular $\displaystyle\lim_{x\to\infty}\frac{x+\operatorname{sen}x}{x}$. Como numerador y denominador tienden a infinito, se aplica la regla de L'Hôpital: el límite es $\displaystyle\lim_{x\to\infty}\frac{1+\cos x}{1}$, que no existe porque $\cos x$ oscila. Por lo tanto, el límite original no existe.
+
+::: {.desplegable titulo="¿Dónde está el error?"}
+La regla de L'Hôpital dice que **si** el límite del cociente de las derivadas existe, entonces el límite original existe y vale lo mismo. No dice nada cuando el límite del cociente de las derivadas no existe. La conclusión no se sigue. De hecho,
+$$\frac{x+\operatorname{sen}x}x=1+\frac{\operatorname{sen}x}x\xrightarrow[x\to\infty]{}1,$$
+porque $\left|\frac{\operatorname{sen}x}x\right|\leq\frac1x$. El argumento usa una hipótesis del teorema como si fuera una equivalencia, un error sutil que aparece con frecuencia en soluciones redactadas con mucha seguridad.
+:::
+
+Este tipo de ejercicio tiene otra virtud: enseña a leer con desconfianza constructiva, que es exactamente la actitud que se necesita frente a cualquier solución, venga de donde venga.
+
+## Explicar en voz alta
+
+La segunda evidencia, quizá la más antigua de todas, es la explicación oral. Cuando un estudiante explica por qué un paso es válido, qué pasaría si se cambiara una hipótesis o cómo se le ocurrió la estrategia, se ve con claridad qué entiende y qué no. No hace falta un examen oral formal para cada tema: basta una conversación breve sobre una tarea entregada, o pedir que un estudiante explique a sus compañeros un ejercicio en el pizarrón. Las preguntas que más revelan son las que no tienen una respuesta que se pueda memorizar: ¿por qué aquí se usa la regla de la cadena?, ¿qué pasaría si la función no fuera continua?, ¿cómo comprobaría que su resultado es razonable?
+
+## Estimar antes de calcular
+
+Una tercera habilidad que me gustaría cuidar más es la estimación. Antes de calcular una integral, ¿el resultado debería ser positivo?, ¿mayor o menor que 10?, ¿qué unidades tiene? Una buena estimación permite detectar al instante un resultado absurdo, venga de una calculadora, de un programa o de un modelo de lenguaje. En los cursos para químicos farmacéuticos biólogos esto es particularmente importante: un error de un orden de magnitud en una dosis no es un detalle de redacción.
+
+## Preguntas con contexto
+
+Las preguntas que dependen de un contexto particular, como los datos de una práctica de laboratorio hecha por el propio grupo, la discusión que se tuvo en clase o una situación cercana a los estudiantes, son más difíciles de responder sin pensar, y además resultan más interesantes. «Con los datos de su práctica, ¿le parece que la eliminación es de primer orden? Justifique con una gráfica» pide una decisión que ninguna herramienta puede tomar por ellos sin que entiendan qué están viendo.
+
+## Usar la herramienta, a la vista
+
+Finalmente, creo que conviene incorporar las herramientas de manera explícita, en lugar de fingir que no existen. Una actividad posible: pedir a una inteligencia artificial la solución de un problema, y entregar como tarea una revisión crítica de esa solución: qué pasos son correctos, cuáles no se justifican, cómo lo verificaría uno por su cuenta. Así la herramienta se convierte en material de estudio, y el estudiante practica lo que más va a necesitar fuera del aula: juzgar un trabajo que no hizo él.
+
+## Lo que no cambia
+
+Nada de esto significa que los ejercicios rutinarios hayan dejado de servir. Siguen siendo indispensables, pero como entrenamiento, no como evidencia. Nadie aprende a tocar el piano viendo a otro tocar, y nadie aprende a derivar viendo a una máquina derivar: hay que hacerlo uno mismo, muchas veces, hasta que se vuelve natural. Lo que cambia es que ese entrenamiento ya no se puede vigilar desde fuera, y depende cada vez más de que el estudiante entienda por qué le conviene hacerlo.
+
+Por eso, al final, la mejor estrategia de evaluación que conozco es explicar con honestidad para qué sirve aprender. Si un estudiante entiende que la comprensión es lo que le permitirá usar estas herramientas con provecho, y no ser usado por ellas, hará los ejercicios por su cuenta aunque nadie lo vigile. Y si no lo entiende, ninguna vigilancia lo va a convencer. Ésa es, en el fondo, la misma conclusión de [la reflexión sobre el multiplicador](ia-y-matematicas.qmd): el factor humano no se puede delegar, y tampoco se puede imponer. Se cultiva.

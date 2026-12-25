@@ -2,7 +2,7 @@
 title: "4.1. ¿Es bioequivalente el genérico?"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "Dos curvas de concentración distintas y la pregunta de cuánto fármaco entregan: el área bajo la curva."
-date: 2026-12-20
+date: 2026-10-18
 categories: [Cálculo para QFB]
 ---
 

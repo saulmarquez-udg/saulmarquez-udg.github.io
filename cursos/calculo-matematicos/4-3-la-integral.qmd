@@ -1,7 +1,7 @@
 ---
 title: "4.3. La integral"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-04-23
 categories: [Teoría del Cálculo I]
 semana: 12
 description: "Por el Corolario 4, el conjunto de todas las sumas inferiores está acotado superiormente (por cualquier suma superior), y el de todas las sumas superiores está acotado inferiormente."

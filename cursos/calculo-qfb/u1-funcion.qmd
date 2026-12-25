@@ -2,7 +2,7 @@
 title: "1.2. El concepto de función"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "Qué es una función, sus cuatro representaciones, la prueba de la recta vertical y la razón de cambio promedio, con ejemplos de farmacia desarrollados paso a paso."
-date: 2026-12-24
+date: 2026-08-06
 categories: [Cálculo para QFB]
 ---
 

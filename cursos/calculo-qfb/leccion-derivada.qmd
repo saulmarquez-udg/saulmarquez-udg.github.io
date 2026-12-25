@@ -3,7 +3,7 @@ title: "3.1. La derivada como rapidez de cambio"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "De la secante a la tangente con la actividad de una enzima. Incluye animaciones y cuestionario."
 orden: 6
-date: 2026-12-20
+date: 2026-09-19
 categories: [Cálculo para QFB]
 ---
 

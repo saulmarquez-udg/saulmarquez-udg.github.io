@@ -1,7 +1,7 @@
 ---
 title: "1.2. Los axiomas de orden"
 subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
-date: 2026-12-20
+date: 2026-01-21
 categories: [Teoría del Cálculo I]
 semana: 1
 description: "Contenido: Los números positivos; Intervalos."

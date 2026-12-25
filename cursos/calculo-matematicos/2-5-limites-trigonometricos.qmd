@@ -1,7 +1,7 @@
 ---
 title: "2.5. Límites trigonométricos"
 subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
-date: 2026-12-20
+date: 2026-02-17
 categories: [Teoría del Cálculo I]
 semana: 4
 description: "Los límites de $\\frac{\\operatorname{sen} x}{x}$ y $\\frac{1-\\cos x}{x}$ cuando $x\\to 0$, y cómo usarlos para calcular otros límites trigonométricos."

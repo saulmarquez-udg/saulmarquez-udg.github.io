@@ -1,7 +1,7 @@
 ---
 title: "3.16. Convexidad"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
-date: 2026-12-20
+date: 2026-04-10
 categories: [Teoría del Cálculo I]
 semana: 10
 description: "Cuando $t$ recorre $[0,1]$, el punto $(1-t)x+ty$ recorre el segmento entre $x$ y $y$, y el punto $\\big((1-t)x+ty,\\ (1-t)f(x)+tf(y)\\big)$ recorre el segmento (la cuerda) entre $(x,f(x))$ y $(y,f(y))$."

@@ -2,7 +2,7 @@
 title: "2.3. Leyes de los límites y formas indeterminadas"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
 description: "Las leyes de los límites y la sustitución directa, el teorema del emparedado, los límites trigonométricos fundamentales y las técnicas algebraicas para la forma 0/0: factorizar, racionalizar y simplificar, con la rapidez de liberación de una tableta y la pendiente inicial de Michaelis–Menten."
-date: 2026-12-24
+date: 2026-09-07
 categories: [Cálculo para QFB]
 ---
 

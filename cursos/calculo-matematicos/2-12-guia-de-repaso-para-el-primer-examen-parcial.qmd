@@ -1,7 +1,7 @@
 ---
 title: "2.12. Guía de repaso para el primer examen parcial"
 subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
-date: 2026-12-20
+date: 2026-03-05
 categories: [Teoría del Cálculo I]
 semana: 6
 description: "El primer examen cubre las Semanas 1 a 5. La siguiente lista resume lo que conviene dominar; no sustituye a las notas de cada semana."

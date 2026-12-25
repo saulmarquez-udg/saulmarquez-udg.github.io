@@ -2,7 +2,7 @@
 title: "3.10. Aproximaciones: linealización, errores, Newton y Taylor"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "La recta tangente como aproximación, las diferenciales y la propagación del error de medición (del pH a la concentración, del radio al volumen), el método de Newton y los polinomios de Taylor."
-date: 2026-12-24
+date: 2026-10-15
 categories: [Cálculo para QFB]
 ---
 

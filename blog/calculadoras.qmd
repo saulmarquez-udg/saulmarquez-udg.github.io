@@ -1,0 +1,82 @@
+---
+title: "La calculadora no acabó con la aritmética"
+description: "Tablas de logaritmos, reglas de cálculo, calculadoras de bolsillo, programas de álgebra simbólica: cada herramienta despertó el temor de que ya no haría falta aprender matemáticas. Lo que pasó en realidad dice algo útil sobre la inteligencia artificial."
+date: 2026-07-12
+categories: [Divulgación, Docencia]
+---
+
+En la [entrada sobre la inteligencia artificial y las matemáticas](ia-y-matematicas.qmd) conté la pregunta que me hacen cada semestre: si todavía vale la pena aprender a derivar cuando una máquina lo hace en segundos. La pregunta no es nueva. Cada generación ha tenido su máquina, y cada vez se ha temido lo mismo. Revisar esa historia ayuda a separar lo que de verdad cambia de lo que sólo parece cambiar.
+
+## Una historia de máquinas
+
+En 1614, John Napier publicó sus tablas de logaritmos. Convertían multiplicaciones en sumas: para multiplicar dos números de siete cifras bastaba buscar sus logaritmos, sumarlos y buscar el antilogaritmo. Pierre-Simon Laplace diría, casi dos siglos después, que los logaritmos habían duplicado la vida de los astrónomos, al ahorrarles meses de cuentas. Durante más de trescientos años, cualquiera que hiciera cálculos científicos aprendió a usar tablas, y nadie pensó que con ello se perdiera la comprensión de la multiplicación.
+
+La regla de cálculo, inventada poco después por William Oughtred, puso los logaritmos en un instrumento de madera. Fue la herramienta de los ingenieros hasta los años setenta: con ella se diseñaron puentes, aviones y las misiones Apolo. Tenía una virtud pedagógica involuntaria: no daba la posición del punto decimal. El usuario debía estimar el orden de magnitud del resultado por su cuenta, y eso lo obligaba a saber, de antemano, aproximadamente cuánto debía salir.
+
+En 1972 apareció la HP-35, la primera calculadora científica de bolsillo, y en pocos años las reglas de cálculo desaparecieron. En las escuelas se discutió con intensidad si las calculadoras debían permitirse. Hubo quien predijo que los estudiantes ya no sabrían sumar. En 1980, el Consejo Nacional de Profesores de Matemáticas de Estados Unidos recomendó aprovecharlas en todos los niveles, con el argumento de que liberarían tiempo para resolver problemas. La discusión se repitió a finales de los ochenta, cuando programas como Derive o Mathematica empezaron a derivar, integrar y resolver ecuaciones simbólicamente, justo lo que ocupaba buena parte de un curso de cálculo.
+
+## Lo que pasó
+
+Con perspectiva, ocurrieron dos cosas a la vez, y conviene no confundirlas.
+
+**Primero, ciertas habilidades dejaron de ser valiosas, y estuvo bien.** Nadie extraña calcular raíces cúbicas a mano con el algoritmo que se enseñaba hace un siglo, ni interpolar en una tabla de logaritmos. Ese tiempo se dedicó a otras cosas.
+
+**Segundo, otras habilidades se volvieron más valiosas que antes.** Cuando la máquina hace la cuenta, el trabajo humano se concentra en lo que la máquina no hace: decidir qué cuenta hay que hacer, estimar qué resultado es razonable y detectar cuándo el resultado es absurdo. Esas habilidades no se aprenden usando la calculadora; se aprenden entendiendo el problema. Quien no sabe aproximadamente cuánto es $48\times52$ no notará que se equivocó de tecla y obtuvo 2 946 en lugar de 2 496.
+
+## Las máquinas también se equivocan
+
+Hay un tercer aspecto, menos conocido: las herramientas tienen sus propios modos de fallar, y sólo quien entiende las matemáticas detrás puede anticiparlos. Las computadoras representan los números reales con una cantidad fija de cifras binarias (la aritmética de punto flotante), y eso produce errores que no se ven a simple vista.
+
+Un ejemplo con el número $e$. Se sabe que $\left(1+\frac1n\right)^n\to e\approx2.718281828$ cuando $n\to\infty$. Cualquier persona que haya estudiado cálculo esperaría que, con $n$ más grande, la aproximación fuera mejor. El simulador calcula la expresión en la aritmética de punto flotante de su navegador, la misma que usan casi todos los programas.
+
+```{=html}
+<div class="widget flotante">
+  <div class="controles">
+    <label class="larga"><span id="fl-et">n = 10⁶</span><input id="fl-k" type="range" min="1" max="18" step="1" value="6" aria-label="Exponente de n"></label>
+  </div>
+  <canvas id="fl-lienzo" width="760" height="260" role="img" aria-label="Valor calculado de (1+1/n)^n en punto flotante para distintos n"></canvas>
+  <p class="lectura" id="fl-lectura" aria-live="polite"></p>
+</div>
+<style>.flotante canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var rk=document.getElementById('fl-k'),et=document.getElementById('fl-et'),c=document.getElementById('fl-lienzo'),cx=c.getContext('2d'),le=document.getElementById('fl-lectura');
+  var W=c.width,H=c.height,sup='⁰¹²³⁴⁵⁶⁷⁸⁹',E=Math.E,izq=60,der=20,arr=16,aba=34;
+  function pot(k){return String(k).split('').map(function(d){return sup[+d];}).join('');}
+  function val(k){var n=Math.pow(10,k);return Math.pow(1+1/n,n);}
+  function X(k){return izq+(k-1)/17*(W-izq-der);} function Y(v){return arr+(1-(v-0.8)/(3.2-0.8))*(H-arr-aba);}
+  function dibujar(){
+    var k=+rk.value;et.textContent='n = 10'+pot(k);
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);cx.font='12px sans-serif';
+    [1,2,E,3].forEach(function(v){cx.strokeStyle=v===E?'#5a2a1e':'#eee6d8';cx.setLineDash(v===E?[5,4]:[]);cx.beginPath();cx.moveTo(izq,Y(v));cx.lineTo(W-der,Y(v));cx.stroke();cx.setLineDash([]);cx.fillStyle='#666';cx.fillText(v===E?'e':v,izq-26,Y(v)+4);});
+    for(var j=1;j<=18;j++){cx.fillStyle='#666';if(j%3===0||j===1)cx.fillText('10'+pot(j),X(j)-10,H-12);
+      var v=val(j);cx.fillStyle=j===k?'#c0801a':'#2f6b5b';cx.beginPath();cx.arc(X(j),Y(Math.min(v,3.15)),j===k?7:4.5,0,6.3);cx.fill();}
+    var v=val(k),err=v-E;
+    le.textContent='Con n = 10'+pot(k)+' la computadora obtiene (1 + 1/n)ⁿ = '+v.toPrecision(12)+'. El error respecto a e es '+(err>=0?'+':'−')+Math.abs(err).toExponential(2)+'.'+(k>=16?' La aproximación se desplomó: en punto flotante, 1 + 1/n ya es exactamente 1.':(k>=9?' La aproximación empieza a empeorar en lugar de mejorar.':''));
+  }
+  rk.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+Hasta $n=10^7$ u $10^8$ la aproximación mejora. Después empeora, y a partir de $n=10^{16}$ el resultado es exactamente 1. La razón es que la computadora guarda unas 16 cifras decimales significativas: al sumar $1+10^{-16}$, el segundo sumando se pierde por completo, y $1^n=1$. El programa no avisa de nada. Entrega un número con toda la apariencia de ser correcto.
+
+Quien conoce el límite sabe que el 1 es absurdo y busca la causa. Quien sólo confía en la máquina lo copia en su reporte.
+
+## La analogía, y dónde se rompe
+
+La inteligencia artificial se parece a las herramientas anteriores en lo esencial: abarata un tipo de trabajo y encarece otro. Lo que se abarata es producir un razonamiento plausible, una demostración bien redactada, un código que corre. Lo que se encarece es juzgar si ese razonamiento es correcto. Las lecciones de la calculadora valen, entonces, con más fuerza: hay que saber estimar, saber verificar y conocer los modos de falla de la herramienta.
+
+Pero la analogía tiene un límite importante, y creo que conviene decirlo con claridad. La calculadora se equivoca de maneras **predecibles**: sus errores de redondeo se pueden analizar con matemáticas, y quien los estudia sabe exactamente cuándo esperarlos. Los modelos de lenguaje se equivocan de maneras **menos predecibles**: pueden resolver bien un problema difícil y fallar en uno fácil, y sus errores suelen venir envueltos en una redacción tan segura como la de sus aciertos. Una calculadora nunca afirma haber verificado su resultado; un modelo de lenguaje puede hacerlo, aunque no lo haya hecho. Por eso la verificación independiente, la que hace uno mismo con otro método, es todavía más importante que antes.
+
+La otra diferencia es de alcance. La calculadora sólo hacía cuentas; la inteligencia artificial también propone estrategias, elige definiciones y redacta argumentos completos, es decir, invade tareas que antes eran exclusivamente humanas. Eso no cambia la conclusión, pero sí la urgencia: lo que antes era deseable (entender lo que uno hace) ahora es indispensable.
+
+## Lo que me quedo
+
+De la historia me quedo con un poco de calma y con una advertencia. Calma, porque cada máquina ha liberado tiempo para pensar en cosas más interesantes, y las matemáticas no desaparecieron con ninguna de ellas: se transformaron. Y una advertencia, porque esa liberación sólo aprovecha a quien entiende lo que la máquina hace. La regla de cálculo obligaba a estimar el punto decimal; la calculadora dejó de exigirlo, y hubo que enseñarlo a propósito. Con la inteligencia artificial pasa algo parecido: si la herramienta ya no obliga a entender, entender tiene que ser una decisión deliberada, del estudiante y del profesor.
+
+## Para leer más
+
+- M. Campbell-Kelly, M. Croarken, R. Flood y E. Robson (eds.), *The History of Mathematical Tables: From Sumer to Spreadsheets*, Oxford University Press, 2003.
+- N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2.ª ed., SIAM, 2002. Sobre los errores de la aritmética de punto flotante.
+- National Council of Teachers of Mathematics, *An Agenda for Action: Recommendations for School Mathematics of the 1980s*, 1980.

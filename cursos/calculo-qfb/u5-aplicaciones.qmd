@@ -2,7 +2,7 @@
 title: "5.5. Modelos de la forma y' = k(M − y)"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "Una ecuación para todo lo que se acerca a un valor límite: la infusión intravenosa y la dosis de carga, la suspensión de una infusión, la ley de enfriamiento de Newton y la disolución de Noyes-Whitney con el efecto del tamaño de partícula."
-date: 2026-12-24
+date: 2026-11-25
 categories: [Cálculo para QFB]
 ---
 

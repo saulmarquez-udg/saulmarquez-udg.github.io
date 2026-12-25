@@ -2,7 +2,7 @@
 title: "3.5. Transformaciones afines y el teorema de 3 en 3"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
 description: "Las transformaciones afines x ↦ Ax + b, su caracterización como las que conservan combinaciones afines, lo que conservan y lo que no, y el teorema de 3 en 3: hay una única afín que manda un triángulo dado en otro."
-date: 2026-12-24
+date: 2026-11-13
 categories: [Geometría analítica]
 ---
 

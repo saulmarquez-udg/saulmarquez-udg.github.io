@@ -2,7 +2,7 @@
 title: "4.5. Integración por sustitución"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "La regla de la cadena leída al revés: cómo elegir la sustitución, ajustar constantes, sustituciones lineales, integrales que producen logaritmos, cambio de límites y completar el cuadrado, con la liberación desde un implante como aplicación."
-date: 2026-12-24
+date: 2026-10-30
 categories: [Cálculo para QFB]
 ---
 

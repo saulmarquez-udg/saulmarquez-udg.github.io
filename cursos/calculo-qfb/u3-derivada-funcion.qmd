@@ -2,7 +2,7 @@
 title: "3.2. La derivada como función"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Definición y notaciones de la derivada, cálculo con la definición, interpretación con unidades, derivabilidad y continuidad, y cómo leer la gráfica de f' a partir de la de f en una curva de concentración."
-date: 2026-12-24
+date: 2026-09-22
 categories: [Cálculo para QFB]
 ---
 

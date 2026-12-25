@@ -2,7 +2,7 @@
 title: "1.10. Modelos matemáticos: logístico, Gompertz, Hill y linealización"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "El ciclo del modelado, el crecimiento logístico y el de Gompertz, las curvas dosis-respuesta de Hill, la gráfica de Lineweaver–Burk, la interpolación en tablas y las diluciones seriadas."
-date: 2026-12-24
+date: 2026-08-29
 categories: [Cálculo para QFB]
 ---
 

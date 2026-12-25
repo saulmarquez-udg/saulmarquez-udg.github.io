@@ -1,7 +1,7 @@
 ---
 title: "4.10. El logaritmo y la exponencial"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-05-09
 categories: [Teoría del Cálculo I]
 semana: 13
 description: "En la Semana 2 definimos $a^x$ para $x$ racional, sugerimos una definición para $x$ irracional mediante supremos, y admitimos las propiedades de la exponencial y el logaritmo."

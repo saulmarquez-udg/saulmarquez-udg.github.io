@@ -2,7 +2,7 @@
 title: "1.9. Funciones trigonométricas e hiperbólicas"
 subtitle: "Cálculo para QFB. Unidad 1: funciones y sus gráficas"
 description: "Periodicidad y sinusoides para los ritmos biológicos, las trigonométricas inversas y el refractómetro, y las funciones hiperbólicas con la tangente hiperbólica como plantilla de la fracción ionizada de un fármaco."
-date: 2026-12-24
+date: 2026-08-26
 categories: [Cálculo para QFB]
 ---
 
@@ -37,7 +37,7 @@ $$d=\frac{36.5+37.5}2=37,\qquad A=\frac{37.5-36.5}2=0.5.$$
 **Paso 3. Desfase.** Con coseno, el máximo ocurre cuando el argumento es $0$, es decir, en $t=c$: $c=17$.
 $$T(t)=37+0.5\cos\left(\frac\pi{12}(t-17)\right).$$
 
-**Comprobación.** $T(17)=37+0.5\cos0=37.5$ ✓. El mínimo ocurre medio periodo después, a las $17+12=29$, es decir, a las 5 de la mañana: $T(5)=37+0.5\cos(-\pi)=36.5$ ✓.
+**Comprobación.** $T(17)=37+0.5\cos0=37.5$, el máximo. El mínimo ocurre medio periodo después, a las $17+12=29$, es decir, a las 5 de la mañana: $T(5)=37+0.5\cos(-\pi)=36.5$ ✓.
 
 **Interpretación.** Este ritmo es una de las razones por las que la hora de administración de algunos fármacos influye en su efecto, objeto de estudio de la **cronofarmacología**.
 
@@ -136,7 +136,7 @@ $$\operatorname{senh}(\ln2)=\frac{2-\frac12}2=\frac34,\qquad\cosh(\ln2)=\frac{2+
 
 **Paso 2.** $\tanh(\ln2)=\frac{3/4}{5/4}=\frac35$.
 
-**Paso 3.** $\left(\frac54\right)^2-\left(\frac34\right)^2=\frac{25-9}{16}=1$ ✓.
+**Paso 3.** $\left(\frac54\right)^2-\left(\frac34\right)^2=\frac{25-9}{16}=1$, como debe ser.
 
 ## Explore 3. Las tres funciones hiperbólicas
 

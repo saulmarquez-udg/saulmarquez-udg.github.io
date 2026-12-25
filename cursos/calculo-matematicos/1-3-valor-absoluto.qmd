@@ -1,7 +1,7 @@
 ---
 title: "1.3. Valor absoluto"
 subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
-date: 2026-12-20
+date: 2026-01-23
 categories: [Teoría del Cálculo I]
 semana: 1
 description: "Geométricamente, $|x|$ es la distancia de $x$ a $0$ en la recta real, y $|x-a|$ es la distancia entre $x$ y $a$."

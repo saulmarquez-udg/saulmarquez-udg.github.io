@@ -2,7 +2,7 @@
 title: "1.2. Rectas, segmentos y coordenadas baricéntricas"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 1: el plano euclidiano"
 description: "La recta como conjunto de puntos p + td, el axioma de Euclides convertido en teorema, segmentos, coordenadas baricéntricas, el teorema de las medianas y los planos en el espacio."
-date: 2026-12-24
+date: 2026-08-13
 categories: [Geometría analítica]
 ---
 

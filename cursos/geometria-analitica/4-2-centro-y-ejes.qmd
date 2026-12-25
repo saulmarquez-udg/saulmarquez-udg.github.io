@@ -2,7 +2,7 @@
 title: "4.2. Reducción de polinomios cuadráticos: el centro y los ejes"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 4: cónicas II"
 description: "La forma matricial de un polinomio cuadrático, cómo una traslación elimina los términos lineales (el centro), cómo una rotación elimina el término mixto (los ejes), y los valores y vectores propios de una matriz simétrica."
-date: 2026-12-24
+date: 2026-12-03
 categories: [Geometría analítica]
 ---
 

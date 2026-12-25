@@ -1,7 +1,7 @@
 ---
 title: "4.1. El problema del área"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-04-18
 categories: [Teoría del Cálculo I]
 semana: 12
 description: "Con esta semana comienza la tercera parte del curso: el Cálculo integral."

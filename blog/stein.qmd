@@ -1,0 +1,151 @@
+---
+title: "Encoger hacia el promedio: la paradoja de Stein y los modelos jerárquicos"
+description: "Para estimar muchas medias a la vez, conviene no estimar cada una por separado. Un resultado de Charles Stein que pareció absurdo en 1956 es hoy la idea central de los modelos bayesianos jerárquicos. Con un simulador para comprobarlo."
+date: 2026-11-22
+categories: [Estadística, Investigación]
+---
+
+Suponga que se quiere estimar el efecto de un programa de preparación en ocho escuelas distintas. En cada escuela se hizo un experimento y se obtuvo una estimación del efecto, con su error estándar. ¿Cuál es la mejor estimación del efecto en la escuela 1? La respuesta obvia es: la que se midió en la escuela 1. Lo que haya pasado en las otras siete escuelas no debería importar.
+
+En 1956 Charles Stein demostró que la respuesta obvia es mala. Cuando hay tres o más medias que estimar, existe un procedimiento que, **en promedio, se equivoca menos en todas a la vez**, y que usa los datos de todas las escuelas para estimar cada una. El resultado fue recibido con escepticismo, y todavía hoy sorprende la primera vez que se ve. Hoy es la idea que sostiene a los modelos bayesianos jerárquicos, que son parte de mi trabajo en el doctorado.
+
+## El estimador de James y Stein
+
+Sean $y_1,\dots,y_p$ observaciones independientes con $y_i\sim N(\theta_i,1)$. Se quiere estimar el vector de medias $\theta=(\theta_1,\dots,\theta_p)$, y se mide el error con la suma de los errores cuadráticos, $\sum_i(\hat\theta_i-\theta_i)^2$. El estimador natural, $\hat\theta_i=y_i$, tiene un error esperado igual a $p$.
+
+En 1961, Willard James y Stein propusieron
+$$\hat\theta_i^{\,\mathrm{JS}}=\left(1-\frac{p-2}{\sum_jy_j^2}\right)y_i.$$
+Todas las observaciones se **encogen** hacia cero por un mismo factor, y el factor depende de todas ellas: si las $y_j$ son pequeñas en conjunto, se encogen mucho; si son grandes, poco.
+
+::: {.callout-note icon=false}
+## Teorema (James y Stein, 1961)
+Si $p\geq3$, el error cuadrático esperado de $\hat\theta^{\,\mathrm{JS}}$ es estrictamente menor que $p$ **para todo** valor de $\theta$.
+:::
+
+El «para todo» es lo asombroso: no es que el estimador funcione mejor para algunos valores de las medias y peor para otros, sino que es mejor sin excepción. En el lenguaje de la teoría de decisiones, el estimador obvio es **inadmisible**. Con $p=1$ o $p=2$, en cambio, el estimador obvio es el mejor posible. La frontera en $p=3$ está ligada a la dimensión en la que el movimiento browniano deja de regresar a su punto de partida.
+
+::: {.desplegable titulo="De dónde sale la ganancia"}
+La clave es el lema de Stein: si $y\sim N(\theta,1)$ y $g$ es derivable, entonces $E[(y-\theta)g(y)]=E[g'(y)]$. Al aplicarlo al error de un estimador de la forma $y+g(y)$ se obtiene una fórmula para el error esperado que **no depende de $\theta$**:
+$$E\|\hat\theta-\theta\|^2=p+E\left[\|g(y)\|^2+2\sum_i\frac{\partial g_i}{\partial y_i}\right].$$
+Con $g(y)=-\frac{p-2}{\|y\|^2}y$, la expresión entre corchetes resulta ser $-\frac{(p-2)^2}{\|y\|^2}$, que es negativa. Así, el error esperado es $p-(p-2)^2E\left[\frac1{\|y\|^2}\right]<p$.
+:::
+
+## Comprobarlo con un simulador
+
+El simulador elige al azar $p$ medias verdaderas, genera una observación de cada una con error normal estándar y calcula los dos estimadores. Repite el experimento muchas veces y compara el error cuadrático promedio. Puede elegir qué tan dispersas están las medias verdaderas alrededor de cero.
+
+```{=html}
+<div class="widget stein-sim">
+  <div class="controles">
+    <label class="larga"><span id="ss-et-p">Número de medias, p = 10</span><input id="ss-p" type="range" min="1" max="50" step="1" value="10" aria-label="Número de medias"></label>
+    <label class="larga"><span id="ss-et-s">Dispersión de las medias verdaderas = 1.0</span><input id="ss-s" type="range" min="0" max="10" step="0.1" value="1" aria-label="Dispersión de las medias verdaderas"></label>
+    <div class="botones"><button type="button" id="ss-go">Simular 2000 experimentos</button></div>
+  </div>
+  <canvas id="ss-lienzo" width="760" height="200" role="img" aria-label="Comparación del error promedio de los dos estimadores"></canvas>
+  <p class="lectura" id="ss-lectura" aria-live="polite"></p>
+</div>
+<style>.stein-sim canvas{width:100%;height:auto;display:block}.stein-sim .botones{grid-column:1/-1}.stein-sim button{font:inherit;padding:.35rem .9rem;border:1px solid #5a2a1e;background:#fffdf9;color:#5a2a1e;border-radius:3px;cursor:pointer}.stein-sim button:hover,.stein-sim button:focus-visible{background:#5a2a1e;color:#fff}</style>
+<script>
+(function(){
+  var rp=document.getElementById('ss-p'),rs=document.getElementById('ss-s'),ep=document.getElementById('ss-et-p'),es=document.getElementById('ss-et-s'),c=document.getElementById('ss-lienzo'),cx=c.getContext('2d'),le=document.getElementById('ss-lectura');
+  var W=c.width,H=c.height,sem=7;
+  function u(){sem=(sem*16807)%2147483647;return sem/2147483647;}
+  function nor(){return Math.sqrt(-2*Math.log(u()+1e-12))*Math.cos(2*Math.PI*u());}
+  function etiquetas(){ep.textContent='Número de medias, p = '+rp.value;es.textContent='Dispersión de las medias verdaderas = '+(+rs.value).toFixed(1);}
+  function simular(){
+    etiquetas();var p=+rp.value,s=+rs.value,R=2000,e1=0,e2=0,mejor=0;
+    for(var r=0;r<R;r++){var th=[],y=[],ss=0;for(var i=0;i<p;i++){th.push(s*nor());y.push(th[i]+nor());ss+=y[i]*y[i];}
+      var f=p>2?1-(p-2)/ss:1,a=0,b=0;for(i=0;i<p;i++){a+=(y[i]-th[i])*(y[i]-th[i]);b+=(f*y[i]-th[i])*(f*y[i]-th[i]);}
+      e1+=a;e2+=b;if(b<a)mejor++;}
+    e1/=R;e2/=R;
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);var m=Math.max(e1,e2)*1.15,x0=210,L=W-x0-90;
+    [[e1,'Estimador obvio (yᵢ)','#c0801a'],[e2,'James y Stein','#2f6b5b']].forEach(function(q,k){var yy=40+k*80;cx.fillStyle=q[2];cx.fillRect(x0,yy,L*q[0]/m,40);cx.fillStyle='#333';cx.font='14px sans-serif';cx.fillText(q[1],10,yy+25);cx.fillText(q[0].toFixed(2),x0+L*q[0]/m+8,yy+25);});
+    le.textContent='Error cuadrático total promedio en 2000 experimentos: '+e1.toFixed(2)+' con el estimador obvio (el valor teórico es p = '+p+') y '+e2.toFixed(2)+' con el de James y Stein, una reducción de '+(100*(1-e2/e1)).toFixed(1)+' %. El estimador de James y Stein ganó en '+(100*mejor/R).toFixed(1)+' % de los experimentos.'+(p<3?' Con p < 3 no se aplica: los dos estimadores coinciden.':'');
+  }
+  rp.addEventListener('input',etiquetas);rs.addEventListener('input',etiquetas);document.getElementById('ss-go').addEventListener('click',simular);simular();
+})();
+</script>
+```
+
+1. Con $p=10$ y dispersión 1, ¿cuánto reduce el error el estimador de James y Stein?
+2. Aumente la dispersión de las medias verdaderas hasta 10. ¿Sigue ganando? ¿Por cuánto?
+3. Con dispersión 0 (todas las medias verdaderas son cero), ¿qué pasa al aumentar $p$?
+
+::: {.desplegable titulo="Comentarios"}
+1. Alrededor de un 40 %: el error pasa de cerca de 10 a cerca de 6.
+2. Sigue ganando, aunque por muy poco: con medias muy dispersas el factor de encogimiento es casi 1 y los dos estimadores casi coinciden. Nunca pierde en promedio, como afirma el teorema, aunque en experimentos individuales a veces sí.
+3. La ganancia es enorme: el error del estimador de James y Stein se queda cerca de 2, mientras que el del obvio crece como $p$. Cuando las medias verdaderas se parecen entre sí, encoger es muy rentable.
+:::
+
+## La paradoja desaparece con un modelo jerárquico
+
+¿Por qué los datos de la escuela 7 deberían ayudar a estimar la escuela 1? La explicación más clara viene de la estadística bayesiana. Suponga que los efectos verdaderos, a su vez, provienen de una población común:
+$$y_i\mid\theta_i\sim N(\theta_i,\sigma_i^2),\qquad\theta_i\sim N(\mu,\tau^2).$$
+Es un **modelo jerárquico**: hay un nivel para las observaciones y otro para los parámetros. El número $\tau$ mide qué tan distintas son las escuelas entre sí. Con este modelo, la estimación de cada $\theta_i$ (su media posterior) es un promedio ponderado:
+$$E[\theta_i\mid y]=(1-B_i)\,y_i+B_i\,\mu,\qquad B_i=\frac{\sigma_i^2}{\sigma_i^2+\tau^2}.$$
+Cada observación se encoge hacia la media común $\mu$, y se encoge **más cuanto más ruidosa es** ($\sigma_i$ grande) y cuanto más parecidas son las escuelas ($\tau$ pequeño). Los casos extremos son conocidos:
+
+- con $\tau\to\infty$ (escuelas sin nada en común), $B_i\to0$ y cada escuela se estima por separado;
+- con $\tau=0$ (escuelas idénticas), $B_i=1$ y todas se estiman con el mismo promedio.
+
+Entre ambos está el **agrupamiento parcial**, y los datos de todas las escuelas sirven para estimar $\mu$ y $\tau$. El estimador de James y Stein es exactamente esto, con $\mu=0$ y $\tau$ estimado con los datos: una aproximación de Bayes empírico.
+
+## Explore: las ocho escuelas
+
+Éstos son los datos clásicos de las ocho escuelas, analizados por Donald Rubin en 1981 y que hoy aparecen en casi todos los libros de estadística bayesiana: el efecto estimado de un programa de preparación para un examen, con su error estándar, en ocho escuelas de Estados Unidos. Mueva $\tau$ y observe cómo se mueven las estimaciones.
+
+```{=html}
+<div class="widget ocho">
+  <canvas id="oc-lienzo" width="760" height="380" role="img" aria-label="Estimaciones de las ocho escuelas encogidas hacia la media común"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="oc-et">Desviación entre escuelas, τ = 10.0</span><input id="oc-t" type="range" min="0" max="40" step="0.5" value="10" aria-label="Desviación entre escuelas"></label>
+  </div>
+  <p class="lectura" id="oc-lectura" aria-live="polite"></p>
+</div>
+<style>.ocho canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('oc-lienzo'),cx=c.getContext('2d'),rt=document.getElementById('oc-t'),et=document.getElementById('oc-et'),le=document.getElementById('oc-lectura');
+  var W=c.width,H=c.height,y=[28,8,-3,7,-1,1,18,12],s=[15,10,16,11,9,11,10,18],N='ABCDEFGH',ymin=-35,ymax=60,izq=60,der=20;
+  function X(v){return izq+(v-ymin)/(ymax-ymin)*(W-izq-der);}
+  function dibujar(){
+    var t=+rt.value;et.textContent='Desviación entre escuelas, τ = '+t.toFixed(1);
+    var w=s.map(function(q){return 1/(q*q+t*t);}),sw=w.reduce(function(a,b){return a+b;}),mu=y.reduce(function(a,v,i){return a+w[i]*v;},0)/sw;
+    var est=y.map(function(v,i){var B=s[i]*s[i]/(s[i]*s[i]+t*t);return (1-B)*v+B*mu;});
+    cx.fillStyle='#fffdf9';cx.fillRect(0,0,W,H);cx.font='12px sans-serif';
+    for(var v=-30;v<=60;v+=10){cx.strokeStyle='#eee6d8';cx.beginPath();cx.moveTo(X(v),20);cx.lineTo(X(v),H-30);cx.stroke();cx.fillStyle='#666';cx.fillText(v,X(v)-8,H-12);}
+    cx.strokeStyle='#5a2a1e';cx.setLineDash([5,4]);cx.beginPath();cx.moveTo(X(mu),20);cx.lineTo(X(mu),H-30);cx.stroke();cx.setLineDash([]);
+    for(var i=0;i<8;i++){var yy=38+i*40;
+      cx.strokeStyle='rgba(192,128,26,0.45)';cx.lineWidth=6;cx.beginPath();cx.moveTo(X(y[i]-s[i]),yy);cx.lineTo(X(y[i]+s[i]),yy);cx.stroke();cx.lineWidth=1;
+      cx.strokeStyle='#8b9296';cx.beginPath();cx.moveTo(X(y[i]),yy);cx.lineTo(X(est[i]),yy);cx.stroke();
+      cx.fillStyle='#c0801a';cx.beginPath();cx.arc(X(y[i]),yy,5,0,6.3);cx.fill();
+      cx.fillStyle='#2f6b5b';cx.beginPath();cx.arc(X(est[i]),yy,6,0,6.3);cx.fill();
+      cx.fillStyle='#333';cx.font='13px sans-serif';cx.fillText('Escuela '+N[i],4,yy+4);}
+    le.textContent='Media común estimada μ = '+mu.toFixed(1)+'.  Estimaciones encogidas (verde): '+est.map(function(v,i){return N[i]+' '+v.toFixed(1);}).join(', ')+'.  En ocre, cada estimación separada con ± un error estándar.';
+  }
+  rt.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Con $\tau=40$, ¿se parecen las estimaciones a las originales? ¿Y con $\tau=0$?
+2. Con $\tau=10$, compare las escuelas A y G, con efectos medidos parecidos (28 y 18). ¿Por qué A se encoge más, si su efecto medido es mayor?
+3. ¿Qué valor de $\tau$ le parece razonable? ¿Cómo lo decidiría con los datos?
+
+::: {.desplegable titulo="Comentarios"}
+1. Con $\tau=40$ casi no se mueven: cada escuela se estima por separado. Con $\tau=0$ todas colapsan en la media ponderada, 7.7.
+2. Porque su error estándar es mayor (15 contra 10): su medición es menos confiable y el modelo le hace menos caso. Con $\tau=10$, A baja de 28 a 14.2 y G de 18 a 13.1.
+3. Los datos casi no informan sobre $\tau$: los errores estándar son tan grandes que las diferencias entre escuelas podrían deberse sólo al azar (de hecho, la verosimilitud marginal es máxima en $\tau=0$). Fijar $\tau$ en su estimación puntual exagera la certeza; el enfoque bayesiano completo le da a $\tau$ una distribución a priori y promedia sobre su incertidumbre. Ése es el tipo de decisión de modelado que hace interesante el trabajo con modelos jerárquicos.
+:::
+
+## Lo que me enseña
+
+En el doctorado trabajo con modelos jerárquicos para experimentos con mezclas y con medidas repetidas, en los que cada unidad experimental (una planta, un recipiente, un paciente) tiene sus propios parámetros, pero todas comparten una estructura común. La lección de Stein está en el centro de ese trabajo: **cuando se estiman muchas cosas a la vez, tomar prestada información de las demás no es hacer trampa**, es reconocer que se parecen. El precio es un pequeño sesgo en cada estimación individual, a cambio de una gran reducción de la varianza en el conjunto. Y saber cuánto prestar, que es elegir $\tau$, es una pregunta que los datos responden sólo en parte: el resto es juicio, conocimiento del problema y honestidad sobre la incertidumbre.
+
+## Para leer más
+
+- C. Stein, «Inadmissibility of the usual estimator for the mean of a multivariate normal distribution», *Proceedings of the Third Berkeley Symposium on Mathematical Statistics and Probability* 1 (1956), 197–206.
+- W. James y C. Stein, «Estimation with quadratic loss», *Proceedings of the Fourth Berkeley Symposium* 1 (1961), 361–379.
+- B. Efron y C. Morris, «Stein's paradox in statistics», *Scientific American* 236 (1977), 119–127.
+- D. B. Rubin, «Estimation in parallel randomized experiments», *Journal of Educational Statistics* 6 (1981), 377–401.
+- A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari y D. B. Rubin, *Bayesian Data Analysis*, 3.ª ed., CRC Press, 2013, capítulo 5.

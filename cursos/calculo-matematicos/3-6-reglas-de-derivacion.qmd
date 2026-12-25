@@ -2,7 +2,7 @@
 title: "3.6. Reglas de derivación"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 5
-date: 2026-12-20
+date: 2026-03-18
 categories: [Teoría del Cálculo I]
 description: "Calcular cada derivada con la definición es laborioso. En esta entrada demostramos las reglas que permiten derivar cualquier polinomio y cualquier función racional."
 ---

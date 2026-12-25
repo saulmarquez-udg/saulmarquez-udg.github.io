@@ -1,7 +1,7 @@
 ---
 title: "3.8. Derivadas de las funciones elementales"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
-date: 2026-12-20
+date: 2026-03-23
 categories: [Teoría del Cálculo I]
 semana: 8
 description: "Este es el lugar donde se usa de manera esencial que medimos los ángulos en radianes: si $x$ se mide en grados, la derivada del seno es $\\frac{\\pi}{180}\\cos x$."

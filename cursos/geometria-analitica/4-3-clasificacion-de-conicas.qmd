@@ -2,7 +2,7 @@
 title: "4.3. Clasificación de las curvas cuadráticas"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 4: cónicas II"
 description: "La clasificación isométrica de las cónicas en nueve familias según el determinante y los valores propios, la clasificación afín en nueve formas canónicas, la clasificación por semejanzas, un algoritmo completo y lo que falta demostrar."
-date: 2026-12-24
+date: 2026-12-10
 categories: [Geometría analítica]
 aliases:
   - conicas.html

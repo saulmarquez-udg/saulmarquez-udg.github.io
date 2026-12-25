@@ -2,7 +2,7 @@
 title: "3.8. Concavidad, criterio de la segunda derivada y trazado de curvas"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Cómo se curva una gráfica, qué mide la segunda derivada y por qué importan los puntos de inflexión: el instante en que baja más rápido una concentración, el crecimiento más rápido de un cultivo y el análisis completo de la curva normal."
-date: 2026-12-24
+date: 2026-10-09
 categories: [Cálculo para QFB]
 ---
 

@@ -2,7 +2,7 @@
 title: "3.7. Extremos, valor medio y criterio de la primera derivada"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Máximos y mínimos, puntos críticos y el método del intervalo cerrado; la concentración máxima tras una dosis oral; el teorema del valor medio; el criterio de crecimiento y de la primera derivada, y el intermediario de dos reacciones consecutivas."
-date: 2026-12-24
+date: 2026-10-06
 categories: [Cálculo para QFB]
 ---
 

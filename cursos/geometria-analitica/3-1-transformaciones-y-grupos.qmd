@@ -2,7 +2,7 @@
 title: "3.1. Transformaciones y grupos"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
 description: "Funciones inyectivas, suprayectivas y biyectivas, composición e inversa, el concepto de grupo de transformaciones con los ejemplos de las permutaciones y las simetrías de los polígonos, y las transformaciones afines e isometrías de la recta real."
-date: 2026-12-24
+date: 2026-10-18
 categories: [Geometría analítica]
 ---
 

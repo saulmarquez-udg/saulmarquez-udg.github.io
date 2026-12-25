@@ -2,7 +2,7 @@
 title: "4.1. ¿Qué es clasificar? Triángulos y cónicas canónicas"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 4: cónicas II"
 description: "Clasificar como describir las clases de equivalencia bajo un grupo de transformaciones, la clasificación de los triángulos según el grupo, los polinomios cuadráticos y sus curvas, las nueve cónicas canónicas y la equivalencia de polinomios."
-date: 2026-12-24
+date: 2026-11-27
 categories: [Geometría analítica]
 ---
 

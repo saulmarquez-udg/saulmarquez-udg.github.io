@@ -2,7 +2,7 @@
 title: "2.1. ¿A dónde llega la concentración, y con qué rapidez sube?"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
 description: "La lidocaína en infusión continua: un estado estacionario que nunca se alcanza y una rapidez en un instante."
-date: 2026-12-20
+date: 2026-09-01
 categories: [Cálculo para QFB]
 ---
 

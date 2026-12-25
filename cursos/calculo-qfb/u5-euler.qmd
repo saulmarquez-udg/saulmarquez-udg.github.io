@@ -2,7 +2,7 @@
 title: "5.6. Métodos numéricos: Euler y Euler mejorado"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "Campos de pendientes, el método de Euler paso a paso, cómo depende el error del tamaño del paso, la inestabilidad numérica y el método de Euler mejorado, con un simulador de los dos métodos para un cultivo logístico."
-date: 2026-12-24
+date: 2026-11-28
 categories: [Cálculo para QFB]
 ---
 

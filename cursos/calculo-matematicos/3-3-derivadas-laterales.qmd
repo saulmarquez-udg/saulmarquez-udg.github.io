@@ -2,7 +2,7 @@
 title: "3.3. Derivadas laterales"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 2
-date: 2026-12-20
+date: 2026-03-11
 categories: [Teoría del Cálculo I]
 description: "El límite que define a la derivada puede estudiarse por la izquierda y por la derecha."
 ---

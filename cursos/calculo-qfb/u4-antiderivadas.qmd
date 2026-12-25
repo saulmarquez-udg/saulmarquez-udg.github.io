@@ -2,7 +2,7 @@
 title: "4.2. Antiderivadas y problemas de valor inicial"
 subtitle: "Cálculo para QFB. Unidad 4: integrales y sus aplicaciones"
 description: "Cómo recuperar una cantidad a partir de su rapidez de cambio: diferenciales, antiderivadas, la integral indefinida, la tabla de fórmulas y los problemas de valor inicial, con la exposición a un fármaco como hilo conductor."
-date: 2026-12-24
+date: 2026-10-21
 categories: [Cálculo para QFB]
 ---
 

@@ -2,7 +2,7 @@
 title: "3.5. El teorema de Carathéodory"
 subtitle: "Teoría del Cálculo I. Unidad 3: la derivada y sus aplicaciones"
 orden: 4
-date: 2026-12-20
+date: 2026-03-16
 categories: [Teoría del Cálculo I]
 description: "La derivada se puede caracterizar sin cocientes, lo que resulta muy útil en las demostraciones; en particular, la usaremos en la Semana 8 para probar la regla de la cadena."
 ---

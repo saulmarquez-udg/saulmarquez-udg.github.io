@@ -1,7 +1,7 @@
 ---
 title: "1.7. Funciones inyectivas, sobreyectivas y biyectivas"
 subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
-date: 2026-12-20
+date: 2026-02-01
 categories: [Teoría del Cálculo I]
 semana: 2
 description: "En esta sección $A$, $B$ y $C$ denotan conjuntos cualesquiera, aunque en los ejemplos serán subconjuntos de $\\mathbb{R}$."

@@ -2,7 +2,7 @@
 title: "5.4. Farmacocinética de primer orden"
 subtitle: "Cálculo para QFB. Unidad 5: ecuaciones diferenciales"
 description: "Crecimiento y decaimiento exponencial, vida media y tiempo de duplicación, radiofármacos, cultivos, la ley de Lambert-Beer y el modelo de un compartimento con bolo intravenoso: volumen de distribución, aclaramiento, vida media, AUC y estimación de parámetros con datos."
-date: 2026-12-24
+date: 2026-11-22
 categories: [Cálculo para QFB]
 ---
 

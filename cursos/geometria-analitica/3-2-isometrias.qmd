@@ -2,7 +2,7 @@
 title: "3.2. Isometrías y transformaciones ortogonales"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
 description: "Las transformaciones que conservan distancias: traslaciones, rotaciones y reflexiones; el grupo de simetrías de una figura; las transformaciones ortogonales, que conservan el producto interior; y la descomposición de toda isometría como una ortogonal seguida de una traslación."
-date: 2026-12-24
+date: 2026-10-25
 categories: [Geometría analítica]
 ---
 

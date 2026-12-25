@@ -2,7 +2,7 @@
 title: "2.2. Interpretación geométrica del límite, definición intuitiva y límites laterales"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
 description: "La idea intuitiva de límite a partir de mediciones de laboratorio, su estimación numérica y gráfica, los límites laterales y las formas en que un límite puede no existir."
-date: 2026-12-19
+date: 2026-09-04
 categories: [Cálculo para QFB]
 aliases:
   - /recursos/nota-1-limites/index.html

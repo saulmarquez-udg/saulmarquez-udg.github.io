@@ -2,7 +2,7 @@
 title: "3.4. El grupo general lineal y el determinante"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
 description: "Las matrices invertibles y el grupo GL(2), la fórmula de la inversa, el determinante y su multiplicatividad, el determinante como factor de cambio de área y de orientación, y las condiciones equivalentes para que un sistema de ecuaciones tenga solución única."
-date: 2026-12-24
+date: 2026-11-07
 categories: [Geometría analítica]
 ---
 

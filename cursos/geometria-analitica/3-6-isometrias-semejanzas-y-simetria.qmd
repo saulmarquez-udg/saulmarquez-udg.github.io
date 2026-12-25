@@ -2,7 +2,7 @@
 title: "3.6. Clasificación de isometrías, semejanzas y simetría plana"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 3: transformaciones"
 description: "Toda isometría del plano es una traslación, una rotación, una reflexión o un paso; homotecias y semejanzas; el teorema de Leonardo sobre los grupos finitos de simetría; y los fractales construidos con transformaciones afines contractantes."
-date: 2026-12-24
+date: 2026-11-20
 categories: [Geometría analítica]
 ---
 

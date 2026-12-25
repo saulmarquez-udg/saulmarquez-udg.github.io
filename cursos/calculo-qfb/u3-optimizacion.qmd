@@ -2,7 +2,7 @@
 title: "3.9. Problemas de optimización"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Una estrategia para encontrar la mejor opción, con problemas desarrollados paso a paso: el vial de menor superficie, la absorbancia con menor error, la caja de mayor volumen, el frasco más barato, el centro de distribución y la productividad de un quimiostato."
-date: 2026-12-24
+date: 2026-10-12
 categories: [Cálculo para QFB]
 ---
 

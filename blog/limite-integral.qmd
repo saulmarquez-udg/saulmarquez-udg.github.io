@@ -1,7 +1,7 @@
 ---
 title: "¿Se puede meter el límite dentro de la integral?"
 description: "Una sucesión de funciones que tiende a cero y cuya integral vale siempre uno, los teoremas de convergencia que evitan ese problema y su versión para funciones con valores vectoriales."
-date: 2026-12-20
+date: 2026-03-15
 categories: [Análisis, Investigación]
 ---
 

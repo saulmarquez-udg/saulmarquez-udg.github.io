@@ -1,7 +1,7 @@
 ---
 title: "4.8. Antiderivadas e integral indefinida"
 subtitle: "Teoría del Cálculo I. Unidad 4: la integral"
-date: 2026-12-20
+date: 2026-05-04
 categories: [Teoría del Cálculo I]
 semana: 13
 description: "Dos antiderivadas de $f$ en un intervalo difieren en una constante; de ahí la notación de integral indefinida y las primeras tablas de antiderivadas."

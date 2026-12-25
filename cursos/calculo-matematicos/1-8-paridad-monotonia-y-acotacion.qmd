@@ -1,7 +1,7 @@
 ---
 title: "1.8. Paridad, monotonía y acotación"
 subtitle: "Teoría del Cálculo I. Unidad 1: números reales y funciones"
-date: 2026-12-20
+date: 2026-02-04
 categories: [Teoría del Cálculo I]
 semana: 2
 description: "Por ejemplo, $\\mathbb{R}$, $\\mathbb{R}\\setminus\\{0\\}$ y $[-a,a]$ con $a>0$ son simétricos, pero $[0,\\infty)$ y $[-1,2]$ no lo son."

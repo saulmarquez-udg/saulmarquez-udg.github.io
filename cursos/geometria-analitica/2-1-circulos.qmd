@@ -2,7 +2,7 @@
 title: "2.1. Círculos, tangentes y polares"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 2: cónicas I"
 description: "La ecuación del círculo en forma vectorial y cartesiana, cómo reconocer un círculo completando cuadrados, la recta tangente, la polar de un punto, las tangentes desde un punto exterior y la reciprocidad polar."
-date: 2026-12-24
+date: 2026-09-21
 categories: [Geometría analítica]
 ---
 

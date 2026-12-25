@@ -2,7 +2,7 @@
 title: "2.3. La parábola y las propiedades focales"
 subtitle: "Introducción Analítica a las Geometrías I. Unidad 2: cónicas I"
 description: "La parábola como el lugar de los puntos que equidistan de un foco y una directriz, su ecuación canónica, la construcción de la tangente con la mediatriz, y las propiedades de reflexión de la parábola, la elipse y la hipérbola, con antenas y telescopios."
-date: 2026-12-24
+date: 2026-10-05
 categories: [Geometría analítica]
 ---
 

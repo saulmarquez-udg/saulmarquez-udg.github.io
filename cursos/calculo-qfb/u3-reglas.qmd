@@ -2,7 +2,7 @@
 title: "3.3. Reglas de derivación"
 subtitle: "Cálculo para QFB. Unidad 3: derivadas y sus aplicaciones"
 description: "Potencias, múltiplos y sumas; las reglas del producto y del cociente; derivadas de orden superior. Velocidad de una reacción a partir de un ajuste y sensibilidad de una enzima al sustrato."
-date: 2026-12-24
+date: 2026-09-25
 categories: [Cálculo para QFB]
 ---
 
@@ -88,20 +88,71 @@ Cuando $h\to0$, $f(x+h)\to f(x)$ (porque $f$ es derivable y, por lo tanto, conti
 
 La regla del producto tiene una lectura intuitiva. Si un rectángulo tiene lados $f$ y $g$ que cambian, el área cambia por dos motivos: porque crece $f$ mientras $g$ se mantiene ($f'g$), y porque crece $g$ mientras $f$ se mantiene ($fg'$). Cada término de la regla es una de esas contribuciones.
 
+## Explore 2. El rectángulo que crece
+
+Una disolución se prepara en un tanque al que se le agrega disolvente y soluto a la vez: el volumen es $V(t)=2+0.5t$ litros y la concentración $C(t)=1+0.3t$ g/L, de modo que la cantidad de soluto es el área del rectángulo $A=C\cdot V$. Al pasar de $t$ a $t+\Delta t$, el área crece en tres piezas: una franja vertical ($\Delta V\cdot C$), una horizontal ($V\cdot\Delta C$) y una esquina pequeña ($\Delta V\cdot\Delta C$).
+
+```{=html}
+<div class="widget producto">
+  <canvas id="pr-lienzo" width="760" height="360" role="img" aria-label="Rectángulo de lados V y C con las tres piezas en que crece su área"></canvas>
+  <div class="controles">
+    <label class="larga"><span id="pr-et-t">Tiempo, t = 2.0 min</span><input id="pr-t" type="range" min="0" max="6" step="0.1" value="2" aria-label="Tiempo"></label>
+    <label class="larga"><span id="pr-et-h">Incremento, Δt = 2.00 min</span><input id="pr-h" type="range" min="0.02" max="3" step="0.01" value="2" aria-label="Incremento de tiempo"></label>
+  </div>
+  <p class="lectura" id="pr-lectura" aria-live="polite"></p>
+</div>
+<style>.producto canvas{width:100%;height:auto;display:block}</style>
+<script>
+(function(){
+  var c=document.getElementById('pr-lienzo'),cx=c.getContext('2d'),rt=document.getElementById('pr-t'),rh=document.getElementById('pr-h');
+  var et=document.getElementById('pr-et-t'),eh=document.getElementById('pr-et-h'),le=document.getElementById('pr-lectura');
+  var W=c.width,H=c.height,izq=70,aba=40,esc=72;
+  function V(t){return 2+0.5*t;} function C(t){return 1+0.3*t;}
+  function X(v){return izq+v*esc;} function Y(v){return H-aba-v*esc;}
+  function caja(x0,y0,x1,y1,col,borde){cx.fillStyle=col;cx.fillRect(X(x0),Y(y1),(x1-x0)*esc,(y1-y0)*esc);if(borde){cx.strokeStyle=borde;cx.lineWidth=1.5;cx.strokeRect(X(x0),Y(y1),(x1-x0)*esc,(y1-y0)*esc);}}
+  function dibujar(){
+    var t=+rt.value,h=+rh.value;et.textContent='Tiempo, t = '+t.toFixed(1)+' min';eh.textContent='Incremento, Δt = '+h.toFixed(2)+' min';
+    var v=V(t),cc=C(t),dv=V(t+h)-v,dc=C(t+h)-cc;
+    cx.clearRect(0,0,W,H);
+    caja(0,0,v,cc,'rgba(192,128,26,0.22)','#5a2a1e');
+    caja(v,0,v+dv,cc,'rgba(47,107,91,0.45)','#2f6b5b');
+    caja(0,cc,v,cc+dc,'rgba(91,111,138,0.45)','#5b6f8a');
+    caja(v,cc,v+dv,cc+dc,'rgba(90,42,30,0.75)','#5a2a1e');
+    cx.strokeStyle='#8b9296';cx.lineWidth=1;cx.beginPath();cx.moveTo(X(0),Y(0));cx.lineTo(W-10,Y(0));cx.moveTo(X(0),Y(0));cx.lineTo(X(0),10);cx.stroke();
+    cx.fillStyle='#333';cx.font='13px sans-serif';
+    cx.fillText('V (L)',W-46,Y(0)+30);cx.fillText('C (g/L)',4,16);
+    cx.fillText('V = '+v.toFixed(2),X(v/2)-24,Y(0)+18);cx.fillText('C = '+cc.toFixed(2),X(0)-46,Y(cc/2)+4);
+    cx.fillText('A = C·V',X(v/2)-26,Y(cc/2)+4);
+    var dA=V(t+h)*C(t+h)-v*cc,franjas=dv*cc+v*dc,esq=dv*dc;
+    le.textContent='ΔA = '+dA.toFixed(3)+' g = franja verde (ΔV·C = '+(dv*cc).toFixed(3)+') + franja azul (V·ΔC = '+(v*dc).toFixed(3)+') + esquina (ΔV·ΔC = '+esq.toFixed(4)+', '+(100*esq/dA).toFixed(1)+' % del total).  ΔA/Δt = '+(dA/h).toFixed(3)+' g/min;  V′C + VC′ = '+(0.5*cc+v*0.3).toFixed(3)+' g/min.';
+  }
+  rt.addEventListener('input',dibujar);rh.addEventListener('input',dibujar);dibujar();
+})();
+</script>
+```
+
+1. Reduzca $\Delta t$ de 2 a 0.02 min. ¿Qué le pasa al porcentaje que representa la esquina? ¿A qué valor tiende $\frac{\Delta A}{\Delta t}$?
+2. ¿Por qué la esquina desaparece en la regla del producto, pero las dos franjas no?
+
+::: {.desplegable titulo="Respuestas"}
+1. La esquina pasa de ser un 15 % del aumento a menos del 0.2 %, y $\frac{\Delta A}{\Delta t}$ se acerca a $V'C+VC'=0.5(1.6)+3(0.3)=1.7$ g/min en $t=2$.
+2. Cada franja es proporcional a $\Delta t$ (su ancho o su altura es $\Delta V$ o $\Delta C$), así que al dividir entre $\Delta t$ queda un número fijo. La esquina es proporcional a $(\Delta t)^2$: al dividir entre $\Delta t$ sigue siendo proporcional a $\Delta t$, y desaparece en el límite. Por eso la regla del producto tiene exactamente dos términos.
+:::
+
 En la regla del cociente **el orden del numerador importa**, porque hay una resta: "la derivada del de arriba por el de abajo, menos el de arriba por la derivada del de abajo, todo entre el de abajo al cuadrado". Antes de usarla conviene preguntarse si hace falta: $\frac{x^2}5$ o $\frac{x^2+1}x=x+x^{-1}$ se derivan más fácilmente con las reglas básicas.
 
 ### Ejemplo resuelto: producto y cociente
 
 **(a)** $f(x)=\left(x^2+1\right)\left(x^3-2x\right)$. Con la regla del producto, $u=x^2+1$ y $v=x^3-2x$:
 $$f'(x)=\underbrace{2x}_{u'}\left(x^3-2x\right)+\left(x^2+1\right)\underbrace{\left(3x^2-2\right)}_{v'}=2x^4-4x^2+3x^4+x^2-2=5x^4-3x^2-2.$$
-Comprobación: al desarrollar primero, $f(x)=x^5-x^3-2x$ y $f'(x)=5x^4-3x^2-2$. ✓
+Comprobación: al desarrollar primero, $f(x)=x^5-x^3-2x$ y $f'(x)=5x^4-3x^2-2$. Coincide.
 
 **(b)** $g(x)=\dfrac{2x+1}{x^2+3}$. Con la regla del cociente, arriba $2x+1$ (derivada 2) y abajo $x^2+3$ (derivada $2x$):
 $$g'(x)=\frac{2\left(x^2+3\right)-(2x+1)(2x)}{\left(x^2+3\right)^2}=\frac{2x^2+6-4x^2-2x}{\left(x^2+3\right)^2}=\frac{-2x^2-2x+6}{\left(x^2+3\right)^2}.$$
 
 **Una anticipación.** $g'$ se anula donde $x^2+x-3=0$, es decir, en $x=\frac{-1\pm\sqrt{13}}2$: $x\approx1.30$ y $x\approx-2.30$. Ahí están el máximo y el mínimo de $g$, como se verá en la entrada 3.7.
 
-## Explore 2. Los ceros de la derivada
+## Explore 3. Los ceros de la derivada
 
 La curva oscura es $g(x)=\frac{2x+1}{x^2+3}$ y la clara, su derivada (multiplicada por 3 para que se vea mejor).
 
@@ -126,7 +177,7 @@ $$S=0:\ \frac{V_{\max}}{K_m}=4;\qquad S=K_m:\ \frac{V_{\max}K_m}{4K_m^2}=\frac{V
 
 **Interpretación.** La derivada es siempre positiva, pero decrece: con poco sustrato, cada milimolar adicional aumenta la velocidad en 4 µmol/min; con $S=10K_m$, apenas en $0.033$. Es la forma cuantitativa de decir que **la enzima se satura**. Por eso, para medir actividades enzimáticas en el laboratorio clínico se usa sustrato en exceso: así la velocidad casi no depende de pequeñas variaciones en su concentración.
 
-## Explore 3. Sensibilidad decreciente
+## Explore 4. Sensibilidad decreciente
 
 ::: {.grafica f="V*x/(K+x)" g="V*K/(K+x)^2" tangente="S" controles="V: 5, 12, 20, 0.5; K: 0.5, 3, 10, 0.1; S: 0, 3, 30, 0.1" etiquetas="V: Velocidad máxima, Vmáx; K: Constante de Michaelis, Km; S: Concentración de sustrato, S" nombre="v" unidades="mM, µmol/min" x="-1,31" y="-0.5,13" desde="0" ejes="S (mM), v y dv/dS"}
 :::

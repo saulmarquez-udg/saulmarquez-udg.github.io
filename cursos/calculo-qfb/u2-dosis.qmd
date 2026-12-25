@@ -2,7 +2,7 @@
 title: "2.6. La definición formal de límite y las sucesiones"
 subtitle: "Cálculo para QFB. Unidad 2: límites y continuidad"
 description: "La definición épsilon-delta como una especificación de calidad, la tolerancia al medir un jarabe, las sucesiones y su límite, la acumulación en dosis repetidas, las diluciones seriadas y los lavados de un precipitado."
-date: 2026-12-24
+date: 2026-09-16
 categories: [Cálculo para QFB]
 ---
 
@@ -31,7 +31,7 @@ $$|(3x-1)-5|=|3x-6|=3|x-2|.$$
 
 **Paso 2. Elegir $\delta$.** Para que $3|x-2|<\varepsilon$ basta $|x-2|<\frac\varepsilon3$. Se elige $\delta=\frac\varepsilon3$.
 
-**Paso 3. Verificar.** Si $0<|x-2|<\delta$, entonces $|(3x-1)-5|=3|x-2|<3\delta=\varepsilon$. ✓
+**Paso 3. Verificar.** Si $0<|x-2|<\delta$, entonces $|(3x-1)-5|=3|x-2|<3\delta=\varepsilon$, como pide la definición.
 
 Por ejemplo, para garantizar un error menor que $0.03$ en la salida basta que $x$ esté a menos de $0.01$ de 2. **La razón entre las dos tolerancias es la pendiente de la recta**, 3; en la unidad 3 se verá que, para una función cualquiera, ese papel lo desempeña la derivada.
 
@@ -49,7 +49,7 @@ $$|x^2-9|<7|x-3|.$$
 **Paso 3. Ajustar.** Para que $7|x-3|<\varepsilon$ basta $|x-3|<\frac\varepsilon7$. Como también se necesita $|x-3|<1$, se elige
 $$\delta=\min\left(1,\frac\varepsilon7\right).$$
 
-**Paso 4. Verificar.** Si $0<|x-3|<\delta$, entonces $|x+3|<7$ y $|x^2-9|<7\delta\leq\varepsilon$. ✓
+**Paso 4. Verificar.** Si $0<|x-3|<\delta$, entonces $|x+3|<7$ y $|x^2-9|<7\delta\leq\varepsilon$, como pide la definición.
 
 La primera restricción sirve para acotar el factor que no se controla directamente; la segunda hace pequeño el error. Esta estrategia de **"acotar y luego ajustar"** es la que se usa en casi todas las demostraciones con $\varepsilon$ y $\delta$.
 

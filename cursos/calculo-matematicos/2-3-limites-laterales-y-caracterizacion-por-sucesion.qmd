@@ -1,7 +1,7 @@
 ---
 title: "2.3. Límites laterales y caracterización por sucesiones"
 subtitle: "Teoría del Cálculo I. Unidad 2: límites y continuidad"
-date: 2026-12-20
+date: 2026-02-13
 categories: [Teoría del Cálculo I]
 semana: 4
 description: "En la Semana 3 definimos el límite de una función con $\\varepsilon$ y $\\delta$, y lo usamos para demostrar límites concretos."
